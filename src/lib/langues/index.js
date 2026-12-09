@@ -186,7 +186,12 @@ export function lireConversations(cle) {
   return lireJson(cle, 'conversations.json')?.conversations ?? [];
 }
 
-/** Les chansons d'une langue (chansons.json), ou []. */
+/**
+ * Les chansons d'une langue (chansons.json), ou [].
+ * Comme les proverbes : un chant traditionnel dont les paroles sont douteuses
+ * (« aVerifier ») attend la relecture d'un locuteur avant d'etre publie. Des
+ * paroles ecorchees, sur un chant que tout le monde connait, se remarqueraient.
+ */
 export function lireChansons(cle) {
-  return lireJson(cle, 'chansons.json')?.chansons ?? [];
+  return (lireJson(cle, 'chansons.json')?.chansons ?? []).filter((c) => !(c.genre === 'traditionnelle' && c.aVerifier));
 }

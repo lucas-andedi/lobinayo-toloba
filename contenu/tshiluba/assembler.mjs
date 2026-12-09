@@ -36,16 +36,40 @@ for (let i = 1; i <= 10; i++) {
   }));
 }
 
+// ---- Niveau 2 (contrat §8) : u11 à u20, un fichier par unité (uNN.mjs) ----
+// Chaque fichier exporte `unite` (les leçons portent tout : mots, phrases,
+// fiche, dialogue, exercices, scène, situations, plusLoin), `images` et
+// `fiches` (la fiche de grammaire nouvelle de l'unité). Les unités doivent se
+// suivre depuis u11 : on s'arrête au premier fichier absent.
+// Toutes les phrases du niveau 2 passent par le contrôle « mots déjà vus ».
+const fichesN2 = [];
+const NIVEAU2 = new Set();
+for (let i = 11; i <= 20; i++) {
+  const m = await import(`./u${i}.mjs`).catch((err) => {
+    if (err.code !== 'ERR_MODULE_NOT_FOUND') throw err;
+    return null;
+  });
+  if (!m) break;
+  const { unite, images = {}, fiches: fu = [] } = m;
+  NIVEAU2.add(unite.id);
+  fichesN2.push(...fu);
+  sources.push({ ...unite, lecons: unite.lecons.map(({ phrases, scene, situations, plusLoin, ...coeur }) => coeur) });
+  vivants.push({ images, default: unite.lecons.map(({ phrases, scene, situations, plusLoin }) => ({ phrases, scene, situations, plusLoin })) });
+}
+const toutesFiches = [...fiches, ...fichesN2];
+
 // ---- Le contrôle « seulement des mots déjà vus » ----
 const OUTILS = 'ne mu ku pa wa ba dia cia bia ya a kadi kudi anyi to be ki ka'.split(' ');
 const NOMS = new Set(`kabeya mbuyi ngalula kalala tshibola kanku kalonji kapinga ntumba ilunga kabongo biaya mutombo
   mbujimayi mbuji-mayi kananga tshikapa mwene-ditu kinshasa kasai kabinda ciluba mfualanse mukendi mujinga ngoyi
-  kabedi mbelu kasonga mulumba kabasele kazadi mbombo tshilanda tshimanga ngandu kayembe tshibangu bitota lukusa kalombo tshianda`.split(/\s+/).filter(Boolean));
+  kabedi mbelu kasonga mulumba kabasele kazadi mbombo tshilanda tshimanga ngandu kayembe tshibangu bitota lukusa kalombo tshianda
+  mutanda kalanga mbaya beya kapuku tshiela muamba kanyinda mpoyi tshiamala musau nkongolo bakwanga dibindi lubilanji luiza bipemba
+  kabinda dimbelenge katanda lusambo kalamba tshibuabua kamuina luebo lupatapata mampasu`.split(/\s+/).filter(Boolean));
 const norm = (w) => w.toLowerCase().replace(/[.,!?;:«»"“”…()]/g, '');
 const vus = new Set(OUTILS);
 const voir = (t) => { for (const w of String(t ?? '').split(/\s+/)) { const n = norm(w); if (n) vus.add(n); } };
 const inconnusDe = (t) => String(t).split(/\s+/).map(norm).filter((w) => w && !vus.has(w) && !NOMS.has(w));
-const fichesParId = new Map(fiches.map((f) => [f.id, f]));
+const fichesParId = new Map(toutesFiches.map((f) => [f.id, f]));
 const voirFiche = (f) => {
   for (const b of f?.blocs ?? []) {
     if (b.type === 'tableau') for (const l of b.lignes) for (const c of l) voir(c);
@@ -57,6 +81,7 @@ const voirFiche = (f) => {
 const lexique = [];
 const inconnus = {};
 const signales = {};
+const dialogues = {};
 const noter = (sac, id, mots) => { for (const w of mots) (sac[id] ??= new Set()).add(w); };
 const chiffres = { scenes: 0, situations: 0, phrasesAjoutees: 0, plusLoin: 0, images: 0 };
 
@@ -76,6 +101,8 @@ const unites = sources.map((u, iu) => {
         lexique.push(m);
         voir(m.mot); voir(m.pluriel); voir(m.exemple?.texte);
       }
+      // Niveau 2 : les répliques du dialogue qui emploient une forme encore jamais montrée.
+      if (NIVEAU2.has(u.id)) for (const r of reste.dialogue?.repliques ?? []) { noter(dialogues, reste.id, inconnusDe(r.texte)); voir(r.texte); }
       // Ce que la version 1 montre déjà à l'élève dans cette leçon.
       for (const p of reste.phrases ?? []) voir(p.texte);
       for (const r of reste.dialogue?.repliques ?? []) voir(r.texte);
@@ -105,7 +132,7 @@ const unites = sources.map((u, iu) => {
 });
 
 const { proverbes, ...tete } = base;
-const cours = { ...tete, unites, lexique, grammaire: fiches, proverbes };
+const cours = { ...tete, unites, lexique, grammaire: toutesFiches, proverbes };
 mkdirSync(dirname(SORTIE), { recursive: true });
 writeFileSync(SORTIE, JSON.stringify(cours, null, 2) + '\n');
 console.log('écrit', SORTIE, lexique.length, 'mots ·', Object.entries(chiffres).map(([k, n]) => `${k} ${n}`).join(' · '));
@@ -113,3 +140,5 @@ console.log(Object.keys(inconnus).length ? 'PHRASES AJOUTÉES : mots pas encore 
 for (const [k, s] of Object.entries(inconnus)) console.log('  ', k, [...s].join(', '));
 if (Object.keys(signales).length) console.log('Échanges et situations, mots pas encore vus (pour information) :');
 for (const [k, s] of Object.entries(signales)) console.log('  ', k, [...s].join(', '));
+if (Object.keys(dialogues).length) console.log('Dialogues du niveau 2, formes nouvelles (pour information) :');
+for (const [k, s] of Object.entries(dialogues)) console.log('  ', k, [...s].join(', '));

@@ -1,0 +1,107 @@
+{
+  "chansons": [
+    {
+      "cle": "mbote-tata",
+      "titre": "Mbote, tata",
+      "genre": "apprendre",
+      "melodie": "frere-jacques",
+      "unite": "u01",
+      "vers": [
+        { "paroles": "Mbo·te, ta·ta", "fr": "Bonjour, papa" },
+        { "paroles": "Mbo·te, ma·ma", "fr": "Bonjour, maman" },
+        { "paroles": "Ma·to·ndo", "fr": "Merci" },
+        { "paroles": "Me·le·si", "fr": "Merci" },
+        { "paroles": "Mo·no ke·le mbo·te", "fr": "Je vais bien" },
+        { "paroles": "Kwe·nda mbo·te, ya·ya", "fr": "Au revoir, grand frère (toi qui pars)" },
+        { "paroles": "Bi·ka·la", "fr": "Reste…" },
+        { "paroles": "mbo·te _", "fr": "…bien (au revoir, toi qui restes)" }
+      ],
+      "note": "On salue, on remercie avec les deux mots qu'on entend partout (matondo, melesi), puis on se quitte. La fin se chante à deux : l'un dit « kwenda mbote » à celui qui part, l'autre lui répond « bikala mbote »."
+    },
+    {
+      "cle": "mosi-zole-tatu",
+      "titre": "Mosi, zole, tatu",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u04",
+      "vers": [
+        { "paroles": "Mo·si, zo·le, ta·tu", "fr": "Un, deux, trois" },
+        { "paroles": "I·ya na ta·nu", "fr": "Quatre et cinq" },
+        { "paroles": "Sa·mba·nu, nsa·mbwa·di", "fr": "Six, sept" },
+        { "paroles": "Na·na na u·vwa", "fr": "Huit et neuf" },
+        { "paroles": "Ku·mi, mbo·te mi·ngi!", "fr": "Dix, très bien !" },
+        { "paroles": "Ta·nga ti mo·no!", "fr": "Compte avec moi !" },
+        { "paroles": "Mo·si, zo·le, ta·tu", "fr": "Un, deux, trois" },
+        { "paroles": "Be·to ke ta·nga", "fr": "Nous comptons" }
+      ],
+      "note": "Les dix premiers nombres, dans l'ordre, à chanter en levant un doigt à chaque nombre. Kutanga veut dire « compter » et aussi « lire » : tu le retrouveras à l'école."
+    },
+    {
+      "cle": "dibuta-na-mono",
+      "titre": "Yai kele dibuta",
+      "genre": "apprendre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": "u03",
+      "vers": [
+        { "paroles": "Ta·ta, ma·ma, ti ba·na", "fr": "Papa, maman et les enfants" },
+        { "paroles": "Ya·i ke·le di·bu·ta", "fr": "Voilà la famille" },
+        { "paroles": "Ya·ya, le·ke, ba·mpa·ngi", "fr": "L'aîné, le cadet, les frères et sœurs" },
+        { "paroles": "Nka·ka, ma·ma ya ta·ta", "fr": "Nkaka, la maman de papa" },
+        { "paroles": "Be·to ke zo·la·na, ee!", "fr": "Nous nous aimons, oui !" },
+        { "paroles": "Ya·i ke·le di·bu·ta", "fr": "Voilà la famille" }
+      ],
+      "note": "Toute la famille de l'unité 3 en six vers : tata, mama, bana, yaya, leke, bampangi, nkaka. Au quatrième vers, on montre la photo de la grand-mère.",
+      "aVerifier": true
+    },
+    {
+      "cle": "ntu-meso-makutu",
+      "titre": "Ntu, meso, makutu",
+      "genre": "apprendre",
+      "melodie": "sur-le-pont-d-avignon",
+      "unite": "u07",
+      "vers": [
+        { "paroles": "Ntu, me·so, ma·ku·tu", "fr": "La tête, les yeux, les oreilles" },
+        { "paroles": "Mbo·mbo ti mu·no·ko, me·no", "fr": "Le nez et la bouche, les dents" },
+        { "paroles": "Ma·bo·ko, ma·ku·lu", "fr": "Les bras, les jambes" },
+        { "paroles": "Ni·tu na mo·no mvi·mba", "fr": "Tout mon corps" }
+      ],
+      "note": "On touche chaque partie du corps en la chantant, de plus en plus vite. Remarque les pluriels : disu devient meso, dikutu devient makutu, dinu devient meno.",
+      "aVerifier": true
+    },
+    {
+      "cle": "mazono-bubu-mbasi",
+      "titre": "Mazono, bubu, mbasi",
+      "genre": "apprendre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": "u09",
+      "vers": [
+        { "paroles": "Ma·zo·no, bu·bu, mba·si", "fr": "Hier, aujourd'hui, demain" },
+        { "paroles": "Ki·lu·mbu, mpo·so, ngo·nda", "fr": "Le jour, la semaine, le mois" },
+        { "paroles": "Lu·mi·ngu ya ku·pe·ma", "fr": "Dimanche, pour se reposer" },
+        { "paroles": "Mba·si be·to ta sa·la", "fr": "Demain, nous travaillerons" },
+        { "paroles": "Ma·zo·no, bu·bu, mba·si", "fr": "Hier, aujourd'hui, demain" },
+        { "paroles": "Bi·lu·mbu ke lu·ta·ka", "fr": "Les jours passent" }
+      ],
+      "note": "Les mots du temps qui passe, et un futur avec ta (beto ta sala). Pour les autres jours de la semaine, on dit souvent les noms français : lundi, mardi… ; la chanson garde lumingu, le dimanche.",
+      "aVerifier": true
+    },
+    {
+      "cle": "mama-nzala",
+      "titre": "Mama, mono ke wa nzala",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u05",
+      "vers": [
+        { "paroles": "Ma·ma, mo·no ke wa", "fr": "Maman, j'ai…" },
+        { "paroles": "nza·la mi·ngi, ee!", "fr": "…très faim, eh !" },
+        { "paroles": "Nge ke la·mba i·nki?", "fr": "Qu'est-ce que tu prépares ?" },
+        { "paroles": "Fu·fu ti nsu·su", "fr": "Du fufu avec du poulet" },
+        { "paroles": "Nge ke zo·la ku·nwa?", "fr": "Tu veux boire ?" },
+        { "paroles": "Ee, ma·ma, ma·sa", "fr": "Oui, maman, de l'eau" },
+        { "paroles": "Ta·ta me vu·tu·ka", "fr": "Papa est rentré" },
+        { "paroles": "Ma·to·ndo, ma·ma!", "fr": "Merci, maman !" }
+      ],
+      "note": "La conversation de Nzuzi et de sa maman, en chanson : avoir faim (ke wa nzala), demander ce qui cuit, dire ce qu'on veut boire. Un enfant chante les vers 1, 2, 3, 6 et 8 ; un autre fait la maman."
+    }
+  ]
+}

@@ -10,17 +10,20 @@ import { unites1 } from './unites1.mjs';
 import { unites2 } from './unites2.mjs';
 import { vivant1, images1 } from './vivant1.mjs';
 import { vivant2, images2 } from './vivant2.mjs';
+import { niveau2 } from './niveau2.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const unitesBrutes = [...unites1, ...unites2];
+// Niveau 2 (contrat §8) : u11 à u20, après les dix unités de découverte.
+const unitesBrutes = [...unites1, ...unites2, ...niveau2.unites];
 // Version 2 (contrat §7) : scène, situations, phrases en plus, plusLoin, par id de leçon.
-const vivant = { ...vivant1, ...vivant2 };
-const images = { ...images1, ...images2 };
+const vivant = { ...vivant1, ...vivant2, ...niveau2.vivant };
+const images = { ...images1, ...images2, ...niveau2.images };
 const lexique = [];
 const connus = new Set(['na', 'ya', 'ke', 'me', 'ta', 'ata', 'nde', 'mu']);
 const NOMS = new Set(('nsimba lusamba makiese mpia luzolo diakiese mavungu mbumba kiese masamba nzuzi ngoma lukau mayala malanda ndombasi bazola mbemba mabiala zola mukoko matadi kikwit boma bandundu mbanza-ngungu bulungu kimpese kinshasa ' +
   // prénoms des scènes
   'nlandu vuvu kiala ndona nzinga lutete nkembo mpemba mbuku lukeba ntoni').split(' '));
+for (const n of niveau2.noms) NOMS.add(n);
 const rapport = [];
 const rapportScenes = [];
 const normal = (w) => w.toLowerCase().replace(/[.,!?;:«»"“”…()]/g, '');
@@ -87,7 +90,7 @@ const idsLex = new Set(lexique.map((e) => e.id));
 for (const id of Object.keys(images)) if (!idsLex.has(id)) throw new Error(`images : mot inconnu ${id}`);
 
 // ordre des clés comme le contrat
-const final = { langue: entete.langue, nom: entete.nom, autonyme: entete.autonyme, accroche: entete.accroche, presentation: entete.presentation, prononciation: entete.prononciation, unites, lexique, grammaire, proverbes: entete.proverbes };
+const final = { langue: entete.langue, nom: entete.nom, autonyme: entete.autonyme, accroche: entete.accroche, presentation: entete.presentation, prononciation: entete.prononciation, unites, lexique, grammaire: [...grammaire, ...niveau2.fiches], proverbes: entete.proverbes };
 const dest = process.argv[2] ?? join(ICI, '../../src/lib/langues/kikongo/cours.json');
 mkdirSync(dirname(dest), { recursive: true });
 writeFileSync(dest, JSON.stringify(final, null, 2) + '\n');

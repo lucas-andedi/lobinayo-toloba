@@ -1,0 +1,880 @@
+{
+  "conversations": [
+    {
+      "id": "c01",
+      "titre": "Mama Riziki rentre du marché",
+      "unite": "u01",
+      "objectif": "Répondre aux salutations d'une voisine, donner des nouvelles de ta famille, la plaindre de sa fatigue et lui dire au revoir.",
+      "toi": "Neema",
+      "scene": {
+        "decor": "rue",
+        "moment": "soir",
+        "paysage": "collines-lac",
+        "personnages": [
+          { "nom": "Neema", "age": "ado", "genre": "f", "tenue": "uniforme", "peau": "cacao", "coiffure": "tresses", "pose": "salue", "regard": "droite", "tient": "cartable", "bulle": "Sijambo, mama!" },
+          { "nom": "Mama Riziki", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "cannelle", "coiffure": "foulard", "pose": "porte", "regard": "gauche", "tient": "bassine", "bulle": "Neema, mwanangu! Hujambo?" }
+        ],
+        "objets": ["boutique"],
+        "recit": "Cinq heures du soir à Bukavu. Neema remonte la rue en pente avec son cartable ; devant elle, Mama Riziki, la voisine, rentre du marché, sa bassine sur la tête."
+      },
+      "tours": [
+        {
+          "qui": "Mama Riziki",
+          "texte": "Neema, mwanangu! Hujambo?",
+          "fr": "Neema, mon enfant ! Tu vas bien ?",
+          "reponses": [
+            { "texte": "Sijambo, mama. Na wewe, hujambo?", "fr": "Je vais bien, maman. Et toi, tu vas bien ?", "juste": true },
+            { "texte": "Hatujambo, mama.", "fr": "Nous allons bien, maman.", "juste": false, "pourquoi": "« Hatujambo », c'est « nous allons bien » : on le répond quand quelqu'un salue tout un groupe avec « hamjambo ». Mama Riziki ne parle qu'à toi, alors c'est « sijambo »." },
+            { "texte": "Kwaheri, mama!", "fr": "Au revoir, maman !", "juste": false, "pourquoi": "Elle vient à peine de te saluer et tu lui dis déjà au revoir ! « Kwaheri », on le garde pour la fin." }
+          ]
+        },
+        {
+          "qui": "Mama Riziki",
+          "texte": "Sijambo. Habari za shule?",
+          "fr": "Je vais bien. Comment ça va, l'école ?",
+          "reponses": [
+            { "texte": "Nzuri, mama. Asante.", "fr": "Ça va bien, maman. Merci.", "juste": true },
+            { "texte": "Karibu, mama.", "fr": "Bienvenue, maman.", "juste": false, "pourquoi": "« Karibu » accueille quelqu'un qui arrive, ou répond à un merci. Elle te demande des nouvelles de l'école : la réponse, c'est « nzuri »." },
+            { "texte": "Pole, mama.", "fr": "Courage, maman.", "juste": false, "pourquoi": "« Pole », c'est pour quelqu'un qui peine ou qui souffre. Elle ne s'est plainte de rien : elle veut savoir comment va l'école." }
+          ]
+        },
+        {
+          "qui": "Mama Riziki",
+          "texte": "Ah, nimetoka sokoni. Nimechoka!",
+          "fr": "Ah, je reviens du marché. Je suis fatiguée !",
+          "reponses": [
+            { "texte": "Pole sana, mama!", "fr": "Bon courage, maman !", "juste": true },
+            { "texte": "Asante sana, mama!", "fr": "Merci beaucoup, maman !", "juste": false, "pourquoi": "Merci de quoi ? Elle ne t'a rien donné, elle te dit qu'elle est fatiguée. À quelqu'un qui peine, on dit « pole »." },
+            { "texte": "Nzuri sana, mama!", "fr": "Très bien, maman !", "juste": false, "pourquoi": "« Très bien ! » quand quelqu'un te dit qu'il est épuisé ? On croirait que sa fatigue te fait plaisir." }
+          ]
+        },
+        {
+          "qui": "Mama Riziki",
+          "texte": "Asante, mwanangu. Na baba yako, hajambo?",
+          "fr": "Merci, mon enfant. Et ton papa, il va bien ?",
+          "reponses": [
+            { "texte": "Ndiyo, hajambo, mama.", "fr": "Oui, il va bien, maman.", "juste": true },
+            { "texte": "Sijambo, mama.", "fr": "Je vais bien, maman.", "juste": false, "pourquoi": "« Sijambo », c'est toi qui vas bien. Elle demande des nouvelles de ton père : pour quelqu'un d'autre, on dit « hajambo »." },
+            { "texte": "Hamjambo, mama?", "fr": "Vous allez bien, maman ?", "juste": false, "pourquoi": "Là, tu poses une question, et à plusieurs personnes en plus ! Elle attend une réponse sur ton papa : « hajambo »." }
+          ]
+        },
+        {
+          "qui": "Mama Riziki",
+          "texte": "Salamu kwa baba na kwa Baraka!",
+          "fr": "Salue ton papa et Baraka de ma part !",
+          "reponses": [
+            { "texte": "Haya, mama. Asante sana.", "fr": "D'accord, maman. Merci beaucoup.", "juste": true },
+            { "texte": "Hapana, mama.", "fr": "Non, maman.", "juste": false, "pourquoi": "Refuser de porter les salutations d'une voisine ? Ça ne se fait pas ! Dis « haya » (d'accord) et remercie-la." },
+            { "texte": "Shikamoo, mama.", "fr": "Mes respects, maman.", "juste": false, "pourquoi": "« Shikamoo », c'est la salutation d'un jeune à un aîné, au moment où on se rencontre, et au Congo on l'entend peu. Ici, elle te confie ses salutations : remercie-la." }
+          ]
+        },
+        {
+          "qui": "Mama Riziki",
+          "texte": "Haya, ninakwenda nyumbani.",
+          "fr": "Bon, je rentre à la maison.",
+          "reponses": [
+            { "texte": "Kwaheri, mama! Pole na kazi.", "fr": "Au revoir, maman ! Bon courage pour le travail.", "juste": true },
+            { "texte": "Jambo, mama!", "fr": "Bonjour, maman !", "juste": false, "pourquoi": "« Jambo », c'est en arrivant. Elle s'en va : on lui dit « kwaheri »." },
+            { "texte": "Karibu, mama!", "fr": "Bienvenue, maman !", "juste": false, "pourquoi": "« Karibu », c'est pour accueillir quelqu'un qui arrive chez toi. Elle part : dis-lui au revoir." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mama Riziki", "texte": "Kwaheri, mwanangu. Asante!", "fr": "Au revoir, mon enfant. Merci !" }
+    },
+    {
+      "id": "c02",
+      "titre": "Le nouveau du terrain de foot",
+      "unite": "u02",
+      "objectif": "Te présenter à un garçon que tu ne connais pas : ton nom, d'où tu viens, où tu habites, les langues que tu parles.",
+      "toi": "Amani",
+      "scene": {
+        "decor": "terrain-foot",
+        "moment": "soir",
+        "paysage": "volcan",
+        "personnages": [
+          { "nom": "Amani", "age": "ado", "genre": "m", "tenue": "tshirt", "peau": "cannelle", "coiffure": "courts", "pose": "ecoute", "regard": "droite", "tient": null, "bulle": "Ninaitwa Amani." },
+          { "nom": "Kakule", "age": "ado", "genre": "m", "tenue": "sport", "peau": "ebene", "coiffure": "ras", "pose": "porte", "regard": "gauche", "tient": "ballon", "bulle": "Jambo, rafiki! Unaitwa nani?" }
+        ],
+        "objets": [],
+        "recit": "Samedi, quatre heures, sur un terrain de terre noire à Goma. Amani regarde les garçons jouer depuis le bord ; Kakule, qui tient le ballon, vient vers lui."
+      },
+      "tours": [
+        {
+          "qui": "Kakule",
+          "texte": "Jambo, rafiki! Unaitwa nani?",
+          "fr": "Salut, l'ami ! Tu t'appelles comment ?",
+          "reponses": [
+            { "texte": "Ninaitwa Amani.", "fr": "Je m'appelle Amani.", "juste": true },
+            { "texte": "Ninatoka Kinshasa.", "fr": "Je viens de Kinshasa.", "juste": false, "pourquoi": "C'est vrai, mais ce n'est pas sa question : « Unaitwa nani ? », c'est « tu t'appelles comment ? ». Donne d'abord ton nom." },
+            { "texte": "Unaitwa nani?", "fr": "Tu t'appelles comment ?", "juste": false, "pourquoi": "Tu lui renvoies sa question sans répondre ! Dis ton nom d'abord, tu lui demanderas le sien après." }
+          ]
+        },
+        {
+          "qui": "Kakule",
+          "texte": "Karibu, Amani! Mimi ni Kakule. Unatoka wapi?",
+          "fr": "Bienvenue, Amani ! Moi, c'est Kakule. Tu viens d'où ?",
+          "reponses": [
+            { "texte": "Ninatoka Kinshasa.", "fr": "Je viens de Kinshasa.", "juste": true },
+            { "texte": "Ninakaa Himbi.", "fr": "J'habite à Himbi.", "juste": false, "pourquoi": "Himbi, c'est le quartier où tu vis maintenant. Il te demande d'où tu VIENS : kutoka, ninatoka." },
+            { "texte": "Mimi ni Amani.", "fr": "Moi, c'est Amani.", "juste": false, "pourquoi": "Ton nom, tu le lui as déjà dit ! Il veut savoir d'où tu viens." }
+          ]
+        },
+        {
+          "qui": "Kakule",
+          "texte": "Kinshasa! Unasema Kilingala?",
+          "fr": "Kinshasa ! Tu parles lingala ?",
+          "reponses": [
+            { "texte": "Ndiyo, ninasema Kilingala na Kifaransa.", "fr": "Oui, je parle lingala et français.", "juste": true },
+            { "texte": "Ndiyo, ni rafiki yangu.", "fr": "Oui, c'est mon ami.", "juste": false, "pourquoi": "« Oui, c'est mon ami » ne répond pas à la question. Écoute bien : Kilingala, c'est la langue lingala." },
+            { "texte": "Ninasema Kiswahili kidogo.", "fr": "Je parle un peu swahili.", "juste": false, "pourquoi": "C'est vrai, mais il t'a demandé le lingala. Un Kinois qui parle lingala, il le dit fièrement : « ndiyo »." }
+          ]
+        },
+        {
+          "qui": "Kakule",
+          "texte": "Mimi sijui Kilingala. Na Kiswahili, unajua?",
+          "fr": "Moi, je ne connais pas le lingala. Et le swahili, tu le connais ?",
+          "reponses": [
+            { "texte": "Ndiyo, kidogo.", "fr": "Oui, un peu.", "juste": true },
+            { "texte": "Ndiyo, ninajua Kilingala.", "fr": "Oui, je connais le lingala.", "juste": false, "pourquoi": "Il est passé au kiswahili, écoute la fin de sa phrase. Le lingala, c'est réglé !" },
+            { "texte": "Kwaheri, Kakule.", "fr": "Au revoir, Kakule.", "juste": false, "pourquoi": "Tu pars au milieu de la conversation ? Il te pose une question : réponds-lui." }
+          ]
+        },
+        {
+          "qui": "Kakule",
+          "texte": "Unakaa wapi hapa Goma?",
+          "fr": "Tu habites où, ici à Goma ?",
+          "reponses": [
+            { "texte": "Ninakaa Himbi.", "fr": "J'habite à Himbi.", "juste": true },
+            { "texte": "Ninakaa Kinshasa.", "fr": "J'habite à Kinshasa.", "juste": false, "pourquoi": "Tu habitais à Kinshasa ; maintenant tu vis à Goma. Il a bien dit « hapa Goma », ici à Goma." },
+            { "texte": "Ninatoka Himbi.", "fr": "Je viens de Himbi.", "juste": false, "pourquoi": "Kutoka, c'est venir de, l'endroit d'où on arrive. Pour le quartier où tu vis, c'est kukaa : ninakaa." }
+          ]
+        },
+        {
+          "qui": "Kakule",
+          "texte": "Wewe ni mwanafunzi?",
+          "fr": "Tu es élève ?",
+          "reponses": [
+            { "texte": "Ndiyo, mimi ni mwanafunzi. Na wewe?", "fr": "Oui, je suis élève. Et toi ?", "juste": true },
+            { "texte": "Ndiyo, yeye ni mwanafunzi.", "fr": "Oui, il est élève.", "juste": false, "pourquoi": "« Yeye », c'est lui ou elle, quelqu'un d'autre. Pour parler de toi, c'est « mimi »." },
+            { "texte": "Hapana, mimi ni mwalimu.", "fr": "Non, je suis enseignant.", "juste": false, "pourquoi": "Un enseignant de quinze ans, au bord du terrain ? Il veut savoir si tu vas à l'école : réponds pour toi." }
+          ]
+        },
+        {
+          "qui": "Kakule",
+          "texte": "Mimi pia. Unamjua Paluku?",
+          "fr": "Moi aussi. Tu connais Paluku ?",
+          "reponses": [
+            { "texte": "Ndiyo, Paluku ni rafiki yangu!", "fr": "Oui, Paluku est mon ami !", "juste": true },
+            { "texte": "Ndiyo, ninaitwa Paluku.", "fr": "Oui, je m'appelle Paluku.", "juste": false, "pourquoi": "Attention, là tu dis que TOI tu t'appelles Paluku ! Paluku, c'est ton camarade de classe." },
+            { "texte": "Paluku anakaa wapi?", "fr": "Paluku habite où ?", "juste": false, "pourquoi": "Tu le connais bien, Paluku, vous êtes dans la même classe. Il te demande si tu le connais : réponds « ndiyo »." }
+          ],
+          "note": "« Unamjua ? » : tu le connais ? Le petit -m- au milieu du verbe veut dire « le » ou « la » (une personne)."
+        }
+      ],
+      "fin": { "qui": "Kakule", "texte": "Vizuri! Karibu, Amani. Tucheze mpira!", "fr": "Super ! Bienvenue, Amani. Viens, on joue au foot !" }
+    },
+    {
+      "id": "c03",
+      "titre": "Bibi demande des nouvelles",
+      "unite": "u03",
+      "objectif": "Répondre à ta grand-mère sur chaque membre de la famille, en choisissant le bon possessif : mon, son, notre, votre.",
+      "toi": "Zawadi",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "soir",
+        "paysage": "fleuve",
+        "personnages": [
+          { "nom": "Bibi", "age": "aine", "genre": "f", "tenue": "pagne", "peau": "cacao", "coiffure": "foulard", "pose": "assis", "regard": "droite", "tient": null, "bulle": "Huyu ni nani?" },
+          { "nom": "Zawadi", "age": "ado", "genre": "f", "tenue": "robe", "peau": "brun", "coiffure": "tresses", "pose": "parle", "regard": "gauche", "tient": null, "bulle": "Ni dada yangu mdogo." },
+          { "nom": "Esther", "age": "enfant", "genre": "f", "tenue": "robe", "peau": "brun", "coiffure": "nattes", "pose": "debout", "regard": "gauche", "tient": null, "bulle": null }
+        ],
+        "objets": ["mbabula"],
+        "recit": "Samedi soir à Kisangani. Bibi, arrivée à midi par la pirogue, est assise dans la cour. Elle n'a pas vu ses petits-enfants depuis longtemps et veut des nouvelles de tout le monde."
+      },
+      "tours": [
+        {
+          "qui": "Bibi",
+          "texte": "Zawadi, mjukuu wangu! Huyu ni nani?",
+          "fr": "Zawadi, ma petite-fille ! Qui est-ce ?",
+          "reponses": [
+            { "texte": "Ni dada yangu mdogo, Esther.", "fr": "C'est ma petite sœur, Esther.", "juste": true },
+            { "texte": "Ni shangazi yangu.", "fr": "C'est ma tante.", "juste": false, "pourquoi": "« Shangazi », c'est la sœur de ton père, une grande personne. La fillette que Bibi montre du doigt, c'est ta petite sœur." },
+            { "texte": "Ni mjukuu wangu.", "fr": "C'est ma petite-fille.", "juste": false, "pourquoi": "« Mjukuu », c'est le petit-enfant. Esther est la petite-fille de Bibi, pas la tienne ! C'est Bibi qui peut dire « mjukuu wangu »." }
+          ]
+        },
+        {
+          "qui": "Bibi",
+          "texte": "Ah, Esther ni mkubwa sasa! Na kaka yako Daniel, yuko wapi?",
+          "fr": "Ah, Esther est grande maintenant ! Et ton grand frère Daniel, où est-il ?",
+          "reponses": [
+            { "texte": "Anakaa Kinshasa, bibi.", "fr": "Il habite à Kinshasa, grand-mère.", "juste": true },
+            { "texte": "Ninakaa Kinshasa, bibi.", "fr": "J'habite à Kinshasa, grand-mère.", "juste": false, "pourquoi": "Ni-, c'est « je » : tu viens de dire que TOI tu habites à Kinshasa. Pour Daniel, c'est a- : anakaa." },
+            { "texte": "Ni kaka yangu mkubwa.", "fr": "C'est mon grand frère.", "juste": false, "pourquoi": "Bibi le sait bien, que Daniel est ton grand frère ! Elle demande où il est." }
+          ]
+        },
+        {
+          "qui": "Bibi",
+          "texte": "Kinshasa ni mbali! Ana mke?",
+          "fr": "Kinshasa, c'est loin ! Il a une femme ?",
+          "reponses": [
+            { "texte": "Ndiyo, ana mke. Jina lake ni Rebecca.", "fr": "Oui, il a une femme. Elle s'appelle Rebecca.", "juste": true },
+            { "texte": "Ndiyo, ana mume.", "fr": "Oui, il a un mari.", "juste": false, "pourquoi": "« Mume », c'est le mari. Daniel est un homme : ce qu'il a, c'est une épouse, « mke »." },
+            { "texte": "Ndiyo, mke wangu ni Rebecca.", "fr": "Oui, ma femme, c'est Rebecca.", "juste": false, "pourquoi": "« Mke wangu », c'est « ma femme » : tu parles comme si c'était ta femme à toi ! Pour la femme de Daniel : mke wake, jina lake." }
+          ]
+        },
+        {
+          "qui": "Bibi",
+          "texte": "Vizuri. Na mama yako yuko wapi?",
+          "fr": "Bien. Et ta maman, où est-elle ?",
+          "reponses": [
+            { "texte": "Yuko ndani, bibi. Anapika.", "fr": "Elle est à l'intérieur, grand-mère. Elle fait la cuisine.", "juste": true },
+            { "texte": "Mama yangu ni Asha.", "fr": "Ma maman, c'est Asha.", "juste": false, "pourquoi": "Bibi connaît le nom de sa propre fille ! Elle te demande où elle est." },
+            { "texte": "Mama yako yuko ndani.", "fr": "Ta maman est à l'intérieur.", "juste": false, "pourquoi": "« Mama yako », c'est « ta mère », donc ici la mère de Bibi ! Pour ta maman à toi : mama yangu, ou simplement « yuko ndani »." }
+          ]
+        },
+        {
+          "qui": "Bibi",
+          "texte": "Na baba yenu, yuko wapi?",
+          "fr": "Et votre papa, où est-il ?",
+          "reponses": [
+            { "texte": "Baba yetu yuko kazini, bibi.", "fr": "Notre papa est au travail, grand-mère.", "juste": true },
+            { "texte": "Baba yenu yuko kazini.", "fr": "Votre papa est au travail.", "juste": false, "pourquoi": "« Baba yenu », c'est « votre père ». Bibi vous parle, à toi et à Esther : toi, tu réponds avec « notre », baba yetu." },
+            { "texte": "Baba yao yuko kazini.", "fr": "Leur papa est au travail.", "juste": false, "pourquoi": "« Baba yao », c'est « leur père », le père d'autres enfants. Le tien et celui d'Esther, c'est baba yetu." }
+          ]
+        },
+        {
+          "qui": "Bibi",
+          "texte": "Ninyi ni wajukuu wazuri sana!",
+          "fr": "Vous êtes de très bons petits-enfants !",
+          "reponses": [
+            { "texte": "Asante, bibi! Tunakupenda sana.", "fr": "Merci, grand-mère ! On t'aime beaucoup.", "juste": true },
+            { "texte": "Karibu, bibi!", "fr": "Je t'en prie, grand-mère !", "juste": false, "pourquoi": "« Karibu » répond à un merci. Bibi te fait un compliment : c'est à toi de dire merci." },
+            { "texte": "Pole, bibi.", "fr": "Courage, grand-mère.", "juste": false, "pourquoi": "« Pole », c'est pour quelqu'un qui souffre. Bibi est toute contente de vous : remercie-la." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Bibi", "texte": "Njooni hapa, wajukuu wangu!", "fr": "Venez ici, mes petits-enfants !" }
+    },
+    {
+      "id": "c04",
+      "titre": "Des œufs au marché Virunga",
+      "unite": "u04",
+      "objectif": "Acheter des œufs : dire combien tu en veux, marchander, payer et vérifier ta monnaie.",
+      "toi": "Mapendo",
+      "scene": {
+        "decor": "marche",
+        "moment": "matin",
+        "paysage": "volcan",
+        "personnages": [
+          { "nom": "Mapendo", "age": "ado", "genre": "f", "tenue": "pagne", "peau": "noisette", "coiffure": "tresses", "pose": "parle", "regard": "droite", "tient": "argent", "bulle": "Ninataka mayai, mama." },
+          { "nom": "Mama Vumilia", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "cacao", "coiffure": "foulard", "pose": "assis", "regard": "gauche", "tient": null, "bulle": "Karibu! Unataka nini?" }
+        ],
+        "objets": ["oeuf", "bassine"],
+        "recit": "Samedi, huit heures, au marché Virunga de Goma. Mama Kavira a donné à Mapendo un billet de cinq mille francs pour acheter des œufs. Mapendo s'arrête devant les plateaux de Mama Vumilia."
+      },
+      "tours": [
+        {
+          "qui": "Mama Vumilia",
+          "texte": "Karibu, mwanangu! Unataka nini?",
+          "fr": "Bienvenue, mon enfant ! Qu'est-ce que tu veux ?",
+          "reponses": [
+            { "texte": "Ninataka mayai, mama.", "fr": "Je veux des œufs, maman.", "juste": true },
+            { "texte": "Ninauza mayai, mama.", "fr": "Je vends des œufs, maman.", "juste": false, "pourquoi": "Kuuza, c'est vendre ! La vendeuse, c'est elle ; toi, tu viens acheter : ninataka, ou ninanunua." },
+            { "texte": "Asante, mama. Kwaheri!", "fr": "Merci, maman. Au revoir !", "juste": false, "pourquoi": "Tu viens d'arriver et tu repars déjà ? Elle te demande ce que tu veux : dis-le-lui." }
+          ],
+          "note": "Un œuf : yai. Des œufs : mayai (comme jina, majina)."
+        },
+        {
+          "qui": "Mama Vumilia",
+          "texte": "Mayai ni mazuri leo. Unataka mangapi?",
+          "fr": "Les œufs sont beaux aujourd'hui. Tu en veux combien ?",
+          "reponses": [
+            { "texte": "Kumi, tafadhali.", "fr": "Dix, s'il te plaît.", "juste": true },
+            { "texte": "Mimi ni Mapendo.", "fr": "Moi, c'est Mapendo.", "juste": false, "pourquoi": "Elle ne t'a pas demandé ton nom : « mangapi ? », c'est « combien ? ». Donne-lui un nombre." },
+            { "texte": "Mayai ni ghali.", "fr": "Les œufs sont chers.", "juste": false, "pourquoi": "Tu ne connais même pas encore le prix ! Dis d'abord combien d'œufs tu veux." }
+          ],
+          "note": "« Mangapi » : ngapi prend le ma- de mayai. Pour des personnes, ce serait wangapi."
+        },
+        {
+          "qui": "Mama Vumilia",
+          "texte": "Yai moja ni faranga mia tatu. Mayai kumi, elfu tatu.",
+          "fr": "Un œuf, c'est trois cents francs. Dix œufs, trois mille.",
+          "reponses": [
+            { "texte": "Ni ghali, mama! Punguza kidogo.", "fr": "C'est cher, maman ! Baisse un peu.", "juste": true },
+            { "texte": "Nyanya ni bei gani?", "fr": "Combien coûtent les tomates ?", "juste": false, "pourquoi": "Mama Vumilia vend des œufs, pas des tomates ! Elle vient de te donner son prix : à toi de marchander." },
+            { "texte": "Asante, mama. Kwaheri!", "fr": "Merci, maman. Au revoir !", "juste": false, "pourquoi": "Tu pars sans tes œufs ? Ta mère t'attend. Au marché, un prix se discute : demande-lui de baisser." }
+          ]
+        },
+        {
+          "qui": "Mama Vumilia",
+          "texte": "Haya, elfu mbili na mia tano.",
+          "fr": "Bon, deux mille cinq cents.",
+          "reponses": [
+            { "texte": "Elfu mbili, mama. Tafadhali!", "fr": "Deux mille, maman. S'il te plaît !", "juste": true },
+            { "texte": "Elfu nne, mama.", "fr": "Quatre mille, maman.", "juste": false, "pourquoi": "Tu proposes PLUS que son prix ! Quand on marchande, on descend : elfu mbili." },
+            { "texte": "Mia tano, mama.", "fr": "Cinq cents, maman.", "juste": false, "pourquoi": "Cinq cents francs pour dix œufs ? Elle va éclater de rire. On baisse un peu, on ne demande pas presque tout gratuit." }
+          ]
+        },
+        {
+          "qui": "Mama Vumilia",
+          "texte": "Haya, haya. Elfu mbili. Una pesa?",
+          "fr": "D'accord, d'accord. Deux mille. Tu as l'argent ?",
+          "reponses": [
+            { "texte": "Ndiyo, nina elfu tano.", "fr": "Oui, j'ai cinq mille.", "juste": true },
+            { "texte": "Ndiyo, una elfu tano.", "fr": "Oui, tu as cinq mille.", "juste": false, "pourquoi": "« Una », c'est « tu as ». Le billet est dans TA main : nina, j'ai." },
+            { "texte": "Hapana, sina pesa.", "fr": "Non, je n'ai pas d'argent.", "juste": false, "pourquoi": "Sans argent, pourquoi marchander pendant cinq minutes ? Tu as ton billet de cinq mille : dis-le." }
+          ],
+          "note": "Dans le Kivu, tu entendras très souvent « Uko na pesa ? » et « Niko na elfu tano » pour « una pesa ? » et « nina elfu tano »."
+        },
+        {
+          "qui": "Mama Vumilia",
+          "texte": "Asante. Chukua elfu tatu, pesa yako.",
+          "fr": "Merci. Prends trois mille, c'est ta monnaie.",
+          "reponses": [
+            { "texte": "Asante sana, mama!", "fr": "Merci beaucoup, maman !", "juste": true },
+            { "texte": "Elfu tatu ni ghali!", "fr": "Trois mille, c'est cher !", "juste": false, "pourquoi": "Ce n'est pas un prix, c'est ta monnaie qu'elle te rend ! Remercie-la." },
+            { "texte": "Elfu nne, mama.", "fr": "Quatre mille, maman.", "juste": false, "pourquoi": "Compte : cinq mille moins deux mille, ça fait trois mille. Elle t'a rendu juste, pas besoin de réclamer." }
+          ]
+        },
+        {
+          "qui": "Mama Vumilia",
+          "texte": "Karibu tena, mwanangu! Salamu kwa mama yako.",
+          "fr": "Reviens encore, mon enfant ! Salue ta maman de ma part.",
+          "reponses": [
+            { "texte": "Haya, mama. Kwaheri!", "fr": "D'accord, maman. Au revoir !", "juste": true },
+            { "texte": "Jambo, mama!", "fr": "Bonjour, maman !", "juste": false, "pourquoi": "« Jambo », c'est en arrivant. Toi, tu repars avec tes œufs : kwaheri." },
+            { "texte": "Karibu, mama!", "fr": "Bienvenue, maman !", "juste": false, "pourquoi": "C'est elle qui t'accueille à son étal, ce n'est pas à toi de lui dire « karibu ». Tu pars : dis au revoir." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mama Vumilia", "texte": "Kwaheri, mwanangu!", "fr": "Au revoir, mon enfant !" }
+    },
+    {
+      "id": "c05",
+      "titre": "Au malewa de Mama Odile",
+      "unite": "u05",
+      "objectif": "Commander à manger et à boire, inviter une amie qui n'a pas d'argent, et dire que tu as assez mangé.",
+      "toi": "Ilunga",
+      "scene": {
+        "decor": "malewa",
+        "moment": "midi",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Ilunga", "age": "ado", "genre": "m", "tenue": "uniforme", "peau": "cacao", "coiffure": "ras", "pose": "assis", "regard": "droite", "tient": null, "bulle": "Nina njaa sana!" },
+          { "nom": "Mama Odile", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "cannelle", "coiffure": "chignon", "pose": "parle", "regard": "gauche", "tient": "assiette", "bulle": "Karibu, Ilunga!" },
+          { "nom": "Grâce", "age": "ado", "genre": "f", "tenue": "uniforme", "peau": "noisette", "coiffure": "tresses", "pose": "debout", "regard": "gauche", "tient": null, "bulle": null }
+        ],
+        "objets": ["marmite", "verre"],
+        "recit": "Midi, à la sortie des cours, à Lubumbashi. Aujourd'hui, Ilunga a des billets dans la poche. Il s'assoit sur le banc du malewa de Mama Odile ; Grâce arrive derrière lui."
+      },
+      "tours": [
+        {
+          "qui": "Mama Odile",
+          "texte": "Karibu, Ilunga! Leo una pesa?",
+          "fr": "Bienvenue, Ilunga ! Aujourd'hui, tu as de l'argent ?",
+          "reponses": [
+            { "texte": "Ndiyo, mama! Na nina njaa sana.", "fr": "Oui, maman ! Et j'ai très faim.", "juste": true },
+            { "texte": "Ndiyo, mama. Nimeshiba.", "fr": "Oui, maman. J'ai assez mangé.", "juste": false, "pourquoi": "« Nimeshiba », c'est « je suis rassasié » : on le dit à la fin du repas, pas en arrivant au malewa le ventre vide !" },
+            { "texte": "Hapana, sina njaa.", "fr": "Non, je n'ai pas faim.", "juste": false, "pourquoi": "Tu viens t'asseoir au malewa en disant que tu n'as pas faim ? À midi, Ilunga meurt de faim : dis-le." }
+          ]
+        },
+        {
+          "qui": "Mama Odile",
+          "texte": "Unataka nini? Kuna ugali na samaki, au wali na maharagwe.",
+          "fr": "Qu'est-ce que tu veux ? Il y a de la boule avec du poisson, ou du riz avec des haricots.",
+          "reponses": [
+            { "texte": "Ugali na samaki, tafadhali.", "fr": "La boule avec du poisson, s'il te plaît.", "juste": true },
+            { "texte": "Ninapika ugali.", "fr": "Je prépare la boule.", "juste": false, "pourquoi": "« Ninapika », c'est « je cuisine ». Au malewa, c'est Mama Odile qui cuisine ; toi, tu commandes." },
+            { "texte": "Sitaki chakula.", "fr": "Je ne veux pas de nourriture.", "juste": false, "pourquoi": "Tu as faim et tu refuses de manger ? Choisis plutôt un des deux plats." }
+          ],
+          "note": "À Lubumbashi, tout le monde dit « bukari » pour la boule de maïs : « Kuna bukari na samaki ». Ugali, c'est le mot du kiswahili standard."
+        },
+        {
+          "qui": "Mama Odile",
+          "texte": "Na unataka kunywa nini?",
+          "fr": "Et qu'est-ce que tu veux boire ?",
+          "reponses": [
+            { "texte": "Maji, tafadhali.", "fr": "De l'eau, s'il te plaît.", "juste": true },
+            { "texte": "Mkate, tafadhali.", "fr": "Du pain, s'il te plaît.", "juste": false, "pourquoi": "Le pain, ça se mange ! Elle te demande une boisson : maji, chai…" },
+            { "texte": "Ninapenda samaki.", "fr": "J'aime le poisson.", "juste": false, "pourquoi": "Ton plat, tu l'as déjà choisi. Elle te demande ce que tu veux BOIRE : kunywa." }
+          ]
+        },
+        {
+          "qui": "Grâce",
+          "texte": "Ilunga! Leo mimi sina pesa, na nina njaa.",
+          "fr": "Ilunga ! Aujourd'hui, je n'ai pas d'argent, et j'ai faim.",
+          "reponses": [
+            { "texte": "Karibu, Grâce! Tule pamoja.", "fr": "Viens, Grâce ! Mangeons ensemble.", "juste": true },
+            { "texte": "Pole, mimi pia sina pesa.", "fr": "Désolé, moi non plus je n'ai pas d'argent.", "juste": false, "pourquoi": "Ce n'est pas vrai : tu viens de commander ! Entre amis, celui qui a de l'argent ce jour-là partage." },
+            { "texte": "Nimeshiba, Grâce.", "fr": "J'ai assez mangé, Grâce.", "juste": false, "pourquoi": "Ton plat n'est même pas encore servi ! Et elle te parle de sa faim : invite-la à ta table." }
+          ]
+        },
+        {
+          "qui": "Mama Odile",
+          "texte": "Haya, chakula hiki hapa. Karibuni!",
+          "fr": "Voilà, le repas est servi. Bon appétit, vous deux !",
+          "reponses": [
+            { "texte": "Asante sana, mama!", "fr": "Merci beaucoup, maman !", "juste": true },
+            { "texte": "Karibu, mama!", "fr": "Je t'en prie, maman !", "juste": false, "pourquoi": "C'est elle qui vous dit « karibuni » en servant ; toi, tu remercies : asante." },
+            { "texte": "Kwaheri, mama!", "fr": "Au revoir, maman !", "juste": false, "pourquoi": "Tu pars au moment où l'assiette arrive ? Remercie-la et mange !" }
+          ],
+          "note": "« Karibu » devient « karibuni » quand on parle à plusieurs personnes."
+        },
+        {
+          "qui": "Grâce",
+          "texte": "Ugali hii ni tamu sana!",
+          "fr": "Cette boule est vraiment bonne !",
+          "reponses": [
+            { "texte": "Ndiyo, chakula ni kitamu sana!", "fr": "Oui, le repas est vraiment bon !", "juste": true },
+            { "texte": "Ndiyo, ninapika ugali.", "fr": "Oui, je prépare la boule.", "juste": false, "pourquoi": "Ce n'est pas toi qui as cuisiné, c'est Mama Odile ! Grâce parle du goût : chakula ni kitamu." },
+            { "texte": "Ndiyo, nina njaa sana!", "fr": "Oui, j'ai très faim !", "juste": false, "pourquoi": "Vous êtes déjà en train de manger, et elle parle du goût du plat. Dis que c'est bon : kitamu." }
+          ],
+          "aVerifier": true,
+          "note": "Ugali est un nom de la classe 11 (u-) ; beaucoup de locuteurs l'accordent pourtant en n- : « ugali hii ». On entend aussi « ugali huu »."
+        },
+        {
+          "qui": "Mama Odile",
+          "texte": "Mnataka chakula tena?",
+          "fr": "Vous voulez encore à manger ?",
+          "reponses": [
+            { "texte": "Hapana, asante. Tumeshiba!", "fr": "Non, merci. Nous avons bien mangé !", "juste": true },
+            { "texte": "Hapana, asante. Tumechoka!", "fr": "Non, merci. Nous sommes fatigués !", "juste": false, "pourquoi": "« Tumechoka », c'est « nous sommes fatigués ». Pour dire que vous avez le ventre plein : tumeshiba." },
+            { "texte": "Hapana, asante. Nina njaa.", "fr": "Non, merci. J'ai faim.", "juste": false, "pourquoi": "« Non merci » et « j'ai faim » dans la même phrase ? Si tu avais encore faim, tu dirais oui !" }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mama Odile", "texte": "Haya, watoto wangu. Karibuni tena!", "fr": "Bien, mes enfants. Revenez encore !" }
+    },
+    {
+      "id": "c06",
+      "titre": "Le réveil chez Pascaline",
+      "unite": "u06",
+      "objectif": "Parler de la journée à la maison : se lever, se laver, balayer, et proposer ton aide.",
+      "toi": "Mwajuma",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "matin",
+        "paysage": "collines-lac",
+        "personnages": [
+          { "nom": "Pascaline", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "brun", "coiffure": "foulard", "pose": "parle", "regard": "droite", "tient": null, "bulle": "Mwajuma, amka!" },
+          { "nom": "Mwajuma", "age": "adulte", "genre": "f", "tenue": "robe", "peau": "cacao", "coiffure": "chignon", "pose": "debout", "regard": "gauche", "tient": null, "bulle": "Haya, ninaamka sasa." }
+        ],
+        "objets": ["seau", "balai"],
+        "recit": "Kalemie, six heures du matin. Mwajuma a dormi chez sa cousine Pascaline. Le soleil sort au-dessus du lac Tanganyika, et Pascaline frappe déjà à la porte de la chambre."
+      },
+      "tours": [
+        {
+          "qui": "Pascaline",
+          "texte": "Mwajuma, amka! Ni asubuhi.",
+          "fr": "Mwajuma, lève-toi ! C'est le matin.",
+          "reponses": [
+            { "texte": "Haya, ninaamka sasa.", "fr": "D'accord, je me lève maintenant.", "juste": true },
+            { "texte": "Ninalala usiku.", "fr": "Je dors la nuit.", "juste": false, "pourquoi": "C'est vrai, mais il fait jour et Pascaline te réveille. Dis-lui que tu te lèves." },
+            { "texte": "Habari za jioni, dada!", "fr": "Bonsoir, ma sœur !", "juste": false, "pourquoi": "« Jioni », c'est le soir. Le soleil se lève sur le lac : c'est le matin, asubuhi !" }
+          ]
+        },
+        {
+          "qui": "Pascaline",
+          "texte": "Habari za asubuhi?",
+          "fr": "Bien dormi ? Comment ça va ce matin ?",
+          "reponses": [
+            { "texte": "Nzuri, dada. Na wewe?", "fr": "Bien, ma sœur. Et toi ?", "juste": true },
+            { "texte": "Usiku mwema, dada.", "fr": "Bonne nuit, ma sœur.", "juste": false, "pourquoi": "« Usiku mwema », c'est bonne nuit : on le dit en allant se coucher, pas au réveil." },
+            { "texte": "Kwaheri, dada.", "fr": "Au revoir, ma sœur.", "juste": false, "pourquoi": "Tu viens de te lever, tu ne pars nulle part ! Elle te salue : réponds « nzuri »." }
+          ]
+        },
+        {
+          "qui": "Pascaline",
+          "texte": "Maji yako nyuma ya nyumba. Unaoga sasa?",
+          "fr": "L'eau est derrière la maison. Tu te laves maintenant ?",
+          "reponses": [
+            { "texte": "Ndiyo, ninaoga sasa.", "fr": "Oui, je me lave maintenant.", "juste": true },
+            { "texte": "Ndiyo, ninaosha sasa.", "fr": "Oui, je lave maintenant.", "juste": false, "pourquoi": "Kuosha, c'est laver une chose : la vaisselle, un enfant. Toi, tu te laves toi-même : kuoga, ninaoga." },
+            { "texte": "Ndiyo, ninafua sasa.", "fr": "Oui, je fais la lessive maintenant.", "juste": false, "pourquoi": "Kufua, c'est laver le linge. Elle te parle de te laver, toi : ninaoga." }
+          ]
+        },
+        {
+          "qui": "Pascaline",
+          "texte": "Mimi ninafagia kila asubuhi. Na wewe, unafanya nini asubuhi?",
+          "fr": "Moi, je balaie chaque matin. Et toi, qu'est-ce que tu fais le matin ?",
+          "reponses": [
+            { "texte": "Asubuhi ninafagia na ninaosha sahani.", "fr": "Le matin, je balaie et je lave la vaisselle.", "juste": true },
+            { "texte": "Ninalala mchana.", "fr": "Je dors l'après-midi.", "juste": false, "pourquoi": "Elle te demande ton matin, et tu parles de ta sieste ! Mchana, c'est l'après-midi." },
+            { "texte": "Ninafanya kazi usiku.", "fr": "Je travaille la nuit.", "juste": false, "pourquoi": "« Usiku », c'est la nuit. Elle parle du matin, asubuhi." }
+          ]
+        },
+        {
+          "qui": "Pascaline",
+          "texte": "Amina hanisaidii. Analala tu!",
+          "fr": "Amina ne m'aide pas. Elle ne fait que dormir !",
+          "reponses": [
+            { "texte": "Pole, dada! Leo ninakusaidia.", "fr": "Courage, ma sœur ! Aujourd'hui, je t'aide.", "juste": true },
+            { "texte": "Asante, dada!", "fr": "Merci, ma sœur !", "juste": false, "pourquoi": "Merci de quoi ? Elle se plaint. Console-la avec « pole » et propose ton aide." },
+            { "texte": "Mimi pia sifagii.", "fr": "Moi non plus, je ne balaie pas.", "juste": false, "pourquoi": "Tu viens de dire que tu balaies chaque matin chez toi ! Et quand on dort chez quelqu'un, on aide." }
+          ]
+        },
+        {
+          "qui": "Pascaline",
+          "texte": "Asante! Fagia chumba hiki, mimi ninapika chai.",
+          "fr": "Merci ! Balaie cette chambre, moi je prépare le thé.",
+          "reponses": [
+            { "texte": "Haya, dada. Ufagio uko wapi?", "fr": "D'accord, ma sœur. Où est le balai ?", "juste": true },
+            { "texte": "Haya, dada. Kitanda kiko wapi?", "fr": "D'accord, ma sœur. Où est le lit ?", "juste": false, "pourquoi": "Pour balayer, il te faut le balai, pas le lit ! Kitanda, c'est le lit, et tu viens d'en sortir." },
+            { "texte": "Hapana, ninalala.", "fr": "Non, je dors.", "juste": false, "pourquoi": "Tu viens de proposer ton aide, et tu retournes te coucher ? Pascaline ne va pas apprécier !" }
+          ],
+          "note": "Le balai, c'est « ufagio » en kiswahili standard ; on entend aussi « kifagio »."
+        }
+      ],
+      "fin": { "qui": "Pascaline", "texte": "Uko nyuma ya mlango. Asante sana, dada yangu!", "fr": "Il est derrière la porte. Merci beaucoup, ma sœur !" }
+    },
+    {
+      "id": "c07",
+      "titre": "Esther a de la fièvre",
+      "unite": "u07",
+      "objectif": "Dire à ton maître que tu es malade, où tu as mal, et comprendre ce qu'il te conseille.",
+      "toi": "Esther",
+      "scene": {
+        "decor": "salle-de-classe",
+        "moment": "matin",
+        "paysage": "collines-lac",
+        "personnages": [
+          { "nom": "Mwalimu Bisimwa", "age": "adulte", "genre": "m", "tenue": "chemise", "peau": "ebene", "coiffure": "courts", "pose": "parle", "regard": "droite", "tient": "craie", "bulle": "Esther, una nini leo?" },
+          { "nom": "Esther", "age": "ado", "genre": "f", "tenue": "uniforme", "peau": "brun", "coiffure": "nattes", "pose": "assis", "regard": "gauche", "tient": null, "bulle": "Ninaumwa, mwalimu." }
+        ],
+        "objets": ["tableau-noir", "cahier"],
+        "recit": "Lundi, dix heures, dans une école de Bukavu. Depuis le matin, Esther garde la tête posée sur son banc. Mwalimu Bisimwa pose sa craie et s'approche d'elle."
+      },
+      "tours": [
+        {
+          "qui": "Mwalimu Bisimwa",
+          "texte": "Esther, una nini leo?",
+          "fr": "Esther, qu'est-ce que tu as aujourd'hui ?",
+          "reponses": [
+            { "texte": "Ninaumwa, mwalimu.", "fr": "Je suis malade, maître.", "juste": true },
+            { "texte": "Nina kalamu, mwalimu.", "fr": "J'ai un stylo, maître.", "juste": false, "pourquoi": "« Una nini ? » veut dire ici « qu'est-ce qui ne va pas ? ». Il ne te demande pas ce que tu as dans ton cartable !" },
+            { "texte": "Sijambo, mwalimu.", "fr": "Je vais bien, maître.", "juste": false, "pourquoi": "Tu as la tête qui tourne et tu dis que tout va bien ? Dis-lui la vérité : ninaumwa." }
+          ]
+        },
+        {
+          "qui": "Mwalimu Bisimwa",
+          "texte": "Pole sana. Unaumwa na nini?",
+          "fr": "Je suis désolé. Où as-tu mal ?",
+          "reponses": [
+            { "texte": "Kichwa kinaniuma sana.", "fr": "J'ai très mal à la tête.", "juste": true },
+            { "texte": "Kichwa kinamuuma sana.", "fr": "Il a très mal à la tête.", "juste": false, "pourquoi": "« Kinamuuma », c'est « lui fait mal », à quelqu'un d'autre. Pour toi : kinaniuma, avec ni- comme dans ninaitwa." },
+            { "texte": "Kichwa changu ni kikubwa.", "fr": "Ma tête est grosse.", "juste": false, "pourquoi": "Il te demande où tu as mal, pas la taille de ta tête !" }
+          ],
+          "note": "Au Congo, tu entendras souvent « kichwa inaniuma ». En kiswahili standard, kichwa garde son ki- : kichwa kinaniuma."
+        },
+        {
+          "qui": "Mwalimu Bisimwa",
+          "texte": "Na tumbo? Tumbo linakuuma?",
+          "fr": "Et le ventre ? Tu as mal au ventre ?",
+          "reponses": [
+            { "texte": "Hapana, tumbo haliniumi.", "fr": "Non, je n'ai pas mal au ventre.", "juste": true },
+            { "texte": "Hapana, mguu hauniumi.", "fr": "Non, je n'ai pas mal au pied.", "juste": false, "pourquoi": "Mguu, c'est le pied. Il te parle du ventre : tumbo." },
+            { "texte": "Ndiyo, kichwa kinaniuma.", "fr": "Oui, j'ai mal à la tête.", "juste": false, "pourquoi": "La tête, tu le lui as déjà dit. Maintenant il demande pour le VENTRE, et il attend un oui ou un non." }
+          ]
+        },
+        {
+          "qui": "Mwalimu Bisimwa",
+          "texte": "Una homa pia?",
+          "fr": "Tu as de la fièvre aussi ?",
+          "reponses": [
+            { "texte": "Ndiyo, nina homa kidogo.", "fr": "Oui, j'ai un peu de fièvre.", "juste": true },
+            { "texte": "Ndiyo, una homa.", "fr": "Oui, tu as de la fièvre.", "juste": false, "pourquoi": "« Una homa », c'est « tu as de la fièvre ». La malade, c'est toi : nina homa." },
+            { "texte": "Ndiyo, nina kiu.", "fr": "Oui, j'ai soif.", "juste": false, "pourquoi": "Kiu, c'est la soif. Homa, c'est la fièvre. Ne confonds pas !" }
+          ]
+        },
+        {
+          "qui": "Mwalimu Bisimwa",
+          "texte": "Rudi nyumbani, Esther. Mama yako yuko nyumbani?",
+          "fr": "Rentre à la maison, Esther. Ta maman est à la maison ?",
+          "reponses": [
+            { "texte": "Ndiyo, mama yuko nyumbani.", "fr": "Oui, maman est à la maison.", "juste": true },
+            { "texte": "Ndiyo, mama ni mgonjwa.", "fr": "Oui, maman est malade.", "juste": false, "pourquoi": "Il demande si ta maman est là pour s'occuper de toi, pas si elle est malade. La malade aujourd'hui, c'est toi !" },
+            { "texte": "Mama yuko wapi?", "fr": "Où est maman ?", "juste": false, "pourquoi": "C'est le maître qui pose la question, et tu la lui renvoies ! Toi seule sais si ta maman est à la maison." }
+          ]
+        },
+        {
+          "qui": "Mwalimu Bisimwa",
+          "texte": "Haya. Nenda kwa daktari leo, na unywe maji mengi.",
+          "fr": "Bien. Va chez le docteur aujourd'hui, et bois beaucoup d'eau.",
+          "reponses": [
+            { "texte": "Ndiyo, mwalimu. Asante sana.", "fr": "Oui, maître. Merci beaucoup.", "juste": true },
+            { "texte": "Hapana, sitaki dawa.", "fr": "Non, je ne veux pas de médicament.", "juste": false, "pourquoi": "Avec la fièvre, on ne fait pas de caprice : ça peut être la malaria. Remercie ton maître et va chez le docteur." },
+            { "texte": "Karibu, mwalimu.", "fr": "Je t'en prie, maître.", "juste": false, "pourquoi": "« Karibu » répond à un merci. C'est lui qui t'aide : c'est à toi de remercier." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mwalimu Bisimwa", "texte": "Ugua pole, Esther!", "fr": "Bon rétablissement, Esther !" }
+    },
+    {
+      "id": "c08",
+      "titre": "La moto jusqu'à l'hôpital",
+      "unite": "u08",
+      "objectif": "Prendre une moto-taxi : dire où tu vas, discuter le prix, dire d'où tu viens et retrouver quelqu'un au téléphone.",
+      "toi": "Daniel",
+      "scene": {
+        "decor": "rue",
+        "moment": "midi",
+        "paysage": "volcan",
+        "personnages": [
+          { "nom": "Daniel", "age": "adulte", "genre": "m", "tenue": "chemise", "peau": "cannelle", "coiffure": "courts", "pose": "parle", "regard": "droite", "tient": null, "bulle": "Ninakwenda hospitali." },
+          { "nom": "Mumbere", "age": "adulte", "genre": "m", "tenue": "tshirt", "peau": "ebene", "coiffure": "casquette", "pose": "assis", "regard": "gauche", "tient": null, "bulle": "Jambo, kaka! Unakwenda wapi?" }
+        ],
+        "objets": ["moto", "boutique"],
+        "recit": "Midi à Goma. La dame au bord de la route a dit à Daniel de prendre une moto. Près du grand magasin, Mumbere, un motard, l'appelle déjà de la main."
+      },
+      "tours": [
+        {
+          "qui": "Mumbere",
+          "texte": "Jambo, kaka! Unakwenda wapi?",
+          "fr": "Salut, grand frère ! Tu vas où ?",
+          "reponses": [
+            { "texte": "Ninakwenda hospitali, kaka.", "fr": "Je vais à l'hôpital, grand frère.", "juste": true },
+            { "texte": "Ninatoka Kisangani.", "fr": "Je viens de Kisangani.", "juste": false, "pourquoi": "Il ne te demande pas d'où tu viens, mais où tu vas : kwenda, aller." },
+            { "texte": "Ninakwenda nyumbani.", "fr": "Je rentre à la maison.", "juste": false, "pourquoi": "Tu ne rentres pas à la maison : tu cherches l'hôpital où est ton oncle !" }
+          ],
+          "note": "À Goma, on dit surtout « moto » pour la moto-taxi ; « pikipiki » est le mot du kiswahili standard."
+        },
+        {
+          "qui": "Mumbere",
+          "texte": "Hospitali? Panda! Ni elfu tatu.",
+          "fr": "L'hôpital ? Monte ! C'est trois mille.",
+          "reponses": [
+            { "texte": "Elfu tatu ni ghali. Elfu mbili, tafadhali.", "fr": "Trois mille, c'est cher. Deux mille, s'il te plaît.", "juste": true },
+            { "texte": "Elfu tatu ni rahisi sana!", "fr": "Trois mille, c'est très bon marché !", "juste": false, "pourquoi": "Si tu lui dis que c'est bon marché, ne compte plus sur une baisse ! La dame t'a dit « deux ou trois mille » : propose deux mille." },
+            { "texte": "Elfu kumi, kaka.", "fr": "Dix mille, grand frère.", "juste": false, "pourquoi": "Dix mille ? Tu lui offres plus qu'il ne demande ! On marchande vers le bas." }
+          ]
+        },
+        {
+          "qui": "Mumbere",
+          "texte": "Haya, elfu mbili na mia tano. Twende!",
+          "fr": "Bon, deux mille cinq cents. On y va !",
+          "reponses": [
+            { "texte": "Haya, kaka. Twende!", "fr": "D'accord, grand frère. On y va !", "juste": true },
+            { "texte": "Hapana, ninakwenda kwa miguu.", "fr": "Non, j'y vais à pied.", "juste": false, "pourquoi": "La dame t'a prévenu : c'est loin. Et Mumbere a déjà baissé son prix. Monte !" },
+            { "texte": "Samahani, hospitali iko wapi?", "fr": "Pardon, où est l'hôpital ?", "juste": false, "pourquoi": "C'est justement lui qui va t'y conduire : il connaît le chemin. Accepte et monte." }
+          ]
+        },
+        {
+          "qui": "Mumbere",
+          "texte": "Wewe si mtu wa hapa. Unatoka wapi?",
+          "fr": "Tu n'es pas d'ici, toi. Tu viens d'où ?",
+          "reponses": [
+            { "texte": "Ninatoka Kisangani. Nimefika leo asubuhi.", "fr": "Je viens de Kisangani. Je suis arrivé ce matin.", "juste": true },
+            { "texte": "Ninakwenda Kisangani.", "fr": "Je vais à Kisangani.", "juste": false, "pourquoi": "Kwenda, c'est aller : tu dis que tu pars pour Kisangani. Tu en VIENS : ninatoka." },
+            { "texte": "Ninakaa hospitali.", "fr": "J'habite à l'hôpital.", "juste": false, "pourquoi": "Tu habites à l'hôpital, toi ? Il te demande d'où tu viens." }
+          ]
+        },
+        {
+          "qui": "Mumbere",
+          "texte": "Karibu Goma! Tumefika, hospitali ni hii.",
+          "fr": "Bienvenue à Goma ! Nous y sommes, voici l'hôpital.",
+          "reponses": [
+            { "texte": "Asante, kaka. Chukua pesa.", "fr": "Merci, grand frère. Tiens, ton argent.", "juste": true },
+            { "texte": "Karibu, kaka!", "fr": "Bienvenue, grand frère !", "juste": false, "pourquoi": "C'est lui qui te souhaite la bienvenue à Goma. Toi, tu remercies et tu paies." },
+            { "texte": "Ninakwenda hospitali.", "fr": "Je vais à l'hôpital.", "juste": false, "pourquoi": "Vous y êtes déjà, « tumefika » ! Paie ta course et remercie-le." }
+          ]
+        },
+        {
+          "qui": "Kahindo",
+          "texte": "Daniel! Uko wapi sasa?",
+          "fr": "Daniel ! Tu es où maintenant ?",
+          "reponses": [
+            { "texte": "Niko hapa nje ya hospitali.", "fr": "Je suis ici, devant l'hôpital.", "juste": true },
+            { "texte": "Uko nje ya hospitali.", "fr": "Tu es devant l'hôpital.", "juste": false, "pourquoi": "« Uko », c'est « tu es ». Elle veut savoir où TOI tu te trouves : niko." },
+            { "texte": "Iko mbali kidogo.", "fr": "C'est un peu loin.", "juste": false, "pourquoi": "« Iko », c'est pour une chose, et ça ne dit pas où tu es. Tu es arrivé : dis-le-lui." }
+          ],
+          "note": "Ton téléphone sonne : c'est ta cousine Kahindo, qui veille votre oncle à l'intérieur."
+        },
+        {
+          "qui": "Kahindo",
+          "texte": "Ingia ndani! Mimi ninakuja sasa.",
+          "fr": "Entre ! J'arrive tout de suite.",
+          "reponses": [
+            { "texte": "Haya, ninaingia.", "fr": "D'accord, j'entre.", "juste": true },
+            { "texte": "Haya, ninatoka nje.", "fr": "D'accord, je sors.", "juste": false, "pourquoi": "Kutoka nje, c'est sortir. Elle te dit d'entrer : ndani." },
+            { "texte": "Safari njema!", "fr": "Bon voyage !", "juste": false, "pourquoi": "« Safari njema », on le dit à quelqu'un qui part en voyage. Kahindo est juste derrière le mur !" }
+          ]
+        }
+      ],
+      "fin": { "qui": "Kahindo", "texte": "Karibu sana, Daniel! Mjomba anakusubiri.", "fr": "Sois le bienvenu, Daniel ! L'oncle t'attend." }
+    },
+    {
+      "id": "c09",
+      "titre": "Mjomba Kalenga de passage",
+      "unite": "u09",
+      "objectif": "Dire quel jour on est, raconter ce que tu as fait et ce que tu feras, en choisissant le bon temps du verbe.",
+      "toi": "Grâce",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "soir",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Mjomba Kalenga", "age": "adulte", "genre": "m", "tenue": "chemise", "peau": "brun", "coiffure": "courts", "pose": "assis", "regard": "droite", "tient": null, "bulle": "Leo ni siku gani?" },
+          { "nom": "Grâce", "age": "ado", "genre": "f", "tenue": "robe", "peau": "noisette", "coiffure": "tresses", "pose": "parle", "regard": "gauche", "tient": null, "bulle": "Leo ni Jumamosi, mjomba." }
+        ],
+        "objets": ["chaise"],
+        "recit": "Samedi soir, à Lubumbashi. Mjomba Kalenga, l'oncle de Grâce, est arrivé de Kolwezi après des heures de route. Assis dans la cour, il bavarde avec sa nièce en attendant le repas."
+      },
+      "tours": [
+        {
+          "qui": "Mjomba Kalenga",
+          "texte": "Grâce, leo ni siku gani? Nimesafiri sana, sijui tena!",
+          "fr": "Grâce, on est quel jour aujourd'hui ? J'ai tellement voyagé que je ne sais plus !",
+          "reponses": [
+            { "texte": "Leo ni Jumamosi, mjomba.", "fr": "Aujourd'hui, c'est samedi, tonton.", "juste": true },
+            { "texte": "Kesho ni Jumapili, mjomba.", "fr": "Demain, c'est dimanche, tonton.", "juste": false, "pourquoi": "C'est vrai, mais il demande aujourd'hui, leo, pas demain, kesho." },
+            { "texte": "Leo ni Jumatatu, mjomba.", "fr": "Aujourd'hui, c'est lundi, tonton.", "juste": false, "pourquoi": "Lundi, tu serais à l'école ! On est samedi : Jumamosi." }
+          ]
+        },
+        {
+          "qui": "Mjomba Kalenga",
+          "texte": "Asante. Jana ulifanya nini?",
+          "fr": "Merci. Hier, qu'est-ce que tu as fait ?",
+          "reponses": [
+            { "texte": "Jana nilikwenda shule.", "fr": "Hier, je suis allée à l'école.", "juste": true },
+            { "texte": "Kesho nitakwenda shule.", "fr": "Demain, j'irai à l'école.", "juste": false, "pourquoi": "Nitakwenda, c'est le futur : « j'irai ». Il te demande hier, jana : nilikwenda." },
+            { "texte": "Leo ninakwenda shule.", "fr": "Aujourd'hui, je vais à l'école.", "juste": false, "pourquoi": "Ninakwenda, c'est maintenant. Et aujourd'hui c'est samedi, pas d'école ! Hier : nilikwenda." }
+          ]
+        },
+        {
+          "qui": "Mjomba Kalenga",
+          "texte": "Na leo asubuhi?",
+          "fr": "Et ce matin ?",
+          "reponses": [
+            { "texte": "Leo asubuhi nimefua nguo na nimefagia.", "fr": "Ce matin, j'ai lavé le linge et j'ai balayé.", "juste": true },
+            { "texte": "Leo asubuhi nitafua nguo.", "fr": "Ce matin, je laverai le linge.", "juste": false, "pourquoi": "Le matin est passé ! Nitafua, c'est le futur. C'est déjà fait : nimefua." },
+            { "texte": "Jana usiku nililala.", "fr": "Hier soir, j'ai dormi.", "juste": false, "pourquoi": "Il demande ce matin, pas la nuit dernière ! Jana usiku, c'est hier soir." }
+          ],
+          "note": "Pour ce qui vient de se faire aujourd'hui, on emploie volontiers -me- (nimefua, j'ai lavé) ; pour hier, plutôt -li- (nilifua)."
+        },
+        {
+          "qui": "Mjomba Kalenga",
+          "texte": "Kesho, Jumapili, utafanya nini?",
+          "fr": "Demain, dimanche, qu'est-ce que tu feras ?",
+          "reponses": [
+            { "texte": "Kesho nitakwenda kanisani na mama.", "fr": "Demain, j'irai à l'église avec maman.", "juste": true },
+            { "texte": "Jana nilikwenda kanisani.", "fr": "Hier, je suis allée à l'église.", "juste": false, "pourquoi": "Nilikwenda, c'est le passé. Kesho, c'est demain : il faut le futur, nitakwenda." },
+            { "texte": "Sasa ninakwenda kanisani.", "fr": "Maintenant, je vais à l'église.", "juste": false, "pourquoi": "Maintenant, un samedi soir ? Il parle de demain : nitakwenda." }
+          ]
+        },
+        {
+          "qui": "Mjomba Kalenga",
+          "texte": "Mimi nitarudi Kolwezi Jumatatu.",
+          "fr": "Moi, je repartirai à Kolwezi lundi.",
+          "reponses": [
+            { "texte": "Aah, mjomba! Utarudi lini tena?", "fr": "Oh, tonton ! Tu reviendras quand ?", "juste": true },
+            { "texte": "Ulirudi lini?", "fr": "Tu es rentré quand ?", "juste": false, "pourquoi": "Ulirudi, c'est le passé. Il parle de lundi prochain ; demande-lui quand il REVIENDRA : utarudi." },
+            { "texte": "Nitarudi Kolwezi.", "fr": "Je repartirai à Kolwezi.", "juste": false, "pourquoi": "Ni-, c'est « je » : c'est toi qui partirais à Kolwezi ! Celui qui part, c'est lui." }
+          ]
+        },
+        {
+          "qui": "Mjomba Kalenga",
+          "texte": "Mwezi ujao, kwa likizo.",
+          "fr": "Le mois prochain, pour les vacances.",
+          "reponses": [
+            { "texte": "Vizuri sana! Karibu tena, mjomba.", "fr": "Très bien ! Tu seras le bienvenu, tonton.", "juste": true },
+            { "texte": "Pole, mjomba.", "fr": "Courage, tonton.", "juste": false, "pourquoi": "« Pole », c'est pour une peine. Il t'annonce qu'il revient bientôt : c'est une bonne nouvelle !" },
+            { "texte": "Hapana, bado.", "fr": "Non, pas encore.", "juste": false, "pourquoi": "« Bado », c'est « pas encore » : ça répond à « tu as mangé ? ». Ici, il t'annonce une date." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mjomba Kalenga", "texte": "Asante, Grâce. Sasa twende kula!", "fr": "Merci, Grâce. Maintenant, allons manger !" }
+    },
+    {
+      "id": "c10",
+      "titre": "Le maître au marché",
+      "unite": "u10",
+      "objectif": "Parler de ton travail, de tes études et du métier que tu veux faire plus tard, avec ton professeur.",
+      "toi": "Pascal",
+      "scene": {
+        "decor": "marche",
+        "moment": "matin",
+        "paysage": "fleuve",
+        "personnages": [
+          { "nom": "Pascal", "age": "ado", "genre": "m", "tenue": "tshirt", "peau": "brun", "coiffure": "ras", "pose": "porte", "regard": "droite", "tient": "riz", "bulle": "Jambo, mwalimu!" },
+          { "nom": "Mwalimu Saidi", "age": "adulte", "genre": "m", "tenue": "chemise", "peau": "ebene", "coiffure": "courts", "pose": "parle", "regard": "gauche", "tient": null, "bulle": "Pascal! Unafanya nini hapa?" }
+        ],
+        "objets": ["haricots", "bassine"],
+        "recit": "Samedi, sept heures, au marché de Kindu, au bord du Lualaba. Pascal range les sacs de riz sur l'étal de son père quand Mwalimu Saidi, son professeur, passe faire ses courses."
+      },
+      "tours": [
+        {
+          "qui": "Mwalimu Saidi",
+          "texte": "Pascal! Unafanya nini hapa sokoni?",
+          "fr": "Pascal ! Qu'est-ce que tu fais ici, au marché ?",
+          "reponses": [
+            { "texte": "Ninafanya kazi na baba yangu, mwalimu.", "fr": "Je travaille avec mon père, maître.", "juste": true },
+            { "texte": "Ninasoma kitabu, mwalimu.", "fr": "Je lis un livre, maître.", "juste": false, "pourquoi": "Avec un sac de riz dans les bras ? Il voit bien que tu travailles : dis-le-lui." },
+            { "texte": "Ninakwenda shuleni, mwalimu.", "fr": "Je vais à l'école, maître.", "juste": false, "pourquoi": "C'est samedi, et tu es au marché ! Il te demande ce que tu fais ici." }
+          ]
+        },
+        {
+          "qui": "Mwalimu Saidi",
+          "texte": "Baba yako anafanya kazi gani?",
+          "fr": "Ton père, il fait quel travail ?",
+          "reponses": [
+            { "texte": "Baba yangu ni mfanyabiashara. Anauza mchele.", "fr": "Mon père est commerçant. Il vend du riz.", "juste": true },
+            { "texte": "Baba yangu ni mvuvi.", "fr": "Mon père est pêcheur.", "juste": false, "pourquoi": "Le père pêcheur, c'est celui de Salama ! Le tien est commerçant : mfanyabiashara." },
+            { "texte": "Mama yangu ni mwalimu.", "fr": "Ma mère est enseignante.", "juste": false, "pourquoi": "Ça, c'est Furaha qui le dit de sa mère. Il te demande le métier de ton père." }
+          ],
+          "note": "Le riz cru, celui qu'on vend au marché, c'est « mchele » ; le riz cuit dans l'assiette, c'est « wali »."
+        },
+        {
+          "qui": "Mwalimu Saidi",
+          "texte": "Na masomo? Unasoma lini?",
+          "fr": "Et les études ? Tu étudies quand ?",
+          "reponses": [
+            { "texte": "Ninasoma usiku, mwalimu.", "fr": "J'étudie la nuit, maître.", "juste": true },
+            { "texte": "Ninasoma Kifaransa, mwalimu.", "fr": "J'étudie le français, maître.", "juste": false, "pourquoi": "Il demande QUAND (lini), pas quoi. Réponds par un moment : usiku, asubuhi…" },
+            { "texte": "Ninafundisha usiku, mwalimu.", "fr": "J'enseigne la nuit, maître.", "juste": false, "pourquoi": "Kufundisha, c'est enseigner : c'est son métier à lui ! Toi, tu étudies : kusoma." }
+          ]
+        },
+        {
+          "qui": "Mwalimu Saidi",
+          "texte": "Mtihani unakuja. Unaelewa hesabu?",
+          "fr": "L'examen approche. Tu comprends les maths ?",
+          "reponses": [
+            { "texte": "Sielewi vizuri, mwalimu. Hesabu ni ngumu.", "fr": "Je ne comprends pas bien, maître. Les maths, c'est difficile.", "juste": true },
+            { "texte": "Usiandike sasa!", "fr": "N'écris pas maintenant !", "juste": false, "pourquoi": "C'est une consigne de professeur, ça ! Tu parles à ton maître, pas à un petit élève." },
+            { "texte": "Ndiyo, mtihani ni rahisi sana!", "fr": "Oui, l'examen est très facile !", "juste": false, "pourquoi": "Tu as dit toi-même à Furaha que l'examen est difficile, mgumu ! Sois franc avec ton maître." }
+          ]
+        },
+        {
+          "qui": "Mwalimu Saidi",
+          "texte": "Njoo nyumbani kwangu Jumapili mchana. Nitakufundisha hesabu.",
+          "fr": "Viens chez moi dimanche après-midi. Je t'apprendrai les maths.",
+          "reponses": [
+            { "texte": "Asante sana, mwalimu! Nitakuja.", "fr": "Merci beaucoup, maître ! Je viendrai.", "juste": true },
+            { "texte": "Asante, mwalimu. Nilikuja.", "fr": "Merci, maître. Je suis venu.", "juste": false, "pourquoi": "Nilikuja, c'est « je suis venu » : le passé. Dimanche, c'est demain : nitakuja." },
+            { "texte": "Hapana, sitaki kujifunza.", "fr": "Non, je ne veux pas apprendre.", "juste": false, "pourquoi": "Refuser l'aide de ton maître juste avant l'examen d'État ? Ton père ne serait pas content du tout." }
+          ]
+        },
+        {
+          "qui": "Mwalimu Saidi",
+          "texte": "Unataka kufanya kazi gani baadaye?",
+          "fr": "Quel métier veux-tu faire plus tard ?",
+          "reponses": [
+            { "texte": "Ninataka kuwa daktari, mwalimu.", "fr": "Je veux être médecin, maître.", "juste": true },
+            { "texte": "Ninataka kuwa mwalimu, kama mama yangu.", "fr": "Je veux être enseignant, comme ma mère.", "juste": false, "pourquoi": "Ça, c'est le rêve de Furaha, pas le tien ! Toi, tu l'as dit à la sortie des cours : daktari." },
+            { "texte": "Ninafanya kazi sokoni.", "fr": "Je travaille au marché.", "juste": false, "pourquoi": "C'est ce que tu fais maintenant. Il te demande plus tard, baadaye : ninataka kuwa…" }
+          ]
+        },
+        {
+          "qui": "Mwalimu Saidi",
+          "texte": "Daktari! Basi soma sana. Utafaulu.",
+          "fr": "Médecin ! Alors étudie bien. Tu réussiras.",
+          "reponses": [
+            { "texte": "Asante, mwalimu. Nitasoma kila siku.", "fr": "Merci, maître. J'étudierai tous les jours.", "juste": true },
+            { "texte": "Asante. Sikufaulu.", "fr": "Merci. Je n'ai pas réussi.", "juste": false, "pourquoi": "« Sikufaulu », c'est « je n'ai pas réussi ». L'examen n'a même pas encore eu lieu !" },
+            { "texte": "Pole, mwalimu.", "fr": "Courage, maître.", "juste": false, "pourquoi": "« Pole », c'est pour quelqu'un qui peine. Lui, il t'encourage : remercie-le et promets de travailler." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mwalimu Saidi", "texte": "Haya. Salamu kwa baba yako. Tutaonana Jumapili!", "fr": "Bien. Salue ton père de ma part. À dimanche !" }
+    }
+  ]
+}

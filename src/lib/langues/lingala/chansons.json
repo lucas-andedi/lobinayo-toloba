@@ -1,0 +1,138 @@
+{
+  "chansons": [
+    {
+      "cle": "mbote-mbote",
+      "titre": "Mbote, mbote",
+      "genre": "apprendre",
+      "melodie": "frere-jacques",
+      "unite": "u01",
+      "vers": [
+        { "paroles": "Mbo·te, mbo·te", "fr": "Bonjour, bonjour" },
+        { "paroles": "Mbo·te, ta·ta", "fr": "Bonjour, papa" },
+        { "paroles": "Ma·la·mu?", "fr": "Ça va ?" },
+        { "paroles": "Ma·la·mu!", "fr": "Ça va !" },
+        { "paroles": "Na·za·li ma·la·mu", "fr": "Je vais bien" },
+        { "paroles": "Ma·to·ndi, ma·to·ndi", "fr": "Merci, merci" },
+        { "paroles": "Ti·ka·la", "fr": "Reste" },
+        { "paroles": "ma·la·mu!", "fr": "bien ! (au revoir)" }
+      ],
+      "note": "On salue, on prend des nouvelles, on remercie, on prend congé : toute l'unité 1 en une chanson. Au deuxième tour, remplace « tata » par « mama », puis par « koko »."
+    },
+    {
+      "cle": "tala-moko-mibale",
+      "titre": "Tala : moko, mibale",
+      "genre": "apprendre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": "u04",
+      "vers": [
+        { "paroles": "Ta·la: mo·ko, mi·ba·le", "fr": "Regarde : un, deux" },
+        { "paroles": "mi·sa·to na mi·ne·i", "fr": "trois et quatre" },
+        { "paroles": "mi·ta·no na mo·to·ba", "fr": "cinq et six" },
+        { "paroles": "nsa·mbo, mwa·mbe na li·bwa", "fr": "sept, huit et neuf" },
+        { "paroles": "Zo·mi! To·ta·ngi nyo·nso", "fr": "Dix ! On a tout compté" },
+        { "paroles": "To·ba·nda li·su·su _", "fr": "On recommence !" }
+      ],
+      "note": "Chante-la en comptant sur tes doigts. Ce sont motoba, nsambo, mwambe et libwa qui résistent : la chanson les fait revenir à chaque tour."
+    },
+    {
+      "cle": "libota-na-biso",
+      "titre": "Libota na biso",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u03",
+      "vers": [
+        { "paroles": "Ta·ta, ma·ma, ya·ya", "fr": "Papa, maman, grand frère" },
+        { "paroles": "le·ki mpe ko·ko", "fr": "petite sœur et grand-mère" },
+        { "paroles": "Li·bo·ta na bi·so", "fr": "Notre famille" },
+        { "paroles": "e·za mo·ne·ne", "fr": "est grande" },
+        { "paroles": "Ta·ta le·ki, no·ko", "fr": "Les oncles, du côté de papa et de maman" },
+        { "paroles": "ba·nde·ko nyo·nso", "fr": "et tous les cousins" },
+        { "paroles": "To·li·nga·na mi·ngi", "fr": "On s'aime beaucoup" },
+        { "paroles": "li·bo·ta mo·ko", "fr": "une seule famille" }
+      ],
+      "note": "« Eza » est la forme courte de « ezali » qu'on entend à Kinshasa. Tata leki, c'est le petit frère de papa ; noko, surtout le frère de maman."
+    },
+    {
+      "cle": "moto-liso-zolo",
+      "titre": "Moto, liso, zolo",
+      "genre": "apprendre",
+      "melodie": "sur-le-pont-d-avignon",
+      "unite": "u07",
+      "vers": [
+        { "paroles": "Mo·to, li·so, zo·lo", "fr": "La tête, l'œil, le nez" },
+        { "paroles": "mo·no·ko, li·to·yi, li·no", "fr": "la bouche, l'oreille, la dent" },
+        { "paroles": "Lo·bo·ko, lo·ko·lo", "fr": "La main, le pied" },
+        { "paroles": "li·bu·mu na mo·ko·ngo", "fr": "le ventre et le dos" }
+      ],
+      "note": "Touche chaque partie de ton corps au moment où tu la chantes, puis recommence de plus en plus vite. Celui qui se trompe de place a perdu."
+    },
+    {
+      "cle": "mikolo-ya-poso",
+      "titre": "Mikolo ya poso",
+      "genre": "apprendre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": "u09",
+      "vers": [
+        { "paroles": "Mo·ko·lo ya li·bo·so", "fr": "Le premier jour, lundi" },
+        { "paroles": "mo·ko·lo ya mi·ba·le", "fr": "le deuxième jour, mardi" },
+        { "paroles": "mo·ko·lo ya mi·sa·to", "fr": "le troisième jour, mercredi" },
+        { "paroles": "mo·ko·lo ya mi·ne·i", "fr": "le quatrième jour, jeudi" },
+        { "paroles": "ya mi·ta·no, ya po·so", "fr": "vendredi, samedi" },
+        { "paroles": "e·ye·nga to·pe·ma·ka", "fr": "et le dimanche, on se repose" }
+      ],
+      "note": "Les jours de la semaine se comptent : le premier, le deuxième… Samedi, c'est « mokolo ya poso » et dimanche, eyenga ; au cinquième vers, on ne répète pas « mokolo » pour garder le rythme."
+    },
+    {
+      "cle": "nazali-na-nzala",
+      "titre": "Nazali na nzala",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u05",
+      "vers": [
+        { "paroles": "Na·za·li na nza·la", "fr": "J'ai faim" },
+        { "paroles": "na·li·ngi ko·lya", "fr": "je veux manger" },
+        { "paroles": "Fu·fu, po·ndu, mbi·si", "fr": "Du fufu, du pondu, du poisson" },
+        { "paroles": "lo·so, ma·de·su", "fr": "du riz, des haricots" },
+        { "paroles": "Na·le·i, na·me·li", "fr": "J'ai mangé, j'ai bu" },
+        { "paroles": "na·to·ndi, ma·ma", "fr": "je n'ai plus faim, maman" },
+        { "paroles": "E·za·li e·le·ngi", "fr": "C'est délicieux" },
+        { "paroles": "ma·to·ndi mi·ngi", "fr": "merci beaucoup" }
+      ],
+      "note": "La chanson du repas, de la faim jusqu'au merci. Au troisième et au quatrième vers, mets les plats que tu préfères : chikwangue (kwanga), poulet (nsoso), poisson salé (makayabu)."
+    },
+    {
+      "cle": "olele-moliba-makasi",
+      "titre": "Olélé moliba makasi",
+      "genre": "traditionnelle",
+      "melodie": "olele-moliba-makasi",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" },
+        { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" },
+        { "paroles": "Mbo·ka na ye, mbo·ka na ye, mbo·ka mbo·ka Ka·sa·i", "fr": "Son pays, son pays, c'est le pays du Kasaï" },
+        { "paroles": "Mbo·ka na ye, mbo·ka na ye, mbo·ka mbo·ka Ka·sa·i", "fr": "Son pays, son pays, c'est le pays du Kasaï" },
+        { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" },
+        { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" }
+      ],
+      "note": "Un chant de pagayeurs : on le chante en ramant contre le courant, et le chœur répond « luka, luka » (rame, rame) après chaque « moliba makasi ». Les versions écrites ne sont pas toutes pareilles (Olélé ou Uélé) ; on en chante aussi une strophe qui appelle Béngúélà, l'esprit de l'eau, à venir aider les pêcheurs."
+    },
+    {
+      "cle": "bebe-moke",
+      "titre": "Bébé moké",
+      "genre": "traditionnelle",
+      "melodie": "bebe-moke",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Be·be mo·ke", "fr": "Petit bébé" },
+        { "paroles": "na·ni a·be·ti yo?", "fr": "qui t'a frappé ?" },
+        { "paroles": "Lo·ba na nga", "fr": "Dis-le-moi" },
+        { "paroles": "ngai pe na·zo·ngi·sa", "fr": "et moi, je vais le lui rendre" },
+        { "paroles": "Mba·la mo·su·su o·tu·ta·ni na", "fr": "Ou peut-être tu t'es cogné" },
+        { "paroles": "mur _ ya nda·ko", "fr": "contre le mur de la maison" }
+      ],
+      "note": "Une berceuse : le bébé pleure, on le console en faisant mine de chercher le coupable… et c'était peut-être juste le mur. « Nga » et « pe » sont les formes de Kinshasa pour « ngai » et « mpe »."
+    }
+  ]
+}

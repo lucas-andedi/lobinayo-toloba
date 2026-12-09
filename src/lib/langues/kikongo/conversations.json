@@ -1,0 +1,2172 @@
+{
+  "conversations": [
+    {
+      "id": "c01",
+      "titre": "Bonjour, Tata Nlandu",
+      "unite": "u01",
+      "objectif": "Saluer un voisin âgé le matin, lui donner des nouvelles de la maison et prendre congé avec le bon au revoir.",
+      "toi": "Nsimba",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "matin",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Nsimba",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "tshirt",
+            "peau": "cacao",
+            "coiffure": "courts",
+            "pose": "salue",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Mbote, tata Nlandu!"
+          },
+          {
+            "nom": "Tata Nlandu",
+            "age": "aine",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "gris",
+            "pose": "assis",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Nge kele mbote?"
+          }
+        ],
+        "objets": [
+          "chaise",
+          "seau"
+        ],
+        "recit": "Sept heures et demie à Matadi. Vuvu a donné l'argent du marché à Nsimba, et il passe le portail en courant. Tata Nlandu, le vieux voisin, est assis sur sa chaise devant sa porte, comme tous les matins."
+      },
+      "tours": [
+        {
+          "qui": "Tata Nlandu",
+          "texte": "Mbote, Nsimba!",
+          "fr": "Bonjour, Nsimba !",
+          "reponses": [
+            {
+              "texte": "Mbote, tata Nlandu!",
+              "fr": "Bonjour, Papa Nlandu !",
+              "juste": true
+            },
+            {
+              "texte": "Bikala mbote, tata!",
+              "fr": "Au revoir, papa !",
+              "juste": false,
+              "pourquoi": "Tu viens à peine de le croiser : « bikala mbote », c'est pour partir. D'abord, on salue."
+            },
+            {
+              "texte": "Matondo mingi, tata!",
+              "fr": "Merci beaucoup, papa !",
+              "juste": false,
+              "pourquoi": "Il ne t'a rien donné, il te dit bonjour. Réponds à son bonjour."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Nlandu",
+          "texte": "Nge kele mbote?",
+          "fr": "Tu vas bien ?",
+          "reponses": [
+            {
+              "texte": "Ee, tata, mono kele mbote. Nge?",
+              "fr": "Oui, papa, je vais bien. Et toi ?",
+              "juste": true
+            },
+            {
+              "texte": "Nge kele nani?",
+              "fr": "Tu es qui, toi ?",
+              "juste": false,
+              "pourquoi": "C'est ton voisin, il te connaît depuis que tu es tout petit ! Il te demande comment tu vas."
+            },
+            {
+              "texte": "Mbote na beno!",
+              "fr": "Bonjour à vous !",
+              "juste": false,
+              "pourquoi": "« Na beno », c'est pour saluer plusieurs personnes. Tata Nlandu est seul, et il attend ta réponse : tu vas bien ?"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Nlandu",
+          "texte": "Mono mpi kele mbote, matondo. Mama kele mbote?",
+          "fr": "Moi aussi, je vais bien, merci. Et ta maman, elle va bien ?",
+          "reponses": [
+            {
+              "texte": "Ee, tata, mama kele mbote.",
+              "fr": "Oui, papa, maman va bien.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, tata kele mbote.",
+              "fr": "Oui, papa va bien.",
+              "juste": false,
+              "pourquoi": "Il t'a demandé des nouvelles de ta mère (mama), pas de ton père (tata)."
+            },
+            {
+              "texte": "Mono mpi kele mbote.",
+              "fr": "Moi aussi, je vais bien.",
+              "juste": false,
+              "pourquoi": "Tu lui as déjà dit que tu allais bien. Maintenant, c'est de ta mère qu'il veut des nouvelles."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Nlandu",
+          "texte": "Mpi yaya na nge, Vuvu?",
+          "fr": "Et ta grande sœur, Vuvu ?",
+          "reponses": [
+            {
+              "texte": "Vuvu mpi kele mbote, tata.",
+              "fr": "Vuvu aussi va bien, papa.",
+              "juste": true
+            },
+            {
+              "texte": "Kwenda mbote, tata!",
+              "fr": "Au revoir, papa !",
+              "juste": false,
+              "pourquoi": "Personne ne part encore, et ce n'est pas toi qui restes. Il te parle de Vuvu : donne de ses nouvelles."
+            },
+            {
+              "texte": "Pardo, tata.",
+              "fr": "Pardon, papa.",
+              "juste": false,
+              "pourquoi": "Tu n'as rien fait de mal et tu ne demandes rien. Il veut savoir si Vuvu va bien."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Nlandu",
+          "texte": "Nge ke kwenda wapi na suka yai?",
+          "fr": "Où vas-tu de si bon matin ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Mono ke kwenda na zandu, tata.",
+              "fr": "Je vais au marché, papa.",
+              "juste": true
+            },
+            {
+              "texte": "Mono kele na zandu, tata.",
+              "fr": "Je suis au marché, papa.",
+              "juste": false,
+              "pourquoi": "Tu es encore devant la maison ! « Kele na », c'est « être à ». Pour dire où tu vas, c'est « ke kwenda na »."
+            },
+            {
+              "texte": "Mono ke kwenda na lupitalu, tata.",
+              "fr": "Je vais à l'hôpital, papa.",
+              "juste": false,
+              "pourquoi": "Personne n'est malade chez vous, et Vuvu t'a donné l'argent du marché. Tata Nlandu va s'inquiéter pour rien !"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Nlandu",
+          "texte": "Mbote. Pesa mama mbote na mono.",
+          "fr": "Bien. Salue ta maman de ma part.",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Ee, tata. Matondo!",
+              "fr": "Oui, papa. Merci !",
+              "juste": true
+            },
+            {
+              "texte": "Ve, tata.",
+              "fr": "Non, papa.",
+              "juste": false,
+              "pourquoi": "On ne refuse pas de porter les salutations d'un ancien : ce serait très impoli. Dis oui, et remercie."
+            },
+            {
+              "texte": "Mbote, tata!",
+              "fr": "Bonjour, papa !",
+              "juste": false,
+              "pourquoi": "Vous vous êtes déjà salués tout à l'heure. Il te confie un message pour ta mère : accepte-le."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Nlandu",
+          "texte": "Kwenda mbote, mwana na mono. Kwenda malembe!",
+          "fr": "Au revoir, mon enfant. Va doucement !",
+          "reponses": [
+            {
+              "texte": "Bikala mbote, tata!",
+              "fr": "Au revoir, papa !",
+              "juste": true
+            },
+            {
+              "texte": "Kwenda mbote, tata!",
+              "fr": "Au revoir, papa !",
+              "juste": false,
+              "pourquoi": "C'est toi qui pars, lui reste assis devant sa porte. À celui qui reste, on dit « bikala mbote », reste bien."
+            },
+            {
+              "texte": "Mbote na beno!",
+              "fr": "Bonjour à vous !",
+              "juste": false,
+              "pourquoi": "C'est un bonjour, et pour plusieurs personnes. Vous vous quittez : souhaite-lui de bien rester."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Nlandu",
+        "texte": "Matondo, mwana na mono!",
+        "fr": "Merci, mon enfant !"
+      }
+    },
+    {
+      "id": "c02",
+      "titre": "Chez Tata Kiala, le boutiquier",
+      "unite": "u02",
+      "objectif": "Dire ton nom, d'où tu viens, où tu habites et quelles langues tu parles à un adulte qui ne te connaît pas encore.",
+      "toi": "Makiese",
+      "scene": {
+        "decor": "rue",
+        "moment": "matin",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Makiese",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "brun",
+            "coiffure": "nattes",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Zina na mono kele Makiese."
+          },
+          {
+            "nom": "Tata Kiala",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "cacao",
+            "coiffure": "ras",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": "pain",
+            "bulle": "Zina na nge kele nani?"
+          }
+        ],
+        "objets": [
+          "boutique"
+        ],
+        "recit": "Huit heures à Kikwit. Makiese entre pour la première fois dans la boutique du coin, où Maman l'a envoyée chercher du pain. Tata Kiala, derrière son comptoir, ne l'a jamais vue dans le quartier."
+      },
+      "tours": [
+        {
+          "qui": "Tata Kiala",
+          "texte": "Mbote, mwana. Zina na nge kele nani?",
+          "fr": "Bonjour, ma fille. Comment tu t'appelles ?",
+          "reponses": [
+            {
+              "texte": "Mbote, tata. Zina na mono kele Makiese.",
+              "fr": "Bonjour, papa. Je m'appelle Makiese.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke zinga na Kikwit.",
+              "fr": "J'habite à Kikwit.",
+              "juste": false,
+              "pourquoi": "Il te demande ton nom (zina), pas où tu habites."
+            },
+            {
+              "texte": "Zina na nge kele nani?",
+              "fr": "Et toi, comment tu t'appelles ?",
+              "juste": false,
+              "pourquoi": "Tu lui renvoies sa question sans répondre. Donne d'abord ton nom : c'est toi la nouvelle."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kiala",
+          "texte": "Makiese! Nge me katuka wapi?",
+          "fr": "Makiese ! Tu viens d'où ?",
+          "reponses": [
+            {
+              "texte": "Mono me katuka na Matadi.",
+              "fr": "Je viens de Matadi.",
+              "juste": true
+            },
+            {
+              "texte": "Yandi me katuka na Matadi.",
+              "fr": "Elle vient de Matadi.",
+              "juste": false,
+              "pourquoi": "« Yandi », c'est « il » ou « elle ». Tu parles de toi : mono."
+            },
+            {
+              "texte": "Mono ke zinga na Matadi.",
+              "fr": "J'habite à Matadi.",
+              "juste": false,
+              "pourquoi": "Tu n'habites plus à Matadi, tu viens d'arriver à Kikwit. Pour dire d'où tu viens : « me katuka na »."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kiala",
+          "texte": "Na Matadi! Mpi nge ke zinga wapi awa?",
+          "fr": "De Matadi ! Et tu habites où, ici ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Mono ke zinga ti mama na nzo yina.",
+              "fr": "J'habite avec maman dans cette maison-là.",
+              "juste": true
+            },
+            {
+              "texte": "Mono me katuka na Matadi.",
+              "fr": "Je viens de Matadi.",
+              "juste": false,
+              "pourquoi": "Tu le lui as déjà dit. Maintenant, il veut savoir où tu habites à Kikwit."
+            },
+            {
+              "texte": "Nge ke zinga wapi?",
+              "fr": "Et toi, tu habites où ?",
+              "juste": false,
+              "pourquoi": "Tata Kiala habite le quartier depuis toujours. C'est toi qu'il interroge : réponds."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kiala",
+          "texte": "Nge ke tuba Lingala?",
+          "fr": "Tu parles lingala ?",
+          "reponses": [
+            {
+              "texte": "Fioti kaka. Mono ke tuba Kikongo ti Kifalansa.",
+              "fr": "Seulement un peu. Je parle kikongo et français.",
+              "juste": true
+            },
+            {
+              "texte": "Lingala kele ndinga.",
+              "fr": "Le lingala est une langue.",
+              "juste": false,
+              "pourquoi": "C'est vrai, mais il ne te demande pas ce qu'est le lingala : il veut savoir si toi, tu le parles."
+            },
+            {
+              "texte": "Ee, yandi ke tuba Lingala.",
+              "fr": "Oui, il parle lingala.",
+              "juste": false,
+              "pourquoi": "« Yandi », c'est quelqu'un d'autre. On parle de toi : mono ke tuba…"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kiala",
+          "texte": "Mbote. Bubu, nge ke zola kusumba inki?",
+          "fr": "Bien. Qu'est-ce que tu veux acheter aujourd'hui ?",
+          "reponses": [
+            {
+              "texte": "Mono ke zola kusumba mampa, tata.",
+              "fr": "Je veux acheter du pain, papa.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke zola kuteka mampa.",
+              "fr": "Je veux vendre du pain.",
+              "juste": false,
+              "pourquoi": "Kuteka, c'est vendre. C'est lui le boutiquier : toi, tu achètes (kusumba)."
+            },
+            {
+              "texte": "Mono kele ti mampa.",
+              "fr": "J'ai du pain.",
+              "juste": false,
+              "pourquoi": "Si tu avais déjà du pain, tu ne serais pas dans sa boutique ! Dis-lui ce que tu veux acheter."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kiala",
+          "texte": "Mampa yai. Zina na mono kele Kiala. Bantu yonso ke binga mono Tata Kiala.",
+          "fr": "Voilà le pain. Moi, je m'appelle Kiala. Tout le monde m'appelle Tata Kiala.",
+          "reponses": [
+            {
+              "texte": "Matondo, Tata Kiala!",
+              "fr": "Merci, Tata Kiala !",
+              "juste": true
+            },
+            {
+              "texte": "Nge kele nani?",
+              "fr": "Tu es qui ?",
+              "juste": false,
+              "pourquoi": "Il vient justement de te dire son nom ! Remercie-le pour le pain."
+            },
+            {
+              "texte": "Zina na mono kele Kiala.",
+              "fr": "Je m'appelle Kiala.",
+              "juste": false,
+              "pourquoi": "Kiala, c'est son nom à lui. Toi, tu es Makiese."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kiala",
+          "texte": "Kwenda mbote, Makiese! Pesa mama mbote.",
+          "fr": "Au revoir, Makiese ! Salue ta maman.",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Ee, tata. Bikala mbote!",
+              "fr": "Oui, papa. Au revoir !",
+              "juste": true
+            },
+            {
+              "texte": "Kwenda mbote, tata!",
+              "fr": "Au revoir, papa !",
+              "juste": false,
+              "pourquoi": "C'est toi qui t'en vas ; lui reste dans sa boutique. On lui dit « bikala mbote »."
+            },
+            {
+              "texte": "Mono me katuka na Matadi.",
+              "fr": "Je viens de Matadi.",
+              "juste": false,
+              "pourquoi": "Ça, c'était au début de la conversation. Maintenant, vous vous dites au revoir."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Kiala",
+        "texte": "Kwisa diaka, mwana!",
+        "fr": "Reviens quand tu veux, ma fille !"
+      }
+    },
+    {
+      "id": "c03",
+      "titre": "Les questions de la grand-mère",
+      "unite": "u03",
+      "objectif": "Présenter ta famille à une grand-mère qui veut tout savoir : ton père, tes frères et sœurs, où vivent tes parents.",
+      "toi": "Diakiese",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "midi",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Nkaka",
+            "age": "aine",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "brun",
+            "coiffure": "gris",
+            "pose": "assis",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Nge kele nduku ya Luzolo?"
+          },
+          {
+            "nom": "Diakiese",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "tshirt",
+            "peau": "cacao",
+            "coiffure": "afro",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Ee, nkaka."
+          },
+          {
+            "nom": "Luzolo",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "noisette",
+            "coiffure": "tresses",
+            "pose": "rit",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": null
+          }
+        ],
+        "objets": [
+          "bassine",
+          "pondu"
+        ],
+        "recit": "Samedi midi à Boma. Sous le manguier, la grand-mère de Luzolo trie ses feuilles de manioc et fait signe à Diakiese de s'asseoir près d'elle. Diakiese a un grand frère, Tsasa, qui vient de se marier, et une petite sœur."
+      },
+      "tours": [
+        {
+          "qui": "Nkaka",
+          "texte": "Mbote, mwana! Nge kele nduku ya Luzolo?",
+          "fr": "Bonjour, mon enfant ! C'est toi, l'amie de Luzolo ?",
+          "reponses": [
+            {
+              "texte": "Ee, nkaka. Zina na mono kele Diakiese.",
+              "fr": "Oui, grand-mère. Je m'appelle Diakiese.",
+              "juste": true
+            },
+            {
+              "texte": "Luzolo kele leke na mono.",
+              "fr": "Luzolo est ma petite sœur.",
+              "juste": false,
+              "pourquoi": "Luzolo n'est pas ta petite sœur (leke), c'est ton amie (nduku)."
+            },
+            {
+              "texte": "Kwenda mbote, nkaka!",
+              "fr": "Au revoir, grand-mère !",
+              "juste": false,
+              "pourquoi": "Tu viens d'arriver, et en plus c'est un au revoir. Réponds à sa question."
+            }
+          ]
+        },
+        {
+          "qui": "Nkaka",
+          "texte": "Diakiese! Zina ya tata na nge kele nani?",
+          "fr": "Diakiese ! Et ton père, comment s'appelle-t-il ?",
+          "reponses": [
+            {
+              "texte": "Zina ya tata na mono kele Nzau.",
+              "fr": "Mon père s'appelle Nzau.",
+              "juste": true
+            },
+            {
+              "texte": "Zina na mono kele Diakiese.",
+              "fr": "Je m'appelle Diakiese.",
+              "juste": false,
+              "pourquoi": "Ça, elle le sait déjà. Elle demande le nom de ton père : zina ya tata."
+            },
+            {
+              "texte": "Tata na mono ke zinga na Boma.",
+              "fr": "Mon père habite à Boma.",
+              "juste": false,
+              "pourquoi": "Elle veut son nom, pas l'endroit où il habite."
+            }
+          ]
+        },
+        {
+          "qui": "Nkaka",
+          "texte": "Nge kele ti bampangi?",
+          "fr": "Tu as des frères et sœurs ?",
+          "reponses": [
+            {
+              "texte": "Ee, nkaka: yaya ya bakala mpi leke ya nkento.",
+              "fr": "Oui, grand-mère : un grand frère et une petite sœur.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono kele ti bana.",
+              "fr": "Oui, j'ai des enfants.",
+              "juste": false,
+              "pourquoi": "Des enfants, à ton âge ? Elle te demande tes frères et sœurs : bampangi."
+            },
+            {
+              "texte": "Ee, mono kele ti nkaka.",
+              "fr": "Oui, j'ai une grand-mère.",
+              "juste": false,
+              "pourquoi": "Elle ne parle pas des grands-parents, mais des frères et sœurs (bampangi)."
+            }
+          ]
+        },
+        {
+          "qui": "Nkaka",
+          "texte": "Yaya na nge kele toko. Yandi me kwela?",
+          "fr": "Ton grand frère est un jeune homme. Il est marié ?",
+          "reponses": [
+            {
+              "texte": "Ee, yandi me kwela. Nkento na yandi kele Ndona.",
+              "fr": "Oui, il est marié. Sa femme s'appelle Ndona.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono me kwela.",
+              "fr": "Oui, je suis mariée.",
+              "juste": false,
+              "pourquoi": "C'est de ton frère qu'elle parle (yandi), pas de toi ! Toi, tu vas encore à l'école."
+            },
+            {
+              "texte": "Yandi kele leke na mono.",
+              "fr": "C'est mon petit frère.",
+              "juste": false,
+              "pourquoi": "Tsasa est ton aîné : c'est ton yaya. Leke, c'est le plus jeune."
+            }
+          ]
+        },
+        {
+          "qui": "Nkaka",
+          "texte": "Bibuti na nge ke zinga wapi?",
+          "fr": "Tes parents habitent où ?",
+          "reponses": [
+            {
+              "texte": "Bo ke zinga na Boma, ti leke na mono.",
+              "fr": "Ils habitent à Boma, avec ma petite sœur.",
+              "juste": true
+            },
+            {
+              "texte": "Yandi ke zinga na Boma.",
+              "fr": "Il habite à Boma.",
+              "juste": false,
+              "pourquoi": "Bibuti, ce sont tes deux parents : ils sont plusieurs, donc bo, pas yandi."
+            },
+            {
+              "texte": "Bo ke zola mono mingi.",
+              "fr": "Ils m'aiment beaucoup.",
+              "juste": false,
+              "pourquoi": "C'est beau, mais elle t'a demandé où ils habitent (wapi)."
+            }
+          ]
+        },
+        {
+          "qui": "Nkaka",
+          "texte": "Luzolo ti nge, beno ke zolana?",
+          "fr": "Luzolo et toi, vous vous aimez bien ?",
+          "reponses": [
+            {
+              "texte": "Ee, nkaka! Beto ke zolana bonso bampangi.",
+              "fr": "Oui, grand-mère ! On s’aime comme des sœurs.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, bo ke zolana mingi.",
+              "fr": "Oui, ils s'aiment beaucoup.",
+              "juste": false,
+              "pourquoi": "Bo, c'est « eux ». Luzolo et toi, c'est « nous » : beto."
+            },
+            {
+              "texte": "Ee, yandi me kwela.",
+              "fr": "Oui, il est marié.",
+              "juste": false,
+              "pourquoi": "On ne parle plus de ton frère. Elle veut savoir si vous deux, vous êtes de vraies amies."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Nkaka",
+        "texte": "Mbote mingi! Nge mpi, nge kele ntekolo na mono.",
+        "fr": "Très bien ! Toi aussi, tu es ma petite-fille.",
+        "aVerifier": true
+      }
+    },
+    {
+      "id": "c04",
+      "titre": "Deux gobelets d’arachides",
+      "unite": "u04",
+      "objectif": "Demander un prix, marchander poliment et faire le compte juste avant de payer.",
+      "toi": "Kiese",
+      "scene": {
+        "decor": "marche",
+        "moment": "matin",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Kiese",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "miel",
+            "coiffure": "nattes",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": "argent",
+            "bulle": "Ntalu ikwa, mama?"
+          },
+          {
+            "nom": "Mama Nkenge",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "cacao",
+            "coiffure": "foulard",
+            "pose": "montre",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Kopo mosi, nkama tatu."
+          }
+        ],
+        "objets": [
+          "arachide",
+          "bassine",
+          "verre"
+        ],
+        "recit": "Samedi matin au grand marché de Mbanza-Ngungu. Kiese a cinq cents francs dans la main pour acheter des arachides. Mama Nkenge les vend au gobelet, dans une grande bassine."
+      },
+      "tours": [
+        {
+          "qui": "Mama Nkenge",
+          "texte": "Mbote, mwana na mono! Nge ke zola inki?",
+          "fr": "Bonjour, mon enfant ! Que veux-tu ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Mbote, mama. Mono ke zola kusumba nguba.",
+              "fr": "Bonjour, maman. Je veux acheter des arachides.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke zola kuteka nguba.",
+              "fr": "Je veux vendre des arachides.",
+              "juste": false,
+              "pourquoi": "Kuteka, c'est vendre : c'est son travail à elle. Toi, tu viens acheter (kusumba)."
+            },
+            {
+              "texte": "Mbote, mama. Matondo mingi!",
+              "fr": "Bonjour, maman. Merci beaucoup !",
+              "juste": false,
+              "pourquoi": "Elle ne t'a encore rien donné. Dis-lui ce que tu cherches."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Nkenge",
+          "texte": "Nguba yai kele mbote mingi. Tala!",
+          "fr": "Ces arachides sont très bonnes. Regarde !",
+          "reponses": [
+            {
+              "texte": "Ntalu ikwa, mama?",
+              "fr": "C'est combien, maman ?",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke futa, mama.",
+              "fr": "Je paie, maman.",
+              "juste": false,
+              "pourquoi": "Tu paies sans connaître le prix ? Au marché, on demande toujours d'abord."
+            },
+            {
+              "texte": "Ntalu kele mingi, mama!",
+              "fr": "C'est cher, maman !",
+              "juste": false,
+              "pourquoi": "Elle n'a pas encore dit son prix ! Demande-le avant de te plaindre."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Nkenge",
+          "texte": "Kopo mosi, nkama tatu.",
+          "fr": "Un gobelet, trois cents francs.",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Nkama tatu? Ntalu kele mingi, mama! Kulumusa, pardo.",
+              "fr": "Trois cents ? C'est cher, maman ! Baisse un peu, s'il te plaît.",
+              "juste": true
+            },
+            {
+              "texte": "Bana tatu, mama?",
+              "fr": "Trois enfants, maman ?",
+              "juste": false,
+              "pourquoi": "Bana, ce sont des enfants ! Elle parle de francs : nkama tatu, trois cents."
+            },
+            {
+              "texte": "Mono ke teka nkama tatu.",
+              "fr": "Je vends à trois cents.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas toi qui vends. Si tu trouves que c'est cher, demande-lui de baisser (kulumusa)."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Nkenge",
+          "texte": "Ve, mwana. Nge ke zola kufuta ikwa?",
+          "fr": "Non, mon enfant. Tu veux payer combien ?",
+          "reponses": [
+            {
+              "texte": "Nkama zole, mama.",
+              "fr": "Deux cents, maman.",
+              "juste": true
+            },
+            {
+              "texte": "Makumi zole, mama.",
+              "fr": "Vingt francs, maman.",
+              "juste": false,
+              "pourquoi": "Vingt francs pour un gobelet ? Elle va éclater de rire. Propose un prix moins bas, comme nkama zole."
+            },
+            {
+              "texte": "Nkama iya, mama.",
+              "fr": "Quatre cents, maman.",
+              "juste": false,
+              "pourquoi": "Quatre cents, c'est plus que son prix ! Quand on marchande, on propose moins, pas plus."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Nkenge",
+          "texte": "Nkama zole? Ve. Nkama zole na makumi tanu, ntalu ya nsuka.",
+          "fr": "Deux cents ? Non. Deux cent cinquante, dernier prix.",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Mbote, mama. Kopo zole, nkama tanu.",
+              "fr": "D'accord, maman. Deux gobelets pour cinq cents.",
+              "juste": true
+            },
+            {
+              "texte": "Kopo zole, nkama iya.",
+              "fr": "Deux gobelets pour quatre cents.",
+              "juste": false,
+              "pourquoi": "Compte bien : deux fois deux cent cinquante, ça fait cinq cents (nkama tanu), pas quatre cents."
+            },
+            {
+              "texte": "Kopo mosi, nkama tanu.",
+              "fr": "Un gobelet pour cinq cents.",
+              "juste": false,
+              "pourquoi": "Avec cinq cents francs, tu as droit à deux gobelets à deux cent cinquante. Ne lui fais pas de cadeau !"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Nkenge",
+          "texte": "Ee, kopo zole. Pesa mbongo, mwana.",
+          "fr": "Oui, deux gobelets. Donne l'argent, mon enfant.",
+          "reponses": [
+            {
+              "texte": "Nkama tanu yai, mama.",
+              "fr": "Voici cinq cents, maman.",
+              "juste": true
+            },
+            {
+              "texte": "Pesa mono mbongo, mama.",
+              "fr": "Donne-moi l'argent, maman.",
+              "juste": false,
+              "pourquoi": "C'est le monde à l'envers : c'est toi qui paies, c'est elle qui te sert."
+            },
+            {
+              "texte": "Mono kele ti mbongo ve.",
+              "fr": "Je n'ai pas d'argent.",
+              "juste": false,
+              "pourquoi": "Tu as tes cinq cents francs dans la main ! Donne-les."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mama Nkenge",
+        "texte": "Matondo, mwana na mono. Kwenda mbote!",
+        "fr": "Merci, mon enfant. Au revoir !"
+      }
+    },
+    {
+      "id": "c05",
+      "titre": "À midi, chez Mama Ndona",
+      "unite": "u05",
+      "objectif": "Commander ton repas dans un petit restaurant, dire ce que tu veux boire, payer et remercier.",
+      "toi": "Nzuzi",
+      "scene": {
+        "decor": "malewa",
+        "moment": "midi",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Nzuzi",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "uniforme",
+            "peau": "brun",
+            "coiffure": "tresses",
+            "pose": "assis",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Fufu ti madesu, mama!"
+          },
+          {
+            "nom": "Kiala",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "uniforme",
+            "peau": "ebene",
+            "coiffure": "courts",
+            "pose": "assis",
+            "regard": "droite",
+            "tient": null,
+            "bulle": null
+          },
+          {
+            "nom": "Mama Ndona",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "cannelle",
+            "coiffure": "foulard",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": "assiette",
+            "bulle": "Beno ke zola inki?"
+          }
+        ],
+        "objets": [
+          "fufu",
+          "haricots",
+          "eau"
+        ],
+        "recit": "Midi, la récréation, à Kikwit. Nzuzi et Kiala s'assoient sur le banc du malewa de Mama Ndona, en face de l'école. Nzuzi a cinq cents francs et un ventre qui gargouille."
+      },
+      "tours": [
+        {
+          "qui": "Mama Ndona",
+          "texte": "Mbote, bana! Beno ke zola kudia inki?",
+          "fr": "Bonjour, les enfants ! Qu’est-ce que vous voulez manger ?",
+          "reponses": [
+            {
+              "texte": "Mbote, mama. Mono ke zola fufu ti madesu.",
+              "fr": "Bonjour, maman. Je voudrais du fufu avec des haricots.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke zola kulamba fufu.",
+              "fr": "Je veux cuisiner du fufu.",
+              "juste": false,
+              "pourquoi": "Kulamba, c'est cuisiner : c'est Mama Ndona qui cuisine. Toi, tu veux manger (kudia)."
+            },
+            {
+              "texte": "Mono ke wa nzala ve.",
+              "fr": "Je n'ai pas faim.",
+              "juste": false,
+              "pourquoi": "Tu as couru jusqu'ici le ventre vide ! Dis-lui plutôt ce que tu veux manger."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Ndona",
+          "texte": "Fufu ti madesu. Nge ke zola makayabu mpi?",
+          "fr": "Fufu et haricots. Tu veux aussi du poisson salé ?",
+          "reponses": [
+            {
+              "texte": "Ve, mama, matondo. Madesu kaka.",
+              "fr": "Non merci, maman. Juste les haricots.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono ke zola malafu.",
+              "fr": "Oui, je veux de l'alcool.",
+              "juste": false,
+              "pourquoi": "Malafu, c'est une boisson alcoolisée : pas pour une élève, et encore moins à la récréation !"
+            },
+            {
+              "texte": "Ve, mono ke zola madesu ve.",
+              "fr": "Non, je ne veux pas de haricots.",
+              "juste": false,
+              "pourquoi": "Tu viens justement de commander des haricots ! Elle te demande seulement si tu veux du poisson salé en plus."
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "Nzuzi, nge ke zola kunwa inki?",
+          "fr": "Nzuzi, tu veux boire quoi ?",
+          "reponses": [
+            {
+              "texte": "Mono ke zola masa.",
+              "fr": "Je veux de l'eau.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke zola kudia masa.",
+              "fr": "Je veux manger de l'eau.",
+              "juste": false,
+              "pourquoi": "L'eau, on la boit (kunwa), on ne la mange pas (kudia)."
+            },
+            {
+              "texte": "Mono ke zola mampa.",
+              "fr": "Je veux du pain.",
+              "juste": false,
+              "pourquoi": "Le pain, ça ne se boit pas ! Kiala te demande une boisson."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Ndona",
+          "texte": "Ntalu kele nkama tanu. Nge kele ti mbongo?",
+          "fr": "Ça fait cinq cents francs. Tu as l’argent ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Ee, mama. Nkama tanu yai.",
+              "fr": "Oui, maman. Voici cinq cents.",
+              "juste": true
+            },
+            {
+              "texte": "Ntalu ikwa?",
+              "fr": "C'est combien ?",
+              "juste": false,
+              "pourquoi": "Elle vient de te le dire : nkama tanu, cinq cents francs."
+            },
+            {
+              "texte": "Mono kele ti nzala.",
+              "fr": "J'ai faim.",
+              "juste": false,
+              "pourquoi": "Elle te demande si tu as l'argent, pas si tu as faim. Ça, elle l'a deviné !"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Ndona",
+          "texte": "Madia na nge yai. Dia mbote!",
+          "fr": "Voici ton repas. Bon appétit !",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Matondo, mama!",
+              "fr": "Merci, maman !",
+              "juste": true
+            },
+            {
+              "texte": "Kwenda mbote, mama!",
+              "fr": "Au revoir, maman !",
+              "juste": false,
+              "pourquoi": "Personne ne part : tu restes manger, et elle reste à son malewa. Remercie-la pour l'assiette."
+            },
+            {
+              "texte": "Mono me dia.",
+              "fr": "J'ai mangé.",
+              "juste": false,
+              "pourquoi": "Tu n'as pas encore touché à ton assiette ! « Me dia », c'est quand c'est fini."
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "Madesu ya Mama Ndona kele mbote?",
+          "fr": "Ils sont bons, les haricots de Mama Ndona ?",
+          "reponses": [
+            {
+              "texte": "Ee, mbote mingi! Mono ke zola yo mingi.",
+              "fr": "Oui, très bons ! J'adore ça.",
+              "juste": true
+            },
+            {
+              "texte": "Ve, mono ke zola fufu ve.",
+              "fr": "Non, je n'aime pas le fufu.",
+              "juste": false,
+              "pourquoi": "Tu dévores ton fufu, et en plus Kiala parle des haricots. Mama Ndona t'entend, fais attention !"
+            },
+            {
+              "texte": "Ee, mono ke wa nzala ya masa.",
+              "fr": "Oui, j'ai soif.",
+              "juste": false,
+              "pourquoi": "Il te demande si les haricots sont bons, pas si tu as soif."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Ndona",
+          "texte": "Nge me dia mbote? Nge ke zola diaka?",
+          "fr": "Tu as bien mangé ? Tu en veux encore ?",
+          "reponses": [
+            {
+              "texte": "Ve, mama. Mono me dia mbote, matondo.",
+              "fr": "Non, maman. J'ai bien mangé, merci.",
+              "juste": true
+            },
+            {
+              "texte": "Mono me dia ve.",
+              "fr": "Je n'ai pas mangé.",
+              "juste": false,
+              "pourquoi": "Ton assiette est vide ! « Me dia », c'est « j'ai mangé » : dis-le, et remercie."
+            },
+            {
+              "texte": "Ee, mono ke zola kunwa malafu.",
+              "fr": "Oui, je veux boire de l'alcool.",
+              "juste": false,
+              "pourquoi": "Malafu, c'est de l'alcool. Ce n'est pas pour toi, surtout avant de retourner en classe."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mama Ndona",
+        "texte": "Mbote. Beno kwenda mbote na nzo-nkanda!",
+        "fr": "Bien. Retournez bien à l'école !"
+      }
+    },
+    {
+      "id": "c06",
+      "titre": "Comment se passe une journée ici ?",
+      "unite": "u06",
+      "objectif": "Expliquer à ton cousin comment se passe une journée à la maison, du lever au coucher, et qui fait quoi.",
+      "toi": "Lukau",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "soir",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Ntoni",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "noisette",
+            "coiffure": "ras",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Beno ke telama na ngunga ikwa?"
+          },
+          {
+            "nom": "Lukau",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "tshirt",
+            "peau": "cacao",
+            "coiffure": "courts",
+            "pose": "assis",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Na ngunga ya sambanu."
+          }
+        ],
+        "objets": [
+          "lampe",
+          "chaise",
+          "balai"
+        ],
+        "recit": "Sept heures du soir à Bandundu-ville. Ntoni, arrivé du village ce matin, est assis dans la cour avec son cousin Lukau, la lampe posée par terre. Il veut tout savoir pour ne pas se tromper demain."
+      },
+      "tours": [
+        {
+          "qui": "Ntoni",
+          "texte": "Lukau, na suka beno ke telama na ngunga ikwa?",
+          "fr": "Lukau, le matin, vous vous levez à quelle heure ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Beto ke telama na ngunga ya sambanu.",
+              "fr": "On se lève à six heures.",
+              "juste": true
+            },
+            {
+              "texte": "Beto ke lala na ngunga ya sambanu.",
+              "fr": "On se couche à six heures.",
+              "juste": false,
+              "pourquoi": "Il demande l'heure du lever (kutelama), pas du coucher (kulala)."
+            },
+            {
+              "texte": "Na nkokila.",
+              "fr": "Le soir.",
+              "juste": false,
+              "pourquoi": "Se lever le soir ? Il parle du matin (suka) : donne-lui l'heure."
+            }
+          ]
+        },
+        {
+          "qui": "Ntoni",
+          "texte": "Na nima, beto ke sala inki?",
+          "fr": "Et après, on fait quoi ?",
+          "reponses": [
+            {
+              "texte": "Beto ke yobila, mpi beto ke dia madia ya suka.",
+              "fr": "On se lave, et on prend le petit-déjeuner.",
+              "juste": true
+            },
+            {
+              "texte": "Beto ke lala diaka.",
+              "fr": "On se rendort.",
+              "juste": false,
+              "pourquoi": "Ce serait bien, mais non ! Après le lever, on se lave et on mange avant l'école."
+            },
+            {
+              "texte": "Beto ke dia madia ya nkokila.",
+              "fr": "On prend le repas du soir.",
+              "juste": false,
+              "pourquoi": "Le repas du soir, le matin ? C'est madia ya suka qu'on mange au réveil."
+            }
+          ]
+        },
+        {
+          "qui": "Ntoni",
+          "texte": "Nani ke komba lupangu?",
+          "fr": "Qui balaie la parcelle ?",
+          "reponses": [
+            {
+              "texte": "Mayala ke komba lupangu konso suka.",
+              "fr": "Mayala balaie la parcelle tous les matins.",
+              "juste": true
+            },
+            {
+              "texte": "Lupangu ke komba Mayala.",
+              "fr": "La parcelle balaie Mayala.",
+              "juste": false,
+              "pourquoi": "L'ordre des mots compte : celui qui fait l'action vient d'abord. Mayala ke komba lupangu."
+            },
+            {
+              "texte": "Mayala ke lala na lupangu.",
+              "fr": "Mayala dort dans la parcelle.",
+              "juste": false,
+              "pourquoi": "Il te demande qui balaie (kukomba), pas qui dort dehors !"
+            }
+          ]
+        },
+        {
+          "qui": "Ntoni",
+          "texte": "Mono lenda sadisa yandi?",
+          "fr": "Je peux l'aider ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Ee, mbote mingi! Nge ta komba ti yandi.",
+              "fr": "Oui, très bien ! Tu balaieras avec elle.",
+              "juste": true
+            },
+            {
+              "texte": "Komba ve!",
+              "fr": "Ne balaie pas !",
+              "juste": false,
+              "pourquoi": "Refuser l'aide de ton cousin, c'est le vexer dès le premier jour. Et Mayala sera contente d'avoir de l'aide."
+            },
+            {
+              "texte": "Ee, yandi ke sadisa nge.",
+              "fr": "Oui, elle t'aide.",
+              "juste": false,
+              "pourquoi": "Tu as inversé : c'est Ntoni qui propose d'aider Mayala, pas l'inverse."
+            }
+          ]
+        },
+        {
+          "qui": "Ntoni",
+          "texte": "Na nkokila, nani ke lamba madia?",
+          "fr": "Le soir, qui fait la cuisine ?",
+          "reponses": [
+            {
+              "texte": "Mama ke lamba na kikuku.",
+              "fr": "Maman cuisine dans la cuisine.",
+              "juste": true
+            },
+            {
+              "texte": "Mama ke komba na kikuku.",
+              "fr": "Maman balaie dans la cuisine.",
+              "juste": false,
+              "pourquoi": "Kukomba, c'est balayer. Pour cuisiner, c'est kulamba."
+            },
+            {
+              "texte": "Mama ke lala na kikuku.",
+              "fr": "Maman dort dans la cuisine.",
+              "juste": false,
+              "pourquoi": "Personne ne dort dans la cuisine ! Il te demande qui prépare le repas."
+            }
+          ]
+        },
+        {
+          "qui": "Ntoni",
+          "texte": "Mpi beto ke lala na ngunga ikwa?",
+          "fr": "Et on se couche à quelle heure ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Beto ke lala na ngunga ya kumi.",
+              "fr": "On se couche à dix heures.",
+              "juste": true
+            },
+            {
+              "texte": "Beto ke telama na ngunga ya kumi.",
+              "fr": "On se lève à dix heures.",
+              "juste": false,
+              "pourquoi": "Se lever à dix heures un jour d'école ? Papa Ngoma ne laisserait jamais faire. Il demande l'heure du coucher."
+            },
+            {
+              "texte": "Beto ke lala ve.",
+              "fr": "On ne dort pas.",
+              "juste": false,
+              "pourquoi": "Bien sûr que vous dormez ! Donne-lui l'heure du coucher."
+            }
+          ]
+        },
+        {
+          "qui": "Ntoni",
+          "texte": "Mono me lemba mingi. Beto kwenda kulala!",
+          "fr": "Je suis très fatigué. Allons dormir !",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Ee, beto kwenda. Mono ta zima mwinda.",
+              "fr": "Oui, allons-y. J'éteins la lampe.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, beto kwenda kukomba.",
+              "fr": "Oui, allons balayer.",
+              "juste": false,
+              "pourquoi": "Balayer en pleine nuit ? Ntoni veut dormir, pas faire le ménage."
+            },
+            {
+              "texte": "Telama, Ntoni!",
+              "fr": "Lève-toi, Ntoni !",
+              "juste": false,
+              "pourquoi": "C'est ce qu'on dit le matin pour réveiller quelqu'un. Là, il va se coucher."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Ntoni",
+        "texte": "Lala mbote, Lukau!",
+        "fr": "Bonne nuit, Lukau !",
+        "aVerifier": true
+      }
+    },
+    {
+      "id": "c07",
+      "titre": "Ma petite sœur a de la fièvre",
+      "unite": "u07",
+      "objectif": "Expliquer à l'infirmière et au médecin ce qu'a ta petite sœur, et bien retenir comment lui donner son médicament.",
+      "toi": "Malanda",
+      "scene": {
+        "decor": "centre-de-sante",
+        "moment": "matin",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Malanda",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "tshirt",
+            "peau": "brun",
+            "coiffure": "ras",
+            "pose": "porte",
+            "regard": "droite",
+            "tient": "bebe",
+            "bulle": "Leke na mono, Vuvu."
+          },
+          {
+            "nom": "L'infirmière",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "blouse",
+            "peau": "miel",
+            "coiffure": "chignon",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": "cahier",
+            "bulle": "Yandi ke wa mpasi wapi?"
+          },
+          {
+            "nom": "Le docteur",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "blouse",
+            "peau": "ebene",
+            "coiffure": "ras",
+            "pose": "debout",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": null
+          }
+        ],
+        "objets": [
+          "chaise"
+        ],
+        "recit": "Sept heures du matin au centre de santé de Mbanza-Ngungu. Maman est restée au lit avec la fièvre, alors c'est Malanda qui amène la petite Vuvu, qui pleure depuis la nuit et a mal à la tête."
+      },
+      "tours": [
+        {
+          "qui": "L'infirmière",
+          "texte": "Mbote, mwana. Nani kele na maladi?",
+          "fr": "Bonjour, mon garçon. Qui est malade ?",
+          "reponses": [
+            {
+              "texte": "Mbote, mama. Leke na mono, Vuvu.",
+              "fr": "Bonjour, madame. Ma petite sœur, Vuvu.",
+              "juste": true
+            },
+            {
+              "texte": "Mono kele na maladi.",
+              "fr": "Je suis malade.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas toi qui es malade, c'est Vuvu. Sinon, l'infirmière va t'examiner à sa place !"
+            },
+            {
+              "texte": "Mono kele munganga.",
+              "fr": "Je suis médecin.",
+              "juste": false,
+              "pourquoi": "Tu n'es pas médecin, tu es venu en voir un ! Dis qui est malade."
+            }
+          ]
+        },
+        {
+          "qui": "L'infirmière",
+          "texte": "Yandi ke wa mpasi wapi?",
+          "fr": "Où a-t-elle mal ?",
+          "reponses": [
+            {
+              "texte": "Yandi ke wa mpasi na ntu.",
+              "fr": "Elle a mal à la tête.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke wa mpasi na ntu.",
+              "fr": "J'ai mal à la tête.",
+              "juste": false,
+              "pourquoi": "C'est Vuvu qui a mal : yandi, pas mono."
+            },
+            {
+              "texte": "Yandi ke wa nzala.",
+              "fr": "Elle a faim.",
+              "juste": false,
+              "pourquoi": "La faim n'est pas une douleur. L'infirmière demande où elle a mal (mpasi)."
+            }
+          ]
+        },
+        {
+          "qui": "L'infirmière",
+          "texte": "Yandi ke wa madidi?",
+          "fr": "Elle a froid, elle frissonne ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Ee, mama. Mpi yandi ke dila mingi.",
+              "fr": "Oui, madame. Et elle pleure beaucoup.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, yandi me beluka.",
+              "fr": "Oui, elle est guérie.",
+              "juste": false,
+              "pourquoi": "Si elle était guérie, vous ne seriez pas là ! Et ça ne répond pas à la question du froid."
+            },
+            {
+              "texte": "Ee, mono ke dila mingi.",
+              "fr": "Oui, je pleure beaucoup.",
+              "juste": false,
+              "pourquoi": "C'est Vuvu qui pleure, pas toi. Parle d'elle : yandi."
+            }
+          ]
+        },
+        {
+          "qui": "L'infirmière",
+          "texte": "Yandi me dia bubu?",
+          "fr": "Elle a mangé aujourd'hui ?",
+          "reponses": [
+            {
+              "texte": "Ve, mama. Yandi me dia ve.",
+              "fr": "Non, madame. Elle n'a pas mangé.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono me dia mbote.",
+              "fr": "Oui, j'ai bien mangé.",
+              "juste": false,
+              "pourquoi": "On parle de Vuvu, pas de toi. Et ton petit-déjeuner n'intéresse pas l'infirmière !"
+            },
+            {
+              "texte": "Ve, yandi me nwa nkisi.",
+              "fr": "Non, elle a pris un médicament.",
+              "juste": false,
+              "pourquoi": "Elle te demande si Vuvu a mangé, pas si elle a pris un médicament."
+            }
+          ]
+        },
+        {
+          "qui": "L'infirmière",
+          "texte": "Munganga ta mona yandi. Vanda na kiti yina.",
+          "fr": "Le médecin va la voir. Assieds-toi sur cette chaise.",
+          "reponses": [
+            {
+              "texte": "Matondo, mama.",
+              "fr": "Merci, madame.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ta beluka?",
+              "fr": "Je vais guérir ?",
+              "juste": false,
+              "pourquoi": "Toi, tu n'es pas malade. Remercie l'infirmière et va t'asseoir avec Vuvu."
+            },
+            {
+              "texte": "Ve, mono ke kwenda na zandu.",
+              "fr": "Non, je vais au marché.",
+              "juste": false,
+              "pourquoi": "Laisser ta petite sœur malade pour aller au marché ? Assieds-toi et attends le médecin."
+            }
+          ]
+        },
+        {
+          "qui": "Le docteur",
+          "texte": "Nkisi yai. Pesa yandi mbala zole: na suka mpi na nkokila.",
+          "fr": "Voici le médicament. Donne-le-lui deux fois : le matin et le soir.",
+          "reponses": [
+            {
+              "texte": "Mbala zole: na suka mpi na nkokila. Matondo, munganga!",
+              "fr": "Deux fois : le matin et le soir. Merci, docteur !",
+              "juste": true
+            },
+            {
+              "texte": "Mbala tatu na kilumbu?",
+              "fr": "Trois fois par jour ?",
+              "juste": false,
+              "pourquoi": "Écoute bien : il a dit mbala zole, deux fois. Avec un médicament, on ne se trompe pas."
+            },
+            {
+              "texte": "Mono ta nwa yo.",
+              "fr": "Je le prendrai.",
+              "juste": false,
+              "pourquoi": "Le médicament est pour Vuvu, pas pour toi ! Répète bien comment le lui donner."
+            }
+          ]
+        },
+        {
+          "qui": "Le docteur",
+          "texte": "Mpi pesa yandi masa mingi.",
+          "fr": "Et donne-lui beaucoup d'eau.",
+          "reponses": [
+            {
+              "texte": "Ee, munganga. Yandi ta beluka?",
+              "fr": "Oui, docteur. Elle va guérir ?",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono ta pesa yandi malafu.",
+              "fr": "Oui, je lui donnerai de l'alcool.",
+              "juste": false,
+              "pourquoi": "Malafu, c'est de l'alcool ! Il a dit masa, de l'eau. Jamais d'alcool pour un enfant."
+            },
+            {
+              "texte": "Ee, mono ta nwa masa mingi.",
+              "fr": "Oui, je boirai beaucoup d'eau.",
+              "juste": false,
+              "pourquoi": "C'est à Vuvu qu'il faut donner de l'eau : pesa yandi masa."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Le docteur",
+        "texte": "Ee, malembe-malembe. Kwenda mbote, mwana!",
+        "fr": "Oui, petit à petit. Au revoir, mon garçon !"
+      }
+    },
+    {
+      "id": "c08",
+      "titre": "À ton tour de montrer le chemin",
+      "unite": "u08",
+      "objectif": "Indiquer le chemin de l'église à un monsieur perdu : tout droit, à droite, en haut, près de l'hôpital.",
+      "toi": "Ndombasi",
+      "scene": {
+        "decor": "rue",
+        "moment": "midi",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Ndombasi",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "noisette",
+            "coiffure": "courts",
+            "pose": "montre",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Kwenda na ntwala!"
+          },
+          {
+            "nom": "Tata Makaya",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "costume",
+            "peau": "cannelle",
+            "coiffure": "ras",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Dibundu kele wapi?"
+          }
+        ],
+        "objets": [
+          "taxi-bus",
+          "eglise"
+        ],
+        "recit": "Le lendemain, à midi, Ndombasi revient de l'hôpital où travaille sa tante, à Matadi. Un monsieur en costume, tout juste descendu d'un bus, tourne sur lui-même au coin de la rue. Ndombasi, qui connaît maintenant le chemin, s'approche."
+      },
+      "tours": [
+        {
+          "qui": "Tata Makaya",
+          "texte": "Mbote, mwana. Pardo, dibundu kele wapi?",
+          "fr": "Bonjour, mon garçon. S'il te plaît, où est l'église ?",
+          "reponses": [
+            {
+              "texte": "Mbote, tata. Dibundu kele ntama ve.",
+              "fr": "Bonjour, monsieur. L'église n'est pas loin.",
+              "juste": true
+            },
+            {
+              "texte": "Mono ke sosa dibundu.",
+              "fr": "Je cherche l'église.",
+              "juste": false,
+              "pourquoi": "C'est lui qui cherche, et toi, tu connais le chemin ! Rassure-le."
+            },
+            {
+              "texte": "Lupitalu kele wapi?",
+              "fr": "Où est l'hôpital ?",
+              "juste": false,
+              "pourquoi": "Il t'a demandé l'église, et tu lui poses une autre question au lieu de répondre."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Makaya",
+          "texte": "Mono ke kwenda na makulu to na bisi?",
+          "fr": "J’y vais à pied ou en bus ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Na makulu, tata. Yo kele pene-pene.",
+              "fr": "À pied, monsieur. C'est tout près.",
+              "juste": true
+            },
+            {
+              "texte": "Na bisi, yo kele ntama mingi.",
+              "fr": "En bus, c'est très loin.",
+              "juste": false,
+              "pourquoi": "Tu viens de dire que ce n'était pas loin ! Ne l'envoie pas reprendre un bus pour rien."
+            },
+            {
+              "texte": "Mono ke kwenda na makulu.",
+              "fr": "Moi, j'y vais à pied.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas comment toi tu y vas, mais comment lui doit y aller."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Makaya",
+          "texte": "Mbote. Mono ke kwenda na ntwala?",
+          "fr": "D'accord. Je vais tout droit ?",
+          "reponses": [
+            {
+              "texte": "Ee, kwenda na ntwala tii na zandu.",
+              "fr": "Oui, allez tout droit jusqu'au marché.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, kwenda na nima.",
+              "fr": "Oui, allez en arrière.",
+              "juste": false,
+              "pourquoi": "Nima, c'est derrière : il partirait dans le mauvais sens. Le marché est devant (ntwala)."
+            },
+            {
+              "texte": "Ee, mono ke kwenda na zandu.",
+              "fr": "Oui, je vais au marché.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas toi qui y vas. Explique-lui son chemin, à lui."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Makaya",
+          "texte": "Na zandu, mono ke kwenda na diboko ya kitata?",
+          "fr": "Au marché, je prends à droite ?",
+          "reponses": [
+            {
+              "texte": "Ee, kwenda na diboko ya kitata, mpi mata nzila.",
+              "fr": "Oui, prenez à droite, et montez la rue.",
+              "juste": true
+            },
+            {
+              "texte": "Ve, kwenda na diboko ya kimama.",
+              "fr": "Non, prenez à gauche.",
+              "juste": false,
+              "pourquoi": "Souviens-toi de Mama Bazola : après le marché, c'est à droite (diboko ya kitata). À gauche, il se perdrait."
+            },
+            {
+              "texte": "Ee, mpi lumuka nzila.",
+              "fr": "Oui, et descendez la rue.",
+              "juste": false,
+              "pourquoi": "L'église est en haut, près de l'hôpital : il faut monter (kumata), pas descendre."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Makaya",
+          "texte": "Dibundu kele na zulu?",
+          "fr": "L'église est en haut ?",
+          "reponses": [
+            {
+              "texte": "Ee, na zulu, pene-pene ya lupitalu.",
+              "fr": "Oui, en haut, près de l'hôpital.",
+              "juste": true
+            },
+            {
+              "texte": "Ve, yo kele na nsi, pene-pene ya nzadi.",
+              "fr": "Non, elle est en bas, près du fleuve.",
+              "juste": false,
+              "pourquoi": "C'est faux : l'église est en haut (na zulu), à côté de l'hôpital."
+            },
+            {
+              "texte": "Ee, kota na lupitalu.",
+              "fr": "Oui, entrez à l'hôpital.",
+              "juste": false,
+              "pourquoi": "Il n'est pas malade ! L'hôpital sert seulement de repère pour trouver l'église."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Makaya",
+          "texte": "Matondo mingi, mwana! Nge kele mwana ya Matadi?",
+          "fr": "Merci beaucoup, mon garçon ! Tu es d’ici, de Matadi ?",
+          "reponses": [
+            {
+              "texte": "Ve, tata. Mono me katuka na Boma.",
+              "fr": "Non, monsieur. Je viens de Boma.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono kele mwana ya Matadi.",
+              "fr": "Oui, je suis de Matadi.",
+              "juste": false,
+              "pourquoi": "Tu es arrivé de Boma il y a deux jours ! Dis la vérité : tu viens de Boma."
+            },
+            {
+              "texte": "Ve, mono ke zinga na lupitalu.",
+              "fr": "Non, j'habite à l'hôpital.",
+              "juste": false,
+              "pourquoi": "Tu vas voir ta tante à l'hôpital, tu n'y habites pas ! Dis plutôt d'où tu viens."
+            }
+          ]
+        },
+        {
+          "qui": "Tata Makaya",
+          "texte": "Na Boma! Mbote. Bikala mbote, mwana!",
+          "fr": "De Boma ! Très bien. Au revoir, mon garçon !",
+          "reponses": [
+            {
+              "texte": "Kwenda mbote, tata!",
+              "fr": "Au revoir, monsieur !",
+              "juste": true
+            },
+            {
+              "texte": "Bikala mbote, tata!",
+              "fr": "Au revoir, monsieur !",
+              "juste": false,
+              "pourquoi": "C'est lui qui part vers l'église, toi tu restes. À celui qui part, on dit « kwenda mbote »."
+            },
+            {
+              "texte": "Mbote, tata! Nge kele mbote?",
+              "fr": "Bonjour, monsieur ! Vous allez bien ?",
+              "juste": false,
+              "pourquoi": "Vous vous quittez : ce n'est plus le moment de dire bonjour."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Makaya",
+        "texte": "Nzambi kusakumuna nge!",
+        "fr": "Que Dieu te bénisse !",
+        "aVerifier": true
+      }
+    },
+    {
+      "id": "c09",
+      "titre": "Pourquoi tu n’étais pas au match ?",
+      "unite": "u09",
+      "objectif": "Raconter à un ami ce que tu as fait hier, et promettre ce que tu feras demain, sans mélanger les temps.",
+      "toi": "Mbemba",
+      "scene": {
+        "decor": "terrain-foot",
+        "moment": "soir",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Mpemba",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "sport",
+            "peau": "ebene",
+            "coiffure": "ras",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": "ballon",
+            "bulle": "Mazono nge vandaka wapi?"
+          },
+          {
+            "nom": "Mbemba",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "sport",
+            "peau": "cannelle",
+            "coiffure": "courts",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": null
+          }
+        ],
+        "objets": [
+          "ballon"
+        ],
+        "recit": "Dimanche, cinq heures du soir, sur le terrain de terre de Boma. Mpemba, le gardien, attend Mbemba les bras croisés : samedi, l'équipe a joué sans lui. Mbemba, lui, était à Matadi avec son grand frère, pour voir Mama Lusamba à l'hôpital."
+      },
+      "tours": [
+        {
+          "qui": "Mpemba",
+          "texte": "Mbemba! Mazono nge vandaka wapi?",
+          "fr": "Mbemba ! Tu étais où, hier ?",
+          "reponses": [
+            {
+              "texte": "Mazono mono kwendaka na Matadi ti yaya na mono.",
+              "fr": "Hier, je suis allé à Matadi avec mon grand frère.",
+              "juste": true
+            },
+            {
+              "texte": "Mbasi mono ta kwenda na Matadi.",
+              "fr": "Demain, j'irai à Matadi.",
+              "juste": false,
+              "pourquoi": "Mbasi, c'est demain, et ta, le futur. Mpemba te parle d'hier (mazono) : raconte au passé, avec -aka."
+            },
+            {
+              "texte": "Mono ke kwenda na Matadi.",
+              "fr": "Je vais à Matadi.",
+              "juste": false,
+              "pourquoi": "Tu es là, sur le terrain ! C'est hier que tu y es allé : kwendaka."
+            }
+          ]
+        },
+        {
+          "qui": "Mpemba",
+          "texte": "Beno salaka inki kuna?",
+          "fr": "Vous avez fait quoi, là-bas ?",
+          "reponses": [
+            {
+              "texte": "Beto kwendaka kutala Mama Lusamba na lupitalu.",
+              "fr": "On est allés voir Mama Lusamba à l'hôpital.",
+              "juste": true
+            },
+            {
+              "texte": "Beto ta kwenda kutala Mama Lusamba.",
+              "fr": "Nous irons voir Mama Lusamba.",
+              "juste": false,
+              "pourquoi": "C'est déjà fait, c'était hier ! Le futur (ta) ne va pas ici."
+            },
+            {
+              "texte": "Mono ke tala Mama Lusamba.",
+              "fr": "Je regarde Mama Lusamba.",
+              "juste": false,
+              "pourquoi": "Elle n'est pas sur le terrain ! Raconte ce que vous avez fait hier, au passé."
+            }
+          ]
+        },
+        {
+          "qui": "Mpemba",
+          "texte": "Yandi kele mbote bubu?",
+          "fr": "Elle va bien, aujourd'hui ?",
+          "reponses": [
+            {
+              "texte": "Ee, yandi me beluka fioti.",
+              "fr": "Oui, elle va un peu mieux.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, yandi ta beluka mazono.",
+              "fr": "Oui, elle guérira hier.",
+              "juste": false,
+              "pourquoi": "Ta (le futur) et mazono (hier) ne vont pas ensemble : c'est impossible ! Dis qu'elle va un peu mieux : me beluka fioti."
+            },
+            {
+              "texte": "Ve, yandi kele munganga.",
+              "fr": "Non, elle est médecin.",
+              "juste": false,
+              "pourquoi": "Mama Lusamba est la malade, pas le médecin. Mpemba veut savoir comment elle va aujourd'hui."
+            }
+          ]
+        },
+        {
+          "qui": "Mpemba",
+          "texte": "Mbote. Mazono beto nungaka!",
+          "fr": "Tant mieux. Hier, on a gagné !",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Kiese mingi! Mono ke sepela.",
+              "fr": "Quelle joie ! Je suis content.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono vandaka ti beno.",
+              "fr": "Oui, j'étais avec vous.",
+              "juste": false,
+              "pourquoi": "Non, tu étais à Matadi ! Tu ne peux pas dire que tu as joué. Réjouis-toi plutôt avec lui."
+            },
+            {
+              "texte": "Beto ta nunga mazono.",
+              "fr": "Nous gagnerons hier.",
+              "juste": false,
+              "pourquoi": "Encore le futur avec hier ! Le match est fini, et ils ont gagné : félicite-le."
+            }
+          ]
+        },
+        {
+          "qui": "Mpemba",
+          "texte": "Mbasi na nkokila beto ta sala diaka. Nge ta kwisa?",
+          "fr": "Demain soir, on s’entraîne encore. Tu viendras ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Ee, mbasi mono ta kwisa.",
+              "fr": "Oui, demain je viendrai.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mazono mono kwisaka.",
+              "fr": "Oui, hier je suis venu.",
+              "juste": false,
+              "pourquoi": "Il te parle de demain (mbasi), et tu réponds avec hier et le passé. Promets au futur : ta kwisa."
+            },
+            {
+              "texte": "Ee, mono ta vila.",
+              "fr": "Oui, j'oublierai.",
+              "juste": false,
+              "pourquoi": "Promettre d'oublier ? Mpemba va se fâcher pour de bon ! Kuvila, c'est oublier."
+            }
+          ]
+        },
+        {
+          "qui": "Mpemba",
+          "texte": "Nge ta kwisa na ngunga ikwa?",
+          "fr": "Tu viendras à quelle heure ?",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Na ngunga ya iya, na nima ya nzo-nkanda.",
+              "fr": "À quatre heures, après l'école.",
+              "juste": true
+            },
+            {
+              "texte": "Na mpimpa.",
+              "fr": "La nuit.",
+              "juste": false,
+              "pourquoi": "On ne joue pas au ballon dans le noir ! Donne-lui une heure de l'après-midi."
+            },
+            {
+              "texte": "Mazono na ngunga ya iya.",
+              "fr": "Hier, à quatre heures.",
+              "juste": false,
+              "pourquoi": "Hier, c'est passé. Il demande à quelle heure tu viendras demain."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mpemba",
+        "texte": "Mbote! Kuvila ve: mbasi, ngunga ya iya!",
+        "fr": "D'accord ! N'oublie pas : demain, quatre heures !"
+      }
+    },
+    {
+      "id": "c10",
+      "titre": "Zola aide Kiala",
+      "unite": "u10",
+      "objectif": "Aider un camarade à faire son devoir, parler du métier de chacun et expliquer pourquoi l'école compte.",
+      "toi": "Zola",
+      "scene": {
+        "decor": "salle-de-classe",
+        "moment": "soir",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Kiala",
+            "age": "ado",
+            "genre": "m",
+            "tenue": "uniforme",
+            "peau": "ebene",
+            "coiffure": "courts",
+            "pose": "assis",
+            "regard": "droite",
+            "tient": "cahier",
+            "bulle": "Nge lenda sadisa mono?"
+          },
+          {
+            "nom": "Zola",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "uniforme",
+            "peau": "cacao",
+            "coiffure": "tresses",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": "livre",
+            "bulle": "Ee, Kiala."
+          }
+        ],
+        "objets": [
+          "tableau-noir",
+          "cahier",
+          "stylo"
+        ],
+        "recit": "Cinq heures du soir, dans une classe vide de Kikwit. Zola a promis à Tata Mukoko d'aider les autres élèves le soir. Kiala est le premier : il tourne et retourne son cahier devant la question du devoir."
+      },
+      "tours": [
+        {
+          "qui": "Kiala",
+          "texte": "Zola, keti nge lenda sadisa mono?",
+          "fr": "Zola, est-ce que tu peux m'aider ?",
+          "reponses": [
+            {
+              "texte": "Ee, Kiala. Nge ke zola inki?",
+              "fr": "Oui, Kiala. Qu'est-ce qu'il te faut ?",
+              "juste": true
+            },
+            {
+              "texte": "Ee, nge lenda sadisa mono.",
+              "fr": "Oui, tu peux m'aider.",
+              "juste": false,
+              "pourquoi": "Tu as tout inversé : c'est Kiala qui demande de l'aide, et c'est toi qui aides."
+            },
+            {
+              "texte": "Keti nge lenda sadisa mono?",
+              "fr": "Est-ce que tu peux m'aider ?",
+              "juste": false,
+              "pourquoi": "Tu lui renvoies sa propre question. Réponds-lui : oui ou non ?"
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "Mono ke zaba ve mvutu ya ngiufula yai.",
+          "fr": "Je ne connais pas la réponse à cette question.",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Tanga ngiufula diaka, malembe.",
+              "fr": "Relis la question, doucement.",
+              "juste": true
+            },
+            {
+              "texte": "Mono mpi ke zaba ve mvutu.",
+              "fr": "Moi non plus, je ne connais pas la réponse.",
+              "juste": false,
+              "pourquoi": "Tu es là pour l'aider ! Commence par lui faire relire la question."
+            },
+            {
+              "texte": "Lala, Kiala.",
+              "fr": "Dors, Kiala.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas l'heure de dormir, c'est l'heure du devoir."
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "« Sambu na inki bantu ke sala kisalu? »",
+          "fr": "« Pourquoi les gens travaillent-ils ? »",
+          "aVerifier": true,
+          "reponses": [
+            {
+              "texte": "Sambu bo fwete dia, mpi bo fwete sadisa dibuta na bo.",
+              "fr": "Parce qu’ils doivent manger et aider leur famille.",
+              "juste": true
+            },
+            {
+              "texte": "Bantu ke sala kisalu na kilanga.",
+              "fr": "Les gens travaillent au champ.",
+              "juste": false,
+              "pourquoi": "Ça dit où ils travaillent, pas pourquoi. La question commence par « sambu na inki » : réponds avec « sambu »."
+            },
+            {
+              "texte": "Inki mutindu bantu ke sala?",
+              "fr": "Comment les gens travaillent-ils ?",
+              "juste": false,
+              "pourquoi": "Tu poses une autre question au lieu de répondre. Il faut une réponse qui commence par sambu, parce que."
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "Mbote! Mono ke sonika yo. Mpi nge, na nima nge ta vanda inki?",
+          "fr": "Super ! Je l’écris. Et toi, plus tard, tu seras quoi ?",
+          "reponses": [
+            {
+              "texte": "Mono ta vanda munganga. Mpi nge?",
+              "fr": "Je serai médecin. Et toi ?",
+              "juste": true
+            },
+            {
+              "texte": "Mono vandaka munganga.",
+              "fr": "J'étais médecin.",
+              "juste": false,
+              "pourquoi": "Vandaka, c'est le passé : tu n'as jamais été médecin ! Pour plus tard, c'est le futur : ta vanda."
+            },
+            {
+              "texte": "Munganga ta vanda mono.",
+              "fr": "Le médecin sera moi.",
+              "juste": false,
+              "pourquoi": "L'ordre des mots est à l'envers. Commence par toi : mono ta vanda munganga."
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "Mono ta sala na kilanga ti tata na mono.",
+          "fr": "Moi, je travaillerai au champ avec mon père.",
+          "reponses": [
+            {
+              "texte": "Kisalu yai kele mbote! Kansi nge fwete longuka mpi.",
+              "fr": "C'est un bon travail ! Mais tu dois étudier aussi.",
+              "juste": true
+            },
+            {
+              "texte": "Ve, nge lenda sala ve.",
+              "fr": "Non, tu ne peux pas.",
+              "juste": false,
+              "pourquoi": "Décourager un ami, ce n'est pas gentil, et c'est faux. Le travail du champ est un vrai métier."
+            },
+            {
+              "texte": "Mono ke sala na kilanga.",
+              "fr": "Je travaille au champ.",
+              "juste": false,
+              "pourquoi": "C'est de Kiala qu'on parle, pas de toi. Réponds à ce qu'il te dit."
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "Sambu na inki mono fwete longuka? Mono ta sala na kilanga!",
+          "fr": "Pourquoi je dois étudier ? Je vais travailler au champ !",
+          "reponses": [
+            {
+              "texte": "Sambu nge fwete tanga, sonika mpi tanga mbongo.",
+              "fr": "Parce que tu dois lire, écrire et compter ton argent.",
+              "juste": true
+            },
+            {
+              "texte": "Sambu nge kele mwana ya nzo-nkanda ve.",
+              "fr": "Parce que tu n'es pas élève.",
+              "juste": false,
+              "pourquoi": "Il est assis à côté de toi en uniforme ! Donne-lui une vraie raison d'étudier."
+            },
+            {
+              "texte": "Keti nge fwete longuka?",
+              "fr": "Est-ce que tu dois étudier ?",
+              "juste": false,
+              "pourquoi": "Il vient de te poser la question, ne la lui renvoie pas. Réponds avec sambu."
+            }
+          ]
+        },
+        {
+          "qui": "Kiala",
+          "texte": "Nge kele na mayele, Zola! Matondo mingi.",
+          "fr": "Tu es intelligente, Zola ! Merci beaucoup.",
+          "reponses": [
+            {
+              "texte": "Mbote. Mbasi beto ta longuka diaka.",
+              "fr": "De rien. Demain, on travaillera encore.",
+              "juste": true
+            },
+            {
+              "texte": "Ee, mono kele na mayele, nge ve.",
+              "fr": "Oui, moi je suis intelligente, pas toi.",
+              "juste": false,
+              "pourquoi": "Se vanter et rabaisser son ami, ça casse une amitié. Encourage-le plutôt."
+            },
+            {
+              "texte": "Mono ta sadisa nge ve.",
+              "fr": "Je ne t’aiderai pas.",
+              "juste": false,
+              "pourquoi": "Tu viens de l'aider, et tu as promis d'aider les autres le soir ! Propose-lui de revenir demain."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Kiala",
+        "texte": "Ee, mbasi na nkokila. Bikala mbote, Zola!",
+        "fr": "Oui, demain soir. Au revoir, Zola !"
+      }
+    }
+  ]
+}

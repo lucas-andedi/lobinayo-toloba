@@ -1,0 +1,233 @@
+{
+  "chansons": [
+    {
+      "cle": "jambo-jambo",
+      "titre": "Jambo, jambo",
+      "genre": "apprendre",
+      "melodie": "frere-jacques",
+      "unite": "u01",
+      "vers": [
+        {
+          "paroles": "Ja·mbo, ja·mbo",
+          "fr": "Bonjour, bonjour"
+        },
+        {
+          "paroles": "Ja·mbo, ba·ba",
+          "fr": "Bonjour, papa"
+        },
+        {
+          "paroles": "Hu·ja·mbo?",
+          "fr": "Tu vas bien ?"
+        },
+        {
+          "paroles": "Si·ja·mbo!",
+          "fr": "Je vais bien !"
+        },
+        {
+          "paroles": "Ha·ba·ri za shu·le?",
+          "fr": "Comment va l'école ?"
+        },
+        {
+          "paroles": "Nzu·ri sa·na, ba·ba!",
+          "fr": "Très bien, papa !"
+        },
+        {
+          "paroles": "A·sa·nte!",
+          "fr": "Merci !"
+        },
+        {
+          "paroles": "Kwa·he·ri!",
+          "fr": "Au revoir !"
+        }
+      ],
+      "note": "Toute la salutation du matin, de « jambo » à « kwaheri », comme Neema avec son papa à Bukavu. Chante-la à deux : l'un pose les questions, l'autre répond."
+    },
+    {
+      "cle": "tuhesabu-pamoja",
+      "titre": "Tuhesabu pamoja",
+      "genre": "apprendre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": "u04",
+      "vers": [
+        {
+          "paroles": "Tu·he·sa·bu pa·mo·ja",
+          "fr": "Comptons ensemble"
+        },
+        {
+          "paroles": "Mo·ja, mbi·li na ta·tu",
+          "fr": "Un, deux et trois"
+        },
+        {
+          "paroles": "N·ne, ta·no na si·ta",
+          "fr": "Quatre, cinq et six"
+        },
+        {
+          "paroles": "Sa·ba, na·ne na ti·sa",
+          "fr": "Sept, huit et neuf"
+        },
+        {
+          "paroles": "Ku·mi! Vi·do·le ku·mi",
+          "fr": "Dix ! Dix doigts"
+        },
+        {
+          "paroles": "Ta·no na ta·no, ku·mi",
+          "fr": "Cinq et cinq, ça fait dix"
+        }
+      ],
+      "note": "Les nombres de un à dix. Lève un doigt à chaque nombre ; « nne » se chante sur deux notes, n-ne."
+    },
+    {
+      "cle": "familia-yangu",
+      "titre": "Familia yangu",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u03",
+      "vers": [
+        {
+          "paroles": "Fa·mi·li·a ya·ngu",
+          "fr": "Ma famille"
+        },
+        {
+          "paroles": "Ni ku·bwa sa·na",
+          "fr": "Elle est très grande"
+        },
+        {
+          "paroles": "Ni ba·ba na ma·ma",
+          "fr": "Il y a papa et maman"
+        },
+        {
+          "paroles": "Ka·ka na da·da",
+          "fr": "Grand frère et grande sœur"
+        },
+        {
+          "paroles": "Na ba·bu na bi·bi",
+          "fr": "Et grand-père et grand-mère"
+        },
+        {
+          "paroles": "Sha·nga·zi pi·a",
+          "fr": "Et la tante aussi"
+        },
+        {
+          "paroles": "Fa·mi·li·a ye·tu",
+          "fr": "Dans notre famille"
+        },
+        {
+          "paroles": "Tu·na·pe·nda·na",
+          "fr": "On s'aime tous"
+        }
+      ],
+      "note": "Les mots de la famille, et le passage de « yangu » (ma) à « yetu » (notre). « Tunapendana », c'est « nous nous aimons les uns les autres »."
+    },
+    {
+      "cle": "gusa-kichwa",
+      "titre": "Gusa kichwa chako",
+      "genre": "apprendre",
+      "melodie": "sur-le-pont-d-avignon",
+      "unite": "u07",
+      "vers": [
+        {
+          "paroles": "Gu·sa ki·chwa cha·ko",
+          "fr": "Touche ta tête"
+        },
+        {
+          "paroles": "Ma·cho, ma·si·ki·o, pu·a",
+          "fr": "Les yeux, les oreilles, le nez"
+        },
+        {
+          "paroles": "Gu·sa tu·mbo la·ko",
+          "fr": "Touche ton ventre"
+        },
+        {
+          "paroles": "Mi·ko·no na mi·gu·u",
+          "fr": "Les mains et les pieds"
+        }
+      ],
+      "note": "Les parties du corps, à chanter en touchant chacune. Écoute les possessifs : kichwa chako, mais tumbo lako, parce que chaque famille de noms a son accord."
+    },
+    {
+      "cle": "siku-za-wiki",
+      "titre": "Siku za wiki",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u09",
+      "vers": [
+        {
+          "paroles": "Ju·ma·ta·tu shu·le",
+          "fr": "Lundi, l'école"
+        },
+        {
+          "paroles": "Ju·man·ne shu·le",
+          "fr": "Mardi, l'école",
+          "aVerifier": true
+        },
+        {
+          "paroles": "Ju·ma·ta·no shu·le",
+          "fr": "Mercredi, l'école"
+        },
+        {
+          "paroles": "Na Al·ha·mi·si",
+          "fr": "Et jeudi aussi"
+        },
+        {
+          "paroles": "I·ju·ma·a shu·le",
+          "fr": "Vendredi, l'école"
+        },
+        {
+          "paroles": "Na Ju·ma·mo·si",
+          "fr": "Et puis samedi"
+        },
+        {
+          "paroles": "Ju·ma·pi·li, sa·la",
+          "fr": "Dimanche, la prière"
+        },
+        {
+          "paroles": "Si·ku ni sa·ba",
+          "fr": "Ça fait sept jours"
+        }
+      ],
+      "note": "Les sept jours, de Jumatatu à Jumapili, comme Grâce et Ilunga à Lubumbashi : cinq jours d'école, puis samedi, puis la prière du dimanche. Jumanne se chante ici sur trois notes : ju-man-ne."
+    },
+    {
+      "cle": "nyanya-bei-gani",
+      "titre": "Nyanya, bei gani?",
+      "genre": "apprendre",
+      "melodie": "frere-jacques",
+      "unite": "u04",
+      "vers": [
+        {
+          "paroles": "Nya·nya, nya·nya",
+          "fr": "Des tomates, des tomates"
+        },
+        {
+          "paroles": "Ni bei ga·ni?",
+          "fr": "C'est combien ?"
+        },
+        {
+          "paroles": "Ni gha·li!",
+          "fr": "C'est cher !"
+        },
+        {
+          "paroles": "Pu·ngu·za!",
+          "fr": "Baisse un peu !"
+        },
+        {
+          "paroles": "Mi·a sa·ba, ma·ma",
+          "fr": "Sept cents, maman"
+        },
+        {
+          "paroles": "Ha·ya, mi·a sa·ba",
+          "fr": "D'accord, sept cents"
+        },
+        {
+          "paroles": "A·sa·nte!",
+          "fr": "Merci !"
+        },
+        {
+          "paroles": "Ka·ri·bu!",
+          "fr": "Je t'en prie !"
+        }
+      ],
+      "note": "Tout le marchandage du marché Virunga en une comptine : demander le prix, dire que c'est cher, faire baisser, conclure. Chante-la à deux, l'acheteuse et la vendeuse."
+    }
+  ]
+}

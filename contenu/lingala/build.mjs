@@ -5,20 +5,32 @@
 // Sources : src/uNN.mjs (le cours : mots, phrases, fiches, dialogues, exercices)
 //           src/vivant/uNN.mjs (version 2, contrat §7 : scène, situations, phrases en plus, plusLoin)
 //           src/vivant/images.mjs (le dessin de l'imagier de chaque mot concret, et les noms propres en plus)
+//           niveau 2 : src/u11.mjs à src/u20.mjs (exports fiches, images, propres en plus) et src/vivant/u11.mjs…
 import { existsSync, writeFileSync } from 'node:fs';
 import meta from './src/meta.mjs';
-import { IMAGES, PROPRES_EN_PLUS } from './src/vivant/images.mjs';
+import { IMAGES as IMAGES_N1, PROPRES_EN_PLUS } from './src/vivant/images.mjs';
+// Niveau 2 (contrat §8) : src/u11.mjs à src/u20.mjs, avec leur src/vivant/uNN.mjs. Chaque source du niveau 2
+// apporte en plus ses fiches de grammaire (export fiches), les dessins de ses mots (export images) et ses
+// noms propres (export propres). On s'arrête à la première unité absente : les unités présentes se suivent.
 const unites = [];
 const vivant = {};
-for (let i = 1; i <= 10; i++) {
+const fichesN2 = [];
+const IMAGES = { ...IMAGES_N1 };
+const propresN2 = [];
+for (let i = 1; i <= 20; i++) {
   const n = String(i).padStart(2, '0');
-  unites.push((await import(`./src/u${n}.mjs`)).default);
+  if (i > 10 && !existsSync(new URL(`./src/u${n}.mjs`, import.meta.url))) break;
+  const mod = await import(`./src/u${n}.mjs`);
+  unites.push(mod.default);
+  if (mod.fiches) fichesN2.push(...mod.fiches);
+  if (mod.images) Object.assign(IMAGES, mod.images);
+  if (mod.propres) propresN2.push(...mod.propres);
   if (existsSync(new URL(`./src/vivant/u${n}.mjs`, import.meta.url))) Object.assign(vivant, (await import(`./src/vivant/u${n}.mjs`)).default);
 }
 
 const PREF = ['na', 'o', 'a', 'to', 'bo', 'ba', 'e'];
 const BASE = new Set(`te`.split(' '));
-const PROPRES = new Set([...meta.propres, ...PROPRES_EN_PLUS]);
+const PROPRES = new Set([...meta.propres, ...PROPRES_EN_PLUS, ...propresN2]);
 const norm = (w) => w.toLowerCase().replace(/[’']/g, "'");
 const toks = (t) => String(t).replace(/[.,!?;:«»"“”…()]/g, ' ').split(/\s+/).filter(Boolean);
 
@@ -40,7 +52,7 @@ function formes(m) {
 
 let melange = 0;
 const lexique = []; const connus = new Set(BASE); const manque = []; const manqueV2 = []; const bullesOrphelines = [];
-const out = { ...meta.tete, unites: [], lexique, grammaire: meta.grammaire, proverbes: meta.proverbes };
+const out = { ...meta.tete, unites: [], lexique, grammaire: [...meta.grammaire, ...fichesN2], proverbes: meta.proverbes };
 const inconnusDe = (txt) => toks(txt).filter((w) => !connus.has(norm(w)) && !PROPRES.has(w) && !/^[0-9]/.test(w));
 const controler = (txt, ou, liste = manque) => {
   const inconnus = inconnusDe(txt);

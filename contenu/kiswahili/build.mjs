@@ -1,6 +1,9 @@
 // Assemble le cours de kiswahili : contenu/kiswahili/*.mjs → src/lib/langues/kiswahili/cours.json
 //   node contenu/kiswahili/build.mjs
 //
+// Niveau 1 : u01 à u10 ; niveau 2 : u11 à u20 (contrat §8), assemblés à la
+// suite, tant que les fichiers existent.
+//
 // Chaque unité tient dans deux fichiers :
 //   uNN.mjs          les mots, les phrases, la fiche, le dialogue, les exercices (version 1) ;
 //   uNN-vivant.mjs   la version 2 (contrat §7) : par leçon, la scène, les situations
@@ -10,7 +13,7 @@
 // Le script contrôle aussi que les phrases n'emploient que des mots déjà vus
 // (contrat §2) ; il signale les mots inconnus des échanges et des situations,
 // sans bloquer (un prénom, une forme du Congo y sont permis).
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entete, prononciation, proverbes } from './base.mjs';
@@ -20,8 +23,9 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = join(ICI, '../../src/lib/langues/kiswahili/cours.json');
 
 const unites = [];
-for (let i = 1; i <= 10; i++) {
+for (let i = 1; i <= 20; i++) {
   const n = String(i).padStart(2, '0');
+  if (!existsSync(join(ICI, `u${n}.mjs`))) break;
   const u = (await import(`./u${n}.mjs`)).default;
   const v = await import(`./u${n}-vivant.mjs`).catch(() => null);
   unites.push({ u, v });
@@ -42,6 +46,15 @@ const NOMS_PROPRES = new Set(`goma bukavu kalemie kisangani kindu uvira kivu kon
   mapendo sifa ilunga kabedi mwajuma pascaline pascal grace grâce paluku kambale masika mugisho riziki tambwe
   asha ramazani kavira kasereka kahambu kyungu kapinga odile tumaini amina shukuru nabintu muhindo kahindo
   asumani salama`.split(/\s+/).filter(Boolean));
+
+// Niveau 2 : chaque unité apporte elle-même sa fiche (u.fiche), les formes
+// que cette fiche enseigne (u.formes, par leçon) et ses noms propres (u.nomsPropres).
+const fichesNiveau2 = [];
+for (const { u } of unites) {
+  if (u.fiche) fichesNiveau2.push(u.fiche);
+  for (const [k, l] of Object.entries(u.formes ?? {})) FORMES_DE_FICHE[k] = [...(FORMES_DE_FICHE[k] ?? []), ...l];
+  for (const w of (u.nomsPropres ?? '').split(/\s+/).filter(Boolean)) NOMS_PROPRES.add(w.toLowerCase());
+}
 
 const vus = new Set(OUTILS);
 const racinesVerbes = [];
@@ -85,7 +98,7 @@ const inconnus = {};
 const signales = {};
 const noter = (sac, id, mots) => { if (mots.length) for (const w of mots) (sac[id] ??= new Set()).add(w); };
 const chiffres = { scenes: 0, situations: 0, phrasesAjoutees: 0, plusLoin: 0, images: 0 };
-const out = { ...entete, prononciation, unites: [], lexique, grammaire: fiches, proverbes };
+const out = { ...entete, prononciation, unites: [], lexique, grammaire: [...fiches, ...fichesNiveau2], proverbes };
 
 for (const { u, v } of unites) {
   const images = v?.images ?? {};
