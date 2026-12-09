@@ -42,8 +42,15 @@ if (!SOURCES) {
 const LANGUES = [
   { cle: 'lingala', code: 'ln', nom: 'lingala', inf: 'ko', enInverse: true },
   { cle: 'kiswahili', code: 'sw', nom: 'kiswahili', inf: 'ku', enInverse: false, wold: 'Swahili' },
-  // kikongo ya leta = kituba (ktu). Surtout pas le kikongo kg/kng.
-  { cle: 'kikongo', code: 'ktu', nom: 'kikongo ya leta (kituba)', inf: 'ku', enInverse: true },
+  // Fichier kikongo : deux varietes distinguees par le champ "variete" :
+  // le kikongo ya leta = kituba (ktu) et le kikongo proprement dit (kg, kng...).
+  {
+    cle: 'kikongo',
+    varietes: [
+      { cle: 'kikongo', variete: 'kituba', code: 'ktu', nom: 'kikongo ya leta (kituba)', inf: 'ku', enInverse: true },
+      { cle: 'kikongo', variete: 'kikongo', code: 'kg', codes: ['kg', 'kon', 'kng', 'kwy'], nom: 'kikongo (langue kongo proprement dite, pas le kituba)', inf: 'ku', enInverse: true },
+    ],
+  },
   // tshiluba = ciluba (lua). Pas le kiluba (lu).
   { cle: 'tshiluba', code: 'lua', nom: 'tshiluba (ciluba)', inf: 'ku', enInverse: true },
 ].filter((l) => !SEULE || l.cle === SEULE);
@@ -96,6 +103,8 @@ function senseExclu(s, d) {
   return false;
 }
 
+// Exemples en ecriture latine seulement (le Wiktionnaire cite parfois du swahili en ajami).
+const latin = (t) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(t);
 const propreEx = (t) =>
   nfc(t)
     .replace(/\s*\[…\]\s*/g, ' … ')
@@ -116,7 +125,7 @@ function exempleFr(senses) {
       }
       t = propreEx(t);
       tr = propreEx(tr);
-      if (t.length < 3 || tr.length < 3 || t.length > 160 || tr.length > 200) continue;
+      if (t.length < 3 || tr.length < 3 || t.length > 160 || tr.length > 200 || !latin(t)) continue;
       if (VULG_FR.test(tr)) continue;
       return { texte: t, fr: tr };
     }
@@ -131,7 +140,7 @@ function exempleEn(senses) {
   for (const e of tous) {
     const t = propreEx(e.text || '');
     const en = propreEx(e.english || e.translation || '');
-    if (t.length < 3 || en.length < 3 || t.length > 140 || en.length > 160) continue;
+    if (t.length < 3 || en.length < 3 || t.length > 140 || en.length > 160 || !latin(t)) continue;
     if (VULG_EN.test(en)) continue;
     return { texte: t, en };
   }
@@ -145,11 +154,11 @@ const lireJSONL = (f) =>
     .filter(Boolean)
     .map((l) => JSON.parse(l));
 
-function lireTSV(f, codeLangue, codeArticle) {
+function lireTSV(f, codesLangue, codeArticle) {
   const out = [];
   for (const l of readFileSync(f, 'utf8').split('\n')) {
     const p = l.split('\t');
-    if (p.length !== 6 || p[0] !== codeLangue || p[1] !== codeArticle) continue;
+    if (p.length !== 6 || !codesLangue.includes(p[0]) || p[1] !== codeArticle) continue;
     out.push({ article: p[2], pos: p[3], sens: p[4], mot: p[5] });
   }
   return out;
@@ -203,14 +212,16 @@ function nouveauDico(lang) {
     const compatibles = (cles, memeNature) => {
       const vus = [];
       for (const k of cles) for (const e of index.get(k) || []) {
-        if (memeNature && e.nature !== nature) continue;
+        if (memeNature && e.nature && nature && e.nature !== nature) continue;
         if (t && aDesTons(e.mot)) continue; // tons differents : autre mot
         vus.push(e);
       }
       return vus.find((e) => e.nature === nature) || vus[0];
     };
     const k = sansTons(mot);
-    const direct = compatibles([k], false);
+    // Sans tons, on ne fusionne que des mots de meme nature (« tála » lampe
+    // n'est pas « -tala » regarder).
+    const direct = compatibles([k], true);
     if (direct) return direct;
     if (nature === 'verbe') {
       const alts = [];
@@ -260,6 +271,8 @@ function nouveauDico(lang) {
   return { parMot, ajouter, pluriels };
 }
 
+const codesDe = (lang) => lang.codes || [lang.code];
+
 function natureDe(d) {
   if (d.pos === 'adj' && (d.tags || []).includes('numeral')) return 'nombre';
   return NATURE[d.pos] || null;
@@ -288,10 +301,10 @@ function noterPluriel(dico, d, fr) {
 
 function charger(lang) {
   const dico = nouveauDico(lang);
-  const motValide = (m) => m && m.length <= 40 && !/[()\[\]{}/\\0-9=|<>@#]/.test(m) && m.split(' ').length <= 5;
+  const motValide = (m) => m && !m.endsWith('-') && m.length <= 40 && !/[()\[\]{}/\\0-9=|<>@#]/.test(m) && m.split(' ').length <= 5;
 
   // 1. Wiktionnaire : articles de la langue.
-  const fr = lireJSONL(join(SOURCES, 'kaikki-fr', 'entrees-cibles.jsonl')).filter((d) => d.lang_code === lang.code);
+  const fr = lireJSONL(join(SOURCES, 'kaikki-fr', 'entrees-cibles.jsonl')).filter((d) => codesDe(lang).includes(d.lang_code));
   for (const d of fr) {
     noterPluriel(dico, d, true);
     if (POS_EXCLUS.has(d.pos) || !motValide(d.word)) continue;
@@ -306,13 +319,13 @@ function charger(lang) {
     if (!sens.length) continue;
     const nature = natureDe(d);
     dico.ajouter({
-      mot: d.word, nature, seau: 'frDef', sens, lien: lienFr(d.word, lang.code),
+      mot: d.word, nature, seau: 'frDef', sens, lien: lienFr(d.word, d.lang_code),
       pluriel: pluriel(d, nature), exemple: exempleFr(senses),
     });
   }
 
   // 2. Wiktionary anglais : articles de la langue.
-  const en = lireJSONL(join(SOURCES, 'kaikki-en', 'entrees-cibles.jsonl')).filter((d) => d.lang_code === lang.code);
+  const en = lireJSONL(join(SOURCES, 'kaikki-en', 'entrees-cibles.jsonl')).filter((d) => codesDe(lang).includes(d.lang_code));
   for (const d of en) {
     noterPluriel(dico, d, false);
     if (POS_EXCLUS.has(d.pos) || !motValide(d.word)) continue;
@@ -322,6 +335,7 @@ function charger(lang) {
       const g = s.glosses?.[s.glosses.length - 1];
       const brut = s.raw_glosses?.[s.raw_glosses.length - 1] || g;
       if (!g || FORME_EN.test(g) || VULG_EN.test(brut)) continue;
+      if (/\[\[|inflected|\b(subjunctive|infinitive|imperative|participle|plural|singular) of\b|\bform of\b/i.test(brut)) continue;
       if (/^(\(.*\)\s*)?(used|a particle|a prefix|marker|indicates)\b/i.test(g) && g.length > 80) continue;
       sens.push(nfc(brut));
     }
@@ -350,20 +364,22 @@ function charger(lang) {
 
   // 4. Traductions des articles francais (fr -> langue).
   const enPos = (p) => (p === 'name' ? undefined : NATURE[p] || null);
-  for (const t of lireTSV(join(SOURCES, 'kaikki-fr', 'traductions-cibles.tsv'), lang.code, 'fr')) {
+  for (const t of lireTSV(join(SOURCES, 'kaikki-fr', 'traductions-cibles.tsv'), codesDe(lang), 'fr')) {
     const mot = nfc(t.mot);
     const nature = enPos(t.pos);
     if (nature === undefined || !motValide(mot) || /^\p{Lu}/u.test(mot) || /^\p{Lu}/u.test(t.article)) continue;
+    if (/^-|-$/.test(t.article)) continue; // affixes
     if (VULG_FR.test(t.article) || VULG_FR.test(t.sens)) continue;
     dico.ajouter({ mot, nature, seau: 'frInv', sens: [nfc(t.article)], lien: lienFr(t.article, 'fr') });
   }
 
   // 5. Traductions des articles anglais (en -> langue), pour les langues pauvres.
   if (lang.enInverse) {
-    for (const t of lireTSV(join(SOURCES, 'kaikki-en', 'traductions-cibles.tsv'), lang.code, 'en')) {
+    for (const t of lireTSV(join(SOURCES, 'kaikki-en', 'traductions-cibles.tsv'), codesDe(lang), 'en')) {
       const mot = nfc(t.mot);
       const nature = enPos(t.pos);
       if (nature === undefined || !motValide(mot) || /^\p{Lu}/u.test(mot) || /^\p{Lu}/u.test(t.article)) continue;
+      if (/^-|-$/.test(t.article)) continue; // affixes
       if (VULG_EN.test(t.article) || VULG_EN.test(t.sens)) continue;
       const sens = t.sens ? `${t.article} (${nfc(t.sens).slice(0, 80)})` : t.article;
       dico.ajouter({ mot, nature, seau: 'enInv', sens: [sens], lien: lienEn(t.article, 'English') });
@@ -389,7 +405,7 @@ const cleSens = (lang, e, s) => `${lang.code}|${e.mot}|${e.nature || ''}|${s}`;
 const cleEx = (lang, ex) => `ex|${lang.code}|${ex.texte}|${ex.en}`;
 
 const ANGLAIS = ['enDef', 'enInv', 'wold'];
-const nbFrancais = (e) => e.seaux.frDef.length + Math.min(e.seaux.frInv.length, 3);
+const nbFrancais = (e) => e.seaux.frDef.length || Math.min(e.seaux.frInv.length, 3);
 const aTraduire = (e) => nbFrancais(e) < 4;
 
 function consigne(lang, lot) {
@@ -416,7 +432,8 @@ async function traduire(lang, entrees) {
   for (const e of entrees) {
     if (!aTraduire(e)) continue;
     const en = [];
-    for (const s of ANGLAIS.flatMap((k) => e.seaux[k])) if (!(cleSens(lang, e, s) in cache) && !en.includes(s)) en.push(s);
+    const seaux = ANGLAIS.filter((k) => k !== 'enInv' || !(e.seaux.enDef.length || e.seaux.frDef.length));
+    for (const s of seaux.flatMap((k) => e.seaux[k])) if (!(cleSens(lang, e, s) in cache) && !en.includes(s)) en.push(s);
     if (en.length) besoins.push({ id: String(besoins.length), mot: e.mot, nature: e.nature, en, e });
     if (e.exEn && !e.exemple && !(cleEx(lang, e.exEn) in cache))
       exemples.push({ id: 'x' + exemples.length, texte: e.exEn.texte, en: e.exEn.en, ex: e.exEn });
@@ -481,11 +498,11 @@ async function traduire(lang, entrees) {
 
 // ---------------------------------------------------------------- assemblage final
 const parties = (s) =>
-  s
-    .toLowerCase()
+  sansTons(s)
+    .replace(/'/g, '’')
     .replace(/\s*\([^)]*\)/g, '')
     .split(/\s*[,;]\s*/)
-    .map((x) => x.replace(/^(le|la|les|l’|l'|un|une|des|se|s’|s')\s*/, '').replace(/[.…]+$/, '').trim())
+    .map((x) => x.replace(/^(?:(?:le|la|les|un|une|des|se)\s+|l’|s’)(?=\S)/, '').replace(/[.…]+$/, '').trim())
     .filter(Boolean);
 
 function finaliser(lang, e) {
@@ -522,8 +539,13 @@ function finaliser(lang, e) {
     e.utilise.add(SOURCE_DE[seau]);
   };
   e.seaux.frDef.forEach((s) => ajouterSens(s, 'frDef'));
-  e.seaux.frInv.slice(0, 3).forEach((s) => ajouterSens(s, 'frInv'));
-  for (const k of ANGLAIS) for (const s of e.seaux[k]) ajouterSens(cache[cleSens(lang, e, s)], k);
+  // Les traductions tirees des articles (fr ou en) sont plus bruitees que les
+  // definitions : elles ne servent que si la langue n'a pas de definition.
+  if (!e.seaux.frDef.length) e.seaux.frInv.slice(0, 3).forEach((s) => ajouterSens(s, 'frInv'));
+  for (const k of ANGLAIS) {
+    if (k === 'enInv' && (e.seaux.enDef.length || e.seaux.frDef.length)) continue;
+    for (const s of e.seaux[k]) ajouterSens(cache[cleSens(lang, e, s)], k);
+  }
   if (!sens.length) return null;
 
   let exemple = e.exemple;
@@ -578,8 +600,11 @@ function verifierDico(fichier) {
   const erreurs = [];
   for (const e of d.entrees) {
     if (!e.mot || !Array.isArray(e.sens) || !e.sens.length || e.sens.some((s) => !s) || !e.lien) erreurs.push(`incomplète : ${JSON.stringify(e)}`);
-    if (vus.has(e.mot)) erreurs.push(`doublon : ${e.mot}`);
-    vus.add(e.mot);
+    // Kikongo : un meme mot peut exister une fois par variete (sens differents).
+    const cle = `${e.mot}|${e.variete || ''}`;
+    if (vus.has(cle)) erreurs.push(`doublon : ${e.mot}`);
+    if (e.variete && !['kituba', 'kikongo', 'les deux'].includes(e.variete)) erreurs.push(`variete inconnue : ${e.mot}`);
+    vus.add(cle);
   }
   if (!d.credits?.length) erreurs.push('aucun crédit');
   if (erreurs.length) {
@@ -588,11 +613,56 @@ function verifierDico(fichier) {
   }
 }
 
-for (const lang of LANGUES) {
-  const dico = charger(lang);
-  const brutes = [...dico.parMot.values()];
-  await traduire(lang, brutes);
-  const entrees = brutes.map((e) => finaliser(lang, e)).filter(Boolean).sort(triMot);
+// Kikongo : un meme mot dans les deux varietes ne fait qu'une entree
+// ("les deux") si leurs sens se recoupent ; sinon deux entrees distinctes.
+function fusionnerVarietes(entrees) {
+  const parMot = new Map();
+  const sortie = [];
+  for (const e of entrees) {
+    const autre = parMot.get(e.mot);
+    if (autre && autre.variete !== e.variete) {
+      const pa = new Set(autre.sens.flatMap(parties));
+      if (e.sens.flatMap(parties).some((p) => pa.has(p))) {
+        for (const s of e.sens) {
+          const ps = parties(s);
+          if (autre.sens.length < 4 && !ps.every((p) => pa.has(p))) {
+            autre.sens.push(s);
+            ps.forEach((p) => pa.add(p));
+            if (e.traduitDe) autre.traduitDe = 'en';
+          }
+        }
+        if (!autre.exemple && e.exemple) autre.exemple = e.exemple;
+        autre.variete = 'les deux';
+        continue;
+      }
+    }
+    if (!autre) parMot.set(e.mot, e);
+    sortie.push(e);
+  }
+  return sortie;
+}
+
+for (const L of LANGUES) {
+  let entrees = [];
+  const brutes = [];
+  for (const lang of L.varietes || [L]) {
+    const dico = charger(lang);
+    const b = [...dico.parMot.values()];
+    await traduire(lang, b);
+    for (const e of b) {
+      const f = finaliser(lang, e);
+      if (!f) continue;
+      if (lang.variete) {
+        // "variete" juste apres "nature", pour la lisibilite du fichier.
+        const { source, lien, traduitDe, ...debut } = f;
+        entrees.push({ ...debut, variete: lang.variete, source, lien, traduitDe });
+      } else entrees.push(f);
+    }
+    brutes.push(...b);
+  }
+  if (L.varietes) entrees = fusionnerVarietes(entrees);
+  entrees.sort(triMot);
+  const lang = L;
   // Credits : les sources qui ont fourni au moins un sens, un exemple ou un lien.
   const utilisees = new Set(entrees.map((e) => e.source));
   for (const e of brutes) for (const u of e.utilise || []) utilisees.add(u);
@@ -608,5 +678,7 @@ for (const lang of LANGUES) {
   for (const e of entrees) parSource[e.source] = (parSource[e.source] || 0) + 1;
   const traduites = entrees.filter((e) => e.traduitDe).length;
   verifierDico(fichier);
-  console.log(`${lang.cle} : ${entrees.length} entrées ${JSON.stringify(parSource)}, ${traduites} avec sens traduits de l'anglais, ${entrees.filter((e) => e.exemple).length} exemples`);
+  const parVariete = {};
+  for (const e of entrees) if (e.variete) parVariete[e.variete] = (parVariete[e.variete] || 0) + 1;
+  console.log(`${lang.cle} : ${entrees.length} entrées ${JSON.stringify(parSource)}${L.varietes ? ' ' + JSON.stringify(parVariete) : ''}, ${traduites} avec sens traduits de l'anglais, ${entrees.filter((e) => e.exemple).length} exemples`);
 }

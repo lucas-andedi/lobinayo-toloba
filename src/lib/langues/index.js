@@ -149,19 +149,22 @@ export function lireDictionnaire(cle) {
     entrees.push({ mot: m.mot, sens: [m.fr, ...(m.autresFr ?? [])], nature: m.nature, pluriel: m.pluriel ?? null, exemple: m.exemple ?? null, source: 'cours', lecon: ou.get(m.id) ?? null });
   }
   for (const e of dico.entrees ?? []) {
-    const k = normaliser(e.mot);
+    const k = normaliser(e.mot) + (e.variete && e.variete !== 'les deux' ? `|${e.variete}` : '');
     if (!k || vus.has(k) || !e.sens?.length) continue;
     vus.add(k);
-    entrees.push({ mot: e.mot, sens: e.sens, nature: e.nature ?? null, pluriel: e.pluriel ?? null, exemple: e.exemple ?? null, source: e.source, lien: e.lien ?? null, traduitDe: e.traduitDe ?? null });
+    entrees.push({ mot: e.mot, sens: e.sens, nature: e.nature ?? null, pluriel: e.pluriel ?? null, exemple: e.exemple ?? null, source: e.source, lien: e.lien ?? null, traduitDe: e.traduitDe ?? null, variete: e.variete ?? null });
   }
-  entrees.sort((a, b) => normaliser(a.mot).localeCompare(normaliser(b.mot), 'fr'));
+  entrees.sort((a, b) => cleTri(a.mot).localeCompare(cleTri(b.mot), 'fr'));
   const r = { entrees, credits: dico.credits ?? [] };
   memoireDico.set(cle, r);
   return r;
 }
 
+// Les radicaux verbaux s'ecrivent avec un tiret (-linga, -soma) : on les range a leur lettre.
+const cleTri = (mot) => normaliser(mot).replace(/^[\s'-]+/, '');
+
 /** La premiere lettre d'un mot, pour ranger le dictionnaire (a-z, sinon « autres »). */
 export function lettreDe(mot) {
-  const c = normaliser(mot).charAt(0);
+  const c = cleTri(mot).charAt(0);
   return /[a-z]/.test(c) ? c : 'autres';
 }

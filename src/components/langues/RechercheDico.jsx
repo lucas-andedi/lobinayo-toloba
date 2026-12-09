@@ -6,6 +6,11 @@ import { Loader2, Search } from 'lucide-react';
 
 import { normaliser } from '@/lib/langues/exercices';
 
+const VARIETES = { kituba: 'kikongo ya leta', kikongo: 'kikongo', 'les deux': 'les deux variétés' };
+export function Variete({ v }) {
+  return <span className="ml-2 rounded-md bg-sable px-1.5 py-0.5 text-[11px] font-bold text-nuit-800">{VARIETES[v] ?? v}</span>;
+}
+
 /**
  * La recherche dans le dictionnaire, dans les deux sens. Le fichier n'est
  * telecharge qu'au premier caractere tape : celui qui feuillette par lettre ne
@@ -24,17 +29,20 @@ export function RechercheDico({ langue }) {
     fetch(`/dictionnaires/${langue.cle}`)
       .then((r) => r.json())
       .then((d) => {
-        setDonnees(d.e.map((x) => ({ x, mot: normaliser(x[0]), sens: normaliser(x[1]) })));
+        setDonnees(d.e.map((x) => ({ x, mot: normaliser(x[0]).replace(/^-+/, ''), sens: normaliser(x[1]) })));
         setEtat('pret');
       })
       .catch(() => setEtat('echec'));
   }, [q, langue.cle]);
 
   const resultats = useMemo(() => {
-    const n = normaliser(q);
+    const n = normaliser(q).replace(/^-+/, '');
     if (!n || !donnees) return [];
+    // Un verbe tape a l'infinitif (kolinga, kusoma, kudia) retrouve son radical (-linga, -soma, -dia).
+    const radical = /^(ko|ku|kw)[a-z]{2,}/.test(n) ? n.replace(/^(ko|ku|kw)/, '') : null;
     const score = (d) => {
       if (d.mot === n) return 0;
+      if (radical && d.mot === radical) return 0;
       if (d.sens.split(' ; ').includes(n) || new RegExp(`(^|[ ,;])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([ ,;]|$)`).test(d.sens)) return 1;
       if (d.mot.startsWith(n)) return 2;
       if (d.mot.includes(n)) return 3;
@@ -68,9 +76,9 @@ export function RechercheDico({ langue }) {
         <div aria-live="polite">
           <p className="mt-3 text-sm text-ardoise">{resultats.length ? `${resultats.length}${resultats.length === 60 ? '+' : ''} résultat${resultats.length > 1 ? 's' : ''}` : 'Aucun mot trouvé. Essaie une autre orthographe.'}</p>
           <ul className="mt-3 divide-y divide-nuit-900/10 rounded-2xl bg-paper ring-1 ring-nuit-900/10">
-            {resultats.map(([mot, sens, nature, source, lecon]) => (
-              <li key={mot} className="px-4 py-3">
-                <p><strong className="text-lg text-nuit-900">{mot}</strong>{nature && <span className="ml-2 text-xs text-ardoise">{nature}</span>}</p>
+            {resultats.map(([mot, sens, nature, source, lecon, variete]) => (
+              <li key={`${mot}-${variete}`} className="px-4 py-3">
+                <p><strong className="text-lg text-nuit-900">{mot}</strong>{nature && <span className="ml-2 text-xs text-ardoise">{nature}</span>}{variete && <Variete v={variete} />}</p>
                 <p className="text-nuit-800">{sens}</p>
                 {source === 'c' && lecon && <Link href={`/${langue.cle}/lecon/${lecon}`} className="text-xs font-semibold text-teal-700">Dans le cours</Link>}
                 {source === 't' && <span className="text-xs text-ardoise">sens traduit de l’anglais</span>}

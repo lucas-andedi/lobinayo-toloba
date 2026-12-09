@@ -1,8 +1,15 @@
 # Dictionnaires de Toloba
 
 `construire.mjs` fabrique `src/lib/langues/<cle>/dictionnaire.json` pour le
-lingala, le kiswahili, le kikongo ya leta (kituba, code `ktu`, **pas** le
-kikongo `kg`) et le tshiluba (ciluba, code `lua`, **pas** le kiluba `lu`).
+lingala, le kiswahili, le kikongo et le tshiluba (ciluba, code `lua`, **pas**
+le kiluba `lu`).
+
+Le fichier `kikongo` réunit deux langues, distinguées par le champ
+`"variete"` de chaque entrée : `"kituba"` (kikongo ya leta, code `ktu`),
+`"kikongo"` (kikongo proprement dit, codes `kg`, `kon`, `kng`, `kwy`) ou
+`"les deux"` quand le même mot a des sens qui se recoupent dans les deux.
+Un même mot aux sens différents garde deux entrées (une par variété) : le
+contrôle de doublon porte donc sur le couple mot + variété.
 
 ## Sources autorisées (et seulement elles)
 

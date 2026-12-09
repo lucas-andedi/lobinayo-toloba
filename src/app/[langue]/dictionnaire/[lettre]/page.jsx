@@ -5,6 +5,7 @@ import { languesOuvertes, lettreDe, lireCours, lireDictionnaire } from '@/lib/la
 import { metadonnees } from '@/lib/seo';
 import { EnteteLangue } from '@/components/langues/EnteteLangue';
 import { Credits } from '@/components/langues/Credits';
+import { Variete } from '@/components/langues/RechercheDico';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -34,11 +35,12 @@ export default function PageLettre({ params }) {
       <EnteteLangue cours={c} actif="dictionnaire" titre={`Les mots en ${nomLettre(params.lettre)}`} intro={`${entrees.length} mots en ${c.meta.nom.toLowerCase()}.`} etapes={[{ href: `/${c.langue}/dictionnaire`, libelle: 'Dictionnaire' }]} />
       <dl className="mx-auto mt-8 w-full max-w-4xl divide-y divide-nuit-900/10 rounded-2xl bg-paper px-4 ring-1 ring-nuit-900/10 sm:px-6">
         {entrees.map((e) => (
-          <div key={e.mot} className="py-3">
+          <div key={`${e.mot}-${e.variete ?? ''}`} className="py-3">
             <dt>
               <strong className="text-lg text-nuit-900">{e.mot}</strong>
               {e.nature && <span className="ml-2 text-xs text-ardoise">{e.nature}</span>}
               {e.pluriel && e.pluriel !== e.mot && <span className="ml-2 text-sm text-ardoise">pl. {e.pluriel}</span>}
+              {e.variete && <Variete v={e.variete} />}
             </dt>
             <dd className="text-nuit-800">{e.sens.join(' ; ')}</dd>
             {e.exemple && <dd className="mt-1 text-sm"><em className="text-nuit-900">{e.exemple.texte}</em> <span className="text-ardoise">{e.exemple.fr}</span></dd>}
