@@ -18,21 +18,28 @@ const DUREE = 9000;
 export function SalutsAnimes({ scenes }) {
   const [i, setI] = useState(0);
   const [pause, setPause] = useState(false);
+  const [horsVue, setHorsVue] = useState(false);
   const calme = useRef(false);
+  const boite = useRef(null);
 
   useEffect(() => {
     calme.current = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    // Plus de changement de scene quand on a fait defiler la page plus bas.
+    if (!boite.current || !('IntersectionObserver' in window)) return undefined;
+    const o = new IntersectionObserver(([e]) => setHorsVue(!e.isIntersecting));
+    o.observe(boite.current);
+    return () => o.disconnect();
   }, []);
 
   useEffect(() => {
-    if (pause || calme.current || scenes.length < 2) return undefined;
+    if (pause || horsVue || calme.current || scenes.length < 2) return undefined;
     const t = setTimeout(() => setI((x) => (x + 1) % scenes.length), DUREE);
     return () => clearTimeout(t);
-  }, [i, pause, scenes.length]);
+  }, [i, pause, horsVue, scenes.length]);
 
   const s = scenes[i];
   return (
-    <div onMouseEnter={() => setPause(true)} onMouseLeave={() => setPause(false)} onFocus={() => setPause(true)} onBlur={() => setPause(false)}>
+    <div ref={boite} onMouseEnter={() => setPause(true)} onMouseLeave={() => setPause(false)} onFocus={() => setPause(true)} onBlur={() => setPause(false)}>
       <div className="relative overflow-hidden rounded-[2rem] shadow-lift ring-4 ring-creme/10" style={{ aspectRatio: '16 / 9' }}>
         {scenes.map((x, k) => (
           <div key={x.cle} aria-hidden={k !== i} className={`salut absolute inset-0 transition-opacity duration-700 ${k === i ? 'salut-actif opacity-100' : 'opacity-0'}`}>

@@ -68,7 +68,7 @@ export function Navbar({ ouvertes = [] }) {
   const active = (cle) => chemin === `/${cle}` || chemin.startsWith(`/${cle}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-nuit-900/10 bg-creme/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-nuit-900/10 bg-creme">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
         <Link href="/" className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" aria-label={`${SITE_NOM}, accueil`}>
           <Logo />

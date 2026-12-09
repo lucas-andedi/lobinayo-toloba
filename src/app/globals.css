@@ -703,15 +703,13 @@ img[data-telechargeable] {
 
 .ligne-salut { animation: monte 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* La scene de l'apercu : les bulles reviennent en boucle. */
-.scene-boucle svg > g:last-child > g { transform-box: fill-box; transform-origin: 50% 100%; animation: bulle-boucle 9s ease-in-out infinite both; }
-.scene-boucle svg > g:last-child > g:nth-child(2) { animation-delay: 1.4s; }
-.scene-boucle svg > g:last-child > g:nth-child(3) { animation-delay: 2.8s; }
-@keyframes bulle-boucle {
-  0%, 4% { opacity: 0; transform: translateY(8px) scale(0.7); }
-  9%, 82% { opacity: 1; transform: none; }
-  90%, 100% { opacity: 0; transform: translateY(-4px) scale(0.95); }
-}
+/* La scene de l'apercu : les bulles apparaissent une fois, a l'arrivee dans l'ecran. */
+.scene-boucle svg > g:last-child > g { transform-box: fill-box; transform-origin: 50% 100%; animation: bulle-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 0.3s; }
+.scene-boucle svg > g:last-child > g:nth-child(2) { animation-delay: 1.5s; }
+.scene-boucle svg > g:last-child > g:nth-child(3) { animation-delay: 2.7s; }
+
+/* Hors de l'ecran, tout s'arrete (components/accueil/EnVue.jsx). */
+[data-vu='non'], [data-vu='non'] * { animation-play-state: paused !important; }
 
 /* « chez nous » souligne d'un trait qui se dessine. */
 .soulignage { position: relative; white-space: nowrap; }
@@ -720,11 +718,6 @@ img[data-telechargeable] {
   background: currentColor; opacity: 0.55; transform-origin: 0 50%; animation: trait 1s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes trait { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
-
-/* Le bandeau des mots qui defile. */
-.bandeau { animation: defile 70s linear infinite; }
-.bandeau:hover { animation-play-state: paused; }
-@keyframes defile { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
 /* Le jeu : apparition, bonne reponse, erreur. */
 .pop { animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }

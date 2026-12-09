@@ -9,12 +9,16 @@ import { SalutsAnimes } from '@/components/accueil/SalutsAnimes';
 import { DevineMot } from '@/components/accueil/DevineMot';
 import { Proverbes } from '@/components/accueil/Proverbes';
 import { Revele } from '@/components/accueil/Revele';
+import { EnVue } from '@/components/accueil/EnVue';
 
 // Les dessins du jeu « devine le mot », dans cet ordre de preference : des
 // choses concretes, qu'on reconnait du premier coup d'oeil.
 const IMAGES_JEU = ['mangue', 'poisson', 'chien', 'moto', 'soleil', 'banane', 'poule', 'ballon', 'pirogue', 'maison', 'eau', 'enfant', 'chat', 'arbre', 'voiture'];
 const PAR_JEU = 5;
 const CONTACT = 'mailto:lobinayoo@gmail.com?subject=Toloba%20%3A%20je%20veux%20pr%C3%AAter%20ma%20voix';
+
+// Des halos de couleur peints une fois pour toutes (pas de flou anime : il pesait sur le defilement).
+const HALOS = 'radial-gradient(28rem 20rem at 0% 15%, rgba(174,69,39,0.28), transparent 70%), radial-gradient(30rem 22rem at 100% 45%, rgba(19,133,113,0.22), transparent 70%), radial-gradient(24rem 16rem at 40% 100%, rgba(224,169,60,0.14), transparent 70%)';
 
 const sansSyllabes = (s) => String(s).replace(/·/g, '');
 
@@ -57,13 +61,6 @@ export default function Accueil() {
 
   const jeu = langues.map((l) => ({ cle: l.cle, nom: l.nom, couleur: l.couleur, questions: questionsDe(l.cours) })).filter((l) => l.questions.length >= 3);
 
-  // Le bandeau qui defile : des mots des quatre langues, alternes.
-  const bandeau = [];
-  for (let k = 0; k < 10; k += 1) for (const l of langues) {
-    const m = l.cours.lexique.filter((x) => !x.aVerifier && x.image)[k * 2 + 1];
-    if (m) bandeau.push({ mot: m.mot, fr: m.fr, couleur: l.couleur });
-  }
-
   // Les apercus : une scene de marche, une conversation, une chanson, le dictionnaire.
   const lingala = langues.find((l) => l.cle === 'lingala') ?? langues[0];
   const marche = leconsAPlat(lingala.cours).find((x) => x.scene?.decor === 'marche') ?? leconsAPlat(lingala.cours).find((x) => x.scene);
@@ -85,16 +82,10 @@ export default function Accueil() {
   return (
     <main>
       {/* ------------------------------------------------ Le heros */}
-      <section className="relative overflow-hidden bg-nuit-900 text-creme">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <span className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-brique-500/25 blur-3xl animate-float-slow" />
-          <span className="absolute right-0 top-1/3 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl animate-float-slow [animation-delay:-3s]" />
-          <span className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-or-400/15 blur-3xl animate-float-slow [animation-delay:-6s]" />
-        </div>
+      <section className="relative overflow-hidden bg-nuit-900 text-creme" style={{ backgroundImage: HALOS }}>
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1fr_1.15fr]">
           <div className="animate-fade-up">
-            <p className="inline-flex rounded-full bg-creme/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-or-300 ring-1 ring-creme/15">Les quatre langues nationales</p>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] text-creme sm:text-5xl md:text-6xl">
+            <h1 className="font-display text-4xl font-bold leading-[1.05] text-creme sm:text-5xl md:text-6xl">
               Parle comme on parle <span className="soulignage text-or-300">chez nous</span>.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-creme/85">
@@ -111,7 +102,6 @@ export default function Accueil() {
             <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-creme/80">
               <div><dt className="sr-only">Leçons</dt><dd><b className="font-display text-2xl text-creme">{Object.values(stats).reduce((s, x) => s + x.lecons, 0)}</b> leçons</dd></div>
               <div><dt className="sr-only">Mots</dt><dd><b className="font-display text-2xl text-creme">{totalMots.toLocaleString('fr-FR')}</b> mots aux dictionnaires</dd></div>
-              <div><dt className="sr-only">Prix</dt><dd><b className="font-display text-2xl text-creme">0 F</b> gratuit</dd></div>
             </dl>
           </div>
           {scenes.length ? (
@@ -121,20 +111,6 @@ export default function Accueil() {
           ) : null}
         </div>
 
-        {/* Le bandeau des mots */}
-        {bandeau.length ? (
-          <div aria-hidden className="relative border-y border-creme/10 bg-nuit-950/60 py-3">
-            <div className="bandeau flex w-max gap-8 whitespace-nowrap">
-              {[...bandeau, ...bandeau].map((m, k) => (
-                <span key={k} className="inline-flex items-baseline gap-2">
-                  <span className="h-2 w-2 self-center rounded-full" style={{ background: m.couleur }} />
-                  <span className="font-display text-lg font-bold text-creme">{m.mot}</span>
-                  <span className="text-sm text-creme/60">{m.fr}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        ) : null}
       </section>
 
       {/* ------------------------------------------------ Les langues */}
@@ -173,7 +149,7 @@ export default function Accueil() {
 
       {/* ------------------------------------------------ Le jeu */}
       {jeu.length ? (
-        <section id="jouer" className="scroll-mt-20 bg-sable/50 py-14" aria-labelledby="titre-jeu">
+        <EnVue as="section" id="jouer" className="scroll-mt-20 bg-sable/50 py-14" aria-labelledby="titre-jeu">
           <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <Revele>
               <p className="text-sm font-bold uppercase tracking-wider text-brique-500">Une minute, sans compte</p>
@@ -184,11 +160,11 @@ export default function Accueil() {
               <DevineMot langues={jeu} />
             </Revele>
           </div>
-        </section>
+        </EnVue>
       ) : null}
 
       {/* ------------------------------------------------ Ce qui t'attend */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="titre-dedans">
+      <EnVue as="section" className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="titre-dedans">
         <Revele>
           <h2 id="titre-dedans" className="text-3xl sm:text-4xl">Ce qu’il y a dedans</h2>
           <p className="mt-2 max-w-2xl text-lg text-nuit-700">Pas des listes de mots à réciter : des gens, des lieux, des histoires.</p>
@@ -274,10 +250,10 @@ export default function Accueil() {
             </Revele>
           ))}
         </ul>
-      </section>
+      </EnVue>
 
       {/* ------------------------------------------------ Les voix */}
-      <section className="bg-nuit-900 py-14 text-creme" aria-labelledby="titre-voix">
+      <EnVue as="section" className="bg-nuit-900 py-14 text-creme" aria-labelledby="titre-voix">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[auto_1fr]">
           <div aria-hidden className="micro relative mx-auto grid h-40 w-40 place-items-center">
             <span className="onde" /><span className="onde [animation-delay:-1s]" /><span className="onde [animation-delay:-2s]" />
@@ -295,7 +271,7 @@ export default function Accueil() {
             </div>
           </Revele>
         </div>
-      </section>
+      </EnVue>
 
       {/* ------------------------------------------------ Les proverbes */}
       {proverbes.length ? (
