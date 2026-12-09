@@ -207,3 +207,39 @@ Une faute leur saute aux yeux et ruine la confiance.
   note les formes du Congo (Lubumbashi, Bukavu) quand elles diffèrent.
 - Les tons : ne les noter que si l'orthographe courante les note.
 - Le vérificateur ne juge pas la langue : il ne contrôle que la forme.
+
+## 7. Version 2 : des leçons vivantes (décembre 2026)
+
+Le propriétaire trouve les leçons trop pauvres : « je voudrais vraiment que ce
+soit vivant ». Chaque leçon devient une petite scène de la vie réelle, et elle
+s'enrichit. Le contrat des scènes illustrées est dans `SCENES.md` (même
+dossier) : le lire en entier.
+
+Chaque leçon reçoit, EN PLUS de ce qu'elle a déjà :
+
+1. **`scene`** (toutes les leçons) : le décor, les personnages, le récit et
+   l'échange, selon `SCENES.md`. Les leçons d'une même unité racontent de
+   préférence la même petite histoire, épisode après épisode (les mêmes
+   personnages, la même ville), comme un feuilleton.
+2. **`situations`** (3 ou 4 par leçon) : « Que dis-tu ? ». L'élève lit une
+   situation en français et choisit ce qu'il dirait dans la langue.
+   ```jsonc
+   { "situation": "Tu entres dans la parcelle de ta voisine, il est 8 h. Tu la salues.",
+     "options": ["Mbote, mama!", "Tokomonana, mama!", "Matondo, mama!"],
+     "reponse": 0,
+     "explication": "« Tokomonana » se dit en partant, « matondo » pour remercier." }
+   ```
+   Les mauvaises options sont de VRAIES phrases de la langue, justes mais
+   déplacées dans cette situation : c'est ce qui apprend l'usage.
+3. **Plus de phrases** : 8 à 10 par leçon de vocabulaire, 6 à 8 par leçon de
+   grammaire (le moteur en tire au sort une partie à chaque passage : refaire
+   une leçon n'est jamais tout à fait pareil). Mêmes règles qu'au §2.
+4. **`plusLoin`** (leçons de vocabulaire) : 4 à 8 mots de plus sur le thème,
+   montrés en fin de leçon, sans exercice : `[{ "mot": "…", "fr": "…" }]`. À
+   prendre de préférence dans `dictionnaire.json` de la langue (vérifiés là),
+   sinon seulement s'ils sont sûrs.
+5. **`image`** dans le lexique : pour chaque mot concret qui a son dessin dans
+   l'imagier (`SCENES.md` §6), la clé de ce dessin (`"image": "tomate"`).
+   Le moteur en fait l'exercice « choisis l'image ».
+
+Le vérificateur contrôle tout cela (`npm run verifier`).

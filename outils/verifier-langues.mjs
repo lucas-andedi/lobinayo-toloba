@@ -20,6 +20,22 @@ const TYPES = ['vocabulaire', 'vocabulaire', 'grammaire', 'dialogue'];
 const NATURES = ['nom', 'verbe', 'adjectif', 'adverbe', 'pronom', 'nombre', 'interjection', 'expression', 'mot-outil'];
 
 const texte = (v) => typeof v === 'string' && v.trim().length > 0;
+// Le vocabulaire des scenes, lu dans SCENES.md : une seule source de verite.
+function clesScenes() {
+  const md = readFileSync(join(RACINE, 'src/lib/langues/SCENES.md'), 'utf8');
+  const section = (titre) => md.split(/\n## /).find((b) => b.startsWith(titre)) ?? '';
+  const ticks = (t) => [...t.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]);
+  const decors = [...section('2.').matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map((m) => m[1]);
+  const s4 = section('4.');
+  const tenues = ticks(s4.split('Coiffures')[0]);
+  const coiffures = ticks(s4.split('Coiffures')[1] ?? '');
+  return { decors, paysages: ticks(section('3.')), tenues, coiffures, poses: ticks(section('5.')).filter((k) => !['tient'].includes(k)), imagier: ticks(section('6.')).filter((k) => !['objets', 'tient', 'image'].includes(k)) };
+}
+export const SCENES = existsSync(join(RACINE, 'src/lib/langues/SCENES.md')) ? clesScenes() : null;
+const AGES = ['enfant', 'ado', 'adulte', 'aine'];
+const PEAUX = ['ebene', 'cacao', 'brun', 'cannelle', 'noisette', 'miel'];
+const MOMENTS = ['matin', 'midi', 'soir', 'nuit'];
+
 export const motsDe = (t) => String(t).replace(/[.,!?;:«»"“”…()]/g, ' ').split(/\s+/).filter(Boolean);
 
 export function verifier(cours) {
@@ -46,6 +62,7 @@ export function verifier(cours) {
     if (!NATURES.includes(m.nature)) e(`${ou} : nature « ${m.nature} » inconnue`);
     if (m.exemple && (!texte(m.exemple.texte) || !texte(m.exemple.fr))) e(`${ou} : exemple incomplet`);
     if (m.autresFr && !Array.isArray(m.autresFr)) e(`${ou} : autresFr doit etre une liste`);
+    if (m.image && SCENES && !SCENES.imagier.includes(m.image)) e(`${ou} : image « ${m.image} » absente de l'imagier`);
   }
   if (lex.size < 200) a(`lexique court : ${lex.size} mots (250 a 300 attendus)`);
 
@@ -119,6 +136,47 @@ export function verifier(cours) {
       }
       if (l.type !== 'dialogue' && (l.phrases ?? []).length < 3) e(`${ou} : au moins 3 phrases`);
       (l.exercices ?? []).forEach((x, k) => verifierExercice(x, `${ou}.exercices[${k}]`));
+      // Version 2 : la scene, les situations, les mots en plus.
+      const sc = l.scene;
+      if (!sc) a(`${ou} : pas de scene (contrat §7)`);
+      else if (SCENES) {
+        if (!SCENES.decors.includes(sc.decor)) e(`${ou}.scene : decor « ${sc.decor} » inconnu`);
+        if (!MOMENTS.includes(sc.moment)) e(`${ou}.scene : moment « ${sc.moment} » inconnu`);
+        if (!SCENES.paysages.includes(sc.paysage)) e(`${ou}.scene : paysage « ${sc.paysage} » inconnu`);
+        if (!texte(sc.recit)) e(`${ou}.scene : recit attendu`);
+        const ps = sc.personnages ?? [];
+        if (ps.length < 1 || ps.length > 4) e(`${ou}.scene : 1 a 4 personnages`);
+        ps.forEach((p, k) => {
+          const op = `${ou}.scene.personnages[${k}]`;
+          if (!texte(p.nom)) e(`${op} : nom attendu`);
+          if (!AGES.includes(p.age)) e(`${op} : age « ${p.age} » inconnu`);
+          if (!['f', 'm'].includes(p.genre)) e(`${op} : genre f ou m`);
+          if (!SCENES.tenues.includes(p.tenue)) e(`${op} : tenue « ${p.tenue} » inconnue`);
+          if (!PEAUX.includes(p.peau)) e(`${op} : peau « ${p.peau} » inconnue`);
+          if (!SCENES.coiffures.includes(p.coiffure)) e(`${op} : coiffure « ${p.coiffure} » inconnue`);
+          if (!SCENES.poses.includes(p.pose)) e(`${op} : pose « ${p.pose} » inconnue`);
+          if (p.pose === 'porte' && !p.tient) e(`${op} : la pose « porte » demande « tient »`);
+          if (p.tient && !SCENES.imagier.includes(p.tient)) e(`${op} : objet tenu « ${p.tient} » absent de l'imagier`);
+          if (p.bulle && String(p.bulle).length > 30) e(`${op} : bulle de plus de 30 signes`);
+        });
+        for (const o of sc.objets ?? []) if (!SCENES.imagier.includes(o)) e(`${ou}.scene : objet « ${o} » absent de l'imagier`);
+        if ((sc.objets ?? []).length > 4) e(`${ou}.scene : 4 objets au plus`);
+        if (l.type !== 'dialogue') {
+          const ech = sc.echange ?? [];
+          if (ech.length < 2 || ech.length > 4) e(`${ou}.scene : echange de 2 a 4 repliques`);
+          ech.forEach((r, k) => { compter(r); if (!texte(r.qui) || !texte(r.texte) || !texte(r.fr)) e(`${ou}.scene.echange[${k}] : qui, texte et fr attendus`); });
+        }
+      }
+      const sit = l.situations ?? [];
+      if (l.scene && (sit.length < 3 || sit.length > 5)) e(`${ou} : 3 ou 4 situations`);
+      sit.forEach((x, k) => {
+        compter(x);
+        const ox = `${ou}.situations[${k}]`;
+        if (!texte(x.situation) || !texte(x.explication)) e(`${ox} : situation et explication attendues`);
+        if (!Array.isArray(x.options) || x.options.length < 2 || x.options.length > 4) e(`${ox} : 2 a 4 options`);
+        else if (!Number.isInteger(x.reponse) || x.reponse < 0 || x.reponse >= x.options.length) e(`${ox} : reponse hors des options`);
+      });
+      for (const [k, m] of (l.plusLoin ?? []).entries()) { compter(m); if (!texte(m.mot) || !texte(m.fr)) e(`${ou}.plusLoin[${k}] : mot et fr attendus`); }
       if (l.type === 'grammaire') {
         if (!fiches.has(l.fiche)) e(`${ou} : fiche « ${l.fiche} » introuvable`);
         if ((l.exercices ?? []).length < 6) e(`${ou} : au moins 6 exercices ecrits`);
