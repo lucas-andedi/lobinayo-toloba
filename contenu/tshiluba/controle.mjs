@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-const c = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const c = JSON.parse(readFileSync(process.argv[2] ?? new URL('../../src/lib/langues/tshiluba/cours.json', import.meta.url), 'utf8'));
 const lex = new Map(c.lexique.map((m) => [m.id, m]));
 const norm = (w) => w.toLowerCase().replace(/[.,!?;:«»"“”…()]/g, '');
 const connus = new Set();

@@ -34,3 +34,18 @@ export const R = (qui, texte, fr, av) => {
   return r;
 };
 export const X = (texte, fr, av) => (av ? { texte, fr, aVerifier: true } : { texte, fr });
+
+// ---- Version 2 (contrat §7) : scènes, situations, mots en plus ----
+// Un personnage de scène : nom, âge, genre, tenue, peau, coiffure, pose, regard, objet tenu, bulle.
+export const Pe = (nom, age, genre, tenue, peau, coiffure, pose, regard, tient = null, bulle = null) =>
+  ({ nom, age, genre, tenue, peau, coiffure, pose, regard, tient, bulle });
+// Une réplique de l'échange d'une scène.
+export const E = (qui, texte, fr, av) => (av ? { qui, texte, fr, aVerifier: true } : { qui, texte, fr });
+// Une situation « Que dis-tu ? » : la bonne réponse est à l'index reponse.
+export const S = (situation, options, reponse, explication, av) => {
+  const x = { situation, options, reponse, explication };
+  if (av) x.aVerifier = true;
+  return x;
+};
+// Un mot « plusLoin ».
+export const M = (mot, fr, av) => (av ? { mot, fr, aVerifier: true } : { mot, fr });
