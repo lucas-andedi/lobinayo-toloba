@@ -41,9 +41,11 @@ export default function PageLecon({ params }) {
   return (
     <JoueurLecon
       langue={{ cle: c.meta.cle, nom: c.meta.nom, couleur: c.meta.couleur }}
-      lecon={{ id: l.id, titre: l.titre, type: l.type, phrases: l.phrases ?? [], dialogue: l.dialogue ?? null, exercices: l.exercices ?? [] }}
+      lecon={{ id: l.id, titre: l.titre, type: l.type, phrases: l.phrases ?? [], dialogue: l.dialogue ?? null, exercices: l.exercices ?? [], scene: l.scene ?? null, situations: l.situations ?? [] }}
+      plusLoin={(l.plusLoin ?? []).map(({ mot, fr }) => ({ mot, fr }))}
+      acquis={(l.scene?.echange?.length ? l.scene.echange : l.phrases ?? []).slice(0, 3).map(({ texte, fr }) => ({ texte, fr }))}
       nouveaux={nouveaux}
-      connus={connus.map(({ id, mot, fr, autresFr, nature }) => ({ id, mot, fr, autresFr, nature }))}
+      connus={connus.map(({ id, mot, fr, autresFr, nature, image }) => ({ id, mot, fr, autresFr, nature, image }))}
       autresPhrases={autresPhrases}
       fiche={fiche}
       audios={audiosPour(c.langue, textes)}

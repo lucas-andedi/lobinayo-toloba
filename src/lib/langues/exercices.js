@@ -161,6 +161,33 @@ const ecoute = (mot, connus, alea) => ({ type: 'ecoute', mot, motIds: [mot.id], 
 const ecrire = (mot) => ({ type: 'ecrire', mot, motIds: [mot.id], acceptees: [mot.mot] });
 
 /**
+ * « Choisis l'image » : le mot dans la langue, quatre dessins de l'imagier.
+ * Seulement pour un mot qui a son dessin, et s'il y a au moins deux autres
+ * mots dessines a mettre a cote (sinon null : on fera un autre exercice).
+ */
+export function exerciceImage(mot, connus, alea = Math.random) {
+  if (!mot.image) return null;
+  const autres = melanger(connus.filter((c) => c.image && c.id !== mot.id && c.image !== mot.image), alea);
+  const vus = new Set([mot.image]);
+  const intrus = [];
+  for (const c of autres) {
+    if (vus.has(c.image)) continue;
+    vus.add(c.image);
+    intrus.push(c);
+    if (intrus.length === 3) break;
+  }
+  if (intrus.length < 2) return null;
+  const liste = melanger([mot, ...intrus], alea);
+  return { type: 'image', mot, motIds: [mot.id], options: liste.map((m) => ({ id: m.id, image: m.image, fr: m.fr })), reponse: liste.indexOf(mot) };
+}
+
+/** « Que dis-tu ? » : une situation, des phrases de la langue (melangees). */
+export function exerciceSituation(x, alea = Math.random) {
+  const ordre = melanger(x.options.map((o, i) => i), alea);
+  return { type: 'situation', situation: x.situation, options: ordre.map((i) => x.options[i]), reponse: ordre.indexOf(x.reponse), explication: x.explication };
+}
+
+/**
  * La suite d'exercices d'une lecon.
  * d : { lecon, nouveaux (mots), connus (mots vus jusqu'ici), autresPhrases,
  *       audios ({texte: url}), avance (true a partir de l'unite 2) }
@@ -177,8 +204,11 @@ export function construireLecon(d, alea = Math.random) {
   // Les questions d'un dialogue suivent la scene : on garde leur ordre.
   const ecrits = lecon.type === 'dialogue' ? tousEcrits.slice(0, plafondEcrits) : melanger(tousEcrits, alea).slice(0, plafondEcrits);
 
+  // La scene d'abord : on voit ou l'on est, qui parle, et ce qu'on y dit.
+  // (Une lecon de dialogue montre son dessin en tete de la scene a lire.)
+  if (lecon.scene && lecon.type !== 'dialogue') items.push({ type: 'scene', scene: lecon.scene });
   if (lecon.type === 'grammaire' && lecon.fiche) items.push({ type: 'fiche', fiche: lecon.fiche });
-  if (lecon.type === 'dialogue' && lecon.dialogue) items.push({ type: 'dialogue', dialogue: lecon.dialogue });
+  if (lecon.type === 'dialogue' && lecon.dialogue) items.push({ type: 'dialogue', dialogue: lecon.dialogue, scene: lecon.scene ?? null });
 
   // Les mots nouveaux, deux par deux : on les decouvre, puis on les verifie.
   const verifs = [choixTraduction, choixMot];
@@ -186,6 +216,11 @@ export function construireLecon(d, alea = Math.random) {
     const groupe = nouveaux.slice(i, i + 2);
     for (const m of groupe) items.push({ type: 'decouverte', mot: m, motIds: [m.id] });
     groupe.forEach((m, k) => {
+      const img = (i / 2 + k) % 2 === 0 ? exerciceImage(m, connus, alea) : null;
+      if (img) {
+        items.push(img);
+        return;
+      }
       const fabrique = aVoix(m.mot) && (i / 2 + k) % 3 === 2 ? ecoute : verifs[(i / 2 + k) % 2];
       items.push(fabrique(m, connus, alea));
     });
@@ -203,6 +238,10 @@ export function construireLecon(d, alea = Math.random) {
   const aTuiler = [...phrases, ...dialogueCourt.map((r) => ({ texte: r.texte, fr: r.fr }))];
   const reserve = [...autresPhrases, ...aTuiler];
   const pratique = aTuiler.map((p, i) => exerciceTuiles(p, i % 2 === 0 ? 'versFr' : 'versCible', reserve.filter((x) => x !== p), alea));
+
+  // Les situations « Que dis-tu ? » : trois au plus, tirees au sort.
+  const situations = melanger(lecon.situations ?? [], alea).slice(0, 3).map((x) => exerciceSituation(x, alea));
+  for (const [k, x] of situations.entries()) pratique.splice(Math.min(pratique.length, 1 + k * 2), 0, x);
 
   if (lecon.type === 'dialogue') {
     // D'abord comprendre la scene, ensuite manipuler ses phrases.
@@ -241,7 +280,7 @@ export function construireRevision(mots, connus, audios = {}, alea = Math.random
 }
 
 /** Les exercices qui se notent (une decouverte, une fiche ou un dialogue lu ne se notent pas). */
-export const estNote = (item) => !['decouverte', 'fiche', 'dialogue'].includes(item.type);
+export const estNote = (item) => !['decouverte', 'fiche', 'dialogue', 'scene'].includes(item.type);
 
 /** Les points d'une lecon : 10, plus 5 pour un sans-faute du premier coup. */
 export function pointsDeLecon(notes, fautes) {

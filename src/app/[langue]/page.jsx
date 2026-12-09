@@ -5,6 +5,7 @@ import { languesOuvertes, lireCours } from '@/lib/langues';
 import { metadonnees } from '@/lib/seo';
 import { EnteteLangue } from '@/components/langues/EnteteLangue';
 import { Chemin } from '@/components/langues/Chemin';
+import { Scene } from '@/components/scenes/Scene';
 import { Paragraphes } from '@/components/langues/Fiche';
 
 export const dynamicParams = false;
@@ -27,6 +28,11 @@ export default function PageLangue({ params }) {
   const c = lireCours(params.langue);
   if (!c) notFound();
   const unites = c.unites.map((u) => ({ id: u.id, titre: u.titre, objectif: u.objectif, lecons: u.lecons.map((l) => ({ id: l.id, titre: l.titre, type: l.type })) }));
+  // Les vignettes des unites sont dessinees ici, sur le serveur : le chemin
+  // (composant client) les recoit toutes faites, sans embarquer la boite a dessins.
+  const vignettes = Object.fromEntries(
+    c.unites.filter((u) => u.lecons[0]?.scene).map((u) => [u.id, <Scene key={u.id} scene={u.lecons[0].scene} className="block h-auto w-full" />]),
+  );
   return (
     <main className="pb-10">
       <EnteteLangue
@@ -49,7 +55,7 @@ export default function PageLangue({ params }) {
             Ce cours vient d’ouvrir et des locuteurs le relisent. Si tu parles déjà le {c.meta.nom.toLowerCase()} et qu’une phrase te paraît fausse ou peu naturelle, touche « Signaler une erreur » après l’exercice : ta correction servira à tous les élèves.
           </span>
         </p>
-        <Chemin langue={{ cle: c.meta.cle, nom: c.meta.nom, couleur: c.meta.couleur }} unites={unites} />
+        <Chemin langue={{ cle: c.meta.cle, nom: c.meta.nom, couleur: c.meta.couleur }} unites={unites} vignettes={vignettes} />
       </div>
     </main>
   );

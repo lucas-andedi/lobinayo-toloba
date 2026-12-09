@@ -42,3 +42,26 @@ export const t = (phrase, fr, options, explication, o = {}) => ({ type: 'trou', 
 
 // Réplique de dialogue
 export const r = (qui, texte, fr, o = {}) => ({ qui, texte, fr, ...(o.v ? { aVerifier: true } : {}) });
+
+// ---- Version 2 (contrat §7, SCENES.md) : scènes, situations, mots en plus ----
+
+// Personnage d'une scène, de gauche à droite.
+export const P = (nom, age, genre, tenue, peau, coiffure, pose, regard, tient = null, bulle = null) =>
+  ({ nom, age, genre, tenue, peau, coiffure, pose, regard, tient, bulle });
+
+// Réplique de l'échange d'une scène.
+export const E = (qui, texte, fr, o = {}) => ({ qui, texte, fr, ...(o.v ? { aVerifier: true } : {}) });
+
+// Situation « Que dis-tu ? » : la bonne phrase en premier. Compteur à part,
+// pour ne pas déplacer les réponses des exercices écrits déjà en place.
+let tourS = 0;
+export const S = (situation, options, explication, o = {}) => {
+  const k = tourS++ % options.length;
+  const opts = [...options];
+  const bonne = opts.shift();
+  opts.splice(k, 0, bonne);
+  return { situation, options: opts, reponse: k, explication, ...(o.v ? { aVerifier: true } : {}) };
+};
+
+// Mot « pour aller plus loin ».
+export const L = (mot, fr, o = {}) => ({ mot, fr, ...(o.v ? { aVerifier: true } : {}) });

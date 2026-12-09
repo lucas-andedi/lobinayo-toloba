@@ -111,6 +111,8 @@ export function textesDeLecon(cours, lecon) {
   }
   for (const p of lecon.phrases ?? []) t.push(p.texte);
   for (const r of lecon.dialogue?.repliques ?? []) t.push(r.texte);
+  for (const r of lecon.scene?.echange ?? []) t.push(r.texte);
+  for (const x of lecon.situations ?? []) t.push(...x.options);
   return [...new Set(t.filter(Boolean))];
 }
 

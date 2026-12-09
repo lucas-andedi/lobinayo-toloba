@@ -8,7 +8,9 @@ import { construireLecon, construireRevision, estNote } from '@/lib/langues/exer
 import { aujourdhui, points, serie } from '@/lib/langues/progression';
 import { jouerSon, reglerSons, sonsActifs } from '@/lib/langues/sons';
 import { FournisseurVoix } from './Voix';
-import { Choix, Decouverte, Ecrire, EtapeDialogue, EtapeFiche, Paires, Tuiles, boutonPrincipal } from './Exercices';
+import { Choix, Decouverte, Ecrire, EtapeDialogue, EtapeFiche, EtapeScene, ImageChoix, Paires, Situation, Tuiles, boutonPrincipal } from './Exercices';
+import { Scene } from '@/components/scenes/Scene';
+import { Dessin } from '@/components/scenes/Dessin';
 import { FicheGrammaire, Paragraphes } from './Fiche';
 import { Signaler } from './Signaler';
 import { useProgression } from './useProgression';
@@ -33,7 +35,7 @@ export function JoueurLecon(d) {
   );
 }
 
-function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios, avance, suivante, retour, culture, revision }) {
+function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios, avance, suivante, retour, culture, revision, plusLoin, acquis }) {
   const { enregistrer } = useProgression();
   const [items, setItems] = useState(null);
   const [i, setI] = useState(0);
@@ -124,15 +126,18 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
     );
   }
 
-  if (fini) return <Bilan fini={fini} langue={langue} lecon={lecon} suivante={suivante} retour={retour} culture={culture} revision={revision} />;
+  if (fini) return <Bilan fini={fini} langue={langue} lecon={lecon} suivante={suivante} retour={retour} culture={culture} revision={revision} plusLoin={plusLoin} acquis={acquis} />;
 
   const faits = items.slice(0, i).filter(estNote).length + (retourEx ? 1 : 0);
   const progres = Math.min(1, (items.slice(0, i).length + (retourEx ? 1 : 0)) / items.length);
   const props = { item, verrouille: Boolean(retourEx), onRepondre: repondre, barre, reponseDonnee: retourEx?.choisi };
   let vue;
-  if (item.type === 'decouverte') vue = <Decouverte {...props} />;
+  if (item.type === 'decouverte') vue = <Decouverte {...props} Dessin={Dessin} />;
+  else if (item.type === 'scene') vue = <EtapeScene {...props} Illustration={Scene} />;
+  else if (item.type === 'situation') vue = <Situation {...props} />;
+  else if (item.type === 'image') vue = <ImageChoix {...props} Dessin={Dessin} />;
   else if (item.type === 'fiche') vue = <EtapeFiche {...props} couleur={langue.couleur} />;
-  else if (item.type === 'dialogue') vue = <EtapeDialogue {...props} />;
+  else if (item.type === 'dialogue') vue = <EtapeDialogue {...props} scene={item.scene} Illustration={Scene} />;
   else if (item.type === 'paires') vue = <Paires {...props} />;
   else if (item.type === 'tuiles') vue = <Tuiles {...props} connus={connus} />;
   else if (item.type === 'ecrire') vue = <Ecrire {...props} />;
@@ -231,7 +236,7 @@ function lireEtatSur() {
   }
 }
 
-function Bilan({ fini, langue, lecon, suivante, retour, culture, revision }) {
+function Bilan({ fini, langue, lecon, suivante, retour, culture, revision, plusLoin = [], acquis = [] }) {
   const pct = Math.round(fini.precision * 100);
   const allonge = fini.serie.jours > fini.avant;
   const objectifAtteint = fini.jour >= fini.objectif;
@@ -260,6 +265,30 @@ function Bilan({ fini, langue, lecon, suivante, retour, culture, revision }) {
           {allonge && fini.serie.jours > 1 ? `${fini.serie.jours} jours d’affilée. Ta série grandit ! ` : allonge ? 'Ta série commence aujourd’hui. ' : ''}
           {objectifAtteint ? 'Objectif du jour atteint.' : `Encore ${fini.objectif - fini.jour} points pour l’objectif du jour.`}
         </p>
+        {acquis.length > 0 && (
+          <section className="mt-8 w-full rounded-3xl p-5 text-left text-creme shadow-card" style={{ background: langue.couleur }} aria-labelledby="acquis">
+            <h2 id="acquis" className="font-display text-lg font-bold text-creme">Ce que tu sais dire maintenant</h2>
+            <ul className="mt-3 space-y-2">
+              {acquis.map((p) => (
+                <li key={p.texte}>
+                  <span className="block text-lg font-semibold">{p.texte}</span>
+                  <span className="block text-creme/80">{p.fr}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {plusLoin.length > 0 && (
+          <section className="mt-8 w-full rounded-3xl bg-paper p-5 text-left shadow-soft ring-1 ring-nuit-900/5" aria-labelledby="plus-loin">
+            <h2 id="plus-loin" className="font-display text-lg font-bold text-nuit-900">Pour aller plus loin</h2>
+            <p className="mt-1 text-sm text-ardoise">D’autres mots du même thème, à garder en tête.</p>
+            <ul className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+              {plusLoin.map((m) => (
+                <li key={m.mot} className="flex gap-2"><strong className="text-nuit-900">{m.mot}</strong><span className="text-nuit-700">{m.fr}</span></li>
+              ))}
+            </ul>
+          </section>
+        )}
         {culture && (
           <aside className="mt-8 w-full rounded-3xl bg-paper p-5 text-left shadow-card ring-1 ring-nuit-900/5">
             <p className="text-xs font-bold uppercase tracking-wider" style={{ color: langue.couleur }}>Le savais-tu ?</p>

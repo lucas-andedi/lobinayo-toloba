@@ -33,7 +33,7 @@ function Consigne({ children }) {
 }
 
 // ---------------------------------------------------------------- decouverte
-export function Decouverte({ item, onRepondre, barre }) {
+export function Decouverte({ item, onRepondre, barre, Dessin }) {
   const m = item.mot;
   const { jouer, aVoix } = useVoix();
   useEffect(() => {
@@ -46,6 +46,7 @@ export function Decouverte({ item, onRepondre, barre }) {
       <p className="text-sm font-bold uppercase tracking-wider text-teal-700">Nouveau mot</p>
       <div className="mt-4 rounded-3xl bg-paper p-6 shadow-card ring-1 ring-nuit-900/5 sm:p-8">
         <div className="flex flex-wrap items-center gap-4">
+          {m.image && Dessin && <Dessin cle={m.image} className="h-24 w-24 shrink-0 sm:h-28 sm:w-28" titre={m.fr} />}
           <BoutonVoix texte={m.mot} taille="grand" />
           <div className="min-w-0">
             <p lang="x-cible" className="break-words font-display text-4xl font-bold text-nuit-900 sm:text-5xl">{m.mot}</p>
@@ -422,7 +423,7 @@ export function EtapeFiche({ item, onRepondre, barre, couleur }) {
 }
 
 // ---------------------------------------------------------------- dialogue
-export function EtapeDialogue({ item, onRepondre, barre }) {
+export function EtapeDialogue({ item, onRepondre, barre, scene, Illustration }) {
   const d = item.dialogue;
   const [vues, setVues] = useState(1);
   const [traduites, setTraduites] = useState(new Set());
@@ -436,7 +437,13 @@ export function EtapeDialogue({ item, onRepondre, barre }) {
   const tout = vues >= d.repliques.length;
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-wider text-teal-700">Une scène</p>
+      {scene && Illustration ? (
+        <div className="-mx-4 mb-4 overflow-hidden bg-sable/40 sm:mx-0 sm:rounded-3xl sm:shadow-card">
+          <Illustration scene={scene} className="block h-auto w-full" titre={d.contexte} />
+        </div>
+      ) : (
+        <p className="text-sm font-bold uppercase tracking-wider text-teal-700">Une scène</p>
+      )}
       <p className="mt-2 text-lg leading-relaxed text-nuit-700">{d.contexte}</p>
       <ol className="mt-6 space-y-3">
         {d.repliques.slice(0, vues).map((r, i) => {
@@ -476,6 +483,157 @@ export function EtapeDialogue({ item, onRepondre, barre }) {
         onClick={() => (tout ? onRepondre({ neutre: true }) : setVues(vues + 1))}
         libelle={tout ? 'Aux questions' : 'La suite'}
       />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- scene
+// L'ouverture de la lecon : le dessin, le recit, et ce qu'on s'y dit.
+export function EtapeScene({ item, onRepondre, barre, Illustration }) {
+  const sc = item.scene;
+  const [traduites, setTraduites] = useState(new Set());
+  const { jouer } = useVoix();
+  const ech = sc.echange ?? [];
+  useEffect(() => {
+    if (ech[0]) jouer(ech[0].texte);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item.cle]);
+  return (
+    <div>
+      {Illustration && (
+        <div className="-mx-4 overflow-hidden bg-sable/40 sm:mx-0 sm:rounded-3xl sm:shadow-card">
+          <Illustration scene={sc} className="block h-auto w-full" titre={sc.recit} />
+        </div>
+      )}
+      <p className="mt-5 text-lg leading-relaxed text-nuit-800">{sc.recit}</p>
+      {ech.length > 0 && (
+        <ol className="mt-4 space-y-2">
+          {ech.map((r, i) => {
+            const voir = traduites.has(i);
+            return (
+              <li key={i} className="rounded-2xl bg-paper px-4 py-3 ring-1 ring-nuit-900/10">
+                <p className="text-xs font-bold uppercase tracking-wide text-ardoise">{r.qui}</p>
+                <div className="mt-1 flex items-start gap-2">
+                  <BoutonVoix texte={r.texte} lent={false} />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const n = new Set(traduites);
+                      if (voir) n.delete(i);
+                      else n.add(i);
+                      setTraduites(n);
+                    }}
+                    className="text-left"
+                    aria-expanded={voir}
+                  >
+                    <span className="block text-lg font-semibold leading-snug text-nuit-900">{r.texte}</span>
+                    <span className={`block ${voir ? 'text-ardoise' : 'text-sm font-semibold text-teal-700'}`}>{voir ? r.fr : 'Toucher pour traduire'}</span>
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      <Verifier barre={barre} pret onClick={() => onRepondre({ neutre: true })} libelle="C’est parti" />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- situation
+// « Que dis-tu ? » : une situation en francais, des phrases dans la langue.
+export function Situation({ item, verrouille, onRepondre, barre, reponseDonnee }) {
+  const [choisi, setChoisi] = useState(null);
+  const { jouer } = useVoix();
+  useEffect(() => setChoisi(null), [item.cle]);
+  const etat = (i) => {
+    if (!verrouille) return i === choisi ? 'bg-teal-50 ring-2 ring-teal-500 shadow-[0_3px_0_#138571]' : 'bg-paper ring-2 ring-nuit-900/10 shadow-[0_3px_0_rgba(12,42,58,0.12)] hover:bg-white';
+    if (i === item.reponse) return 'bg-teal-50 ring-2 ring-teal-500';
+    if (i === (reponseDonnee ?? choisi)) return 'bg-brique-50 ring-2 ring-brique-400';
+    return 'bg-paper ring-1 ring-nuit-900/10 opacity-50';
+  };
+  return (
+    <div>
+      <Consigne>Que dis-tu ?</Consigne>
+      <p className="mt-4 rounded-2xl bg-or-50 px-4 py-3 text-lg leading-relaxed text-nuit-800 ring-1 ring-or-200">{item.situation}</p>
+      <ul className="mt-6 grid gap-3" role="radiogroup" aria-label="Ce que tu dirais">
+        {item.options.map((o, i) => (
+          <li key={`${o}-${i}`}>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={choisi === i}
+              disabled={verrouille}
+              onClick={() => {
+                setChoisi(i);
+                jouer(o);
+              }}
+              className={`flex min-h-[60px] w-full items-center rounded-2xl px-4 py-3 text-left text-lg font-semibold text-nuit-900 transition motion-reduce:transition-none ${etat(i)}`}
+            >
+              « {o} »
+            </button>
+          </li>
+        ))}
+      </ul>
+      {!verrouille && (
+        <Verifier
+          barre={barre}
+          pret={choisi !== null}
+          onClick={() => onRepondre({ juste: choisi === item.reponse, bonne: item.options[item.reponse], explication: item.explication, choisi })}
+        />
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- image
+// « Choisis l'image » : le mot dans la langue, quatre dessins.
+export function ImageChoix({ item, verrouille, onRepondre, barre, reponseDonnee, Dessin }) {
+  const [choisi, setChoisi] = useState(null);
+  const { jouer } = useVoix();
+  useEffect(() => {
+    setChoisi(null);
+    jouer(item.mot.mot);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item.cle]);
+  const style = (i) => {
+    if (!verrouille) return i === choisi ? 'bg-teal-50 ring-4 ring-teal-500' : 'bg-paper ring-2 ring-nuit-900/10 hover:bg-white';
+    if (i === item.reponse) return 'bg-teal-50 ring-4 ring-teal-500';
+    if (i === (reponseDonnee ?? choisi)) return 'bg-brique-50 ring-4 ring-brique-400';
+    return 'bg-paper ring-1 ring-nuit-900/10 opacity-50';
+  };
+  return (
+    <div>
+      <Consigne>Quelle image ?</Consigne>
+      <div className="mt-5 flex items-center gap-3">
+        <BoutonVoix texte={item.mot.mot} lent={false} />
+        <span className="font-display text-3xl font-bold text-nuit-900">{item.mot.mot}</span>
+      </div>
+      <ul className="mt-6 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Les images">
+        {item.options.map((o, i) => (
+          <li key={o.id}>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={choisi === i}
+              aria-label={verrouille ? o.fr : `Image ${i + 1}`}
+              disabled={verrouille}
+              onClick={() => setChoisi(i)}
+              className={`flex aspect-square w-full flex-col items-center justify-center rounded-3xl p-3 transition motion-reduce:transition-none ${style(i)}`}
+            >
+              {Dessin && <Dessin cle={o.image} className="h-full max-h-[140px] w-full" />}
+              {verrouille && <span className="mt-1 text-sm font-semibold text-nuit-800">{o.fr}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {!verrouille && (
+        <Verifier
+          barre={barre}
+          pret={choisi !== null}
+          onClick={() => onRepondre({ juste: choisi === item.reponse, bonne: item.mot.fr, motsFaux: choisi === item.reponse ? [] : item.motIds, choisi })}
+        />
+      )}
     </div>
   );
 }

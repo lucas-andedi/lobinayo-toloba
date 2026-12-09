@@ -184,9 +184,145 @@
               "variantesFr": [
                 "Bonjour, papa."
               ]
+            },
+            {
+              "texte": "Habari, mama?",
+              "fr": "Ça va, maman ?",
+              "variantesFr": [
+                "Comment ça va, maman ?"
+              ]
+            },
+            {
+              "texte": "Jambo, baba. Hujambo?",
+              "fr": "Bonjour, papa. Tu vas bien ?"
+            },
+            {
+              "texte": "Sijambo, mzee.",
+              "fr": "Je vais bien, l'ancien.",
+              "variantesFr": [
+                "Je vais bien, papa."
+              ]
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Neema",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Jambo, baba!"
+              },
+              {
+                "nom": "Baba Mugisho",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "brun",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "the",
+                "bulle": "Jambo, Neema. Hujambo?"
+              }
+            ],
+            "objets": [
+              "chaise",
+              "seau"
+            ],
+            "recit": "Six heures et demie, dans une parcelle de Bukavu, sur une colline qui regarde le lac Kivu. Neema sort de la maison en uniforme ; son père, Baba Mugisho, boit son thé, assis dans la cour.",
+            "echange": [
+              {
+                "qui": "Neema",
+                "texte": "Jambo, baba!",
+                "fr": "Bonjour, papa !"
+              },
+              {
+                "qui": "Baba Mugisho",
+                "texte": "Jambo, Neema. Hujambo?",
+                "fr": "Bonjour, Neema. Tu vas bien ?"
+              },
+              {
+                "qui": "Neema",
+                "texte": "Sijambo, baba. Habari?",
+                "fr": "Je vais bien, papa. Et toi, ça va ?"
+              },
+              {
+                "qui": "Baba Mugisho",
+                "texte": "Nzuri.",
+                "fr": "Bien."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu arrives chez ta tante un matin. Elle est dans la cour. Tu la salues la première.",
+              "options": [
+                "Jambo, mama!",
+                "Sijambo, mama.",
+                "Nzuri, mama."
+              ],
+              "reponse": 0,
+              "explication": "« Sijambo » et « nzuri » sont des réponses : on les dit quand l'autre t'a déjà demandé de tes nouvelles. Pour ouvrir la conversation, c'est « jambo »."
+            },
+            {
+              "situation": "Un vieil homme du quartier te demande « Hujambo ? ». Tu lui réponds.",
+              "options": [
+                "Hujambo, mzee?",
+                "Sijambo, mzee.",
+                "Jambo, mama."
+              ],
+              "reponse": 1,
+              "explication": "À « hujambo ? » (tu n'as pas de souci ?), on répond « sijambo » (je n'ai pas de souci). Et à un vieil homme, on dit « mzee », pas « mama »."
+            },
+            {
+              "situation": "Ton père rentre du travail. Tu veux savoir comment il va.",
+              "options": [
+                "Nzuri, baba.",
+                "Sijambo, baba.",
+                "Habari, baba?"
+              ],
+              "reponse": 2,
+              "explication": "« Habari ? » demande les nouvelles. « Nzuri » et « sijambo » répondent à une question qu'on ne t'a pas encore posée."
+            },
+            {
+              "situation": "La voisine te demande « Habari ? ». Tout va bien chez toi.",
+              "options": [
+                "Nzuri, mama.",
+                "Habari, mama?",
+                "Jambo, mzee."
+              ],
+              "reponse": 0,
+              "explication": "À « habari ? », la réponse attendue est « nzuri » : les nouvelles sont bonnes."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "salama",
+              "fr": "paix ; ça va bien"
+            },
+            {
+              "mot": "habari za mchana",
+              "fr": "bon après-midi ; ça va cet après-midi ?"
+            },
+            {
+              "mot": "habari za jioni",
+              "fr": "bonsoir ; ça va ce soir ?"
+            },
+            {
+              "mot": "bwana",
+              "fr": "monsieur"
+            }
+          ]
         },
         {
           "id": "u01-l2",
@@ -246,9 +382,140 @@
               "variantesFr": [
                 "Merci, papa. Au revoir."
               ]
+            },
+            {
+              "texte": "Asante, baba. Kwaheri!",
+              "fr": "Merci, papa. Au revoir !"
+            },
+            {
+              "texte": "Karibu sana, mama.",
+              "fr": "Sois la bienvenue, maman.",
+              "variantesFr": [
+                "Bienvenue, maman."
+              ]
+            },
+            {
+              "texte": "Habari gani, dada?",
+              "fr": "Quoi de neuf, ma sœur ?",
+              "variantesFr": [
+                "Comment ça va, ma sœur ?"
+              ]
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Baraka",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "porte",
+                "regard": "droite",
+                "tient": "bidon",
+                "bulle": "Asante sana, dada."
+              },
+              {
+                "nom": "Neema",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Pole, kaka!"
+              }
+            ],
+            "objets": [
+              "seau",
+              "balai"
+            ],
+            "recit": "Baraka, le grand frère de Neema, remonte la pente avec un bidon jaune plein d'eau sur la tête. Il pousse le portail en tôle, tout essoufflé.",
+            "echange": [
+              {
+                "qui": "Neema",
+                "texte": "Pole, kaka!",
+                "fr": "Courage, grand frère !"
+              },
+              {
+                "qui": "Baraka",
+                "texte": "Asante sana, dada.",
+                "fr": "Merci beaucoup, petite sœur."
+              },
+              {
+                "qui": "Neema",
+                "texte": "Karibu, kaka.",
+                "fr": "Je t'en prie, grand frère."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta grande sœur te tend une assiette de nourriture. Tu la remercies.",
+              "options": [
+                "Karibu, dada.",
+                "Asante sana, dada.",
+                "Pole, dada."
+              ],
+              "reponse": 1,
+              "explication": "Pour remercier, c'est « asante ». « Karibu » accueille ou répond à un merci, « pole » encourage quelqu'un qui peine."
+            },
+            {
+              "situation": "Le grand frère de ton ami frappe à la porte. Tu le fais entrer.",
+              "options": [
+                "Kwaheri, kaka!",
+                "Asante, kaka.",
+                "Karibu, kaka!"
+              ],
+              "reponse": 2,
+              "explication": "« Karibu » : entre, sois le bienvenu. « Kwaheri », c'est pour celui qui s'en va."
+            },
+            {
+              "situation": "Tu quittes la maison de ta tante après une visite.",
+              "options": [
+                "Kwaheri, mama!",
+                "Karibu, mama!",
+                "Tafadhali, mama."
+              ],
+              "reponse": 0,
+              "explication": "En partant, on dit « kwaheri ». « Karibu », c'est elle qui te le disait quand tu es arrivé."
+            },
+            {
+              "situation": "Ta mère rentre du marché avec une lourde bassine sur la tête.",
+              "options": [
+                "Asante, mama!",
+                "Pole, mama!",
+                "Kwaheri, mama!"
+              ],
+              "reponse": 1,
+              "explication": "Devant quelqu'un qui porte, qui travaille dur ou qui souffre, on dit « pole » : courage, je vois ta peine."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "tutaonana",
+              "fr": "à tout à l'heure ; on se reverra"
+            },
+            {
+              "mot": "lala salama",
+              "fr": "bonne nuit, dors bien"
+            },
+            {
+              "mot": "usiku mwema",
+              "fr": "bonne nuit"
+            },
+            {
+              "mot": "siku njema",
+              "fr": "bonne journée"
+            }
+          ]
         },
         {
           "id": "u01-l3",
@@ -288,6 +555,21 @@
             {
               "texte": "Nzuri sana, asante.",
               "fr": "Très bien, merci."
+            },
+            {
+              "texte": "Mama hajambo, asante.",
+              "fr": "Maman va bien, merci."
+            },
+            {
+              "texte": "Habari za asubuhi, mzee?",
+              "fr": "Comment ça va ce matin, l'ancien ?",
+              "variantesFr": [
+                "Bien dormi, papa ?"
+              ]
+            },
+            {
+              "texte": "Hatujambo, asante sana.",
+              "fr": "Nous allons bien, merci beaucoup."
             }
           ],
           "fiche": "g-salutations",
@@ -381,6 +663,117 @@
               ],
               "reponse": 1,
               "explication": "Pour une autre personne (il, elle), on emploie ha- : « hajambo », elle va bien."
+            }
+          ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Neema",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Hatujambo, mama."
+              },
+              {
+                "nom": "Baraka",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "debout",
+                "regard": "droite",
+                "tient": null,
+                "bulle": null
+              },
+              {
+                "nom": "Mama Riziki",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cannelle",
+                "coiffure": "foulard",
+                "pose": "porte",
+                "regard": "gauche",
+                "tient": "bassine",
+                "bulle": "Hamjambo?"
+              }
+            ],
+            "objets": [
+              "bidon"
+            ],
+            "recit": "Mama Riziki, la voisine, passe devant le portail avec sa bassine de légumes : elle descend au marché. Neema et Baraka sont tous les deux dans la cour.",
+            "echange": [
+              {
+                "qui": "Mama Riziki",
+                "texte": "Hamjambo?",
+                "fr": "Vous allez bien ?"
+              },
+              {
+                "qui": "Neema",
+                "texte": "Hatujambo, mama. Habari za asubuhi?",
+                "fr": "Nous allons bien, maman. Et ce matin, ça va ?"
+              },
+              {
+                "qui": "Mama Riziki",
+                "texte": "Nzuri sana. Baba hajambo?",
+                "fr": "Très bien. Votre papa va bien ?"
+              },
+              {
+                "qui": "Baraka",
+                "texte": "Hajambo, asante.",
+                "fr": "Il va bien, merci."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu entres dans le salon où sont assis trois amis de ton père. Tu les salues tous à la fois.",
+              "options": [
+                "Hujambo?",
+                "Hatujambo.",
+                "Hamjambo?"
+              ],
+              "reponse": 2,
+              "explication": "Pour plusieurs personnes, c'est « hamjambo ? ». « Hujambo » ne s'adresse qu'à une seule, et « hatujambo » est la réponse de plusieurs."
+            },
+            {
+              "situation": "Le professeur salue toute la classe : « Hamjambo ? ». Toi et tes camarades répondez ensemble.",
+              "options": [
+                "Hatujambo!",
+                "Sijambo!",
+                "Hamjambo!"
+              ],
+              "reponse": 0,
+              "explication": "Vous répondez pour vous tous : « hatujambo », nous allons bien. « Sijambo », ce serait toi tout seul."
+            },
+            {
+              "situation": "Le matin, tu croises une maman du quartier pour la première fois de la journée.",
+              "options": [
+                "Kwaheri, mama.",
+                "Habari za asubuhi, mama?",
+                "Nzuri sana, asante."
+              ],
+              "reponse": 1,
+              "explication": "Le matin, on demande « habari za asubuhi ? », les nouvelles du matin. « Nzuri sana » répond à une question qu'elle ne t'a pas encore posée."
+            },
+            {
+              "situation": "Une voisine te demande des nouvelles de ton grand frère. Il va bien.",
+              "options": [
+                "Sijambo, asante.",
+                "Hamjambo?",
+                "Hajambo, asante."
+              ],
+              "reponse": 2,
+              "explication": "Pour quelqu'un d'autre, on dit « hajambo », il va bien. « Sijambo », c'est toi qui vas bien."
             }
           ]
         },
@@ -477,6 +870,73 @@
               "reponse": 1,
               "explication": "« Salamu kwa mama » : des salutations pour maman."
             }
+          ],
+          "scene": {
+            "decor": "rue",
+            "moment": "matin",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Neema",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": "cartable",
+                "bulle": "Jambo, mzee Bahati!"
+              },
+              {
+                "nom": "Mzee Bahati",
+                "age": "aine",
+                "genre": "m",
+                "tenue": "costume",
+                "peau": "brun",
+                "coiffure": "gris",
+                "pose": "salue",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Jambo, mwanangu. Hujambo?"
+              }
+            ],
+            "objets": [
+              "boutique"
+            ],
+            "recit": "Neema prend la rue en pente qui descend vers l'école, son cartable sur le dos. Devant la parcelle d'à côté, Mzee Bahati, le voisin, regarde passer les enfants."
+          },
+          "situations": [
+            {
+              "situation": "Le vieux voisin te dit « Salamu kwa mama ! ». Tu le remercies et tu continues ta route.",
+              "options": [
+                "Asante, mzee. Kwaheri!",
+                "Karibu, mzee!",
+                "Hujambo, mzee?"
+              ],
+              "reponse": 0,
+              "explication": "Il t'a chargé de saluer ta mère : tu remercies, « asante », et tu prends congé, « kwaheri »."
+            },
+            {
+              "situation": "Un adulte du quartier te demande si ta maman va bien. Elle va bien.",
+              "options": [
+                "Ndiyo, sijambo.",
+                "Ndiyo, hajambo.",
+                "Hamjambo?"
+              ],
+              "reponse": 1,
+              "explication": "On parle de ta mère, donc de « elle » : « hajambo ». « Sijambo » parlerait de toi."
+            },
+            {
+              "situation": "Ton ami rentre chez lui. Tu veux qu'il dise bonjour à son père de ta part.",
+              "options": [
+                "Pole, baba!",
+                "Kwaheri, mwanangu.",
+                "Salamu kwa baba!"
+              ],
+              "reponse": 2,
+              "explication": "« Salamu kwa baba ! » : mes salutations à ton papa. « Mwanangu », c'est un adulte qui le dit à un enfant, pas un camarade."
+            }
           ]
         }
       ]
@@ -544,9 +1004,166 @@
               "variantesFr": [
                 "Elle s'appelle Bahati."
               ]
+            },
+            {
+              "texte": "Wewe ni nani?",
+              "fr": "Qui es-tu ?",
+              "variantesFr": [
+                "Tu es qui ?"
+              ]
+            },
+            {
+              "texte": "Mimi ni Neema, yeye ni Amani.",
+              "fr": "Moi, c'est Neema, et lui, c'est Amani."
+            },
+            {
+              "texte": "Hapana, anaitwa Furaha.",
+              "fr": "Non, elle s'appelle Furaha.",
+              "variantesFr": [
+                "Non, il s'appelle Furaha."
+              ]
+            },
+            {
+              "texte": "Unaitwa Amani?",
+              "fr": "Tu t'appelles Amani ?"
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Papa Kambale",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "cahier",
+                "bulle": "Wewe, unaitwa nani?"
+              },
+              {
+                "nom": "Amani",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": "cartable",
+                "bulle": "Ninaitwa Amani."
+              },
+              {
+                "nom": "Paluku",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "salue",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mimi ni Paluku."
+              }
+            ],
+            "objets": [],
+            "recit": "Premier jour de classe dans un institut de Goma. Dans la cour en terre noire, Papa Kambale, le surveillant, inscrit les nouveaux élèves sur son cahier.",
+            "echange": [
+              {
+                "qui": "Papa Kambale",
+                "texte": "Wewe, unaitwa nani?",
+                "fr": "Toi, comment tu t'appelles ?"
+              },
+              {
+                "qui": "Amani",
+                "texte": "Ninaitwa Amani.",
+                "fr": "Je m'appelle Amani."
+              },
+              {
+                "qui": "Papa Kambale",
+                "texte": "Na yeye ni nani?",
+                "fr": "Et lui, qui est-ce ?"
+              },
+              {
+                "qui": "Paluku",
+                "texte": "Mimi ni Paluku.",
+                "fr": "Moi, c'est Paluku."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Un nouveau camarade s'assoit à côté de toi. Tu veux connaître son nom.",
+              "options": [
+                "Unaitwa nani?",
+                "Ninaitwa Amani.",
+                "Yeye ni nani?"
+              ],
+              "reponse": 0,
+              "explication": "« Unaitwa nani ? » : comment t'appelles-tu ? « Yeye ni nani ? » demande qui est une autre personne."
+            },
+            {
+              "situation": "Le surveillant te demande ton nom. Tu t'appelles Neema.",
+              "options": [
+                "Unaitwa Neema?",
+                "Ninaitwa Neema.",
+                "Anaitwa Neema."
+              ],
+              "reponse": 1,
+              "explication": "Ni- dit « je » : ninaitwa. « Anaitwa », c'est « elle s'appelle »."
+            },
+            {
+              "situation": "Une fille passe dans la cour. Tu demandes à ton voisin qui elle est.",
+              "options": [
+                "Unaitwa nani?",
+                "Hapana, mimi ni Furaha.",
+                "Yeye ni nani?"
+              ],
+              "reponse": 2,
+              "explication": "Tu parles d'elle, pas à elle : « yeye ni nani ? », qui est-ce ?"
+            },
+            {
+              "situation": "Quelqu'un t'appelle « Baraka », mais tu t'appelles Amani.",
+              "options": [
+                "Hapana, mimi ni Amani.",
+                "Ndiyo, mimi ni Baraka.",
+                "Anaitwa Amani."
+              ],
+              "reponse": 0,
+              "explication": "Tu corriges : « hapana », non, et tu donnes ton vrai nom."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "umri",
+              "fr": "âge"
+            },
+            {
+              "mot": "kuzaliwa",
+              "fr": "naître"
+            },
+            {
+              "mot": "kijana",
+              "fr": "jeune homme ; adolescent"
+            },
+            {
+              "mot": "kitambulisho",
+              "fr": "carte d'identité"
+            },
+            {
+              "mot": "ukoo",
+              "fr": "clan ; famille, lignée"
+            },
+            {
+              "mot": "kabila",
+              "fr": "ethnie, tribu"
+            }
+          ]
         },
         {
           "id": "u02-l2",
@@ -596,9 +1213,144 @@
             {
               "texte": "Kongo ni nchi, Goma ni mji.",
               "fr": "Le Congo est un pays, Goma est une ville."
+            },
+            {
+              "texte": "Ninatoka Kalemie, ninakaa Goma.",
+              "fr": "Je viens de Kalemie, j'habite à Goma."
+            },
+            {
+              "texte": "Yeye ni rafiki.",
+              "fr": "C'est un ami.",
+              "variantesFr": [
+                "C'est une amie."
+              ]
+            },
+            {
+              "texte": "Unatoka Bukavu pia?",
+              "fr": "Tu viens de Bukavu, toi aussi ?"
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Paluku",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Unatoka wapi, rafiki?"
+              },
+              {
+                "nom": "Amani",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": "cartable",
+                "bulle": "Ninatoka Kinshasa."
+              }
+            ],
+            "objets": [
+              "ecole"
+            ],
+            "recit": "La cloche n'a pas encore sonné. Paluku et Amani attendent devant la salle de classe ; au loin, le Nyiragongo fume au-dessus de la ville.",
+            "echange": [
+              {
+                "qui": "Paluku",
+                "texte": "Unatoka wapi, rafiki?",
+                "fr": "Tu viens d'où, l'ami ?"
+              },
+              {
+                "qui": "Amani",
+                "texte": "Ninatoka Kinshasa. Na wewe?",
+                "fr": "Je viens de Kinshasa. Et toi ?"
+              },
+              {
+                "qui": "Paluku",
+                "texte": "Mimi ninatoka Butembo, ninakaa Goma.",
+                "fr": "Moi, je viens de Butembo, j'habite à Goma."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Un passant te demande d'où tu viens. Tu es de Bukavu.",
+              "options": [
+                "Unatoka wapi?",
+                "Ninatoka Bukavu.",
+                "Yeye anakaa Bukavu."
+              ],
+              "reponse": 1,
+              "explication": "Tu réponds pour toi : ni-na-toka, je viens de."
+            },
+            {
+              "situation": "Tu veux savoir dans quel quartier habite ta nouvelle amie.",
+              "options": [
+                "Unatoka wapi?",
+                "Unaitwa nani?",
+                "Unakaa wapi?"
+              ],
+              "reponse": 2,
+              "explication": "« Unakaa wapi ? » : où habites-tu ? « Unatoka wapi ? » demande d'où elle vient, sa ville ou celle de sa famille."
+            },
+            {
+              "situation": "Ton camarade dit : « Mimi ni mwanafunzi. » Toi aussi, tu es élève.",
+              "options": [
+                "Mimi ni mwanafunzi pia.",
+                "Yeye ni mwanafunzi.",
+                "Hapana, mimi ni Amani."
+              ],
+              "reponse": 0,
+              "explication": "« Pia », aussi, se met en fin de phrase : mimi ni mwanafunzi pia."
+            },
+            {
+              "situation": "Un visiteur croit que Goma est un pays. Tu le corriges.",
+              "options": [
+                "Ninatoka Goma.",
+                "Hapana, Goma ni mji.",
+                "Unakaa wapi?"
+              ],
+              "reponse": 1,
+              "explication": "Goma est une ville, « mji ». Le pays, « nchi », c'est le Congo."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "kijiji",
+              "fr": "village"
+            },
+            {
+              "mot": "mtaa",
+              "fr": "quartier ; rue"
+            },
+            {
+              "mot": "mkoa",
+              "fr": "province, région"
+            },
+            {
+              "mot": "mgeni",
+              "fr": "visiteur ; étranger"
+            },
+            {
+              "mot": "mwenyeji",
+              "fr": "habitant du lieu"
+            },
+            {
+              "mot": "anwani",
+              "fr": "adresse"
+            }
+          ]
         },
         {
           "id": "u02-l3",
@@ -639,6 +1391,24 @@
               "fr": "Que dis-tu ?",
               "variantesFr": [
                 "Qu'est-ce que tu dis ?"
+              ]
+            },
+            {
+              "texte": "Sisi tunasema Kiswahili.",
+              "fr": "Nous parlons swahili."
+            },
+            {
+              "texte": "Wao wanasema Kifaransa.",
+              "fr": "Ils parlent français.",
+              "variantesFr": [
+                "Elles parlent français."
+              ]
+            },
+            {
+              "texte": "Ninyi mnasema lugha gani?",
+              "fr": "Quelles langues parlez-vous ?",
+              "variantesFr": [
+                "Quelle langue parlez-vous ?"
               ]
             }
           ],
@@ -735,6 +1505,113 @@
               ],
               "reponse": 0,
               "explication": "Pour dire ce qu'on est, on emploie « ni », qui ne change pas : mimi ni, wewe ni, yeye ni."
+            }
+          ],
+          "scene": {
+            "decor": "salle-de-classe",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Maman Masika",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "chignon",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "craie",
+                "bulle": "Mnasema lugha gani?"
+              },
+              {
+                "nom": "Furaha",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Tunasema Kiswahili."
+              },
+              {
+                "nom": "Amani",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mimi ninasema Kifaransa."
+              }
+            ],
+            "objets": [
+              "tableau-noir",
+              "livre"
+            ],
+            "recit": "Huit heures. Maman Masika, la professeure, veut savoir quelles langues parlent ses élèves. Furaha répond pour toute la classe ; Amani lève la main.",
+            "echange": [
+              {
+                "qui": "Maman Masika",
+                "texte": "Mnasema lugha gani?",
+                "fr": "Quelles langues parlez-vous ?"
+              },
+              {
+                "qui": "Furaha",
+                "texte": "Tunasema Kiswahili.",
+                "fr": "Nous parlons swahili."
+              },
+              {
+                "qui": "Amani",
+                "texte": "Mimi ninasema Kifaransa.",
+                "fr": "Moi, je parle français."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ton camarade murmure quelque chose et tu n'as pas compris.",
+              "options": [
+                "Unaitwa nani?",
+                "Ninasema Kifaransa.",
+                "Unasema nini?"
+              ],
+              "reponse": 2,
+              "explication": "« Unasema nini ? » : qu'est-ce que tu dis ?"
+            },
+            {
+              "situation": "On te demande quelles langues tu parles. Tu parles swahili et français.",
+              "options": [
+                "Ninasema Kiswahili na Kifaransa.",
+                "Wanasema Kiswahili na Kifaransa.",
+                "Unasema Kiswahili?"
+              ],
+              "reponse": 0,
+              "explication": "Ni- pour « je » : ninasema. Wa- parlerait d'« eux »."
+            },
+            {
+              "situation": "Deux visiteurs entrent dans la cour de l'école. Tu leur demandes d'où ils viennent.",
+              "options": [
+                "Wao wanatoka wapi?",
+                "Ninyi mnatoka wapi?",
+                "Wewe unatoka wapi?"
+              ],
+              "reponse": 1,
+              "explication": "Tu t'adresses à eux deux : ninyi, m-na-toka. « Wao wanatoka » parle d'eux à quelqu'un d'autre, « wewe » ne vise qu'une personne."
+            },
+            {
+              "situation": "Un journaliste demande à toi et à ta sœur d'où vous venez. Vous venez de Kalemie.",
+              "options": [
+                "Wao wanatoka Kalemie.",
+                "Ninyi mnatoka Kalemie.",
+                "Sisi tunatoka Kalemie."
+              ],
+              "reponse": 2,
+              "explication": "Tu réponds pour vous deux : sisi, tu-na-toka, nous venons."
             }
           ]
         },
@@ -836,6 +1713,74 @@
               "reponse": 0,
               "explication": "« Ninakaa Birere » : j'habite à Birere. C'est Amani qui habite à Himbi."
             }
+          ],
+          "scene": {
+            "decor": "salle-de-classe",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Furaha",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Karibu sana, rafiki!"
+              },
+              {
+                "nom": "Amani",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ninakaa Himbi."
+              }
+            ],
+            "objets": [
+              "cahier",
+              "stylo"
+            ],
+            "recit": "Le cours n'a pas commencé. Furaha, assise sur le même banc qu'Amani, se tourne vers le nouveau."
+          },
+          "situations": [
+            {
+              "situation": "On te demande si tu parles lingala. Tu le parles un peu.",
+              "options": [
+                "Ndiyo, kidogo.",
+                "Hapana, mimi ni Furaha.",
+                "Ninakaa Himbi."
+              ],
+              "reponse": 0,
+              "explication": "« Kidogo » : un peu. C'est la réponse honnête de celui qui se débrouille."
+            },
+            {
+              "situation": "Un nouvel élève arrive de Kinshasa. Tu lui souhaites la bienvenue à Goma.",
+              "options": [
+                "Kwaheri, rafiki!",
+                "Karibu Goma!",
+                "Ninatoka Goma."
+              ],
+              "reponse": 1,
+              "explication": "« Karibu Goma ! » : bienvenue à Goma. « Kwaheri » se dit au départ."
+            },
+            {
+              "situation": "Ton camarade t'a dit où il habite et te demande « Na wewe ? ». Tu habites à Himbi.",
+              "options": [
+                "Unakaa wapi?",
+                "Ninatoka Kinshasa.",
+                "Ninakaa Himbi."
+              ],
+              "reponse": 2,
+              "explication": "La question portait sur le quartier où tu habites : ninakaa, j'habite."
+            }
           ]
         }
       ]
@@ -900,9 +1845,181 @@
             {
               "texte": "Mume wako anatoka wapi?",
               "fr": "D'où vient ton mari ?"
+            },
+            {
+              "texte": "Huyu ni mtoto wangu.",
+              "fr": "Voici mon enfant.",
+              "variantesFr": [
+                "C'est mon enfant."
+              ]
+            },
+            {
+              "texte": "Mke wako anaitwa nani?",
+              "fr": "Comment s'appelle ta femme ?"
+            },
+            {
+              "texte": "Huyu ni mume wangu.",
+              "fr": "Voici mon mari.",
+              "variantesFr": [
+                "C'est mon mari."
+              ]
+            },
+            {
+              "texte": "Familia yangu inakaa Kisangani.",
+              "fr": "Ma famille habite à Kisangani."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "salon",
+            "moment": "soir",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Baba Tambwe",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "costume",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Jambo, mama!"
+              },
+              {
+                "nom": "Baba Kasongo",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "ebene",
+                "coiffure": "courts",
+                "pose": "montre",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Karibu! Huyu ni mke wangu."
+              },
+              {
+                "nom": "Mama Asha",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "noisette",
+                "coiffure": "foulard",
+                "pose": "salue",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              },
+              {
+                "nom": "Zawadi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "debout",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "television",
+              "chaise"
+            ],
+            "recit": "Dimanche soir à Kisangani. Baba Tambwe, un collègue de Baba Kasongo, passe à la maison ; Baba Kasongo lui présente sa femme, Mama Asha, puis sa fille Zawadi.",
+            "echange": [
+              {
+                "qui": "Baba Kasongo",
+                "texte": "Karibu! Huyu ni mke wangu.",
+                "fr": "Bienvenue ! Voici ma femme."
+              },
+              {
+                "qui": "Baba Tambwe",
+                "texte": "Jambo, mama!",
+                "fr": "Bonjour, madame !"
+              },
+              {
+                "qui": "Baba Kasongo",
+                "texte": "Na huyu ni mtoto wangu, Zawadi.",
+                "fr": "Et voici mon enfant, Zawadi."
+              },
+              {
+                "qui": "Baba Tambwe",
+                "texte": "Jambo, Zawadi!",
+                "fr": "Bonjour, Zawadi !"
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Un ami de ton père arrive à la maison. Tu lui présentes ta mère.",
+              "options": [
+                "Huyu ni mama yangu.",
+                "Huyu ni mke wangu.",
+                "Mama yako anaitwa nani?"
+              ],
+              "reponse": 0,
+              "explication": "Pour toi, c'est « mama yangu », ma mère. « Mke wangu », ma femme, c'est ton père qui le dit."
+            },
+            {
+              "situation": "Une dame te montre son bébé. Tu veux savoir comment il s'appelle.",
+              "options": [
+                "Mtoto wangu anaitwa nani?",
+                "Mtoto wako anaitwa nani?",
+                "Huyu ni mtoto wangu."
+              ],
+              "reponse": 1,
+              "explication": "C'est son enfant à elle : mtoto wako, ton enfant."
+            },
+            {
+              "situation": "Tu présentes ton grand frère à ton professeur.",
+              "options": [
+                "Huyu ni kaka yako.",
+                "Kaka yako anaitwa nani?",
+                "Huyu ni kaka yangu."
+              ],
+              "reponse": 2,
+              "explication": "« Huyu ni kaka yangu » : voici mon grand frère. « Kaka yako » voudrait dire le frère du professeur."
+            },
+            {
+              "situation": "Ta tante revient de voyage avec son mari, que tu ne connais pas. Tu veux savoir d'où il vient.",
+              "options": [
+                "Mume wako anatoka wapi?",
+                "Mke wako anatoka wapi?",
+                "Familia yako inakaa wapi?"
+              ],
+              "reponse": 0,
+              "explication": "Le mari, c'est « mume » ; « mke », c'est l'épouse."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "binti",
+              "fr": "fille ; jeune fille"
+            },
+            {
+              "mot": "pacha",
+              "fr": "jumeau, jumelle"
+            },
+            {
+              "mot": "kifungua mimba",
+              "fr": "premier-né"
+            },
+            {
+              "mot": "kitinda mimba",
+              "fr": "dernier-né"
+            },
+            {
+              "mot": "ndoa",
+              "fr": "mariage"
+            },
+            {
+              "mot": "harusi",
+              "fr": "noces, fête de mariage"
+            }
+          ]
         },
         {
           "id": "u03-l2",
@@ -946,9 +2063,158 @@
             {
               "texte": "Mtoto wake anasema Kiswahili.",
               "fr": "Son enfant parle swahili."
+            },
+            {
+              "texte": "Babu na bibi wanakaa Kindu.",
+              "fr": "Grand-père et grand-mère habitent à Kindu."
+            },
+            {
+              "texte": "Mjukuu wake anaitwa Esther.",
+              "fr": "Sa petite-fille s'appelle Esther."
+            },
+            {
+              "texte": "Mvulana huyu anatoka wapi?",
+              "fr": "D'où vient ce garçon ?"
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "fleuve",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Zawadi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Jambo, bibi! Karibu!"
+              },
+              {
+                "nom": "Bibi",
+                "age": "aine",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "foulard",
+                "pose": "serre-main",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Jambo, mjukuu wangu!"
+              },
+              {
+                "nom": "Mjomba Ramazani",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "boubou",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "porte",
+                "regard": "gauche",
+                "tient": "bassine",
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "pirogue"
+            ],
+            "recit": "Samedi midi, au bord du fleuve Congo. Une pirogue arrive de la rive gauche : Bibi, la grand-mère de Zawadi, en descend avec Mjomba Ramazani, le frère de sa mère, qui porte les bagages.",
+            "echange": [
+              {
+                "qui": "Bibi",
+                "texte": "Jambo, mjukuu wangu!",
+                "fr": "Bonjour, ma petite-fille !"
+              },
+              {
+                "qui": "Zawadi",
+                "texte": "Jambo, bibi! Karibu!",
+                "fr": "Bonjour, grand-mère ! Bienvenue !"
+              },
+              {
+                "qui": "Mjomba Ramazani",
+                "texte": "Habari, Zawadi? Mama yako hajambo?",
+                "fr": "Ça va, Zawadi ? Ta maman va bien ?"
+              },
+              {
+                "qui": "Zawadi",
+                "texte": "Hajambo, mjomba.",
+                "fr": "Elle va bien, tonton."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu présentes à ton ami le frère de ta mère.",
+              "options": [
+                "Huyu ni shangazi yangu.",
+                "Huyu ni mjomba wangu.",
+                "Huyu ni babu yangu."
+              ],
+              "reponse": 1,
+              "explication": "Le frère de ta mère, c'est « mjomba ». « Shangazi » est la sœur de ton père, « babu » le grand-père."
+            },
+            {
+              "situation": "Tu présentes à ta professeure la sœur de ton père.",
+              "options": [
+                "Huyu ni mjomba wangu.",
+                "Huyu ni bibi yangu.",
+                "Huyu ni shangazi yangu."
+              ],
+              "reponse": 2,
+              "explication": "La sœur du père, c'est « shangazi ». Et attention : au Congo, « bibi yangu » se comprend d'abord « ma femme »."
+            },
+            {
+              "situation": "Tu montres un garçon à ton ami et tu dis que c'est le frère de Zawadi.",
+              "options": [
+                "Mvulana huyu ni ndugu yake.",
+                "Msichana huyu ni ndugu yake.",
+                "Mvulana huyu ni ndugu yangu."
+              ],
+              "reponse": 0,
+              "explication": "Un garçon, c'est « mvulana » ; le frère de Zawadi, c'est « ndugu yake », son frère."
+            },
+            {
+              "situation": "Tu es la grand-mère. Tu présentes ta petite-fille à une voisine.",
+              "options": [
+                "Huyu ni mjomba wangu.",
+                "Huyu ni mjukuu wangu.",
+                "Huyu ni dada yangu."
+              ],
+              "reponse": 1,
+              "explication": "Pour une grand-mère, l'enfant de son enfant est « mjukuu »."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "binamu",
+              "fr": "cousin, cousine"
+            },
+            {
+              "mot": "mpwa",
+              "fr": "neveu, nièce"
+            },
+            {
+              "mot": "shemeji",
+              "fr": "beau-frère, belle-sœur"
+            },
+            {
+              "mot": "mkwe",
+              "fr": "beau-parent ; gendre, belle-fille"
+            },
+            {
+              "mot": "kitukuu",
+              "fr": "arrière-petit-enfant"
+            },
+            {
+              "mot": "baba mdogo",
+              "fr": "oncle, petit frère du père"
+            }
+          ]
         },
         {
           "id": "u03-l3",
@@ -976,6 +2242,21 @@
             {
               "texte": "Babu yetu anaitwa Bahati.",
               "fr": "Notre grand-père s'appelle Bahati."
+            },
+            {
+              "texte": "Mama yao anatoka Uvira.",
+              "fr": "Leur mère vient d'Uvira."
+            },
+            {
+              "texte": "Huyu ni mtoto wetu.",
+              "fr": "Voici notre enfant.",
+              "variantesFr": [
+                "C'est notre enfant."
+              ]
+            },
+            {
+              "texte": "Wazazi wenu wanakaa wapi?",
+              "fr": "Où habitent vos parents ?"
             }
           ],
           "fiche": "g-possessifs",
@@ -1072,6 +2353,120 @@
               ],
               "reponse": 2,
               "explication": "Jina est de la classe ji-/ma- : le possessif prend l- au singulier, jina langu. Au pluriel : majina yangu."
+            }
+          ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Baraka",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "miel",
+                "coiffure": "afro",
+                "pose": "montre",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Huyu ni nani?"
+              },
+              {
+                "nom": "Zawadi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ni bibi yetu."
+              },
+              {
+                "nom": "Esther",
+                "age": "enfant",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "debout",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              },
+              {
+                "nom": "Bibi",
+                "age": "aine",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "foulard",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Jambo, mwanangu."
+              }
+            ],
+            "objets": [
+              "chaise",
+              "mbabula"
+            ],
+            "recit": "Le soir, Baraka, le voisin de classe de Zawadi, passe la tête par le portail. Bibi est assise dans la cour avec Zawadi et sa petite sœur Esther.",
+            "echange": [
+              {
+                "qui": "Baraka",
+                "texte": "Huyu ni nani?",
+                "fr": "Qui est-ce ?"
+              },
+              {
+                "qui": "Zawadi",
+                "texte": "Ni bibi yetu.",
+                "fr": "C'est notre grand-mère."
+              },
+              {
+                "qui": "Baraka",
+                "texte": "Jambo, bibi!",
+                "fr": "Bonjour, grand-mère !"
+              },
+              {
+                "qui": "Bibi",
+                "texte": "Jambo, mwanangu.",
+                "fr": "Bonjour, mon enfant."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Le directeur demande à toi et à ton frère où habitent vos parents. Ils habitent à Bukavu.",
+              "options": [
+                "Wazazi wenu wanakaa Bukavu.",
+                "Wazazi wao wanakaa Bukavu.",
+                "Wazazi wetu wanakaa Bukavu."
+              ],
+              "reponse": 2,
+              "explication": "Ce sont vos parents à toi et à ton frère : wazazi wetu, nos parents."
+            },
+            {
+              "situation": "Tu t'adresses à deux sœurs et tu leur demandes d'où vient leur famille.",
+              "options": [
+                "Familia yenu inatoka wapi?",
+                "Familia yao inatoka wapi?",
+                "Familia yetu inatoka wapi?"
+              ],
+              "reponse": 0,
+              "explication": "Tu leur parles en face : familia yenu, votre famille. « Yao » parlerait d'elles à quelqu'un d'autre."
+            },
+            {
+              "situation": "Tu parles à ta mère des enfants des voisins : ils parlent swahili.",
+              "options": [
+                "Watoto wenu wanasema Kiswahili.",
+                "Watoto wao wanasema Kiswahili.",
+                "Watoto wetu wanasema Kiswahili."
+              ],
+              "reponse": 1,
+              "explication": "Les enfants des voisins, ce sont « leurs » enfants : watoto wao."
             }
           ]
         },
@@ -1188,6 +2583,73 @@
               "reponse": 0,
               "explication": "Dada = sœur, -dogo = petit : dada mdogo, la petite sœur."
             }
+          ],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Baraka",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "miel",
+                "coiffure": "afro",
+                "pose": "ecoute",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Huyu ni nani, Zawadi?"
+              },
+              {
+                "nom": "Zawadi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": "telephone",
+                "bulle": "Huyu ni baba yangu."
+              }
+            ],
+            "objets": [
+              "ecole"
+            ],
+            "recit": "Lundi, à la récréation. Zawadi sort son téléphone et fait défiler les photos de la famille ; Baraka se penche pour regarder."
+          },
+          "situations": [
+            {
+              "situation": "Tu montres à un ami la photo de ton grand frère.",
+              "options": [
+                "Huyu ni dada yangu mdogo.",
+                "Familia yako ni kubwa!",
+                "Huyu ni kaka yangu mkubwa."
+              ],
+              "reponse": 2,
+              "explication": "Grand frère : kaka mkubwa. « Dada mdogo », c'est la petite sœur."
+            },
+            {
+              "situation": "Ton ami a sept frères et sœurs. Tu t'étonnes.",
+              "options": [
+                "Familia yako ni kubwa!",
+                "Familia yangu ni kubwa!",
+                "Huyu ni nani?"
+              ],
+              "reponse": 0,
+              "explication": "C'est sa famille à lui qui est grande : familia yako."
+            },
+            {
+              "situation": "Sur une photo, ton amie te montre une femme. Tu crois que c'est sa mère et tu le lui demandes.",
+              "options": [
+                "Ni mama yangu.",
+                "Ni mama yako?",
+                "Hapana, huyu ni shangazi yangu."
+              ],
+              "reponse": 1,
+              "explication": "Tu poses la question : « Ni mama yako ? », c'est ta mère ?"
+            }
           ]
         }
       ]
@@ -1247,9 +2709,138 @@
             {
               "texte": "Sisi ni watu sita.",
               "fr": "Nous sommes six."
+            },
+            {
+              "texte": "Watoto wanne na wazazi wawili.",
+              "fr": "Quatre enfants et deux parents."
+            },
+            {
+              "texte": "Marafiki watatu.",
+              "fr": "Trois amis."
+            },
+            {
+              "texte": "Sisi ni watoto saba.",
+              "fr": "Nous sommes sept enfants."
+            },
+            {
+              "texte": "Wanafunzi tisa.",
+              "fr": "Neuf élèves."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Mama Kavira",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Sisi ni watu sita."
+              },
+              {
+                "nom": "Mapendo",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": "bassine",
+                "bulle": "Wazazi wawili, watoto wanne."
+              }
+            ],
+            "objets": [
+              "assiette",
+              "mbabula"
+            ],
+            "recit": "Samedi, sept heures, dans une parcelle de Goma. Avant d'envoyer Mapendo au marché, Mama Kavira compte les bouches à nourrir pour savoir combien acheter.",
+            "echange": [
+              {
+                "qui": "Mama Kavira",
+                "texte": "Sisi ni watu sita.",
+                "fr": "Nous sommes six."
+              },
+              {
+                "qui": "Mapendo",
+                "texte": "Wazazi wawili, watoto wanne.",
+                "fr": "Deux parents et quatre enfants."
+              },
+              {
+                "qui": "Mama Kavira",
+                "texte": "Ndiyo. Watoto wanne.",
+                "fr": "Oui. Quatre enfants."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta mère demande combien d'enfants il y a chez la voisine. Il y en a trois.",
+              "options": [
+                "Watoto watano.",
+                "Wazazi wawili.",
+                "Watoto watatu."
+              ],
+              "reponse": 2,
+              "explication": "Trois, c'est « tatu » ; avec des personnes, il prend wa- : watoto watatu."
+            },
+            {
+              "situation": "Le maître demande combien vous êtes dans ta famille. Vous êtes six.",
+              "options": [
+                "Sisi ni watu sita.",
+                "Sisi ni watu saba.",
+                "Mimi ni mtoto wa tatu."
+              ],
+              "reponse": 0,
+              "explication": "Six se dit « sita ». « Saba », c'est sept."
+            },
+            {
+              "situation": "On te demande quelle est ta place parmi les enfants. Tu es le troisième.",
+              "options": [
+                "Sisi ni watu watatu.",
+                "Mimi ni mtoto wa tatu.",
+                "Watoto watatu."
+              ],
+              "reponse": 1,
+              "explication": "« Mtoto wa tatu » : l'enfant de trois, le troisième. « Watoto watatu » voudrait dire trois enfants."
+            },
+            {
+              "situation": "Tu joues à cache-cache et tu comptes de six à dix à voix haute.",
+              "options": [
+                "Moja, mbili, tatu, nne, tano.",
+                "Kumi na moja.",
+                "Sita, saba, nane, tisa, kumi."
+              ],
+              "reponse": 2,
+              "explication": "De six à dix : sita, saba, nane, tisa, kumi."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "sifuri",
+              "fr": "zéro"
+            },
+            {
+              "mot": "nusu",
+              "fr": "moitié, demi"
+            },
+            {
+              "mot": "robo",
+              "fr": "quart"
+            },
+            {
+              "mot": "kwanza",
+              "fr": "premier ; d'abord"
+            }
+          ]
         },
         {
           "id": "u04-l2",
@@ -1310,9 +2901,150 @@
               "variantesFr": [
                 "C'est pas cher, grand frère."
               ]
+            },
+            {
+              "texte": "Una pesa?",
+              "fr": "Tu as de l'argent ?"
+            },
+            {
+              "texte": "Unanunua nini?",
+              "fr": "Qu'est-ce que tu achètes ?"
+            },
+            {
+              "texte": "Bei ni rahisi sana.",
+              "fr": "Le prix est très bas.",
+              "variantesFr": [
+                "Ce n'est vraiment pas cher."
+              ]
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "marche",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Mapendo",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Bei gani, kaka?"
+              },
+              {
+                "nom": "Kasereka",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "ebene",
+                "coiffure": "casquette",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": "seau",
+                "bulle": "Ni dola tano."
+              }
+            ],
+            "objets": [
+              "seau",
+              "bassine"
+            ],
+            "recit": "Au marché Virunga, Mapendo s'arrête devant l'étal de Kasereka, qui vend des seaux et des bassines en plastique. Il lui faut un seau neuf pour la maison.",
+            "echange": [
+              {
+                "qui": "Mapendo",
+                "texte": "Bei gani, kaka?",
+                "fr": "C'est combien, grand frère ?"
+              },
+              {
+                "qui": "Kasereka",
+                "texte": "Ni dola tano.",
+                "fr": "C'est cinq dollars."
+              },
+              {
+                "qui": "Mapendo",
+                "texte": "Ni ghali sana! Nina dola mbili.",
+                "fr": "C'est trop cher ! J'ai deux dollars."
+              },
+              {
+                "qui": "Kasereka",
+                "texte": "Hapana, dola nne.",
+                "fr": "Non, quatre dollars."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Au marché, tu veux connaître le prix d'un pagne.",
+              "options": [
+                "Bei gani, mama?",
+                "Ni dola tano.",
+                "Unauza nini, mama?"
+              ],
+              "reponse": 0,
+              "explication": "« Bei gani ? » : quel prix ? « Ni dola tano », c'est la réponse de la vendeuse."
+            },
+            {
+              "situation": "Le vendeur annonce un prix beaucoup trop élevé.",
+              "options": [
+                "Ni rahisi, kaka.",
+                "Ni ghali sana!",
+                "Asante sana."
+              ],
+              "reponse": 1,
+              "explication": "« Ghali » : cher. « Rahisi » dirait que c'est bon marché."
+            },
+            {
+              "situation": "Tu passes devant un étal couvert d'une bâche ; tu ne vois pas la marchandise.",
+              "options": [
+                "Bei gani?",
+                "Nina dola mbili.",
+                "Unauza nini, mama?"
+              ],
+              "reponse": 2,
+              "explication": "Avant de demander le prix, il faut savoir ce qu'elle vend : « Unauza nini ? »."
+            },
+            {
+              "situation": "Le vendeur te demande combien tu as. Tu as deux dollars.",
+              "options": [
+                "Nina dola mbili.",
+                "Ni dola mbili.",
+                "Una dola mbili?"
+              ],
+              "reponse": 0,
+              "explication": "« Nina » : j'ai. « Ni dola mbili » annoncerait un prix."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "chenji",
+              "fr": "la monnaie (rendue)"
+            },
+            {
+              "mot": "noti",
+              "fr": "billet de banque"
+            },
+            {
+              "mot": "fungu",
+              "fr": "tas (de marchandise)"
+            },
+            {
+              "mot": "kilo",
+              "fr": "kilo"
+            },
+            {
+              "mot": "mteja",
+              "fr": "client"
+            },
+            {
+              "mot": "deni",
+              "fr": "dette"
+            }
+          ]
         },
         {
           "id": "u04-l3",
@@ -1357,6 +3089,18 @@
               "variantesFr": [
                 "Tu as quel âge ?"
               ]
+            },
+            {
+              "texte": "Ni faranga elfu mbili na mia tano.",
+              "fr": "C'est deux mille cinq cents francs."
+            },
+            {
+              "texte": "Babu ana miaka sabini.",
+              "fr": "Grand-père a soixante-dix ans."
+            },
+            {
+              "texte": "Una dola hamsini?",
+              "fr": "Tu as cinquante dollars ?"
             }
           ],
           "fiche": "g-nombres",
@@ -1452,6 +3196,96 @@
               ],
               "reponse": 2,
               "explication": "Miaka (années) est de la classe mi- : ngapi devient mingapi."
+            }
+          ],
+          "scene": {
+            "decor": "marche",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Mama Kahambu",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ni faranga elfu tano."
+              },
+              {
+                "nom": "Mapendo",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": "argent",
+                "bulle": "Elfu nne, tafadhali."
+              }
+            ],
+            "objets": [
+              "bassine",
+              "mais"
+            ],
+            "recit": "Plus loin, Mama Kahambu vend de la farine de maïs dans de grands sacs ouverts. Mapendo compte ses billets avant de demander le prix d'un petit sac.",
+            "echange": [
+              {
+                "qui": "Mapendo",
+                "texte": "Ni faranga ngapi?",
+                "fr": "Ça fait combien de francs ?"
+              },
+              {
+                "qui": "Mama Kahambu",
+                "texte": "Ni faranga elfu tano.",
+                "fr": "C'est cinq mille francs."
+              },
+              {
+                "qui": "Mapendo",
+                "texte": "Elfu nne, tafadhali.",
+                "fr": "Quatre mille, s'il te plaît."
+              },
+              {
+                "qui": "Mama Kahambu",
+                "texte": "Elfu nne na mia tano.",
+                "fr": "Quatre mille cinq cents."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Un nouveau camarade veut savoir ton âge. Tu as quinze ans.",
+              "options": [
+                "Una miaka mingapi?",
+                "Nina miaka kumi na tano.",
+                "Ni faranga kumi na tano."
+              ],
+              "reponse": 1,
+              "explication": "Pour l'âge, on dit « j'ai… années » : nina miaka kumi na tano."
+            },
+            {
+              "situation": "Le chauffeur demande mille francs. Tu lui tends l'argent en annonçant la somme.",
+              "options": [
+                "Faranga mia moja.",
+                "Faranga elfu kumi.",
+                "Faranga elfu moja."
+              ],
+              "reponse": 2,
+              "explication": "Mille, c'est « elfu moja ». « Mia moja », c'est cent ; « elfu kumi », dix mille."
+            },
+            {
+              "situation": "Tu veux savoir l'âge du petit frère de ton ami ; tu le lui demandes à lui.",
+              "options": [
+                "Una miaka mingapi?",
+                "Ni faranga ngapi?",
+                "Nina miaka kumi."
+              ],
+              "reponse": 0,
+              "explication": "« Una miaka mingapi ? » : tu as combien d'années ? « Ni faranga ngapi ? » demande un prix."
             }
           ]
         },
@@ -1550,6 +3384,75 @@
               "reponse": 2,
               "explication": "« Ninanunua nyanya kumi » : je prends dix tomates."
             }
+          ],
+          "scene": {
+            "decor": "marche",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Mapendo",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nyanya ni bei gani?"
+              },
+              {
+                "nom": "Mama Sifa",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Haya, faranga mia nane."
+              }
+            ],
+            "objets": [
+              "tomate",
+              "bassine",
+              "oignon"
+            ],
+            "recit": "Dernier arrêt : Mama Sifa, assise derrière ses bassines de tomates rangées en petits tas de cinq."
+          },
+          "situations": [
+            {
+              "situation": "La vendeuse accepte enfin ton prix. Tu la remercies et tu annonces combien tu en prends.",
+              "options": [
+                "Punguza kidogo, mama.",
+                "Asante. Ninanunua nyanya kumi.",
+                "Ni ghali sana!"
+              ],
+              "reponse": 1,
+              "explication": "L'affaire est faite : tu remercies et tu achètes. Marchander encore serait de trop."
+            },
+            {
+              "situation": "Le prix des tomates te paraît trop haut. Tu demandes une baisse.",
+              "options": [
+                "Karibu tena, mama!",
+                "Haya, mia saba.",
+                "Punguza kidogo, mama."
+              ],
+              "reponse": 2,
+              "explication": "« Punguza kidogo » : baisse un peu. C'est la phrase du marchandage."
+            },
+            {
+              "situation": "Tu es la vendeuse. Une cliente vient de payer et s'en va.",
+              "options": [
+                "Asante sana. Karibu tena!",
+                "Punguza kidogo!",
+                "Nyanya ni bei gani?"
+              ],
+              "reponse": 0,
+              "explication": "« Karibu tena ! » : reviens encore. C'est ainsi qu'on garde ses clientes."
+            }
           ]
         }
       ]
@@ -1612,9 +3515,166 @@
             {
               "texte": "Chakula ni samaki na mboga.",
               "fr": "Au menu, il y a du poisson et des légumes."
+            },
+            {
+              "texte": "Unakula samaki?",
+              "fr": "Tu manges du poisson ?"
+            },
+            {
+              "texte": "Mama anakula wali na maharagwe.",
+              "fr": "Maman mange du riz et des haricots."
+            },
+            {
+              "texte": "Sisi tunakula mboga.",
+              "fr": "Nous mangeons des légumes."
+            },
+            {
+              "texte": "Baba anakula ugali na nyama.",
+              "fr": "Papa mange du fufu avec de la viande.",
+              "variantes": [
+                "Baba anakula bukari na nyama.",
+                "Baba anakula bugali na nyama."
+              ]
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "cuisine-cour",
+            "moment": "soir",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mama, tunakula nini?"
+              },
+              {
+                "nom": "Maman Kabedi",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "porte",
+                "regard": "gauche",
+                "tient": "marmite",
+                "bulle": "Bukari na samaki."
+              },
+              {
+                "nom": "Baba Kyungu",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "ebene",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Na mboga?"
+              }
+            ],
+            "objets": [
+              "mbabula",
+              "assiette",
+              "poisson"
+            ],
+            "recit": "Le soir, dans la cour d'une parcelle de Lubumbashi. Maman Kabedi retire la marmite du brasero ; elle a préparé le bukari, la boule de farine de maïs, que le kiswahili standard appelle ugali.",
+            "echange": [
+              {
+                "qui": "Ilunga",
+                "texte": "Mama, tunakula nini?",
+                "fr": "Maman, qu'est-ce qu'on mange ?"
+              },
+              {
+                "qui": "Maman Kabedi",
+                "texte": "Bukari na samaki.",
+                "fr": "Du bukari avec du poisson."
+              },
+              {
+                "qui": "Baba Kyungu",
+                "texte": "Na mboga?",
+                "fr": "Et des légumes ?"
+              },
+              {
+                "qui": "Maman Kabedi",
+                "texte": "Ndiyo, na mboga pia.",
+                "fr": "Oui, des légumes aussi."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ton ami te demande ce que vous mangez ce soir. C'est du fufu avec du poisson.",
+              "options": [
+                "Tunakula wali na nyama.",
+                "Tunakula ugali na samaki.",
+                "Unakula nyama?"
+              ],
+              "reponse": 1,
+              "explication": "Fufu, c'est « ugali » (à Lubumbashi « bukari », au Kivu « bugali ») ; le poisson, « samaki ». Wali na nyama, ce serait du riz et de la viande."
+            },
+            {
+              "situation": "Tu reçois un invité. Tu veux savoir s'il mange de la viande.",
+              "options": [
+                "Ninakula nyama.",
+                "Wanakula nyama.",
+                "Unakula nyama?"
+              ],
+              "reponse": 2,
+              "explication": "Tu lui poses la question à lui : u-na-kula, tu manges ?"
+            },
+            {
+              "situation": "Ta petite sœur demande ce qu'il y a au menu : du poisson et des légumes.",
+              "options": [
+                "Chakula ni samaki na mboga.",
+                "Ninakula ugali.",
+                "Watoto wanakula wali."
+              ],
+              "reponse": 0,
+              "explication": "« Chakula ni… » : le repas, c'est… Tu annonces le menu."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "muhogo",
+              "fr": "manioc"
+            },
+            {
+              "mot": "ndizi",
+              "fr": "banane"
+            },
+            {
+              "mot": "kuku",
+              "fr": "poulet, poule"
+            },
+            {
+              "mot": "yai",
+              "fr": "œuf"
+            },
+            {
+              "mot": "mchele",
+              "fr": "riz cru"
+            },
+            {
+              "mot": "kiazi",
+              "fr": "pomme de terre ; patate douce"
+            },
+            {
+              "mot": "karanga",
+              "fr": "arachide"
+            },
+            {
+              "mot": "mafuta",
+              "fr": "huile"
+            }
+          ]
         },
         {
           "id": "u05-l2",
@@ -1661,9 +3721,159 @@
             {
               "texte": "Baba anataka samaki.",
               "fr": "Papa veut du poisson."
+            },
+            {
+              "texte": "Una njaa?",
+              "fr": "Tu as faim ?"
+            },
+            {
+              "texte": "Ninataka mkate na chai.",
+              "fr": "Je veux du pain et du thé."
+            },
+            {
+              "texte": "Mama anakunywa chai.",
+              "fr": "Maman boit du thé."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "cuisine-cour",
+            "moment": "matin",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Maman Kabedi",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "the",
+                "bulle": "Unataka chai au maziwa?"
+              },
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "pain",
+                "bulle": "Chai, tafadhali."
+              },
+              {
+                "nom": "Kapinga",
+                "age": "enfant",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "cacao",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mimi nina njaa!"
+              }
+            ],
+            "objets": [
+              "mbabula",
+              "verre"
+            ],
+            "recit": "Six heures du matin, avant l'école. Ilunga, déjà en uniforme, s'assoit près du brasero ; Maman Kabedi verse le thé, et la petite Kapinga réclame sa part de pain.",
+            "echange": [
+              {
+                "qui": "Maman Kabedi",
+                "texte": "Unataka chai au maziwa?",
+                "fr": "Tu veux du thé ou du lait ?"
+              },
+              {
+                "qui": "Ilunga",
+                "texte": "Chai, tafadhali. Na mkate.",
+                "fr": "Du thé, s'il te plaît. Et du pain."
+              },
+              {
+                "qui": "Kapinga",
+                "texte": "Mimi nina njaa!",
+                "fr": "Moi, j'ai faim !"
+              },
+              {
+                "qui": "Maman Kabedi",
+                "texte": "Haya, mkate na chai.",
+                "fr": "Voilà, du pain et du thé."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu rentres d'un match de foot en plein soleil. Tu as très soif.",
+              "options": [
+                "Nina njaa sana.",
+                "Nina kiu sana.",
+                "Ninakunywa chai."
+              ],
+              "reponse": 1,
+              "explication": "La soif, c'est « kiu » ; la faim, « njaa »."
+            },
+            {
+              "situation": "Au malewa, tu demandes poliment de l'eau.",
+              "options": [
+                "Ninakunywa maji.",
+                "Unataka maji?",
+                "Ninataka maji, tafadhali."
+              ],
+              "reponse": 2,
+              "explication": "« Ninataka… tafadhali » : je voudrais…, s'il te plaît. « Unataka maji ? », c'est la question de celui qui sert."
+            },
+            {
+              "situation": "Tu proposes à ton invité du thé ou du lait.",
+              "options": [
+                "Unataka chai au maziwa?",
+                "Ninataka chai au maziwa.",
+                "Nina kiu sana."
+              ],
+              "reponse": 0,
+              "explication": "Tu lui demandes ce qu'il veut : u-na-taka, tu veux ?"
+            },
+            {
+              "situation": "Ton petit frère n'a rien mangé depuis ce matin. Il le dit à maman.",
+              "options": [
+                "Mama, nina kiu!",
+                "Mama, nina njaa!",
+                "Mama, ninakula mkate."
+              ],
+              "reponse": 1,
+              "explication": "Il a faim : « nina njaa ». « Nina kiu », ce serait la soif."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "kahawa",
+              "fr": "café"
+            },
+            {
+              "mot": "juisi",
+              "fr": "jus"
+            },
+            {
+              "mot": "soda",
+              "fr": "boisson gazeuse"
+            },
+            {
+              "mot": "uji",
+              "fr": "bouillie"
+            },
+            {
+              "mot": "kikombe",
+              "fr": "tasse"
+            },
+            {
+              "mot": "glasi",
+              "fr": "verre"
+            }
+          ]
         },
         {
           "id": "u05-l3",
@@ -1704,6 +3914,24 @@
               "fr": "J'ai assez mangé, merci.",
               "variantesFr": [
                 "Je n'ai plus faim, merci."
+              ]
+            },
+            {
+              "texte": "Sina pesa.",
+              "fr": "Je n'ai pas d'argent."
+            },
+            {
+              "texte": "Ninapenda chai na sukari.",
+              "fr": "J'aime le thé avec du sucre.",
+              "variantesFr": [
+                "J'aime le thé sucré."
+              ]
+            },
+            {
+              "texte": "Chakula ni kitamu sana.",
+              "fr": "La nourriture est très bonne.",
+              "variantesFr": [
+                "C'est très bon."
               ]
             }
           ],
@@ -1800,6 +4028,118 @@
               ],
               "reponse": 1,
               "explication": "Kupenda = aimer. Ninataka, c'est « je veux » ; ninakula, « je mange »."
+            }
+          ],
+          "scene": {
+            "decor": "malewa",
+            "moment": "matin",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Grâce",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ilunga, unataka chai?"
+              },
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Hapana, asante. Sina pesa."
+              },
+              {
+                "nom": "Mama Odile",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cannelle",
+                "coiffure": "chignon",
+                "pose": "porte",
+                "regard": "gauche",
+                "tient": "the",
+                "bulle": "Haya! Chai ni tamu sana."
+              }
+            ],
+            "objets": [
+              "verre",
+              "pain"
+            ],
+            "recit": "Dix heures, la récréation. Devant l'école, Mama Odile tient un petit malewa : du thé, du pain, des beignets. Grâce a quelques billets dans sa poche ; Ilunga, lui, n'a rien.",
+            "echange": [
+              {
+                "qui": "Grâce",
+                "texte": "Ilunga, unataka chai?",
+                "fr": "Ilunga, tu veux du thé ?"
+              },
+              {
+                "qui": "Ilunga",
+                "texte": "Hapana, asante. Sina pesa.",
+                "fr": "Non, merci. Je n'ai pas d'argent."
+              },
+              {
+                "qui": "Grâce",
+                "texte": "Mimi nina pesa. Chai mbili, mama!",
+                "fr": "Moi, j'ai de l'argent. Deux thés, maman !"
+              },
+              {
+                "qui": "Mama Odile",
+                "texte": "Haya! Chai ni tamu sana.",
+                "fr": "Voilà ! Le thé est bien sucré."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta tante veut te resservir, mais tu as assez mangé.",
+              "options": [
+                "Nina njaa, asante.",
+                "Ninapenda samaki sana.",
+                "Nimeshiba, asante."
+              ],
+              "reponse": 2,
+              "explication": "« Nimeshiba » : j'ai assez mangé. C'est la façon polie de refuser."
+            },
+            {
+              "situation": "On t'offre du thé, mais tu n'en veux pas.",
+              "options": [
+                "Sitaki chai, asante.",
+                "Ninataka chai, asante.",
+                "Chai haina sukari."
+              ],
+              "reponse": 0,
+              "explication": "Le négatif de « ninataka » est « sitaki » : je ne veux pas."
+            },
+            {
+              "situation": "Tu goûtes la sauce de ta grand-mère : elle est délicieuse.",
+              "options": [
+                "Chakula hakina chumvi.",
+                "Chakula ni kitamu sana!",
+                "Nimeshiba."
+              ],
+              "reponse": 1,
+              "explication": "« Kitamu » : bon au goût. « Hakina chumvi » dirait qu'il manque du sel."
+            },
+            {
+              "situation": "Le thé qu'on t'a servi n'a pas de sucre. Tu le signales.",
+              "options": [
+                "Chai ni tamu sana.",
+                "Sitaki sukari.",
+                "Chai haina sukari."
+              ],
+              "reponse": 2,
+              "explication": "« Haina » : il n'a pas. Chai haina sukari, le thé n'a pas de sucre."
             }
           ]
         },
@@ -1905,6 +4245,76 @@
               "reponse": 1,
               "explication": "Kushiba : être rassasié. Nimeshiba, j'ai bien mangé."
             }
+          ],
+          "scene": {
+            "decor": "cuisine-cour",
+            "moment": "midi",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "cartable",
+                "bulle": "Mama, nina njaa sana!"
+              },
+              {
+                "nom": "Maman Kabedi",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "debout",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Haya. Karibu chakula!"
+              }
+            ],
+            "objets": [
+              "mbabula",
+              "marmite",
+              "riz",
+              "haricots"
+            ],
+            "recit": "Midi. Ilunga pousse le portail, le cartable encore sur le dos. Sous le soleil, sa mère surveille la marmite posée sur le brasero."
+          },
+          "situations": [
+            {
+              "situation": "Ta mère est devant le feu. Tu veux savoir ce qu'elle prépare.",
+              "options": [
+                "Unapika nini?",
+                "Ninapika sasa.",
+                "Unakula nini?"
+              ],
+              "reponse": 0,
+              "explication": "« Unapika nini ? » : qu'est-ce que tu cuisines ? « Unakula nini ? » demanderait ce qu'elle mange."
+            },
+            {
+              "situation": "Ton fils rentre affamé, mais le repas n'est pas prêt. Tu lui demandes un peu de patience.",
+              "options": [
+                "Karibu chakula!",
+                "Pole, mwanangu. Ninapika sasa.",
+                "Nimeshiba!"
+              ],
+              "reponse": 1,
+              "explication": "« Ninapika sasa » : je suis en train de cuisiner. « Karibu chakula », c'est quand le repas est servi."
+            },
+            {
+              "situation": "Le repas est servi et un voisin passe le portail.",
+              "options": [
+                "Kwaheri, baba!",
+                "Ninapika sasa.",
+                "Karibu chakula!"
+              ],
+              "reponse": 2,
+              "explication": "On ne laisse pas regarder celui qui arrive pendant le repas : « Karibu chakula ! », viens manger."
+            }
           ]
         }
       ]
@@ -1965,9 +4375,146 @@
             {
               "texte": "Jiko letu ni dogo.",
               "fr": "Notre cuisine est petite."
+            },
+            {
+              "texte": "Nyumba ina milango miwili.",
+              "fr": "La maison a deux portes."
+            },
+            {
+              "texte": "Kiti changu ni kidogo.",
+              "fr": "Ma chaise est petite."
+            },
+            {
+              "texte": "Meza yetu ni kubwa.",
+              "fr": "Notre table est grande."
+            },
+            {
+              "texte": "Nyumba yetu ina choo.",
+              "fr": "Notre maison a des toilettes."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "salon",
+            "moment": "midi",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Mwajuma",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "cacao",
+                "coiffure": "chignon",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nyumba yako ni kubwa!"
+              },
+              {
+                "nom": "Pascaline",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ndiyo, ina vyumba vitatu."
+              }
+            ],
+            "objets": [
+              "chaise",
+              "table",
+              "porte"
+            ],
+            "recit": "Kalemie, un dimanche à midi. Pascaline vient d'emménager avec sa famille ; elle fait visiter la maison à sa cousine Mwajuma, pièce par pièce.",
+            "echange": [
+              {
+                "qui": "Mwajuma",
+                "texte": "Nyumba yako ni kubwa!",
+                "fr": "Ta maison est grande !"
+              },
+              {
+                "qui": "Pascaline",
+                "texte": "Ndiyo, ina vyumba vitatu.",
+                "fr": "Oui, elle a trois chambres."
+              },
+              {
+                "qui": "Mwajuma",
+                "texte": "Na jiko?",
+                "fr": "Et la cuisine ?"
+              },
+              {
+                "qui": "Pascaline",
+                "texte": "Jiko ni dogo.",
+                "fr": "La cuisine est petite."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu visites la nouvelle maison de ta tante. Elle est très grande.",
+              "options": [
+                "Nyumba yako ni kubwa!",
+                "Nyumba yetu ni kubwa!",
+                "Kitanda changu ni kidogo."
+              ],
+              "reponse": 0,
+              "explication": "C'est sa maison à elle : nyumba yako, ta maison."
+            },
+            {
+              "situation": "Un camarade te demande combien de chambres il y a chez toi. Il y en a trois.",
+              "options": [
+                "Nyumba yetu ina viti vitatu.",
+                "Nyumba yetu ina vyumba vitatu.",
+                "Chumba changu kina kitanda."
+              ],
+              "reponse": 1,
+              "explication": "Les chambres, c'est « vyumba » ; « viti », ce sont des chaises."
+            },
+            {
+              "situation": "Ta cousine dort chez toi et trouve ton lit étroit. Tu t'excuses : il est petit.",
+              "options": [
+                "Nyumba yako ni kubwa.",
+                "Jiko letu ni dogo.",
+                "Kitanda changu ni kidogo."
+              ],
+              "reponse": 2,
+              "explication": "Le lit, « kitanda », est de la classe ki- : kitanda changu, kidogo."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "dirisha",
+              "fr": "fenêtre"
+            },
+            {
+              "mot": "ukuta",
+              "fr": "mur"
+            },
+            {
+              "mot": "paa",
+              "fr": "toit"
+            },
+            {
+              "mot": "sebule",
+              "fr": "salon"
+            },
+            {
+              "mot": "taa",
+              "fr": "lampe"
+            },
+            {
+              "mot": "ufunguo",
+              "fr": "clé"
+            },
+            {
+              "mot": "kabati",
+              "fr": "armoire"
+            }
+          ]
         },
         {
           "id": "u06-l2",
@@ -2016,9 +4563,151 @@
             {
               "texte": "Ninafagia nyumba kila siku.",
               "fr": "Je balaie la maison chaque jour."
+            },
+            {
+              "texte": "Ninalala usiku.",
+              "fr": "Je dors la nuit."
+            },
+            {
+              "texte": "Mama anaamka asubuhi sana.",
+              "fr": "Maman se lève très tôt."
+            },
+            {
+              "texte": "Unafagia kila siku?",
+              "fr": "Tu balaies tous les jours ?"
+            },
+            {
+              "texte": "Watoto wanaoga jioni.",
+              "fr": "Les enfants se lavent le soir."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Pascaline",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Tumaini, unafanya nini?"
+              },
+              {
+                "nom": "Tumaini",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "porte",
+                "regard": "gauche",
+                "tient": "balai",
+                "bulle": "Ninafagia, mama."
+              }
+            ],
+            "objets": [
+              "seau",
+              "bidon"
+            ],
+            "recit": "Six heures, le soleil se lève sur le lac. Pascaline sort de la maison ; dans la cour, on entend déjà le balai de Tumaini. Amina, elle, se lave derrière la maison.",
+            "echange": [
+              {
+                "qui": "Pascaline",
+                "texte": "Tumaini, unafanya nini?",
+                "fr": "Tumaini, tu fais quoi ?"
+              },
+              {
+                "qui": "Tumaini",
+                "texte": "Ninafagia, mama.",
+                "fr": "Je balaie, maman."
+              },
+              {
+                "qui": "Pascaline",
+                "texte": "Na Amina?",
+                "fr": "Et Amina ?"
+              },
+              {
+                "qui": "Tumaini",
+                "texte": "Anaoga.",
+                "fr": "Elle se lave."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta mère te voit avec un balai et te demande ce que tu fais.",
+              "options": [
+                "Ninafagia, mama.",
+                "Ninaoga, mama.",
+                "Ninalala, mama."
+              ],
+              "reponse": 0,
+              "explication": "Avec un balai, tu balaies : « ninafagia ». « Ninaoga », c'est je me lave."
+            },
+            {
+              "situation": "Tu veux savoir ce que ton ami fait l'après-midi.",
+              "options": [
+                "Unafanya nini usiku?",
+                "Unafanya nini mchana?",
+                "Ninaamka asubuhi."
+              ],
+              "reponse": 1,
+              "explication": "L'après-midi, c'est « mchana » ; « usiku », c'est la nuit."
+            },
+            {
+              "situation": "Il est neuf heures du soir et ton petit frère joue encore. Tu lui rappelles que les enfants dorment la nuit.",
+              "options": [
+                "Watoto wanaamka asubuhi.",
+                "Ninaoga kila asubuhi.",
+                "Watoto wanalala usiku."
+              ],
+              "reponse": 2,
+              "explication": "« Wanalala usiku » : ils dorment la nuit."
+            },
+            {
+              "situation": "Le médecin te demande si tu te laves chaque matin. C'est le cas.",
+              "options": [
+                "Ninaoga kila asubuhi.",
+                "Ninafagia kila asubuhi.",
+                "Ninalala kila asubuhi."
+              ],
+              "reponse": 0,
+              "explication": "Se laver soi-même, c'est « kuoga » : ninaoga, je me lave."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "alfajiri",
+              "fr": "aube, petit matin"
+            },
+            {
+              "mot": "saa",
+              "fr": "heure ; montre"
+            },
+            {
+              "mot": "kuvaa",
+              "fr": "s'habiller ; mettre (un vêtement)"
+            },
+            {
+              "mot": "kupumzika",
+              "fr": "se reposer"
+            },
+            {
+              "mot": "kusafisha",
+              "fr": "nettoyer"
+            },
+            {
+              "mot": "kupiga pasi",
+              "fr": "repasser"
+            }
+          ]
         },
         {
           "id": "u06-l3",
@@ -2058,6 +4747,14 @@
             {
               "texte": "Sitaki kitu, asante.",
               "fr": "Je ne veux rien, merci."
+            },
+            {
+              "texte": "Sifui nguo usiku.",
+              "fr": "Je ne lave pas le linge la nuit."
+            },
+            {
+              "texte": "Hatuna kitu.",
+              "fr": "Nous n'avons rien."
             }
           ],
           "fiche": "g-negation",
@@ -2154,6 +4851,114 @@
               "reponse": 0,
               "explication": "Si-l-i : présent négatif de kula. Le passé serait « sikula nyama »."
             }
+          ],
+          "scene": {
+            "decor": "cuisine-cour",
+            "moment": "midi",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Pascaline",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "montre",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ninyi hamfanyi kitu!"
+              },
+              {
+                "nom": "Tumaini",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "allonge",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Hapana, mama. Ninalala."
+              },
+              {
+                "nom": "Amina",
+                "age": "enfant",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "assiette",
+              "marmite",
+              "bassine"
+            ],
+            "recit": "Midi passé. Les assiettes du repas s'empilent dans la bassine, à côté du brasero. Tumaini s'est allongé sur une natte, Amina regarde ailleurs.",
+            "echange": [
+              {
+                "qui": "Pascaline",
+                "texte": "Tumaini, unaosha sahani?",
+                "fr": "Tumaini, tu laves la vaisselle ?"
+              },
+              {
+                "qui": "Tumaini",
+                "texte": "Hapana, mama. Ninalala.",
+                "fr": "Non, maman. Je dors."
+              },
+              {
+                "qui": "Pascaline",
+                "texte": "Ninyi hamfanyi kitu!",
+                "fr": "Vous ne faites rien !"
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Une vendeuse te propose sa marchandise, mais tu ne veux rien.",
+              "options": [
+                "Ninataka kitu, asante.",
+                "Sitaki kitu, asante.",
+                "Sina njaa, asante."
+              ],
+              "reponse": 1,
+              "explication": "« Sitaki kitu » : je ne veux rien. Avec un verbe au négatif, « kitu » veut dire « rien »."
+            },
+            {
+              "situation": "Tu rapportes à ta mère que ton frère ne lave pas son linge.",
+              "options": [
+                "Kaka anafua nguo zake.",
+                "Sifui nguo zangu.",
+                "Kaka hafui nguo zake."
+              ],
+              "reponse": 2,
+              "explication": "Pour « il », le négatif commence par ha- : ha-fu-i. « Sifui », c'est toi qui ne laves pas."
+            },
+            {
+              "situation": "Ta tante demande si tu dors l'après-midi. Ce n'est pas ton habitude.",
+              "options": [
+                "Hapana, silali mchana.",
+                "Ndiyo, ninalala mchana.",
+                "Hatulali usiku."
+              ],
+              "reponse": 0,
+              "explication": "Silali : je ne dors pas. Si- au début, -i à la fin, et le -na- disparaît."
+            },
+            {
+              "situation": "Tu remarques que les enfants n'ont pas fait la vaisselle.",
+              "options": [
+                "Watoto wanaosha sahani.",
+                "Watoto hawaoshi sahani.",
+                "Sioshi sahani."
+              ],
+              "reponse": 1,
+              "explication": "Pour « ils », le négatif est hawa- : hawaoshi, ils ne lavent pas."
+            }
           ]
         },
         {
@@ -2249,6 +5054,75 @@
               "reponse": 0,
               "explication": "« Ninakusaidia » : je t'aide."
             }
+          ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Mwajuma",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "cacao",
+                "coiffure": "chignon",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Pole, dada! Unafanya nini?"
+              },
+              {
+                "nom": "Pascaline",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "debout",
+                "regard": "gauche",
+                "tient": "bassine",
+                "bulle": "Asante sana, dada yangu!"
+              }
+            ],
+            "objets": [
+              "assiette",
+              "seau",
+              "pagne"
+            ],
+            "recit": "Fin d'après-midi. Mwajuma repasse chez sa cousine. Pascaline, penchée sur sa bassine, frotte les assiettes ; le linge attend à côté."
+          },
+          "situations": [
+            {
+              "situation": "Ta cousine lave une montagne de linge. Tu arrives et tu l'encourages.",
+              "options": [
+                "Karibu, dada!",
+                "Kwaheri, dada!",
+                "Pole, dada!"
+              ],
+              "reponse": 2,
+              "explication": "Devant quelqu'un qui travaille dur, on dit « pole » : courage."
+            },
+            {
+              "situation": "Après une journée au champ, ta mère te demande comment tu vas. Tu es épuisé.",
+              "options": [
+                "Nimechoka sana.",
+                "Nimeshiba sana.",
+                "Umechoka?"
+              ],
+              "reponse": 0,
+              "explication": "« Nimechoka » : je suis fatigué. « Nimeshiba », c'est j'ai assez mangé."
+            },
+            {
+              "situation": "Ta voisine porte deux seaux d'eau. Tu proposes de l'aider.",
+              "options": [
+                "Watoto hawasaidii!",
+                "Ninakusaidia!",
+                "Nimechoka."
+              ],
+              "reponse": 1,
+              "explication": "« Ninakusaidia » : je t'aide. Le -ku- au milieu veut dire « toi »."
+            }
           ]
         }
       ]
@@ -2307,9 +5181,143 @@
               "variantesFr": [
                 "Elle a un beau visage."
               ]
+            },
+            {
+              "texte": "Pua yako ni ndogo.",
+              "fr": "Ton nez est petit."
+            },
+            {
+              "texte": "Nywele zake ni nzuri.",
+              "fr": "Ses cheveux sont beaux.",
+              "variantesFr": [
+                "Elle a de beaux cheveux."
+              ]
+            },
+            {
+              "texte": "Mtoto ana meno mawili.",
+              "fr": "L'enfant a deux dents.",
+              "variantesFr": [
+                "Le bébé a deux dents."
+              ]
+            },
+            {
+              "texte": "Mdomo wako ni mdogo.",
+              "fr": "Ta bouche est petite."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Esther",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "montre",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Shukuru, una macho mawili."
+              },
+              {
+                "nom": "Shukuru",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "rit",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Na masikio mawili!"
+              }
+            ],
+            "objets": [
+              "seau",
+              "savon"
+            ],
+            "recit": "Un samedi matin à Bukavu. Esther vient de laver le visage de son petit frère Shukuru, cinq ans ; pour le faire tenir tranquille, elle lui fait compter ce qu'il a sur la figure.",
+            "echange": [
+              {
+                "qui": "Esther",
+                "texte": "Shukuru, una macho mawili.",
+                "fr": "Shukuru, tu as deux yeux."
+              },
+              {
+                "qui": "Shukuru",
+                "texte": "Na masikio mawili!",
+                "fr": "Et deux oreilles !"
+              },
+              {
+                "qui": "Esther",
+                "texte": "Na pua moja.",
+                "fr": "Et un nez."
+              },
+              {
+                "qui": "Shukuru",
+                "texte": "Na mdomo mmoja!",
+                "fr": "Et une bouche !"
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta petite sœur te demande combien d'yeux on a.",
+              "options": [
+                "Tuna masikio mawili.",
+                "Kichwa kimoja.",
+                "Tuna macho mawili."
+              ],
+              "reponse": 2,
+              "explication": "Les yeux, ce sont « macho » (un œil : jicho). « Masikio », ce sont les oreilles."
+            },
+            {
+              "situation": "Ta cousine sort de chez la tresseuse. Tu lui fais un compliment sur ses cheveux.",
+              "options": [
+                "Nywele zako ni nzuri!",
+                "Meno yako ni mazuri!",
+                "Masikio yako ni makubwa."
+              ],
+              "reponse": 0,
+              "explication": "Les cheveux, « nywele », s'accordent en z- et n- : nywele zako ni nzuri."
+            },
+            {
+              "situation": "Ton petit frère te montre fièrement ses dents toutes blanches.",
+              "options": [
+                "Masikio yako ni makubwa!",
+                "Meno yako ni mazuri!",
+                "Nywele zako ni nzuri!"
+              ],
+              "reponse": 1,
+              "explication": "Les dents : meno. L'adjectif prend ma- : mazuri."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "shingo",
+              "fr": "cou"
+            },
+            {
+              "mot": "kidevu",
+              "fr": "menton"
+            },
+            {
+              "mot": "shavu",
+              "fr": "joue"
+            },
+            {
+              "mot": "ulimi",
+              "fr": "langue (dans la bouche)"
+            },
+            {
+              "mot": "nyusi",
+              "fr": "sourcils"
+            }
+          ]
         },
         {
           "id": "u07-l2",
@@ -2352,9 +5360,143 @@
               "variantesFr": [
                 "Il est petit de corps."
               ]
+            },
+            {
+              "texte": "Mguu wangu ni mdogo.",
+              "fr": "Mon pied est petit."
+            },
+            {
+              "texte": "Kifua chake ni kikubwa.",
+              "fr": "Il a une large poitrine.",
+              "variantesFr": [
+                "Sa poitrine est large."
+              ]
+            },
+            {
+              "texte": "Mtoto ana miguu miwili.",
+              "fr": "L'enfant a deux jambes.",
+              "variantesFr": [
+                "L'enfant a deux pieds."
+              ]
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "midi",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Esther",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mkono una vidole vingapi?"
+              },
+              {
+                "nom": "Shukuru",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Vidole vitano!"
+              }
+            ],
+            "objets": [
+              "bassine",
+              "assiette"
+            ],
+            "recit": "Avant le repas de midi, Esther fait laver les mains à Shukuru dans la bassine. Il lève les mains bien haut, les doigts écartés.",
+            "echange": [
+              {
+                "qui": "Esther",
+                "texte": "Mkono una vidole vingapi?",
+                "fr": "Une main a combien de doigts ?"
+              },
+              {
+                "qui": "Shukuru",
+                "texte": "Vidole vitano!",
+                "fr": "Cinq doigts !"
+              },
+              {
+                "qui": "Esther",
+                "texte": "Na mikono miwili?",
+                "fr": "Et deux mains ?"
+              },
+              {
+                "qui": "Shukuru",
+                "texte": "Vidole kumi!",
+                "fr": "Dix doigts !"
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Le maître demande combien de doigts a une main.",
+              "options": [
+                "Mtoto ana mikono miwili.",
+                "Miguu miwili, vidole kumi.",
+                "Mkono una vidole vitano."
+              ],
+              "reponse": 2,
+              "explication": "La question porte sur une main : mkono una vidole vitano."
+            },
+            {
+              "situation": "Ton grand frère soulève des sacs de ciment ; tu remarques qu'il a de gros bras.",
+              "options": [
+                "Mikono yako ni mikubwa!",
+                "Tumbo lako ni kubwa!",
+                "Mwili wake ni mdogo."
+              ],
+              "reponse": 0,
+              "explication": "Les bras et les mains, c'est le même mot : mikono. L'adjectif prend mi- : mikubwa."
+            },
+            {
+              "situation": "Ton oncle a beaucoup mangé à la fête. Il se tapote le ventre en riant.",
+              "options": [
+                "Mikono yangu ni mikubwa!",
+                "Tumbo langu ni kubwa!",
+                "Mgongo wangu ni mkubwa."
+              ],
+              "reponse": 1,
+              "explication": "Le ventre, « tumbo », est de la classe ji-/ma- : tumbo langu, kubwa."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "bega",
+              "fr": "épaule"
+            },
+            {
+              "mot": "goti",
+              "fr": "genou"
+            },
+            {
+              "mot": "kiuno",
+              "fr": "taille, hanches"
+            },
+            {
+              "mot": "ngozi",
+              "fr": "peau"
+            },
+            {
+              "mot": "mfupa",
+              "fr": "os"
+            },
+            {
+              "mot": "damu",
+              "fr": "sang"
+            }
+          ]
         },
         {
           "id": "u07-l3",
@@ -2401,6 +5543,14 @@
               "variantesFr": [
                 "Elle a les cheveux longs."
               ]
+            },
+            {
+              "texte": "Mgonjwa ana homa.",
+              "fr": "Le malade a de la fièvre."
+            },
+            {
+              "texte": "Mgongo unaniuma.",
+              "fr": "J'ai mal au dos."
             }
           ],
           "fiche": "g-classes",
@@ -2496,6 +5646,118 @@
               ],
               "reponse": 2,
               "explication": "Vidole est le pluriel en vi- : le nombre prend vi- aussi, vi-tano."
+            }
+          ],
+          "scene": {
+            "decor": "chambre",
+            "moment": "nuit",
+            "paysage": "aucun",
+            "personnages": [
+              {
+                "nom": "Shukuru",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "allonge",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mama, kichwa kinaniuma."
+              },
+              {
+                "nom": "Mama Nabintu",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Pole, mwanangu. Una homa."
+              },
+              {
+                "nom": "Esther",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "debout",
+                "regard": "gauche",
+                "tient": "lampe",
+                "bulle": "Ni mgonjwa?"
+              }
+            ],
+            "objets": [
+              "lit",
+              "moustiquaire"
+            ],
+            "recit": "Deux heures du matin. Shukuru pleure dans son lit. Sa mère, Mama Nabintu, pose la main sur son front : il est brûlant. Esther arrive avec la lampe.",
+            "echange": [
+              {
+                "qui": "Shukuru",
+                "texte": "Mama, kichwa kinaniuma.",
+                "fr": "Maman, j'ai mal à la tête."
+              },
+              {
+                "qui": "Mama Nabintu",
+                "texte": "Pole, mwanangu. Una homa.",
+                "fr": "Mon pauvre enfant. Tu as de la fièvre."
+              },
+              {
+                "qui": "Esther",
+                "texte": "Ni mgonjwa?",
+                "fr": "Il est malade ?"
+              },
+              {
+                "qui": "Mama Nabintu",
+                "texte": "Ndiyo, anaumwa.",
+                "fr": "Oui, il est malade."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Depuis ce matin, tu as mal à la tête. Tu le dis à ta mère.",
+              "options": [
+                "Mama, tumbo linaniuma.",
+                "Mama, nina njaa.",
+                "Mama, kichwa kinaniuma."
+              ],
+              "reponse": 2,
+              "explication": "La tête, « kichwa » : kichwa kinaniuma. « Tumbo », c'est le ventre."
+            },
+            {
+              "situation": "Tu as mangé trop de mangues vertes et ton ventre te fait souffrir.",
+              "options": [
+                "Tumbo linaniuma sana.",
+                "Mguu unaniuma.",
+                "Macho yananiuma."
+              ],
+              "reponse": 0,
+              "explication": "Le ventre, « tumbo », prend li- : tumbo linaniuma."
+            },
+            {
+              "situation": "Ton ami te demande pourquoi tu restes couché. Tu es malade, avec de la fièvre.",
+              "options": [
+                "Nimeshiba, asante.",
+                "Ninaumwa, nina homa.",
+                "Ninalala usiku."
+              ],
+              "reponse": 1,
+              "explication": "« Ninaumwa » : je suis malade ; « nina homa » : j'ai de la fièvre."
+            },
+            {
+              "situation": "Tu es tombé en jouant au foot et ton pied te fait mal.",
+              "options": [
+                "Kichwa kinaniuma.",
+                "Mgonjwa ana homa.",
+                "Mguu unaniuma."
+              ],
+              "reponse": 2,
+              "explication": "Le pied, « mguu », prend u- : mguu unaniuma."
             }
           ]
         },
@@ -2608,6 +5870,85 @@
               "reponse": 0,
               "explication": "« Ugua pole » : mot à mot, « sois malade doucement ». C'est le souhait de bon rétablissement."
             }
+          ],
+          "scene": {
+            "decor": "centre-de-sante",
+            "moment": "matin",
+            "paysage": "collines-lac",
+            "personnages": [
+              {
+                "nom": "Le docteur",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "blouse",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Karibu. Habari gani?"
+              },
+              {
+                "nom": "Esther",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Asante sana, daktari."
+              },
+              {
+                "nom": "Shukuru",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "chaise"
+            ],
+            "recit": "Le lendemain matin, au centre de santé du quartier. Esther a porté Shukuru sur son dos jusqu'au banc d'attente ; c'est enfin leur tour."
+          },
+          "situations": [
+            {
+              "situation": "Au centre de santé, le docteur demande ce qu'a ton petit frère : il a de la fièvre.",
+              "options": [
+                "Ana homa, daktari.",
+                "Nina homa, daktari.",
+                "Ni malaria."
+              ],
+              "reponse": 0,
+              "explication": "Tu parles de ton frère : a-na homa, il a de la fièvre. « Nina homa », ce serait toi."
+            },
+            {
+              "situation": "Tu rends visite à un camarade malade. En partant, tu lui souhaites de guérir.",
+              "options": [
+                "Karibu tena!",
+                "Ugua pole!",
+                "Habari gani?"
+              ],
+              "reponse": 1,
+              "explication": "« Ugua pole » : mot à mot, sois malade doucement. C'est le souhait de bon rétablissement."
+            },
+            {
+              "situation": "Le docteur te remet les médicaments pour ton frère. Tu le remercies.",
+              "options": [
+                "Pole sana, daktari.",
+                "Ugua pole, daktari.",
+                "Asante sana, daktari."
+              ],
+              "reponse": 2,
+              "explication": "Pour remercier : « asante sana ». « Ugua pole », c'est pour le malade."
+            }
           ]
         }
       ]
@@ -2670,9 +6011,158 @@
               "variantesFr": [
                 "La boutique est petite."
               ]
+            },
+            {
+              "texte": "Barabara ni nzuri.",
+              "fr": "La route est belle.",
+              "variantesFr": [
+                "La route est bonne."
+              ]
+            },
+            {
+              "texte": "Msikiti ni mdogo.",
+              "fr": "La mosquée est petite."
+            },
+            {
+              "texte": "Hospitali ni kubwa.",
+              "fr": "L'hôpital est grand."
+            },
+            {
+              "texte": "Mto ni mrefu sana.",
+              "fr": "La rivière est très longue."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "arret-bus",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Muhindo",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "ebene",
+                "coiffure": "casquette",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Karibu Goma! Unatoka wapi?"
+              },
+              {
+                "nom": "Daniel",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ninatoka Kisangani."
+              }
+            ],
+            "objets": [
+              "taxi-bus",
+              "route"
+            ],
+            "recit": "Huit heures. Le taxi-bus s'arrête au bord de la route, et Daniel descend avec son sac. Muhindo, le chauffeur, a compris à son accent qu'il n'est pas d'ici.",
+            "echange": [
+              {
+                "qui": "Muhindo",
+                "texte": "Karibu Goma! Unatoka wapi?",
+                "fr": "Bienvenue à Goma ! Tu viens d'où ?"
+              },
+              {
+                "qui": "Daniel",
+                "texte": "Ninatoka Kisangani.",
+                "fr": "Je viens de Kisangani."
+              },
+              {
+                "qui": "Muhindo",
+                "texte": "Ziwa Kivu ni zuri sana!",
+                "fr": "Le lac Kivu est très beau !"
+              },
+              {
+                "qui": "Daniel",
+                "texte": "Ndiyo! Na mto Kongo pia.",
+                "fr": "Oui ! Et le fleuve Congo aussi."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu es perdu en ville et tu cherches l'hôpital.",
+              "options": [
+                "Hospitali iko wapi?",
+                "Hospitali ni kubwa sana.",
+                "Barabara ni ndefu."
+              ],
+              "reponse": 0,
+              "explication": "« Iko wapi ? » : où se trouve… ? C'est la question de celui qui cherche son chemin."
+            },
+            {
+              "situation": "Ton cousin de Kinshasa voit le lac Kivu pour la première fois. Tu lui dis qu'il est très beau.",
+              "options": [
+                "Mto Kongo ni mrefu.",
+                "Ziwa Kivu ni zuri sana.",
+                "Barabara ni ndefu."
+              ],
+              "reponse": 1,
+              "explication": "Le lac, c'est « ziwa » ; « mto », c'est la rivière ou le fleuve."
+            },
+            {
+              "situation": "Ton ami te demande comment est la boutique où tu achètes ton crédit. Elle est minuscule.",
+              "options": [
+                "Kanisa ni kubwa sana.",
+                "Hospitali iko wapi?",
+                "Duka ni dogo."
+              ],
+              "reponse": 2,
+              "explication": "Duka, la boutique ; dogo, petit."
+            },
+            {
+              "situation": "Un ami de Goma te demande comment est le fleuve Congo. Il est long.",
+              "options": [
+                "Mto Kongo ni mrefu.",
+                "Ziwa Kivu ni zuri sana.",
+                "Duka ni dogo."
+              ],
+              "reponse": 0,
+              "explication": "« Mto Kongo ni mrefu » : le fleuve Congo est long."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "uwanja wa ndege",
+              "fr": "aéroport"
+            },
+            {
+              "mot": "bandari",
+              "fr": "port"
+            },
+            {
+              "mot": "daraja",
+              "fr": "pont"
+            },
+            {
+              "mot": "mlima",
+              "fr": "montagne, colline"
+            },
+            {
+              "mot": "benki",
+              "fr": "banque"
+            },
+            {
+              "mot": "posta",
+              "fr": "poste"
+            },
+            {
+              "mot": "polisi",
+              "fr": "police ; policier"
+            }
+          ]
         },
         {
           "id": "u08-l2",
@@ -2719,9 +6209,141 @@
             {
               "texte": "Nyumba yetu iko kushoto.",
               "fr": "Notre maison est à gauche."
+            },
+            {
+              "texte": "Ninakuja sasa.",
+              "fr": "J'arrive tout de suite.",
+              "variantesFr": [
+                "Je viens maintenant."
+              ]
+            },
+            {
+              "texte": "Hospitali iko kulia.",
+              "fr": "L'hôpital est à droite."
+            },
+            {
+              "texte": "Nenda moja kwa moja.",
+              "fr": "Va tout droit."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "rue",
+            "moment": "matin",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Daniel",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "telephone",
+                "bulle": "Kahindo, nimefika Goma!"
+              }
+            ],
+            "objets": [
+              "boutique",
+              "moto"
+            ],
+            "recit": "Daniel pose son sac au bord de la rue et appelle sa cousine Kahindo, qui veille leur oncle à l'hôpital.",
+            "echange": [
+              {
+                "qui": "Daniel",
+                "texte": "Kahindo, nimefika Goma!",
+                "fr": "Kahindo, je suis arrivé à Goma !"
+              },
+              {
+                "qui": "Kahindo (au téléphone)",
+                "texte": "Karibu! Unakuja sasa?",
+                "fr": "Bienvenue ! Tu viens maintenant ?"
+              },
+              {
+                "qui": "Daniel",
+                "texte": "Ndiyo, ninakuja.",
+                "fr": "Oui, j'arrive."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu croises un ami qui marche vite. Tu veux savoir où il va.",
+              "options": [
+                "Unatoka wapi?",
+                "Unakwenda wapi?",
+                "Unakuja Goma?"
+              ],
+              "reponse": 1,
+              "explication": "« Unakwenda wapi ? » : où vas-tu ? « Unatoka wapi ? » demande d'où il vient."
+            },
+            {
+              "situation": "Un passant te demande si l'hôpital est loin. Il est à deux minutes.",
+              "options": [
+                "Ndiyo, iko mbali.",
+                "Nyumba yetu iko kushoto.",
+                "Hapana, iko karibu."
+              ],
+              "reponse": 2,
+              "explication": "« Karibu » : tout près. « Mbali », c'est loin."
+            },
+            {
+              "situation": "Tu expliques à un visiteur que votre maison est à gauche.",
+              "options": [
+                "Nyumba yetu iko kushoto.",
+                "Nyumba yetu iko kulia.",
+                "Nyumba yetu iko mbali."
+              ],
+              "reponse": 0,
+              "explication": "Kushoto : à gauche. Kulia : à droite."
+            },
+            {
+              "situation": "En route, tu appelles ta mère pour lui dire que vous arriverez à Bukavu le soir.",
+              "options": [
+                "Tunafika Bukavu asubuhi.",
+                "Tunafika Bukavu jioni.",
+                "Ninatoka Bukavu."
+              ],
+              "reponse": 1,
+              "explication": "« Jioni » : le soir. « Asubuhi », c'est le matin."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "kupanda",
+              "fr": "monter"
+            },
+            {
+              "mot": "kushuka",
+              "fr": "descendre"
+            },
+            {
+              "mot": "kuvuka",
+              "fr": "traverser"
+            },
+            {
+              "mot": "kona",
+              "fr": "virage ; coin"
+            },
+            {
+              "mot": "mbele",
+              "fr": "devant"
+            },
+            {
+              "mot": "nyuma",
+              "fr": "derrière"
+            },
+            {
+              "mot": "juu",
+              "fr": "en haut"
+            },
+            {
+              "mot": "chini",
+              "fr": "en bas"
+            }
+          ]
         },
         {
           "id": "u08-l3",
@@ -2763,6 +6385,17 @@
               "fr": "Je suis ici !",
               "variantesFr": [
                 "Je suis là !"
+              ]
+            },
+            {
+              "texte": "Mjomba yuko hospitalini.",
+              "fr": "L'oncle est à l'hôpital."
+            },
+            {
+              "texte": "Uko wapi sasa?",
+              "fr": "Où es-tu maintenant ?",
+              "variantesFr": [
+                "Tu es où maintenant ?"
               ]
             }
           ],
@@ -2860,6 +6493,94 @@
               ],
               "reponse": 2,
               "explication": "Niko = je suis (quelque part), ndani = dedans."
+            }
+          ],
+          "scene": {
+            "decor": "rue",
+            "moment": "midi",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Daniel",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "telephone",
+                "bulle": "Niko nje, karibu na kanisa."
+              }
+            ],
+            "objets": [
+              "eglise",
+              "boutique"
+            ],
+            "recit": "Midi. Daniel marche depuis une heure et ne reconnaît rien. Son téléphone sonne : c'est Kahindo, qui s'inquiète.",
+            "echange": [
+              {
+                "qui": "Kahindo (au téléphone)",
+                "texte": "Daniel, uko wapi?",
+                "fr": "Daniel, tu es où ?"
+              },
+              {
+                "qui": "Daniel",
+                "texte": "Niko nje, karibu na kanisa.",
+                "fr": "Je suis dehors, près d'une église."
+              },
+              {
+                "qui": "Kahindo (au téléphone)",
+                "texte": "Mimi niko ndani ya hospitali, na mjomba.",
+                "fr": "Moi, je suis dans l'hôpital, avec l'oncle."
+              },
+              {
+                "qui": "Daniel",
+                "texte": "Haya, ninakuja!",
+                "fr": "D'accord, j'arrive !"
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta mère t'appelle et te demande où tu es. Tu es juste devant la maison, dehors.",
+              "options": [
+                "Niko ndani!",
+                "Watoto wako nje.",
+                "Niko nje!"
+              ],
+              "reponse": 2,
+              "explication": "Niko : je suis (quelque part). Nje : dehors ; ndani : dedans."
+            },
+            {
+              "situation": "Un ami demande où est ton père. Il est à l'hôpital.",
+              "options": [
+                "Baba yuko hospitalini.",
+                "Baba yuko kanisani.",
+                "Mama yuko hospitalini."
+              ],
+              "reponse": 0,
+              "explication": "Pour une personne, « est (quelque part) » se dit yuko ; « hospitalini », à l'hôpital."
+            },
+            {
+              "situation": "Tu dis à ta sœur que tu vas au marché.",
+              "options": [
+                "Ninakwenda kanisani.",
+                "Ninakwenda sokoni.",
+                "Niko sokoni."
+              ],
+              "reponse": 1,
+              "explication": "« Sokoni » : au marché. « Niko sokoni » voudrait dire que tu y es déjà."
+            },
+            {
+              "situation": "Tu cherches ton petit frère. Tu demandes à ta mère où il est.",
+              "options": [
+                "Uko wapi?",
+                "Wako wapi?",
+                "Yuko wapi?"
+              ],
+              "reponse": 2,
+              "explication": "Pour « il », c'est yuko. « Uko wapi ? », c'est « où es-tu ? », et « wako wapi ? », « où sont-ils ? »."
             }
           ]
         },
@@ -2978,6 +6699,84 @@
               "reponse": 0,
               "explication": "« Elfu mbili, au elfu tatu »."
             }
+          ],
+          "scene": {
+            "decor": "rue",
+            "moment": "midi",
+            "paysage": "volcan",
+            "personnages": [
+              {
+                "nom": "Daniel",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Asante sana, mama!"
+              },
+              {
+                "nom": "La femme",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Karibu. Safari njema!"
+              }
+            ],
+            "objets": [
+              "moto",
+              "boutique"
+            ],
+            "recit": "Au bord de la route, une femme attend devant une boutique. Daniel s'approche d'elle ; plus loin, des motos-taxis attendent les clients."
+          },
+          "situations": [
+            {
+              "situation": "Tu veux aborder une inconnue pour lui demander ton chemin.",
+              "options": [
+                "Samahani, mama.",
+                "Pole, mama.",
+                "Kwaheri, mama."
+              ],
+              "reponse": 0,
+              "explication": "Pour aborder quelqu'un, on dit « samahani », pardon. « Pole » compatit à une peine."
+            },
+            {
+              "situation": "Ton ami part en voyage pour Kalemie. Tu lui souhaites bonne route.",
+              "options": [
+                "Karibu tena!",
+                "Safari njema!",
+                "Ugua pole!"
+              ],
+              "reponse": 1,
+              "explication": "« Safari njema » : bon voyage, bonne route."
+            },
+            {
+              "situation": "L'hôpital est trop loin pour y aller à pied. Tu conseilles à ton cousin de prendre une moto.",
+              "options": [
+                "Ninakwenda kwa miguu.",
+                "Pikipiki ziko wapi?",
+                "Chukua pikipiki."
+              ],
+              "reponse": 2,
+              "explication": "« Chukua pikipiki » : prends une moto. À Goma, on dit surtout « moto »."
+            },
+            {
+              "situation": "Dans la foule du marché, tu bouscules quelqu'un. Tu t'excuses.",
+              "options": [
+                "Samahani!",
+                "Pole!",
+                "Asante!"
+              ],
+              "reponse": 0,
+              "explication": "Pour une faute que tu as commise, c'est « samahani ». « Pole » se dit plutôt à celui qui a mal."
+            }
           ]
         }
       ]
@@ -3040,9 +6839,132 @@
             {
               "texte": "Ijumaa tunakula samaki.",
               "fr": "Le vendredi, nous mangeons du poisson."
+            },
+            {
+              "texte": "Leo ni Ijumaa.",
+              "fr": "Aujourd'hui, c'est vendredi."
+            },
+            {
+              "texte": "Kesho ninakwenda Goma.",
+              "fr": "Demain, je vais à Goma."
+            },
+            {
+              "texte": "Wiki ijayo ninakwenda Bukavu.",
+              "fr": "La semaine prochaine, je vais à Bukavu."
+            },
+            {
+              "texte": "Jumanne tunakula maharagwe.",
+              "fr": "Le mardi, nous mangeons des haricots."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "salle-de-classe",
+            "moment": "matin",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Grâce",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "ecrit",
+                "regard": "droite",
+                "tient": "cahier",
+                "bulle": "Leo ni Jumatano?"
+              },
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Hapana, leo ni Alhamisi."
+              }
+            ],
+            "objets": [
+              "tableau-noir",
+              "calendrier"
+            ],
+            "recit": "Sept heures et demie, dans une école de Lubumbashi. Avant l'arrivée du professeur, Grâce écrit la date en haut de sa page et hésite sur le jour.",
+            "echange": [
+              {
+                "qui": "Grâce",
+                "texte": "Leo ni Jumatano?",
+                "fr": "On est mercredi aujourd'hui ?"
+              },
+              {
+                "qui": "Ilunga",
+                "texte": "Hapana, leo ni Alhamisi.",
+                "fr": "Non, aujourd'hui c'est jeudi."
+              },
+              {
+                "qui": "Grâce",
+                "texte": "Kesho ni Ijumaa!",
+                "fr": "Demain, c'est vendredi !"
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta petite sœur demande quel jour on est. C'est lundi.",
+              "options": [
+                "Kesho ni Jumatatu.",
+                "Leo ni Jumatatu.",
+                "Leo ni Jumanne."
+              ],
+              "reponse": 1,
+              "explication": "Leo : aujourd'hui. Lundi : Jumatatu. « Jumanne », c'est mardi."
+            },
+            {
+              "situation": "Ton ami croit qu'on est jeudi, mais on est mercredi. Tu le corriges.",
+              "options": [
+                "Leo ni Alhamisi, si Jumatano.",
+                "Wiki ina siku saba.",
+                "Leo ni Jumatano, si Alhamisi."
+              ],
+              "reponse": 2,
+              "explication": "Mercredi, c'est Jumatano ; jeudi, Alhamisi. « Si » : ce n'est pas."
+            },
+            {
+              "situation": "Tu annonces à ta mère que tu pars à Bukavu jeudi.",
+              "options": [
+                "Alhamisi ninakwenda Bukavu.",
+                "Ijumaa ninakwenda Bukavu.",
+                "Leo ni Alhamisi."
+              ],
+              "reponse": 0,
+              "explication": "Jeudi : Alhamisi. « Ijumaa », c'est vendredi."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "kesho kutwa",
+              "fr": "après-demain"
+            },
+            {
+              "mot": "dakika",
+              "fr": "minute"
+            },
+            {
+              "mot": "tarehe",
+              "fr": "date"
+            },
+            {
+              "mot": "sikukuu",
+              "fr": "jour de fête, jour férié"
+            },
+            {
+              "mot": "mwaka jana",
+              "fr": "l'année dernière"
+            }
+          ]
         },
         {
           "id": "u09-l2",
@@ -3085,9 +7007,149 @@
             {
               "texte": "Ninaona ziwa Kivu.",
               "fr": "Je vois le lac Kivu."
+            },
+            {
+              "texte": "Jumamosi ninarudi nyumbani.",
+              "fr": "Samedi, je rentre à la maison."
+            },
+            {
+              "texte": "Tunaona mto Kongo.",
+              "fr": "Nous voyons le fleuve Congo."
+            },
+            {
+              "texte": "Watoto wanacheza Jumapili.",
+              "fr": "Les enfants jouent le dimanche."
+            },
+            {
+              "texte": "Mama anarudi lini?",
+              "fr": "Quand maman rentre-t-elle ?",
+              "variantesFr": [
+                "Maman rentre quand ?"
+              ]
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "midi",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "cartable",
+                "bulle": "Anarudi lini?"
+              },
+              {
+                "nom": "Grâce",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Bibi yangu anakuja Jumamosi."
+              }
+            ],
+            "objets": [
+              "ecole"
+            ],
+            "recit": "Vendredi midi, la sortie des cours. Dans la cour en terre rouge, Ilunga et Grâce parlent de ce qu'ils vont faire du week-end.",
+            "echange": [
+              {
+                "qui": "Ilunga",
+                "texte": "Jumamosi ninacheza na kaka yangu.",
+                "fr": "Samedi, je joue avec mon grand frère."
+              },
+              {
+                "qui": "Grâce",
+                "texte": "Bibi yangu anakuja Jumamosi.",
+                "fr": "Ma grand-mère vient samedi."
+              },
+              {
+                "qui": "Ilunga",
+                "texte": "Anarudi lini?",
+                "fr": "Elle repart quand ?"
+              },
+              {
+                "qui": "Grâce",
+                "texte": "Jumapili jioni.",
+                "fr": "Dimanche soir."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ton cousin va partir en voyage, mais tu ne sais pas quand.",
+              "options": [
+                "Unakwenda wapi?",
+                "Unasafiri lini?",
+                "Ninasafiri kesho."
+              ],
+              "reponse": 1,
+              "explication": "« Lini ? » : quand ? « Wapi ? » demanderait où."
+            },
+            {
+              "situation": "Tu dis à ton ami que tu rentres à Goma demain.",
+              "options": [
+                "Ninarudi Goma Jumapili.",
+                "Unasafiri lini?",
+                "Ninarudi Goma kesho."
+              ],
+              "reponse": 2,
+              "explication": "Kurudi : rentrer. Kesho : demain."
+            },
+            {
+              "situation": "Dimanche matin, la voisine voit toute ta famille en habits de fête et demande où vous allez.",
+              "options": [
+                "Tunakwenda kanisani.",
+                "Tunakwenda sokoni.",
+                "Watoto wanacheza."
+              ],
+              "reponse": 0,
+              "explication": "Le dimanche matin, en habits de fête : à l'église, « kanisani »."
+            },
+            {
+              "situation": "À Bukavu, du haut de la colline, tu dis à ton ami que tu vois le lac.",
+              "options": [
+                "Mto Kongo ni mrefu.",
+                "Ninaona ziwa Kivu.",
+                "Ninarudi Goma kesho."
+              ],
+              "reponse": 1,
+              "explication": "Kuona : voir. Ninaona ziwa Kivu, je vois le lac Kivu."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "likizo",
+              "fr": "vacances, congé"
+            },
+            {
+              "mot": "kutembea",
+              "fr": "marcher ; se promener"
+            },
+            {
+              "mot": "kuogelea",
+              "fr": "nager"
+            },
+            {
+              "mot": "kuimba",
+              "fr": "chanter"
+            },
+            {
+              "mot": "muziki",
+              "fr": "musique"
+            }
+          ]
         },
         {
           "id": "u09-l3",
@@ -3131,6 +7193,14 @@
             {
               "texte": "Sitarudi kesho.",
               "fr": "Je ne rentrerai pas demain."
+            },
+            {
+              "texte": "Tulikwenda kanisani Jumapili.",
+              "fr": "Dimanche, nous sommes allés à l'église."
+            },
+            {
+              "texte": "Nitakuwa nyumbani kesho.",
+              "fr": "Je serai à la maison demain."
             }
           ],
           "fiche": "g-temps",
@@ -3226,6 +7296,106 @@
               ],
               "reponse": 2,
               "explication": "Tu- dit « nous », -li- dit « passé », cheza dit « jouer »."
+            }
+          ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Maman Kabedi",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ilunga, umekula?"
+              },
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "debout",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ndiyo, nimemaliza."
+              }
+            ],
+            "objets": [
+              "lampe",
+              "assiette"
+            ],
+            "recit": "Dimanche soir. Ilunga rentre tard, les pieds pleins de poussière rouge. Sa mère, Maman Kabedi, pense déjà à la rentrée du lendemain.",
+            "echange": [
+              {
+                "qui": "Maman Kabedi",
+                "texte": "Ilunga, umekula?",
+                "fr": "Ilunga, tu as mangé ?"
+              },
+              {
+                "qui": "Ilunga",
+                "texte": "Ndiyo, nimemaliza.",
+                "fr": "Oui, j'ai fini."
+              },
+              {
+                "qui": "Maman Kabedi",
+                "texte": "Kesho ni Jumatatu. Utaamka asubuhi sana!",
+                "fr": "Demain, c'est lundi. Tu te lèveras très tôt !"
+              },
+              {
+                "qui": "Ilunga",
+                "texte": "Haya, mama.",
+                "fr": "D'accord, maman."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Ta mère demande si tu as mangé. Tu n'as pas encore mangé.",
+              "options": [
+                "Nimeshiba, mama.",
+                "Nimemaliza, mama.",
+                "Bado, mama."
+              ],
+              "reponse": 2,
+              "explication": "« Bado » : pas encore. « Nimemaliza », ce serait « j'ai fini »."
+            },
+            {
+              "situation": "Tu racontes à ton ami que tu es allé au marché hier.",
+              "options": [
+                "Jana nilikwenda sokoni.",
+                "Kesho nitakwenda sokoni.",
+                "Ninakwenda sokoni."
+              ],
+              "reponse": 0,
+              "explication": "Hier : jana, et le passé en -li- : ni-li-kwenda."
+            },
+            {
+              "situation": "Ton père demande si tu as fini tes devoirs. C'est fait.",
+              "options": [
+                "Bado, baba.",
+                "Nimemaliza, baba.",
+                "Nitamaliza, baba."
+              ],
+              "reponse": 1,
+              "explication": "« Nimemaliza » : j'ai fini, c'est fait. « Nitamaliza », je finirai."
+            },
+            {
+              "situation": "On te demande si ton oncle est venu hier. Il n'est pas venu.",
+              "options": [
+                "Hatakuja kesho.",
+                "Amefika.",
+                "Hakuja jana."
+              ],
+              "reponse": 2,
+              "explication": "Passé négatif : ha- + -ku- + ja, hakuja. « Hatakuja kesho » parle de demain."
             }
           ]
         },
@@ -3328,6 +7498,73 @@
               "reponse": 2,
               "explication": "« Nilikuwa nyumbani na bibi » : j'étais à la maison avec grand-mère."
             }
+          ],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "matin",
+            "paysage": "terre-rouge",
+            "personnages": [
+              {
+                "nom": "Grâce",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mazembe ilishinda?"
+              },
+              {
+                "nom": "Ilunga",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "rit",
+                "regard": "gauche",
+                "tient": "ballon",
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "ecole"
+            ],
+            "recit": "Lundi matin, devant l'école. Ilunga arrive avec un ballon sous le bras et un grand sourire : le week-end a été bon."
+          },
+          "situations": [
+            {
+              "situation": "Ton ami te propose de jouer au foot samedi prochain. Tu acceptes.",
+              "options": [
+                "Ndiyo, nitakuja!",
+                "Nilicheza mpira.",
+                "Sikuangalia."
+              ],
+              "reponse": 0,
+              "explication": "« Nitakuja » : je viendrai. Le futur en -ta-."
+            },
+            {
+              "situation": "Lundi, tu veux savoir ce que ton amie a fait samedi.",
+              "options": [
+                "Utafanya nini Jumamosi?",
+                "Ulifanya nini Jumamosi?",
+                "Unafanya nini Jumamosi?"
+              ],
+              "reponse": 1,
+              "explication": "Samedi est passé : u-li-fanya, tu as fait. « Utafanya », ce serait le samedi qui vient."
+            },
+            {
+              "situation": "Tu n'as pas vu le match. On te demande le score.",
+              "options": [
+                "Tuliangalia mechi.",
+                "Mazembe ilishinda.",
+                "Sikuangalia."
+              ],
+              "reponse": 2,
+              "explication": "« Sikuangalia » : je n'ai pas regardé. Tu ne peux pas donner le score."
+            }
           ]
         }
       ]
@@ -3382,9 +7619,155 @@
             {
               "texte": "Ninakwenda shuleni kila siku.",
               "fr": "Je vais à l'école tous les jours."
+            },
+            {
+              "texte": "Kitabu changu ni kikubwa.",
+              "fr": "Mon livre est gros.",
+              "variantesFr": [
+                "Mon livre est grand."
+              ]
+            },
+            {
+              "texte": "Mwalimu anaandika.",
+              "fr": "Le professeur écrit."
+            },
+            {
+              "texte": "Daftari langu liko wapi?",
+              "fr": "Où est mon cahier ?"
+            },
+            {
+              "texte": "Wanafunzi wanasoma vitabu.",
+              "fr": "Les élèves lisent des livres."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "salle-de-classe",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Pascal",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "debout",
+                "regard": "droite",
+                "tient": "cartable",
+                "bulle": "Kalamu yangu iko wapi?"
+              },
+              {
+                "nom": "Furaha",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "nattes",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Iko pale, karibu na kitabu."
+              }
+            ],
+            "objets": [
+              "stylo",
+              "livre",
+              "cahier",
+              "tableau-noir"
+            ],
+            "recit": "Lundi, sept heures et demie, dans une école de Kindu. Pascal fouille son cartable : son stylo a disparu, et le professeur entre dans cinq minutes.",
+            "echange": [
+              {
+                "qui": "Pascal",
+                "texte": "Kalamu yangu iko wapi?",
+                "fr": "Où est mon stylo ?"
+              },
+              {
+                "qui": "Furaha",
+                "texte": "Iko pale, karibu na kitabu.",
+                "fr": "Il est là-bas, près du livre."
+              },
+              {
+                "qui": "Pascal",
+                "texte": "Asante! Mwalimu anakuja.",
+                "fr": "Merci ! Le professeur arrive."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu ne trouves plus ton stylo dans ton sac.",
+              "options": [
+                "Kalamu yangu iko wapi?",
+                "Kalamu yako iko wapi?",
+                "Ninaandika katika daftari langu."
+              ],
+              "reponse": 0,
+              "explication": "C'est ton stylo à toi : kalamu yangu. « Kalamu yako », ce serait celui de l'autre."
+            },
+            {
+              "situation": "Ta mère te demande ce que tu fais, penché sur un livre.",
+              "options": [
+                "Ninaandika kitabu.",
+                "Ninasoma kitabu.",
+                "Ninakwenda shuleni."
+              ],
+              "reponse": 1,
+              "explication": "Kusoma : lire. « Ninaandika kitabu » voudrait dire que tu écris un livre."
+            },
+            {
+              "situation": "Un visiteur demande d'où vient ton professeur. Il vient de Kindu.",
+              "options": [
+                "Mwalimu wetu anakaa Kindu.",
+                "Mwanafunzi anatoka Kindu.",
+                "Mwalimu wetu anatoka Kindu."
+              ],
+              "reponse": 2,
+              "explication": "« Anatoka » : il vient de. « Anakaa », il habite."
+            },
+            {
+              "situation": "Un voisin te demande si tu vas à l'école tous les jours. C'est le cas.",
+              "options": [
+                "Ndiyo, ninakwenda shuleni kila siku.",
+                "Ndiyo, ninasoma kitabu.",
+                "Mwalimu wetu anatoka Kindu."
+              ],
+              "reponse": 0,
+              "explication": "Kila siku : tous les jours ; shuleni : à l'école."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "ubao",
+              "fr": "tableau (noir)"
+            },
+            {
+              "mot": "chaki",
+              "fr": "craie"
+            },
+            {
+              "mot": "kifutio",
+              "fr": "gomme"
+            },
+            {
+              "mot": "mkoba",
+              "fr": "sac, cartable"
+            },
+            {
+              "mot": "somo",
+              "fr": "leçon"
+            },
+            {
+              "mot": "swali",
+              "fr": "question"
+            },
+            {
+              "mot": "jibu",
+              "fr": "réponse"
+            }
+          ]
         },
         {
           "id": "u10-l2",
@@ -3431,9 +7814,155 @@
             {
               "texte": "Wakulima wanafanya kazi kila siku.",
               "fr": "Les cultivateurs travaillent tous les jours."
+            },
+            {
+              "texte": "Dereva anakwenda Goma.",
+              "fr": "Le chauffeur va à Goma."
+            },
+            {
+              "texte": "Wavuvi wanakaa karibu na mto.",
+              "fr": "Les pêcheurs habitent près du fleuve.",
+              "variantesFr": [
+                "Les pêcheurs habitent près de la rivière."
+              ]
+            },
+            {
+              "texte": "Mkulima anafanya kazi asubuhi.",
+              "fr": "Le cultivateur travaille le matin."
             }
           ],
-          "exercices": []
+          "exercices": [],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Pascal",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Baba yangu ni mfanyabiashara."
+              },
+              {
+                "nom": "Salama",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cannelle",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Baba yangu ni mvuvi."
+              },
+              {
+                "nom": "Furaha",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "nattes",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mama yangu ni mwalimu."
+              }
+            ],
+            "objets": [
+              "ecole"
+            ],
+            "recit": "La récréation. Assis sur le muret de la cour, Pascal, Salama et Furaha remplissent la fiche que le préfet a distribuée : nom, adresse, métier des parents.",
+            "echange": [
+              {
+                "qui": "Salama",
+                "texte": "Baba yako anafanya kazi gani?",
+                "fr": "Ton père fait quel travail ?"
+              },
+              {
+                "qui": "Pascal",
+                "texte": "Baba yangu ni mfanyabiashara.",
+                "fr": "Mon père est commerçant."
+              },
+              {
+                "qui": "Salama",
+                "texte": "Baba yangu ni mvuvi.",
+                "fr": "Mon père est pêcheur."
+              },
+              {
+                "qui": "Furaha",
+                "texte": "Mama yangu ni mwalimu.",
+                "fr": "Ma mère est enseignante."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Un nouvel ami veut savoir le métier de ton père. Il est pêcheur.",
+              "options": [
+                "Baba yangu ni mkulima.",
+                "Baba yangu ni mvuvi.",
+                "Baba yako ni mvuvi?"
+              ],
+              "reponse": 1,
+              "explication": "Le pêcheur, c'est « mvuvi » ; « mkulima », le cultivateur."
+            },
+            {
+              "situation": "Tu veux savoir quel travail fait ton voisin.",
+              "options": [
+                "Ninajifunza Kiswahili.",
+                "Mama ni mfanyabiashara sokoni.",
+                "Unafanya kazi gani?"
+              ],
+              "reponse": 2,
+              "explication": "« Unafanya kazi gani ? » : tu fais quel travail ?"
+            },
+            {
+              "situation": "Un cousin venu de Kinshasa te demande ce que tu fais au cours du soir.",
+              "options": [
+                "Ninajifunza Kifaransa.",
+                "Ninafundisha Kifaransa.",
+                "Mwalimu anafundisha Kifaransa."
+              ],
+              "reponse": 0,
+              "explication": "Kujifunza : apprendre, pour soi. Kufundisha : enseigner aux autres."
+            }
+          ],
+          "plusLoin": [
+            {
+              "mot": "fundi",
+              "fr": "artisan ; mécanicien"
+            },
+            {
+              "mot": "seremala",
+              "fr": "menuisier"
+            },
+            {
+              "mot": "mshonaji",
+              "fr": "couturier"
+            },
+            {
+              "mot": "muuguzi",
+              "fr": "infirmier, infirmière"
+            },
+            {
+              "mot": "mpishi",
+              "fr": "cuisinier"
+            },
+            {
+              "mot": "askari",
+              "fr": "soldat ; policier"
+            },
+            {
+              "mot": "mhandisi",
+              "fr": "ingénieur"
+            }
+          ]
         },
         {
           "id": "u10-l3",
@@ -3474,6 +8003,14 @@
             {
               "texte": "Funga mlango.",
               "fr": "Ferme la porte."
+            },
+            {
+              "texte": "Sikilizeni mwalimu wenu.",
+              "fr": "Écoutez votre professeur."
+            },
+            {
+              "texte": "Fungua mlango, tafadhali.",
+              "fr": "Ouvre la porte, s'il te plaît."
             }
           ],
           "fiche": "g-imperatif",
@@ -3569,6 +8106,113 @@
               ],
               "reponse": 1,
               "explication": "Kurudia = répéter. Kurudi = revenir : « rudi ! », reviens !"
+            }
+          ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Furaha",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "ebene",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "livre",
+                "bulle": "Fungueni vitabu vyenu!"
+              },
+              {
+                "nom": "Juma",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "cahier",
+                "bulle": "Furaha, rudia tafadhali."
+              },
+              {
+                "nom": "Asha",
+                "age": "enfant",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "miel",
+                "coiffure": "nattes",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "cahier",
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "chaise",
+              "lampe"
+            ],
+            "recit": "Le soir, dans la cour de sa mère, Furaha aide les petits du voisinage à faire leurs devoirs. Juma et Asha sont assis devant elle, leurs cahiers sur les genoux.",
+            "echange": [
+              {
+                "qui": "Furaha",
+                "texte": "Fungueni vitabu vyenu!",
+                "fr": "Ouvrez vos livres !"
+              },
+              {
+                "qui": "Juma",
+                "texte": "Furaha, rudia tafadhali.",
+                "fr": "Furaha, répète s'il te plaît."
+              },
+              {
+                "qui": "Furaha",
+                "texte": "Sikilizeni! Fungueni vitabu vyenu.",
+                "fr": "Écoutez ! Ouvrez vos livres."
+              }
+            ]
+          },
+          "situations": [
+            {
+              "situation": "Tu es le professeur. Tu veux que toute la classe ouvre ses livres.",
+              "options": [
+                "Fungua kitabu chako.",
+                "Fungueni vitabu vyenu.",
+                "Funga mlango."
+              ],
+              "reponse": 1,
+              "explication": "À plusieurs, l'impératif finit en -eni : fungueni. « Fungua kitabu chako » ne vise qu'un élève."
+            },
+            {
+              "situation": "Tu n'as pas entendu ce que le professeur a dit. Tu lui demandes de répéter.",
+              "options": [
+                "Sikiliza, tafadhali.",
+                "Funga mlango.",
+                "Mwalimu, rudia tafadhali."
+              ],
+              "reponse": 2,
+              "explication": "Kurudia : répéter. Rudia ! : répète !"
+            },
+            {
+              "situation": "Le vent fait claquer la porte. Tu demandes à ton frère de la fermer.",
+              "options": [
+                "Funga mlango.",
+                "Fungua mlango.",
+                "Usifunge mlango."
+              ],
+              "reponse": 0,
+              "explication": "Kufunga : fermer. « Fungua », c'est ouvrir ; « usifunge », ne ferme pas."
+            },
+            {
+              "situation": "Ta petite sœur commence à écrire sur la table. Tu l'arrêtes.",
+              "options": [
+                "Andikeni katika madaftari yenu.",
+                "Usiandike sasa!",
+                "Sikiliza, tafadhali."
+              ],
+              "reponse": 1,
+              "explication": "Pour défendre à une personne : usi- … -e. Usiandike : n'écris pas."
             }
           ]
         },
@@ -3667,6 +8311,73 @@
               "reponse": 1,
               "explication": "« Mimi ninasoma usiku » : moi, j'étudie la nuit. Le matin, il travaille au marché."
             }
+          ],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Furaha",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "cahier",
+                "bulle": "Pole sana! Utafaulu, Pascal."
+              },
+              {
+                "nom": "Pascal",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "rit",
+                "regard": "gauche",
+                "tient": "cartable",
+                "bulle": "Asante! Na wewe pia utafaulu."
+              }
+            ],
+            "objets": [
+              "ecole"
+            ],
+            "recit": "Midi, la sortie des cours à Kindu. Furaha et Pascal traînent un peu dans la cour : l'examen d'État approche, et chacun pense à ce qu'il fera après."
+          },
+          "situations": [
+            {
+              "situation": "Ton amie te confie qu'elle a peur de l'examen. Tu l'encourages.",
+              "options": [
+                "Mtihani ni mgumu.",
+                "Ninasoma usiku.",
+                "Utafaulu!"
+              ],
+              "reponse": 2,
+              "explication": "« Utafaulu » : tu réussiras. Lui rappeler que l'examen est difficile ne l'aidera pas."
+            },
+            {
+              "situation": "On te demande quel métier tu veux faire plus tard. Tu veux être médecin.",
+              "options": [
+                "Ninataka kuwa daktari.",
+                "Ninataka kuwa mwalimu.",
+                "Mimi ni daktari."
+              ],
+              "reponse": 0,
+              "explication": "« Ninataka kuwa… » : je veux être… « Mimi ni daktari » dirait que tu l'es déjà."
+            },
+            {
+              "situation": "Tu veux faire le même métier que ta mère, qui est enseignante.",
+              "options": [
+                "Ninataka kuwa daktari.",
+                "Ninataka kuwa mwalimu, kama mama yangu.",
+                "Mama yangu ni mwalimu."
+              ],
+              "reponse": 1,
+              "explication": "« Kama mama yangu » : comme ma mère."
+            }
           ]
         }
       ]
@@ -3751,7 +8462,8 @@
       "nature": "nom",
       "pluriel": "baba",
       "classe": "9/10 (n-)",
-      "note": "Sert aussi de titre poli pour tout homme de l'âge de ton père : « Jambo, baba ». On l'accorde comme un nom de la classe 9 : baba yangu (mon père)."
+      "note": "Sert aussi de titre poli pour tout homme de l'âge de ton père : « Jambo, baba ». On l'accorde comme un nom de la classe 9 : baba yangu (mon père).",
+      "image": "pere"
     },
     {
       "id": "mama",
@@ -3764,7 +8476,8 @@
       "nature": "nom",
       "pluriel": "mama",
       "classe": "9/10 (n-)",
-      "note": "Titre poli pour toute femme de l'âge de ta mère, et pour la vendeuse du marché : « Mama, habari ? »."
+      "note": "Titre poli pour toute femme de l'âge de ta mère, et pour la vendeuse du marché : « Mama, habari ? ».",
+      "image": "mere"
     },
     {
       "id": "mzee",
@@ -4293,7 +9006,8 @@
       "nature": "nom",
       "pluriel": "watoto",
       "classe": "1/2 (m-/wa-)",
-      "note": "Au Congo, on prononce souvent « mutoto ». Dans le Kivu et au Katanga, le pluriel « batoto » est très courant, à côté de « watoto »."
+      "note": "Au Congo, on prononce souvent « mutoto ». Dans le Kivu et au Katanga, le pluriel « batoto » est très courant, à côté de « watoto ».",
+      "image": "enfant"
     },
     {
       "id": "mtu",
@@ -4399,7 +9113,8 @@
       "nature": "nom",
       "pluriel": "babu",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "image": "grand-pere"
     },
     {
       "id": "bibi",
@@ -4411,7 +9126,8 @@
       "nature": "nom",
       "pluriel": "bibi",
       "classe": "9/10 (n-)",
-      "note": "Attention au Congo : « bibi yangu » veut d'abord dire « ma femme ». Pour la grand-mère, on précise souvent par le contexte, ou on emploie le mot de la langue de la famille."
+      "note": "Attention au Congo : « bibi yangu » veut d'abord dire « ma femme ». Pour la grand-mère, on précise souvent par le contexte, ou on emploie le mot de la langue de la famille.",
+      "image": "grand-mere"
     },
     {
       "id": "mjomba",
@@ -4447,7 +9163,8 @@
       "nature": "nom",
       "pluriel": "wasichana",
       "classe": "1/2 (m-/wa-)",
-      "note": null
+      "note": null,
+      "image": "fille"
     },
     {
       "id": "mvulana",
@@ -4459,7 +9176,8 @@
       "nature": "nom",
       "pluriel": "wavulana",
       "classe": "1/2 (m-/wa-)",
-      "note": null
+      "note": null,
+      "image": "garcon"
     },
     {
       "id": "mjukuu",
@@ -4693,7 +9411,8 @@
       "nature": "nom",
       "pluriel": "pesa",
       "classe": "9/10 (n-)",
-      "note": "À Lubumbashi, on dit aussi « makuta » pour l'argent, du nom d'une ancienne monnaie du Zaïre."
+      "note": "À Lubumbashi, on dit aussi « makuta » pour l'argent, du nom d'une ancienne monnaie du Zaïre.",
+      "image": "argent"
     },
     {
       "id": "faranga",
@@ -4870,7 +9589,8 @@
       "nature": "nom",
       "pluriel": "masoko",
       "classe": "5/6 (ji-/ma-)",
-      "note": "« Ninakwenda sokoni » : je vais au marché. Au Katanga, on dit plutôt « ku soko »."
+      "note": "« Ninakwenda sokoni » : je vais au marché. Au Katanga, on dit plutôt « ku soko ».",
+      "image": "marche"
     },
     {
       "id": "nyanya",
@@ -4880,7 +9600,8 @@
       "pluriel": "nyanya",
       "classe": "9/10 (n-)",
       "note": "Au marché, à Lubumbashi comme à Goma, beaucoup disent simplement « tomate ».",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "tomate"
     },
     {
       "id": "kupunguza",
@@ -4949,7 +9670,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "11 (u-)",
-      "note": "La pâte de farine qu'on mange avec la main. À Lubumbashi on dit « bukari », dans le Kivu « bugali »."
+      "note": "La pâte de farine qu'on mange avec la main. À Lubumbashi on dit « bukari », dans le Kivu « bugali ».",
+      "image": "fufu"
     },
     {
       "id": "kisamvu",
@@ -4962,7 +9684,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "7 (ki-)",
-      "note": "Le pondu de Kinshasa. Au Congo, en kiswahili, tout le monde dit « sombe » ; « kisamvu » est le mot de Tanzanie."
+      "note": "Le pondu de Kinshasa. Au Congo, en kiswahili, tout le monde dit « sombe » ; « kisamvu » est le mot de Tanzanie.",
+      "image": "pondu"
     },
     {
       "id": "samaki",
@@ -4972,7 +9695,8 @@
       "pluriel": "samaki",
       "classe": "9/10 (n-)",
       "note": "À Goma et Bukavu, le petit poisson du lac Kivu s'appelle « sambaza ». Au Katanga, les petits poissons séchés s'appellent « ndakala ».",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "poisson"
     },
     {
       "id": "nyama",
@@ -4981,7 +9705,8 @@
       "nature": "nom",
       "pluriel": "nyama",
       "classe": "9/10 (n-)",
-      "note": "Veut aussi dire « animal » : nyama wa porini, un animal sauvage."
+      "note": "Veut aussi dire « animal » : nyama wa porini, un animal sauvage.",
+      "image": "viande"
     },
     {
       "id": "maharagwe",
@@ -4991,7 +9716,8 @@
       "pluriel": "maharagwe",
       "classe": "6 (ma-)",
       "note": "On écrit aussi « maharage ». Dans le Kivu, on entend « maharagi ».",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "haricots"
     },
     {
       "id": "wali",
@@ -5003,7 +9729,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "11 (u-)",
-      "note": "Le riz déjà cuit, dans l'assiette. Le riz cru, au marché, c'est « mchele »."
+      "note": "Le riz déjà cuit, dans l'assiette. Le riz cru, au marché, c'est « mchele ».",
+      "image": "riz"
     },
     {
       "id": "mboga",
@@ -5060,7 +9787,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "6 (ma-)",
-      "note": "Toujours au pluriel en kiswahili : maji yako wapi ? (où est l'eau ?)."
+      "note": "Toujours au pluriel en kiswahili : maji yako wapi ? (où est l'eau ?).",
+      "image": "eau"
     },
     {
       "id": "chai",
@@ -5069,7 +9797,8 @@
       "nature": "nom",
       "pluriel": "chai",
       "classe": "9/10 (n-)",
-      "note": "Le thé au lait et au sucre du matin. En Tanzanie, « kunywa chai » veut aussi dire prendre le petit déjeuner."
+      "note": "Le thé au lait et au sucre du matin. En Tanzanie, « kunywa chai » veut aussi dire prendre le petit déjeuner.",
+      "image": "the"
     },
     {
       "id": "maziwa",
@@ -5078,7 +9807,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "6 (ma-)",
-      "note": null
+      "note": null,
+      "image": "lait"
     },
     {
       "id": "mkate",
@@ -5087,7 +9817,8 @@
       "nature": "nom",
       "pluriel": "mikate",
       "classe": "3/4 (m-/mi-)",
-      "note": "Au Congo, on prononce « mukate »."
+      "note": "Au Congo, on prononce « mukate ».",
+      "image": "pain"
     },
     {
       "id": "kunywa",
@@ -5140,7 +9871,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "9 (n-)",
-      "note": null
+      "note": null,
+      "image": "sucre"
     },
     {
       "id": "chumvi",
@@ -5149,7 +9881,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "9 (n-)",
-      "note": null
+      "note": null,
+      "image": "sel"
     },
     {
       "id": "kushiba",
@@ -5193,7 +9926,8 @@
       "nature": "nom",
       "pluriel": "nyumba",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "image": "maison"
     },
     {
       "id": "chumba",
@@ -5214,7 +9948,8 @@
       "nature": "nom",
       "pluriel": "vitanda",
       "classe": "7/8 (ki-/vi-)",
-      "note": null
+      "note": null,
+      "image": "lit"
     },
     {
       "id": "kiti",
@@ -5226,7 +9961,8 @@
       "nature": "nom",
       "pluriel": "viti",
       "classe": "7/8 (ki-/vi-)",
-      "note": null
+      "note": null,
+      "image": "chaise"
     },
     {
       "id": "meza",
@@ -5235,7 +9971,8 @@
       "nature": "nom",
       "pluriel": "meza",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "image": "table"
     },
     {
       "id": "mlango",
@@ -5244,7 +9981,8 @@
       "nature": "nom",
       "pluriel": "milango",
       "classe": "3/4 (m-/mi-)",
-      "note": null
+      "note": null,
+      "image": "porte"
     },
     {
       "id": "jiko",
@@ -5413,7 +10151,8 @@
       "nature": "nom",
       "pluriel": "sahani",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "image": "assiette"
     },
     {
       "id": "nguo",
@@ -5490,7 +10229,8 @@
       "nature": "nom",
       "pluriel": "vichwa",
       "classe": "7/8 (ki-/vi-)",
-      "note": null
+      "note": null,
+      "image": "tete"
     },
     {
       "id": "jicho",
@@ -5499,7 +10239,8 @@
       "nature": "nom",
       "pluriel": "macho",
       "classe": "5/6 (ji-/ma-)",
-      "note": "Le pluriel « macho » (les yeux) perd le ji- : c'est la règle des noms courts de cette classe."
+      "note": "Le pluriel « macho » (les yeux) perd le ji- : c'est la règle des noms courts de cette classe.",
+      "image": "oeil"
     },
     {
       "id": "sikio",
@@ -5508,7 +10249,8 @@
       "nature": "nom",
       "pluriel": "masikio",
       "classe": "5/6 (ji-/ma-)",
-      "note": null
+      "note": null,
+      "image": "oreille"
     },
     {
       "id": "pua",
@@ -5517,7 +10259,8 @@
       "nature": "nom",
       "pluriel": "pua",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "image": "nez"
     },
     {
       "id": "mdomo",
@@ -5529,7 +10272,8 @@
       "nature": "nom",
       "pluriel": "midomo",
       "classe": "3/4 (m-/mi-)",
-      "note": null
+      "note": null,
+      "image": "bouche"
     },
     {
       "id": "jino",
@@ -5538,7 +10282,8 @@
       "nature": "nom",
       "pluriel": "meno",
       "classe": "5/6 (ji-/ma-)",
-      "note": "Pluriel irrégulier : meno, les dents."
+      "note": "Pluriel irrégulier : meno, les dents.",
+      "image": "dent"
     },
     {
       "id": "uso",
@@ -5559,7 +10304,8 @@
       "nature": "nom",
       "pluriel": "nywele",
       "classe": "9/10 (n-)",
-      "note": "Presque toujours au pluriel : nywele zake, ses cheveux."
+      "note": "Presque toujours au pluriel : nywele zake, ses cheveux.",
+      "image": "cheveux"
     },
     {
       "id": "mkono",
@@ -5571,7 +10317,8 @@
       "nature": "nom",
       "pluriel": "mikono",
       "classe": "3/4 (m-/mi-)",
-      "note": "Le même mot pour la main et le bras. Mkono wa kulia : la main droite."
+      "note": "Le même mot pour la main et le bras. Mkono wa kulia : la main droite.",
+      "image": "main"
     },
     {
       "id": "mguu",
@@ -5583,7 +10330,8 @@
       "nature": "nom",
       "pluriel": "miguu",
       "classe": "3/4 (m-/mi-)",
-      "note": "Le même mot pour le pied et la jambe. « Kwa miguu » : à pied."
+      "note": "Le même mot pour le pied et la jambe. « Kwa miguu » : à pied.",
+      "image": "pied"
     },
     {
       "id": "tumbo",
@@ -5595,7 +10343,8 @@
       "nature": "nom",
       "pluriel": "matumbo",
       "classe": "5/6 (ji-/ma-)",
-      "note": null
+      "note": null,
+      "image": "ventre"
     },
     {
       "id": "mgongo",
@@ -5604,7 +10353,8 @@
       "nature": "nom",
       "pluriel": "migongo",
       "classe": "3/4 (m-/mi-)",
-      "note": null
+      "note": null,
+      "image": "dos"
     },
     {
       "id": "kidole",
@@ -5726,7 +10476,8 @@
       "nature": "nom",
       "pluriel": "madaktari",
       "classe": "9/10, accord des personnes",
-      "note": "On l'accorde comme une personne : daktari mzuri, un bon médecin. On dit aussi tout simplement « docteur »."
+      "note": "On l'accorde comme une personne : daktari mzuri, un bon médecin. On dit aussi tout simplement « docteur ».",
+      "image": "medecin"
     },
     {
       "id": "dawa",
@@ -5760,7 +10511,8 @@
       "pluriel": "hospitali",
       "classe": "9/10 (n-)",
       "note": "Au Congo, on entend aussi « lopitali », venu de « l'hôpital ».",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "hopital"
     },
     {
       "id": "kanisa",
@@ -5769,7 +10521,8 @@
       "nature": "nom",
       "pluriel": "makanisa",
       "classe": "5/6 (ji-/ma-)",
-      "note": null
+      "note": null,
+      "image": "eglise"
     },
     {
       "id": "msikiti",
@@ -5790,7 +10543,8 @@
       "nature": "nom",
       "pluriel": "maduka",
       "classe": "5/6 (ji-/ma-)",
-      "note": null
+      "note": null,
+      "image": "boutique"
     },
     {
       "id": "barabara",
@@ -5802,7 +10556,8 @@
       "nature": "nom",
       "pluriel": "barabara",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "image": "route"
     },
     {
       "id": "kituo",
@@ -5836,7 +10591,8 @@
       "nature": "nom",
       "pluriel": "mito",
       "classe": "3/4 (m-/mi-)",
-      "note": null
+      "note": null,
+      "image": "riviere"
     },
     {
       "id": "iko",
@@ -6053,7 +10809,8 @@
       "pluriel": "pikipiki",
       "classe": "9/10 (n-)",
       "note": "Le mot standard. À Goma et à Bukavu, on dit surtout « moto ».",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "moto"
     },
     {
       "id": "safari",
@@ -6302,7 +11059,8 @@
       "nature": "nom",
       "pluriel": "mipira",
       "classe": "3/4 (m-/mi-)",
-      "note": "Kucheza mpira : jouer au football."
+      "note": "Kucheza mpira : jouer au football.",
+      "image": "ballon"
     },
     {
       "id": "mechi",
@@ -6341,7 +11099,8 @@
       "nature": "nom",
       "pluriel": "shule",
       "classe": "9/10 (n-)",
-      "note": "Dans le Kivu et au Katanga, on dit très souvent « masomo » (les études) : « ku masomo », à l'école."
+      "note": "Dans le Kivu et au Katanga, on dit très souvent « masomo » (les études) : « ku masomo », à l'école.",
+      "image": "ecole"
     },
     {
       "id": "mwalimu",
@@ -6355,7 +11114,8 @@
       "nature": "nom",
       "pluriel": "walimu",
       "classe": "1/2 (m-/wa-)",
-      "note": "Au Congo, on prononce souvent « mualimu »."
+      "note": "Au Congo, on prononce souvent « mualimu ».",
+      "image": "enseignant"
     },
     {
       "id": "darasa",
@@ -6376,7 +11136,8 @@
       "nature": "nom",
       "pluriel": "vitabu",
       "classe": "7/8 (ki-/vi-)",
-      "note": null
+      "note": null,
+      "image": "livre"
     },
     {
       "id": "daftari",
@@ -6385,7 +11146,8 @@
       "nature": "nom",
       "pluriel": "madaftari",
       "classe": "5/6 (ji-/ma-)",
-      "note": "On entend « daftari langu » et « daftari yangu » : les deux se disent."
+      "note": "On entend « daftari langu » et « daftari yangu » : les deux se disent.",
+      "image": "cahier"
     },
     {
       "id": "kalamu",
@@ -6398,7 +11160,8 @@
       "nature": "nom",
       "pluriel": "kalamu",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "image": "stylo"
     },
     {
       "id": "kusoma",
@@ -6449,7 +11212,8 @@
       "nature": "nom",
       "pluriel": "wakulima",
       "classe": "1/2 (m-/wa-)",
-      "note": null
+      "note": null,
+      "image": "cultivateur"
     },
     {
       "id": "mvuvi",
@@ -6458,7 +11222,8 @@
       "nature": "nom",
       "pluriel": "wavuvi",
       "classe": "1/2 (m-/wa-)",
-      "note": null
+      "note": null,
+      "image": "pecheur"
     },
     {
       "id": "mchimbaji",
@@ -6483,7 +11248,8 @@
       "nature": "nom",
       "pluriel": "madereva",
       "classe": "9/10, accord des personnes",
-      "note": null
+      "note": null,
+      "image": "chauffeur"
     },
     {
       "id": "mfanyabiashara",

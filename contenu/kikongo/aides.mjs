@@ -37,3 +37,26 @@ export const r = (qui, texte, fr, x = {}) => {
 };
 // Leçon : les mots du lexique sont déclarés dans la leçon qui les introduit.
 export const lecon = (id, titre, type, mots, corps) => ({ id, titre, type, _mots: mots, ...corps });
+
+// ── Version 2 (contrat §7, SCENES.md) : scènes, situations, mots en plus ──
+// pe(nom, age, genre, tenue, peau, coiffure, pose, regard, tient, bulle)
+export const pe = (nom, age, genre, tenue, peau, coiffure, pose, regard, tient = null, bulle = null) =>
+  ({ nom, age, genre, tenue, peau, coiffure, pose, regard, tient, bulle });
+// sc(decor, moment, paysage, [personnages], [objets], recit, [echange : r(qui, texte, fr)])
+export const sc = (decor, moment, paysage, personnages, objets, recit, echange = null) => {
+  const o = { decor, moment, paysage, personnages, objets, recit };
+  if (echange) o.echange = echange;
+  return o;
+};
+// si(situation, options, reponse, explication, { av })
+export const si = (situation, options, reponse, explication, x = {}) => {
+  const o = { situation, options, reponse, explication };
+  if (x.av) o.aVerifier = true;
+  return o;
+};
+// pl(mot, fr, { av }) : un mot « pour aller plus loin »
+export const pl = (mot, fr, x = {}) => {
+  const o = { mot, fr };
+  if (x.av) o.aVerifier = true;
+  return o;
+};

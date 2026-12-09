@@ -109,6 +109,64 @@
             "mono",
             "kele"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Nsimba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mbote, tata!"
+              },
+              {
+                "nom": "Tata Nlandu",
+                "age": "aine",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "ebene",
+                "coiffure": "gris",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Nge kele mbote?"
+              }
+            ],
+            "objets": [
+              "chaise",
+              "seau"
+            ],
+            "recit": "Sept heures du matin à Matadi, dans un quartier qui descend vers le fleuve. Nsimba sort de la maison pour aller puiser de l'eau. Tata Nlandu, le voisin, est déjà assis devant sa porte.",
+            "echange": [
+              {
+                "qui": "Nsimba",
+                "texte": "Mbote, tata!",
+                "fr": "Bonjour, papa !"
+              },
+              {
+                "qui": "Tata Nlandu",
+                "texte": "Mbote, Nsimba! Nge kele mbote?",
+                "fr": "Bonjour, Nsimba ! Tu vas bien ?"
+              },
+              {
+                "qui": "Nsimba",
+                "texte": "Ee, mono kele mbote. Nge, tata?",
+                "fr": "Oui, je vais bien. Et toi, papa ?"
+              },
+              {
+                "qui": "Tata Nlandu",
+                "texte": "Mono kele mbote.",
+                "fr": "Je vais bien."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mbote, tata.",
@@ -157,9 +215,74 @@
               "variantesFr": [
                 "Vous allez bien, monsieur ?"
               ]
+            },
+            {
+              "texte": "Ve, mono kele mbote ve.",
+              "fr": "Non, je ne vais pas bien.",
+              "variantesFr": [
+                "Non, ça ne va pas."
+              ]
+            },
+            {
+              "texte": "Mama kele mbote.",
+              "fr": "Maman va bien."
+            },
+            {
+              "texte": "Mbote, tata! Mbote, mama!",
+              "fr": "Bonjour, papa ! Bonjour, maman !"
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Tu passes devant la maison de Tata Nlandu à midi. Tu le salues.",
+              "options": [
+                "Mbote, tata!",
+                "Mbote, mama!",
+                "Mono kele mbote ve."
+              ],
+              "reponse": 0,
+              "explication": "Mbote salue à toute heure, même à midi. Tata Nlandu est un homme : on lui dit tata. Mama, c'est pour une femme."
+            },
+            {
+              "situation": "La voisine te demande « Nge kele mbote ? ». Tu as de la fièvre depuis hier.",
+              "options": [
+                "Ve, mono kele mbote ve.",
+                "Ee, mono kele mbote.",
+                "Mbote, mama!"
+              ],
+              "reponse": 0,
+              "explication": "Tu es malade, alors tu ne vas pas bien. Ve au début répond « non », et ve à la fin rend la phrase négative."
+            },
+            {
+              "situation": "Tu croises ta maîtresse dans la rue. Tu veux savoir si elle va bien.",
+              "options": [
+                "Nge kele mbote, mama?",
+                "Mbote, tata!",
+                "Ee, mono kele mbote."
+              ],
+              "reponse": 0,
+              "explication": "Une femme adulte, même ta maîtresse, est mama. « Ee, mono kele mbote » est une réponse : ici, c'est toi qui poses la question."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "nsangu",
+              "fr": "les nouvelles"
+            },
+            {
+              "mot": "kuyamba",
+              "fr": "accueillir, recevoir quelqu’un"
+            },
+            {
+              "mot": "kukuma",
+              "fr": "arriver"
+            },
+            {
+              "mot": "kuseka",
+              "fr": "rire"
+            }
+          ]
         },
         {
           "id": "u01-l2",
@@ -175,6 +298,56 @@
             "yaya",
             "mpangi"
           ],
+          "scene": {
+            "decor": "rue",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Vuvu",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "argent",
+                "bulle": "Kwenda malembe!"
+              },
+              {
+                "nom": "Nsimba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Matondo mingi, yaya!"
+              }
+            ],
+            "objets": [],
+            "recit": "Huit heures. Maman a laissé de l'argent pour le marché, et c'est Vuvu, la grande sœur, qui le donne à Nsimba devant le portail. La rue qui descend vers le fleuve est déjà pleine de monde.",
+            "echange": [
+              {
+                "qui": "Nsimba",
+                "texte": "Matondo mingi, yaya!",
+                "fr": "Merci beaucoup, grande sœur !"
+              },
+              {
+                "qui": "Vuvu",
+                "texte": "Kwenda mbote, mpangi. Kwenda malembe!",
+                "fr": "Bonne route, petit frère. Vas-y doucement !"
+              },
+              {
+                "qui": "Nsimba",
+                "texte": "Ee. Bikala mbote, yaya!",
+                "fr": "Oui. Au revoir, grande sœur !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Matondo, mama.",
@@ -229,9 +402,84 @@
               "variantesFr": [
                 "Bonjour, ma sœur ! Tu vas bien ?"
               ]
+            },
+            {
+              "texte": "Bikala mbote, tata.",
+              "fr": "Au revoir, papa.",
+              "variantesFr": [
+                "Reste bien, papa."
+              ]
+            },
+            {
+              "texte": "Matondo, mpangi.",
+              "fr": "Merci, mon frère.",
+              "variantesFr": [
+                "Merci, ma sœur."
+              ]
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "La vendeuse te rend la monnaie et ajoute une mangue pour toi. Tu la remercies de bon cœur.",
+              "options": [
+                "Matondo mingi, mama!",
+                "Bikala mbote, mama!",
+                "Kwenda malembe, mama!"
+              ],
+              "reponse": 0,
+              "explication": "Pour remercier : matondo, et mingi pour dire « beaucoup ». Bikala mbote se dit en partant, kwenda malembe pour souhaiter de faire attention."
+            },
+            {
+              "situation": "Ton grand frère monte sur sa moto pour aller à Boma. Toi, tu restes à la maison.",
+              "options": [
+                "Kwenda malembe, yaya!",
+                "Bikala mbote, yaya!",
+                "Melesi, yaya!"
+              ],
+              "reponse": 0,
+              "explication": "Il prend la route : tu lui souhaites d'aller doucement, kwenda malembe. Bikala mbote, c'est lui qui pourrait te le dire, puisque c'est toi qui restes."
+            },
+            {
+              "situation": "Tu quittes la maison de ton ami après les devoirs. Tu lui dis au revoir.",
+              "options": [
+                "Bikala mbote, mpangi!",
+                "Kwenda mbote, mpangi!",
+                "Matondo, mpangi!"
+              ],
+              "reponse": 0,
+              "explication": "C'est toi qui t'en vas : tu souhaites à ton ami de bien rester, bikala mbote."
+            },
+            {
+              "situation": "Ta cousine, un peu plus âgée que toi, t'a aidé à porter les seaux. Tu la remercies.",
+              "options": [
+                "Melesi mingi, yaya!",
+                "Melesi mingi, tata!",
+                "Kwenda mbote, yaya!"
+              ],
+              "reponse": 0,
+              "explication": "Une jeune femme un peu plus âgée que toi, c'est yaya. Tata, c'est pour un homme adulte."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kutonda",
+              "fr": "remercier"
+            },
+            {
+              "mot": "lukabu",
+              "fr": "un cadeau"
+            },
+            {
+              "mot": "kukeba",
+              "fr": "faire attention"
+            },
+            {
+              "mot": "kusakumuna",
+              "fr": "bénir (Nzambi kusakumuna nge : que Dieu te bénisse)",
+              "aVerifier": true
+            }
+          ]
         },
         {
           "id": "u01-l3",
@@ -241,6 +489,77 @@
             "beno",
             "pardo"
           ],
+          "scene": {
+            "decor": "marche",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Nsimba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mbote na beno!"
+              },
+              {
+                "nom": "Mama Ndona",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "miel",
+                "coiffure": "chignon",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mbote, Nsimba!"
+              },
+              {
+                "nom": "Mama Nzinga",
+                "age": "aine",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "noisette",
+                "coiffure": "foulard",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "bassine",
+              "poisson",
+              "tomate"
+            ],
+            "recit": "Au marché, près du fleuve, des mamans sont assises derrière leurs bassines de poisson et de tomates. Nsimba arrive et les salue toutes d'un coup, comme on salue un groupe.",
+            "echange": [
+              {
+                "qui": "Nsimba",
+                "texte": "Mbote na beno!",
+                "fr": "Bonjour à vous !"
+              },
+              {
+                "qui": "Mama Ndona",
+                "texte": "Mbote, Nsimba! Nge kele mbote?",
+                "fr": "Bonjour, Nsimba ! Tu vas bien ?"
+              },
+              {
+                "qui": "Nsimba",
+                "texte": "Ee, mono kele mbote. Beno kele mbote?",
+                "fr": "Oui, je vais bien. Et vous, vous allez bien ?"
+              },
+              {
+                "qui": "Mama Nzinga",
+                "texte": "Ee, mbote mingi. Matondo!",
+                "fr": "Oui, très bien. Merci !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mbote na beno!",
@@ -272,9 +591,66 @@
               "texte": "Mbote na nge, mama.",
               "fr": "Bonjour à toi, maman.",
               "aVerifier": true
+            },
+            {
+              "texte": "Beno kwenda mbote!",
+              "fr": "Au revoir à vous !",
+              "variantesFr": [
+                "Bonne route à vous !"
+              ]
+            },
+            {
+              "texte": "Pardo, yaya.",
+              "fr": "Excuse-moi, grand frère.",
+              "variantesFr": [
+                "S'il te plaît, grande sœur.",
+                "Pardon, grand frère."
+              ]
             }
           ],
           "fiche": "g-salutations",
+          "situations": [
+            {
+              "situation": "Tu entres dans la salle de classe : le maître et tous les élèves sont déjà là. Tu les salues.",
+              "options": [
+                "Mbote na beno!",
+                "Mbote, mpangi!",
+                "Beno bikala mbote!"
+              ],
+              "reponse": 0,
+              "explication": "Ils sont plusieurs : beno. Beno bikala mbote, c'est pour leur dire au revoir quand tu pars."
+            },
+            {
+              "situation": "Dans le bus, tu dois passer devant un monsieur pour descendre. Tu lui demandes poliment.",
+              "options": [
+                "Pardo, tata.",
+                "Matondo, tata.",
+                "Kwenda mbote, tata."
+              ],
+              "reponse": 0,
+              "explication": "Pardo sert à demander poliment ou à s'excuser. Matondo viendra après, pour remercier."
+            },
+            {
+              "situation": "Tu quittes la fête de famille. Tes oncles et tes tantes restent assis. Tu leur dis au revoir à tous.",
+              "options": [
+                "Beno bikala mbote!",
+                "Beno kwenda mbote!",
+                "Mbote na beno!"
+              ],
+              "reponse": 0,
+              "explication": "Tu pars et eux restent : bikala mbote. Et beno, parce qu'ils sont plusieurs."
+            },
+            {
+              "situation": "Au marché, tu as marché sur le pied d'une maman. Tu t'excuses.",
+              "options": [
+                "Pardo, mama!",
+                "Mbote, mama!",
+                "Melesi, mama!"
+              ],
+              "reponse": 0,
+              "explication": "Pardo, venu du français « pardon », sert aussi à s'excuser."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -378,6 +754,43 @@
             "kiese",
             "nzambi"
           ],
+          "scene": {
+            "decor": "marche",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Nsimba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mbote, mama Lusamba!"
+              },
+              {
+                "nom": "Mama Lusamba",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cannelle",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Nge kele mbote?"
+              }
+            ],
+            "objets": [
+              "tomate",
+              "oignon",
+              "bassine"
+            ],
+            "recit": "Un peu plus loin dans le marché de Matadi, Nsimba passe devant l'étal de Mama Lusamba, une amie de sa mère. Impossible de passer sans s'arrêter pour prendre des nouvelles."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "Le matin, au marché de Matadi. Nsimba passe devant l'étal de Mama Lusamba, une amie de sa mère.",
@@ -428,6 +841,38 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Mama Lusamba te dit « Mono kele mbote ». Tu veux dire que toi aussi, tu vas bien.",
+              "options": [
+                "Mono mpi kele mbote.",
+                "Mono kele mbote ve.",
+                "Nge mpi kele mbote?"
+              ],
+              "reponse": 0,
+              "explication": "Mpi après mono veut dire « moi aussi » : mono mpi kele mbote."
+            },
+            {
+              "situation": "Une voisine te demande des nouvelles de ta mère. Ta mère va bien.",
+              "options": [
+                "Mama kele mbote.",
+                "Mama kele mbote ve.",
+                "Mbote, mama!"
+              ],
+              "reponse": 0,
+              "explication": "Tu reprends la question avec mama, et tu réponds mbote."
+            },
+            {
+              "situation": "Tu as réussi ton examen et tu veux dire à ta grand-mère que tu es content.",
+              "options": [
+                "Mono kele na kiese!",
+                "Mono kele mbote ve.",
+                "Kwenda malembe!"
+              ],
+              "reponse": 0,
+              "explication": "Kele na kiese, « être avec la joie », c'est être content."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -492,6 +937,64 @@
             "bwala",
             "insi"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Mama Nzinga",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "ebene",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Zina na nge kele nani?"
+              },
+              {
+                "nom": "Makiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mono me katuka na Matadi."
+              }
+            ],
+            "objets": [
+              "chaise",
+              "bidon"
+            ],
+            "recit": "Six heures du soir à Kikwit. Makiese est arrivée de Matadi le matin même avec sa mère, et les sacs ne sont pas encore défaits. Mama Nzinga, la voisine, passe la tête par le portail.",
+            "echange": [
+              {
+                "qui": "Mama Nzinga",
+                "texte": "Mbote! Zina na nge kele nani?",
+                "fr": "Bonsoir ! Comment tu t'appelles ?"
+              },
+              {
+                "qui": "Makiese",
+                "texte": "Mbote, mama. Zina na mono kele Makiese.",
+                "fr": "Bonsoir, maman. Je m'appelle Makiese."
+              },
+              {
+                "qui": "Mama Nzinga",
+                "texte": "Nge me katuka wapi?",
+                "fr": "Tu viens d'où ?"
+              },
+              {
+                "qui": "Makiese",
+                "texte": "Mono me katuka na Matadi.",
+                "fr": "Je viens de Matadi."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Zina na mono kele Nsimba.",
@@ -535,9 +1038,67 @@
             {
               "texte": "Mbanza na mono kele Kimpese.",
               "fr": "Ma ville, c’est Kimpese."
+            },
+            {
+              "texte": "Mono me katuka na bwala.",
+              "fr": "Je viens du village."
+            },
+            {
+              "texte": "Tata ke zinga na bwala.",
+              "fr": "Papa habite au village."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Quelqu'un te demande ton nom. Tu t'appelles Makiese.",
+              "options": [
+                "Zina na mono kele Makiese.",
+                "Mono ke zinga na Matadi.",
+                "Zina na nge kele nani?"
+              ],
+              "reponse": 0,
+              "explication": "Zina na mono kele… : mon nom est… La deuxième phrase dit où tu habites, la troisième renvoie la question."
+            },
+            {
+              "situation": "Au marché, une dame te demande d'où tu viens. Tu es arrivé de Boma la semaine dernière.",
+              "options": [
+                "Mono me katuka na Boma.",
+                "Mono ke zinga na Boma.",
+                "Nge me katuka wapi?"
+              ],
+              "reponse": 0,
+              "explication": "Pour dire d'où tu viens : kukatuka, « quitter ». Ke zinga, c'est l'endroit où tu habites."
+            },
+            {
+              "situation": "Tu veux savoir où habite ton nouveau camarade de classe.",
+              "options": [
+                "Nge ke zinga wapi?",
+                "Nge me katuka wapi?",
+                "Zina na nge kele nani?"
+              ],
+              "reponse": 0,
+              "explication": "Habiter, c'est kuzinga. « Nge me katuka wapi ? » demande d'où il vient."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "nkumbu",
+              "fr": "le nom (comme zina)"
+            },
+            {
+              "mot": "Mputu",
+              "fr": "l'Europe"
+            },
+            {
+              "mot": "mubu",
+              "fr": "la mer, l'océan"
+            },
+            {
+              "mot": "kisanga",
+              "fr": "une île"
+            }
+          ]
         },
         {
           "id": "u02-l2",
@@ -553,6 +1114,64 @@
             "fioti",
             "muntu"
           ],
+          "scene": {
+            "decor": "rue",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Tata Kiala",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nge ke tuba Kikongo?"
+              },
+              {
+                "nom": "Makiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ee, fioti."
+              }
+            ],
+            "objets": [
+              "pain",
+              "sucre"
+            ],
+            "recit": "Le lendemain matin, Maman envoie Makiese à la boutique du coin acheter du pain et du sucre. Tata Kiala, le boutiquier, voit bien qu'elle est nouvelle dans le quartier et lui pose mille questions.",
+            "echange": [
+              {
+                "qui": "Tata Kiala",
+                "texte": "Nge ke tuba Kikongo?",
+                "fr": "Tu parles kikongo ?"
+              },
+              {
+                "qui": "Makiese",
+                "texte": "Ee, tata. Mono ke tuba Kikongo mpi Lingala.",
+                "fr": "Oui, monsieur. Je parle kikongo et lingala."
+              },
+              {
+                "qui": "Tata Kiala",
+                "texte": "Nge ke zaba Kifalansa?",
+                "fr": "Tu connais le français ?"
+              },
+              {
+                "qui": "Makiese",
+                "texte": "Ee, fioti.",
+                "fr": "Oui, un peu."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke tuba Kikongo.",
@@ -590,9 +1209,71 @@
             {
               "texte": "Bantu mingi ke tuba Kikongo.",
               "fr": "Beaucoup de gens parlent kikongo."
+            },
+            {
+              "texte": "Mono ke zaba Lingala ve.",
+              "fr": "Je ne connais pas le lingala.",
+              "variantesFr": [
+                "Je ne parle pas lingala."
+              ]
+            },
+            {
+              "texte": "Mama ke tuba Kikongo mbote.",
+              "fr": "Maman parle bien le kikongo."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Un monsieur te parle en lingala, mais toi, tu ne connais pas cette langue.",
+              "options": [
+                "Mono ke zaba Lingala ve.",
+                "Mono ke tuba Lingala.",
+                "Nge ke tuba Lingala?"
+              ],
+              "reponse": 0,
+              "explication": "Ke zaba … ve : je ne connais pas. Ve à la fin rend la phrase négative."
+            },
+            {
+              "situation": "On te demande si tu parles français. Tu le parles un peu.",
+              "options": [
+                "Mono ke tuba Kifalansa fioti.",
+                "Mono ke tuba Kifalansa mingi.",
+                "Nge ke tuba Kifalansa?"
+              ],
+              "reponse": 0,
+              "explication": "Fioti en fin de phrase : un peu. Mingi, ce serait beaucoup."
+            },
+            {
+              "situation": "Ton cousin de Kinshasa demande quelle langue on entend surtout dans les rues de Kikwit.",
+              "options": [
+                "Bantu mingi ke tuba Kikongo.",
+                "Mono ke zaba Kikongo ve.",
+                "Ndinga na mono kele Lingala."
+              ],
+              "reponse": 0,
+              "explication": "Bantu mingi : beaucoup de gens. Les deux autres phrases parlent de toi, pas de la ville."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kuzonza",
+              "fr": "parler, discuter",
+              "aVerifier": true
+            },
+            {
+              "mot": "ludimi",
+              "fr": "la langue (l'organe, dans la bouche) ; la langue qu'on parle, c'est ndinga"
+            },
+            {
+              "mot": "kuyimba",
+              "fr": "chanter"
+            },
+            {
+              "mot": "miziki",
+              "fr": "la musique"
+            }
+          ]
         },
         {
           "id": "u02-l3",
@@ -607,6 +1288,59 @@
             "kubinga",
             "bonso"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Maman",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "chignon",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Beto mpi ke tuba Kikongo."
+              },
+              {
+                "nom": "Makiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Yo kele mbote!"
+              }
+            ],
+            "objets": [
+              "chaise",
+              "lampe"
+            ],
+            "recit": "Le soir, assises devant la maison, Makiese et sa mère regardent passer les voisins. Tout le monde salue en kikongo, et Makiese se sent déjà un peu chez elle.",
+            "echange": [
+              {
+                "qui": "Makiese",
+                "texte": "Mama, bo ke tuba Kikongo na Kikwit?",
+                "fr": "Maman, à Kikwit, les gens parlent kikongo ?"
+              },
+              {
+                "qui": "Maman",
+                "texte": "Ee, bo ke tuba Kikongo. Beto mpi ke tuba Kikongo.",
+                "fr": "Oui, ils parlent kikongo. Nous aussi, nous parlons kikongo."
+              },
+              {
+                "qui": "Makiese",
+                "texte": "Yo kele mbote!",
+                "fr": "C'est bien !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Yandi kele nduku na mono.",
@@ -644,9 +1378,66 @@
               "variantesFr": [
                 "Ils l’appellent Mpia."
               ]
+            },
+            {
+              "texte": "Beto kele banduku.",
+              "fr": "Nous sommes amis.",
+              "variantesFr": [
+                "Nous sommes amies.",
+                "On est amis."
+              ]
+            },
+            {
+              "texte": "Yandi ke tuba bonso tata na yandi.",
+              "fr": "Il parle comme son père.",
+              "variantesFr": [
+                "Elle parle comme son père."
+              ]
             }
           ],
           "fiche": "g-pronoms",
+          "situations": [
+            {
+              "situation": "Tu présentes Mpia à ta mère. C'est ton ami.",
+              "options": [
+                "Yandi kele nduku na mono.",
+                "Bo kele banduku na mono.",
+                "Nge kele nduku na mono."
+              ],
+              "reponse": 0,
+              "explication": "Tu parles d'une seule personne : yandi. Bo serait pour plusieurs, nge pour la personne à qui tu parles."
+            },
+            {
+              "situation": "À la maison, tout le monde t'appelle Kiese. Tu l'expliques à ta nouvelle voisine.",
+              "options": [
+                "Bo ke binga mono Kiese.",
+                "Mono ke binga Kiese.",
+                "Kiese ke binga mono."
+              ],
+              "reponse": 0,
+              "explication": "Bo sert pour « on », et mono vient après le verbe : on m'appelle. « Mono ke binga Kiese », c'est toi qui appelles quelqu'un."
+            },
+            {
+              "situation": "Ton petit frère te montre son nouveau ballon et attend ton avis. Tu le trouves bien.",
+              "options": [
+                "Yo kele mbote.",
+                "Yandi kele mbote.",
+                "Beto kele mbote."
+              ],
+              "reponse": 0,
+              "explication": "Pour une chose, on dit yo. Yandi parle d'une personne."
+            },
+            {
+              "situation": "Avec ta sœur, vous voulez dire à la voisine que vous parlez kikongo toutes les deux.",
+              "options": [
+                "Beto ke tuba Kikongo.",
+                "Bo ke tuba Kikongo.",
+                "Beno ke tuba Kikongo."
+              ],
+              "reponse": 0,
+              "explication": "Toi et ta sœur, c'est « nous » : beto. Beno, c'est « vous » ; bo, « ils »."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -749,6 +1540,41 @@
             "kansi",
             "ntoto"
           ],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Makiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "nattes",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Zina na mono kele Makiese."
+              },
+              {
+                "nom": "Mpia",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Nge me katuka wapi?"
+              }
+            ],
+            "objets": [
+              "cartable"
+            ],
+            "recit": "Lundi, jour de la rentrée, dans la cour d'une école de Kikwit. Les élèves en uniforme attendent la cloche. Makiese ne connaît encore personne ; elle prend son courage et va vers un garçon seul près du mât du drapeau."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "Dans la cour d'une école de Kikwit, le jour de la rentrée. Makiese, qui arrive de Matadi, aborde un garçon qu'elle ne connaît pas.",
@@ -804,6 +1630,38 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Tu habites à Kikwit, mais ta famille vient de Bulungu. Tu l'expliques.",
+              "options": [
+                "Mono ke zinga na Kikwit, kansi mono me katuka na Bulungu.",
+                "Mono ke zinga na Bulungu.",
+                "Mono me katuka na Kikwit."
+              ],
+              "reponse": 0,
+              "explication": "Kansi relie les deux idées : mais. Ke zinga dit où tu vis, me katuka d'où tu viens."
+            },
+            {
+              "situation": "Un camarade te fait un compliment : « Nge ke tuba Kikongo mbote ! » Tu le remercies.",
+              "options": [
+                "Matondo!",
+                "Pardo!",
+                "Bikala mbote!"
+              ],
+              "reponse": 0,
+              "explication": "On te fait un compliment, tu remercies. Pardo, c'est pour demander quelque chose ou t'excuser."
+            },
+            {
+              "situation": "À la fin de la récréation, tu veux savoir si Mpia veut bien être ton ami.",
+              "options": [
+                "Beto kele banduku?",
+                "Bo kele banduku?",
+                "Nge kele nani?"
+              ],
+              "reponse": 0,
+              "explication": "« Beto kele banduku ? » : on est amis ? Bo parlerait d'autres personnes."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -880,6 +1738,76 @@
             "ntekolo",
             "leke"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Nkaka",
+                "age": "aine",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "gris",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mbote, mwana na mono!"
+              },
+              {
+                "nom": "Luzolo",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": null
+              },
+              {
+                "nom": "Diakiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "afro",
+                "pose": "salue",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mbote, nkaka!"
+              }
+            ],
+            "objets": [
+              "pondu",
+              "bassine"
+            ],
+            "recit": "Samedi midi à Boma. Diakiese vient passer l'après-midi chez son amie Luzolo. Sous le manguier de la parcelle, la grand-mère de Luzolo trie des feuilles de manioc dans une bassine.",
+            "echange": [
+              {
+                "qui": "Luzolo",
+                "texte": "Nkaka, yandi kele Diakiese, nduku na mono.",
+                "fr": "Grand-mère, voici Diakiese, mon amie."
+              },
+              {
+                "qui": "Nkaka",
+                "texte": "Mbote, mwana na mono!",
+                "fr": "Bonjour, mon enfant !"
+              },
+              {
+                "qui": "Diakiese",
+                "texte": "Mbote, nkaka! Dibuta na nge kele mbote?",
+                "fr": "Bonjour, grand-mère ! Ta famille va bien ?"
+              },
+              {
+                "qui": "Nkaka",
+                "texte": "Ee, dibuta kele mbote. Matondo.",
+                "fr": "Oui, la famille va bien. Merci."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Dibuta na mono kele mbote.",
@@ -917,9 +1845,71 @@
               "variantesFr": [
                 "Ma petite sœur parle lingala."
               ]
+            },
+            {
+              "texte": "Bana na mono kele mbote.",
+              "fr": "Mes enfants vont bien."
+            },
+            {
+              "texte": "Leke na nge kele wapi?",
+              "fr": "Où est ton petit frère ?",
+              "variantesFr": [
+                "Où est ta petite sœur ?"
+              ]
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Une dame te demande où habitent tes parents. Ils habitent à Boma.",
+              "options": [
+                "Bibuti na mono ke zinga na Boma.",
+                "Nkaka na mono ke zinga na Boma.",
+                "Leke na mono ke zinga na Boma."
+              ],
+              "reponse": 0,
+              "explication": "Bibuti, ce sont les parents. Nkaka, c'est le grand-parent ; leke, le petit frère ou la petite sœur."
+            },
+            {
+              "situation": "Tu montres le bébé de ta tante à ton amie : c'est une petite fille.",
+              "options": [
+                "Yandi kele mwana ya nkento.",
+                "Yandi kele mwana ya bakala.",
+                "Yandi kele nkaka na mono."
+              ],
+              "reponse": 0,
+              "explication": "Mwana ya nkento : un enfant fille. Mwana ya bakala, ce serait un garçon."
+            },
+            {
+              "situation": "Le vieux voisin te demande des nouvelles de ta famille. Tout le monde va bien.",
+              "options": [
+                "Dibuta na mono kele mbote.",
+                "Dibuta na nge kele mbote?",
+                "Leke na mono kele mbote ve."
+              ],
+              "reponse": 0,
+              "explication": "On te pose la question, tu réponds avec na mono. « Dibuta na nge kele mbote ? », c'est la question elle-même."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "dikanda",
+              "fr": "le clan, la grande famille"
+            },
+            {
+              "mot": "dipasa",
+              "fr": "un jumeau, une jumelle"
+            },
+            {
+              "mot": "kulutu",
+              "fr": "aîné, aînée",
+              "aVerifier": true
+            },
+            {
+              "mot": "kukola",
+              "fr": "grandir"
+            }
+          ]
         },
         {
           "id": "u03-l2",
@@ -934,6 +1924,64 @@
             "mbuta",
             "kubuta"
           ],
+          "scene": {
+            "decor": "salon",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Diakiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "afro",
+                "pose": "montre",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Yaya na nge kele wapi?"
+              },
+              {
+                "nom": "Luzolo",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ee, kitoko mingi!"
+              }
+            ],
+            "objets": [
+              "television",
+              "chaise"
+            ],
+            "recit": "Il fait trop chaud dehors : les deux amies se sont installées au salon. Au mur, il y a une grande photo du mariage de Mavungu, le grand frère de Luzolo.",
+            "echange": [
+              {
+                "qui": "Diakiese",
+                "texte": "Yaya na nge kele wapi?",
+                "fr": "Où est ton grand frère ?"
+              },
+              {
+                "qui": "Luzolo",
+                "texte": "Yaya Mavungu me kwela. Yandi ke zinga na Matadi.",
+                "fr": "Mon grand frère Mavungu est marié. Il habite à Matadi."
+              },
+              {
+                "qui": "Diakiese",
+                "texte": "Nkento na yandi kele kitoko?",
+                "fr": "Sa femme est belle ?"
+              },
+              {
+                "qui": "Luzolo",
+                "texte": "Ee, kitoko mingi! Mono ke zola yandi mingi.",
+                "fr": "Oui, très belle ! Je l'aime beaucoup."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke zola dibuta na mono.",
@@ -971,9 +2019,71 @@
             {
               "texte": "Leke na mono kele toko.",
               "fr": "Mon petit frère est un jeune homme."
+            },
+            {
+              "texte": "Mono ke zola nge mingi.",
+              "fr": "Je t'aime beaucoup."
+            },
+            {
+              "texte": "Mama na mono kele kitoko.",
+              "fr": "Ma mère est belle."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Ta tante porte un pagne neuf pour la fête. Tu lui fais un compliment.",
+              "options": [
+                "Mama, nge kele kitoko!",
+                "Mama, nge kele nene!",
+                "Mama, nge me kwela?"
+              ],
+              "reponse": 0,
+              "explication": "Kitoko : beau, belle. Nene veut dire grand ou gros : dit à une dame, ça risque de mal tomber !"
+            },
+            {
+              "situation": "Ta cousine demande si ta grande sœur Mbumba est mariée. Oui, elle l'est.",
+              "options": [
+                "Ee, yandi me kwela.",
+                "Ee, yandi ke zola bana.",
+                "Ee, yandi kele kitoko."
+              ],
+              "reponse": 0,
+              "explication": "Me kwela : elle est mariée, c'est fait. Les deux autres phrases sont justes, mais elles ne répondent pas à la question."
+            },
+            {
+              "situation": "Ton petit frère boude parce que tu n'as pas voulu jouer avec lui. Tu veux lui dire que tu l'aimes beaucoup.",
+              "options": [
+                "Mono ke zola nge mingi.",
+                "Nge kele kitoko mingi.",
+                "Mono ke zola nge ve."
+              ],
+              "reponse": 0,
+              "explication": "Kuzola : aimer. Et mingi pour dire beaucoup."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "mpeta",
+              "fr": "une bague, un anneau"
+            },
+            {
+              "mot": "kukina",
+              "fr": "danser"
+            },
+            {
+              "mot": "makinu",
+              "fr": "la danse"
+            },
+            {
+              "mot": "kitalatala",
+              "fr": "un miroir"
+            },
+            {
+              "mot": "bunene",
+              "fr": "la taille, la grandeur"
+            }
+          ]
         },
         {
           "id": "u03-l3",
@@ -986,6 +2096,75 @@
             "kubutuka",
             "mvimba"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Diakiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "afro",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mwana yai kele leke ya Luzolo?"
+              },
+              {
+                "nom": "Mama Mbuku",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cannelle",
+                "coiffure": "foulard",
+                "pose": "porte",
+                "regard": "gauche",
+                "tient": "bassine",
+                "bulle": "Mama na nge kele mbote?"
+              },
+              {
+                "nom": "Lukeba",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "noisette",
+                "coiffure": "ras",
+                "pose": "court",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "seau"
+            ],
+            "recit": "À la tombée du jour, Mama Mbuku, la mère de Luzolo, rentre du marché, sa bassine sur la tête. Le petit Lukeba court derrière elle.",
+            "echange": [
+              {
+                "qui": "Mama Mbuku",
+                "texte": "Mbote, Diakiese! Mama na nge kele mbote?",
+                "fr": "Bonsoir, Diakiese ! Ta maman va bien ?"
+              },
+              {
+                "qui": "Diakiese",
+                "texte": "Ee, mama. Tata na mono ti mama na mono kele mbote.",
+                "fr": "Oui, maman. Mon père et ma mère vont bien."
+              },
+              {
+                "qui": "Diakiese",
+                "texte": "Mwana yai kele leke ya Luzolo?",
+                "fr": "Cet enfant, c'est le petit frère de Luzolo ?"
+              },
+              {
+                "qui": "Mama Mbuku",
+                "texte": "Ee, yandi kele mwana na mono, Lukeba.",
+                "fr": "Oui, c'est mon fils, Lukeba."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Tata na mono ti mama na mono.",
@@ -1009,9 +2188,62 @@
             {
               "texte": "Zina ya bakala na yandi kele nani?",
               "fr": "Comment s'appelle son mari ?"
+            },
+            {
+              "texte": "Dibuta ya mvimba kele mbote.",
+              "fr": "Toute la famille va bien."
+            },
+            {
+              "texte": "Yandi butukaka na Boma.",
+              "fr": "Il est né à Boma.",
+              "variantesFr": [
+                "Elle est née à Boma."
+              ]
             }
           ],
           "fiche": "g-possessifs",
+          "situations": [
+            {
+              "situation": "Tes parents arrivent ensemble à la réunion de l'école. Tu les présentes à ton professeur.",
+              "options": [
+                "Tata na mono ti mama na mono.",
+                "Tata na nge ti mama na nge.",
+                "Tata ya Luzolo ti mama ya Luzolo."
+              ],
+              "reponse": 0,
+              "explication": "Na mono : mon, ma. Na nge, ce seraient les parents de ton professeur."
+            },
+            {
+              "situation": "Ton amie montre une femme de l'autre côté de la route et demande qui c'est. C'est la mère de Nsimba.",
+              "options": [
+                "Nkento yina kele mama ya Nsimba.",
+                "Nkento yai kele mama ya Nsimba.",
+                "Nkento yina kele mama na mono."
+              ],
+              "reponse": 0,
+              "explication": "Elle est loin : yina. Yai, c'est pour ce qui est tout près de toi."
+            },
+            {
+              "situation": "Ta grand-mère demande si toute la famille va bien. Oui, tout le monde va bien.",
+              "options": [
+                "Dibuta ya mvimba kele mbote.",
+                "Dibuta na nge kele mbote.",
+                "Mwana yai kele mbote."
+              ],
+              "reponse": 0,
+              "explication": "Ya mvimba : tout entier. Dibuta ya mvimba, toute la famille."
+            },
+            {
+              "situation": "On te demande où est né ton grand-père. Il est né à Boma.",
+              "options": [
+                "Yandi butukaka na Boma.",
+                "Yandi ke zinga na Boma.",
+                "Yandi kele na Boma."
+              ],
+              "reponse": 0,
+              "explication": "Butukaka : il est né. Ke zinga dit où il habite aujourd'hui."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -1136,6 +2368,42 @@
           "nouveaux": [
             "kuzolana"
           ],
+          "scene": {
+            "decor": "salon",
+            "moment": "soir",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Diakiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "afro",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Luzolo, bantu yai kele nani?"
+              },
+              {
+                "nom": "Luzolo",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "noisette",
+                "coiffure": "tresses",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Yai kele dibuta na mono."
+              }
+            ],
+            "objets": [
+              "lampe",
+              "television"
+            ],
+            "recit": "Le soir, Luzolo sort enfin l'album du mariage de Mavungu. Les deux amies sont assises côte à côte au salon, et Diakiese veut connaître tout le monde sur les photos."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "À Boma, Luzolo montre à son amie Diakiese une photo prise au mariage de son grand frère.",
@@ -1196,6 +2464,38 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Ta cousine raconte que dans sa famille on s'aime beaucoup. Tu veux dire que chez vous aussi.",
+              "options": [
+                "Beto mpi ke zolana mingi.",
+                "Beto ke zolana ve.",
+                "Bo ke zolana mingi."
+              ],
+              "reponse": 0,
+              "explication": "Beto mpi : nous aussi. Kuzolana : s'aimer l'un l'autre."
+            },
+            {
+              "situation": "Ton amie montre un jeune homme sur une photo et demande qui c'est. C'est ton grand frère.",
+              "options": [
+                "Yandi kele yaya na mono.",
+                "Yandi kele leke na mono.",
+                "Yandi kele nkaka na mono."
+              ],
+              "reponse": 0,
+              "explication": "Le grand frère, c'est yaya. Leke, c'est le petit frère ; nkaka, le grand-parent."
+            },
+            {
+              "situation": "On te demande où habitent ton frère et sa femme. Ils habitent à Matadi.",
+              "options": [
+                "Bo ke zinga na Matadi.",
+                "Yandi ke zinga na Matadi.",
+                "Beto ke zinga na Matadi."
+              ],
+              "reponse": 0,
+              "explication": "Ils sont deux : bo."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -1262,6 +2562,72 @@
             "uvwa",
             "kumi"
           ],
+          "scene": {
+            "decor": "cuisine-cour",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Kiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "miel",
+                "coiffure": "nattes",
+                "pose": "ecoute",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mama, beto kele bantu sambanu?"
+              },
+              {
+                "nom": "Maman",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Nkaka mpi!"
+              },
+              {
+                "nom": "Lutete",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mosi, zole, tatu, iya…"
+              }
+            ],
+            "objets": [
+              "assiette",
+              "marmite",
+              "mbabula"
+            ],
+            "recit": "Dimanche matin à Mbanza-Ngungu. La grand-mère vient déjeuner, et Maman veut savoir combien d'assiettes il faudra. Le petit Lutete compte sur ses doigts, très sérieux.",
+            "echange": [
+              {
+                "qui": "Kiese",
+                "texte": "Mama, beto kele bantu sambanu?",
+                "fr": "Maman, on est six ?"
+              },
+              {
+                "qui": "Maman",
+                "texte": "Ve, beto kele bantu nsambwadi. Nkaka mpi!",
+                "fr": "Non, on est sept. Grand-mère aussi !"
+              },
+              {
+                "qui": "Lutete",
+                "texte": "Mosi, zole, tatu, iya…",
+                "fr": "Un, deux, trois, quatre…"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono kele ti bana tatu.",
@@ -1290,9 +2656,75 @@
             {
               "texte": "Bana kumi ke tuba Kifalansa.",
               "fr": "Dix enfants parlent français."
+            },
+            {
+              "texte": "Mono kele ti bampangi zole.",
+              "fr": "J'ai deux frères et sœurs."
+            },
+            {
+              "texte": "Yandi kele ti bana sambanu.",
+              "fr": "Elle a six enfants.",
+              "variantesFr": [
+                "Il a six enfants."
+              ]
+            },
+            {
+              "texte": "Bantu uvwa ke tuba Lingala.",
+              "fr": "Neuf personnes parlent lingala."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Le boulanger te demande combien de pains tu veux. Tu en veux trois.",
+              "options": [
+                "Tatu, tata.",
+                "Tanu, tata.",
+                "Nana, tata."
+              ],
+              "reponse": 0,
+              "explication": "Tatu, c'est 3. Tanu, c'est 5, et nana, 8 : attention, tatu et tanu se ressemblent beaucoup."
+            },
+            {
+              "situation": "On te demande combien vous êtes dans ta famille : papa, maman et trois enfants.",
+              "options": [
+                "Beto kele bantu tanu.",
+                "Beto kele bantu tatu.",
+                "Beto kele bantu zole."
+              ],
+              "reponse": 0,
+              "explication": "Deux parents et trois enfants : cinq personnes, tanu."
+            },
+            {
+              "situation": "Ta voisine a quatre enfants. Tu le dis à ton ami.",
+              "options": [
+                "Yandi kele ti bana iya.",
+                "Yandi kele ti bana uvwa.",
+                "Yandi kele ti mwana mosi."
+              ],
+              "reponse": 0,
+              "explication": "Iya, c'est 4. Uvwa, c'est 9."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kutanga",
+              "fr": "compter (le même verbe veut dire « lire »)"
+            },
+            {
+              "mot": "ndambu",
+              "fr": "une partie, une part"
+            },
+            {
+              "mot": "kukabula",
+              "fr": "partager, diviser"
+            },
+            {
+              "mot": "kupima",
+              "fr": "mesurer",
+              "aVerifier": true
+            }
+          ]
         },
         {
           "id": "u04-l2",
@@ -1309,6 +2741,66 @@
             "kulomba",
             "falanga"
           ],
+          "scene": {
+            "decor": "marche",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Tata Mpemba",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "brun",
+                "coiffure": "casquette",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "seau",
+                "bulle": "Nge ke sumba?"
+              },
+              {
+                "nom": "Kiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "miel",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ntalu ikwa?"
+              }
+            ],
+            "objets": [
+              "seau",
+              "bassine",
+              "bidon"
+            ],
+            "recit": "Au grand marché de Mbanza-Ngungu, Kiese doit acheter un seau neuf pour sa mère. Tata Mpemba en a toute une pile. Avant de sortir l'argent, Kiese demande le prix : au marché, on demande toujours.",
+            "echange": [
+              {
+                "qui": "Kiese",
+                "texte": "Mbote, tata! Ntalu ikwa?",
+                "fr": "Bonjour, monsieur ! C'est combien ?"
+              },
+              {
+                "qui": "Tata Mpemba",
+                "texte": "Mbote, mwana. Nge ke sumba?",
+                "fr": "Bonjour, mon enfant. Tu achètes ?"
+              },
+              {
+                "qui": "Kiese",
+                "texte": "Ee, kansi mono kele ti mbongo fioti.",
+                "fr": "Oui, mais j'ai peu d'argent."
+              },
+              {
+                "qui": "Tata Mpemba",
+                "texte": "Ntalu kele mingi ve. Futa, mwana.",
+                "fr": "Ce n'est pas cher. Paie, mon enfant.",
+                "aVerifier": true
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Ntalu ikwa?",
@@ -1343,9 +2835,92 @@
             {
               "texte": "Bantu mingi ke sumba na zandu.",
               "fr": "Beaucoup de gens achètent au marché."
+            },
+            {
+              "texte": "Mono kele ti mbongo ve.",
+              "fr": "Je n'ai pas d'argent."
+            },
+            {
+              "texte": "Yandi ke lomba mbongo.",
+              "fr": "Il demande de l'argent.",
+              "variantesFr": [
+                "Elle demande de l'argent."
+              ]
+            },
+            {
+              "texte": "Ntalu ikwa, mama?",
+              "fr": "Ça coûte combien, maman ?",
+              "variantesFr": [
+                "C'est combien, madame ?"
+              ]
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Tu vois de beaux seaux chez un vendeur. Tu veux connaître le prix.",
+              "options": [
+                "Ntalu ikwa, tata?",
+                "Bana ikwa, tata?",
+                "Mono ke futa, tata."
+              ],
+              "reponse": 0,
+              "explication": "« Ntalu ikwa ? » : combien ça coûte ? « Bana ikwa ? » demanderait combien d'enfants."
+            },
+            {
+              "situation": "Le vendeur annonce son prix, et tu n'as plus rien dans la poche.",
+              "options": [
+                "Mono kele ti mbongo ve.",
+                "Mono kele ti mbongo mingi.",
+                "Ntalu ikwa?"
+              ],
+              "reponse": 0,
+              "explication": "Kele ti mbongo ve : je n'ai pas d'argent."
+            },
+            {
+              "situation": "Ton amie demande ce que fait ta mère. Elle vend au marché.",
+              "options": [
+                "Mama ke teka na zandu.",
+                "Mama ke sumba na zandu.",
+                "Mama ke futa na zandu."
+              ],
+              "reponse": 0,
+              "explication": "Kuteka, c'est vendre ; kusumba, acheter. Ne les mélange pas !"
+            },
+            {
+              "situation": "Tu as choisi ton seau. Tu dis au vendeur que tu vas payer.",
+              "options": [
+                "Mono ke futa.",
+                "Mono ke teka.",
+                "Mono ke lomba."
+              ],
+              "reponse": 0,
+              "explication": "Kufuta : payer."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "makuta",
+              "fr": "l'argent, la monnaie"
+            },
+            {
+              "mot": "kitunga",
+              "fr": "un panier"
+            },
+            {
+              "mot": "kuteza",
+              "fr": "peser",
+              "aVerifier": true
+            },
+            {
+              "mot": "kudefa",
+              "fr": "emprunter"
+            },
+            {
+              "mot": "muyibi",
+              "fr": "un voleur"
+            }
+          ]
         },
         {
           "id": "u04-l3",
@@ -1358,6 +2933,58 @@
             "kulumusa",
             "mpamba"
           ],
+          "scene": {
+            "decor": "marche",
+            "moment": "midi",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Lutete",
+                "age": "enfant",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nge kele ti nkama iya?"
+              },
+              {
+                "nom": "Kiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "miel",
+                "coiffure": "nattes",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "argent",
+                "bulle": "Ee, nkama iya."
+              }
+            ],
+            "objets": [
+              "seau"
+            ],
+            "recit": "Il reste à acheter des oranges. À l'ombre d'un parasol, Kiese recompte les billets qui lui restent, sous les yeux de son petit frère Lutete, venu avec elle.",
+            "echange": [
+              {
+                "qui": "Kiese",
+                "texte": "Nkama mosi, nkama zole, nkama tatu, nkama iya.",
+                "fr": "Cent, deux cents, trois cents, quatre cents."
+              },
+              {
+                "qui": "Lutete",
+                "texte": "Nge kele ti nkama iya?",
+                "fr": "Tu as quatre cents ?"
+              },
+              {
+                "qui": "Kiese",
+                "texte": "Ee, nkama iya. Yo kele mingi ve.",
+                "fr": "Oui, quatre cents. Ce n'est pas beaucoup."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Makumi zole na tanu.",
@@ -1385,9 +3012,52 @@
             {
               "texte": "Mono kele ti mbongo nkama zole.",
               "fr": "J'ai deux cents francs."
+            },
+            {
+              "texte": "Ntalu kele makumi tanu.",
+              "fr": "Ça coûte cinquante francs."
+            },
+            {
+              "texte": "Yo kele mpamba.",
+              "fr": "C'est gratuit.",
+              "variantesFr": [
+                "Ça ne coûte rien."
+              ]
             }
           ],
           "fiche": "g-nombres",
+          "situations": [
+            {
+              "situation": "La vendeuse annonce « nkama tanu ». Tu trouves que c'est trop et tu veux qu'elle baisse.",
+              "options": [
+                "Kulumusa ntalu, pardo!",
+                "Ntalu ikwa, mama?",
+                "Matondo mingi, mama!"
+              ],
+              "reponse": 0,
+              "explication": "Kulumusa ntalu : baisser le prix. Le prix, tu le connais déjà !"
+            },
+            {
+              "situation": "Un monsieur distribue des calendriers sans rien demander. Ton ami veut savoir combien ça coûte.",
+              "options": [
+                "Yo kele mpamba.",
+                "Yo kele nkama mosi.",
+                "Ntalu kele mingi."
+              ],
+              "reponse": 0,
+              "explication": "Mpamba : pour rien, gratuit."
+            },
+            {
+              "situation": "Tu dois payer cinquante francs. Tu l'annonces au vendeur.",
+              "options": [
+                "Mono ke futa makumi tanu.",
+                "Mono ke futa kumi na tanu.",
+                "Mono ke futa nkama tanu."
+              ],
+              "reponse": 0,
+              "explication": "Makumi tanu : cinq dizaines, cinquante. Kumi na tanu fait 15, et nkama tanu, 500."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -1501,6 +3171,43 @@
             "kaka",
             "kitini"
           ],
+          "scene": {
+            "decor": "marche",
+            "moment": "midi",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Kiese",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "robe",
+                "peau": "miel",
+                "coiffure": "nattes",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ntalu ya malala ikwa?"
+              },
+              {
+                "nom": "Mama Masamba",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "ebene",
+                "coiffure": "foulard",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "orange",
+                "bulle": "Malala tanu, nkama tanu."
+              }
+            ],
+            "objets": [
+              "orange",
+              "bassine",
+              "seau"
+            ],
+            "recit": "Dernier arrêt : l'étal de Mama Masamba, qui range ses oranges en petits tas sur une planche. Kiese n'a plus que quatre cents francs, et elle compte bien les faire durer."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "Au marché de Mbanza-Ngungu, Kiese veut acheter des oranges. La vendeuse, Mama Masamba, les a rangées en petits tas.",
@@ -1552,6 +3259,38 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Il ne te reste que deux cents francs. Tu le dis à la vendeuse.",
+              "options": [
+                "Mono kele ti nkama zole kaka.",
+                "Mono kele ti nkama zole mpi.",
+                "Ntalu kele nkama zole."
+              ],
+              "reponse": 0,
+              "explication": "Kaka, après le mot : seulement."
+            },
+            {
+              "situation": "La vendeuse coupe une grosse papaye. Tu n'en veux qu'un morceau.",
+              "options": [
+                "Kitini mosi kaka, mama.",
+                "Bitini kumi, mama.",
+                "Ntalu kele mingi, mama."
+              ],
+              "reponse": 0,
+              "explication": "Kitini mosi kaka : un seul morceau. Bitini kumi, ce serait dix morceaux !"
+            },
+            {
+              "situation": "Tu veux connaître le prix des oranges.",
+              "options": [
+                "Ntalu ya malala ikwa?",
+                "Malala yai kele mbote?",
+                "Mono ke teka malala."
+              ],
+              "reponse": 0,
+              "explication": "Ntalu ya malala : le prix des oranges, et ikwa à la fin pour demander combien. « Mono ke teka malala » voudrait dire que c'est toi qui vends."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -1618,6 +3357,77 @@
             "mbisi",
             "mbisi-ya-masa"
           ],
+          "scene": {
+            "decor": "malewa",
+            "moment": "midi",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Nzuzi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mono ke wa nzala mingi!"
+              },
+              {
+                "nom": "Kiala",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mono mpi!"
+              },
+              {
+                "nom": "Mama Ndona",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cannelle",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": "assiette",
+                "bulle": "Nge ke zola fufu?"
+              }
+            ],
+            "objets": [
+              "fufu",
+              "poisson",
+              "eau"
+            ],
+            "recit": "Midi, la récréation. Nzuzi et son camarade Kiala courent jusqu'au petit restaurant de Mama Ndona, juste en face de l'école. Les assiettes de fufu fument déjà sur la table.",
+            "echange": [
+              {
+                "qui": "Nzuzi",
+                "texte": "Mama Ndona, mono ke wa nzala mingi!",
+                "fr": "Maman Ndona, j'ai très faim !"
+              },
+              {
+                "qui": "Mama Ndona",
+                "texte": "Nge ke zola fufu ti mbisi ya masa?",
+                "fr": "Tu veux du fufu avec du poisson ?"
+              },
+              {
+                "qui": "Nzuzi",
+                "texte": "Ee, mama! Mpi masa, pardo.",
+                "fr": "Oui, maman ! Et de l'eau, s'il te plaît."
+              },
+              {
+                "qui": "Kiala",
+                "texte": "Mono mpi!",
+                "fr": "Moi aussi !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke wa nzala.",
@@ -1649,9 +3459,78 @@
             {
               "texte": "Tata ke sumba mbisi ya masa.",
               "fr": "Papa achète du poisson."
+            },
+            {
+              "texte": "Nge ke wa nzala?",
+              "fr": "Tu as faim ?"
+            },
+            {
+              "texte": "Mono ke dia kwanga ti mbisi ya masa.",
+              "fr": "Je mange de la chikwangue avec du poisson."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Tu rentres d'un match de foot, la gorge toute sèche.",
+              "options": [
+                "Mono ke zola kunwa masa.",
+                "Mono ke zola kudia fufu.",
+                "Mono ke wa nzala ve."
+              ],
+              "reponse": 0,
+              "explication": "La gorge sèche, c'est la soif : kunwa masa, boire de l'eau."
+            },
+            {
+              "situation": "Ta mère te propose à manger. Tu as très faim.",
+              "options": [
+                "Ee, mama, mono ke wa nzala mingi.",
+                "Ve, mama, mono ke wa nzala ve.",
+                "Mono ke zola kunwa masa."
+              ],
+              "reponse": 0,
+              "explication": "Kuwa nzala, « sentir la faim » : avoir faim. Et mingi pour dire très."
+            },
+            {
+              "situation": "Au restaurant, on te demande ce que tu veux. Tu veux de la chikwangue avec de la viande.",
+              "options": [
+                "Kwanga ti mbisi, pardo.",
+                "Fufu ti mbisi ya masa, pardo.",
+                "Masa, pardo."
+              ],
+              "reponse": 0,
+              "explication": "Kwanga, c'est la chikwangue ; mbisi, la viande. Mbisi ya masa, c'est le poisson."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "nguba",
+              "fr": "l'arachide, la cacahuète"
+            },
+            {
+              "mot": "dikondo",
+              "fr": "la banane plantain",
+              "aVerifier": true
+            },
+            {
+              "mot": "dyaki",
+              "fr": "l'œuf",
+              "aVerifier": true
+            },
+            {
+              "mot": "pilipili",
+              "fr": "le piment"
+            },
+            {
+              "mot": "nsatu",
+              "fr": "la faim, la famine",
+              "aVerifier": true
+            },
+            {
+              "mot": "kopo",
+              "fr": "un gobelet, une tasse"
+            }
+          ]
         },
         {
           "id": "u05-l2",
@@ -1667,6 +3546,61 @@
             "makayabu",
             "nsusu"
           ],
+          "scene": {
+            "decor": "marche",
+            "moment": "soir",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Tata Nkembo",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "casquette",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "huile",
+                "bulle": "Nge ke sumba makayabu mpi?"
+              },
+              {
+                "nom": "Nzuzi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ve, tata. Mbongo kele fioti."
+              }
+            ],
+            "objets": [
+              "sel",
+              "poisson-sale",
+              "pondu"
+            ],
+            "recit": "Après l'école, Nzuzi passe au marché : sa mère lui a confié de quoi acheter du sel et de l'huile pour le repas du soir. Sur l'étal de Tata Nkembo, il y a de tout, jusqu'au poisson salé.",
+            "echange": [
+              {
+                "qui": "Nzuzi",
+                "texte": "Mbote, tata! Mama ke zola mungwa ti mafuta.",
+                "fr": "Bonjour, monsieur ! Maman veut du sel et de l'huile."
+              },
+              {
+                "qui": "Tata Nkembo",
+                "texte": "Mbote, mwana. Nge ke sumba makayabu mpi?",
+                "fr": "Bonjour, mon enfant. Tu prends aussi du poisson salé ?"
+              },
+              {
+                "qui": "Nzuzi",
+                "texte": "Ve, tata. Mbongo kele fioti.",
+                "fr": "Non, monsieur. Je n'ai pas assez d'argent.",
+                "aVerifier": true
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Saka-saka ti makayabu kele mbote.",
@@ -1702,9 +3636,92 @@
             {
               "texte": "Mama ke sumba mafuta na zandu.",
               "fr": "Maman achète de l'huile au marché."
+            },
+            {
+              "texte": "Nsusu kele mbote mingi.",
+              "fr": "Le poulet est très bon."
+            },
+            {
+              "texte": "Bana ke nwa malafu ve.",
+              "fr": "Les enfants ne boivent pas d'alcool."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Au marché, on te demande ce que tu cherches. Il te faut de l'huile pour la cuisine.",
+              "options": [
+                "Mono ke sumba mafuta.",
+                "Mono ke sumba malafu.",
+                "Mono ke sumba mungwa."
+              ],
+              "reponse": 0,
+              "explication": "Mafuta, c'est l'huile. Malafu, c'est l'alcool : ne te trompe pas devant la vendeuse !"
+            },
+            {
+              "situation": "Ton petit cousin te demande si tu aimes les haricots. Tu ne les aimes pas.",
+              "options": [
+                "Mono ke zola madesu ve.",
+                "Mono ke zola madesu mingi.",
+                "Nge ke zola madesu?"
+              ],
+              "reponse": 0,
+              "explication": "Kuzola … ve : ne pas aimer. Le ve se met tout à la fin."
+            },
+            {
+              "situation": "Un ami de ton père te propose un verre de vin de palme. Tu as quinze ans.",
+              "options": [
+                "Ve, tata, mono ke nwa malafu ve.",
+                "Ee, tata, matondo mingi.",
+                "Mono ke zola malafu mingi."
+              ],
+              "reponse": 0,
+              "explication": "Ve au début, ve à la fin : tu refuses, et tata garde la politesse."
+            },
+            {
+              "situation": "Au restaurant, tu veux du poulet.",
+              "options": [
+                "Nsusu, pardo.",
+                "Saka-saka, pardo.",
+                "Madesu, pardo."
+              ],
+              "reponse": 0,
+              "explication": "Nsusu : la poule, le poulet."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "ndunda",
+              "fr": "les légumes"
+            },
+            {
+              "mot": "nzungu",
+              "fr": "la marmite"
+            },
+            {
+              "mot": "lutu",
+              "fr": "la cuillère"
+            },
+            {
+              "mot": "kukalinga",
+              "fr": "frire, faire frire",
+              "aVerifier": true
+            },
+            {
+              "mot": "kuyoka",
+              "fr": "griller, brûler"
+            },
+            {
+              "mot": "kusangisa",
+              "fr": "mélanger",
+              "aVerifier": true
+            },
+            {
+              "mot": "manteka",
+              "fr": "le beurre",
+              "aVerifier": true
+            }
+          ]
         },
         {
           "id": "u05-l3",
@@ -1717,6 +3734,65 @@
             "supu",
             "mbuma"
           ],
+          "scene": {
+            "decor": "cuisine-cour",
+            "moment": "soir",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Mama Nzinga",
+                "age": "aine",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "gris",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ee, supu ya mbisi ya masa."
+              },
+              {
+                "nom": "Nzuzi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Nge ke lamba supu?"
+              }
+            ],
+            "objets": [
+              "mbabula",
+              "marmite",
+              "poisson"
+            ],
+            "recit": "Sur le chemin de la maison, Nzuzi passe devant la parcelle de Mama Nzinga. La vieille voisine est assise devant son brasero, une grande marmite sur le feu, et l'odeur arrive jusqu'à la rue.",
+            "echange": [
+              {
+                "qui": "Nzuzi",
+                "texte": "Mbote, mama Nzinga! Nge ke lamba supu?",
+                "fr": "Bonsoir, maman Nzinga ! Tu fais de la soupe ?"
+              },
+              {
+                "qui": "Mama Nzinga",
+                "texte": "Ee, supu ya mbisi ya masa.",
+                "fr": "Oui, une soupe de poisson."
+              },
+              {
+                "qui": "Nzuzi",
+                "texte": "Bana na nge ke zola supu?",
+                "fr": "Tes enfants aiment la soupe ?"
+              },
+              {
+                "qui": "Mama Nzinga",
+                "texte": "Ee, bo ke diaka supu mingi!",
+                "fr": "Oui, ils en mangent souvent !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mama ke lamba madia.",
@@ -1750,9 +3826,59 @@
             {
               "texte": "Bana ke zola mbuma mingi.",
               "fr": "Les enfants aiment beaucoup les fruits."
+            },
+            {
+              "texte": "Kana nge ke wa nzala, dia.",
+              "fr": "Si tu as faim, mange."
+            },
+            {
+              "texte": "Mama ke lamba supu ya madesu.",
+              "fr": "Maman prépare une soupe de haricots."
             }
           ],
           "fiche": "g-present",
+          "situations": [
+            {
+              "situation": "Ta mère demande si tu veux du fufu ou de la chikwangue. Tu veux de la chikwangue.",
+              "options": [
+                "Mono ke zola kwanga.",
+                "Mono ke zola fufu.",
+                "Nge ke zola fufu to kwanga?"
+              ],
+              "reponse": 0,
+              "explication": "Tu choisis, tu nommes ce que tu veux. La troisième phrase repose la question."
+            },
+            {
+              "situation": "Ton ami entre dans la cour et demande ce que fait ta grand-mère près du feu. Elle cuisine.",
+              "options": [
+                "Yandi ke lamba madia.",
+                "Yandi ke dia madia.",
+                "Yandi ke teka madia."
+              ],
+              "reponse": 0,
+              "explication": "Kulamba : cuisiner. Kudia, c'est manger ; kuteka, vendre."
+            },
+            {
+              "situation": "Ton petit frère réclame en tournant autour de la table. Tu lui dis : « Si tu as faim, mange ! »",
+              "options": [
+                "Kana nge ke wa nzala, dia.",
+                "Kana nge ke wa nzala, nwa masa.",
+                "Nge ke wa nzala?"
+              ],
+              "reponse": 0,
+              "explication": "Kana : si. Puis le verbe tout seul pour l'inviter : dia, mange."
+            },
+            {
+              "situation": "On te demande ce que vous mangez d'habitude chez toi : souvent du fufu.",
+              "options": [
+                "Beto ke diaka fufu.",
+                "Beto ke zola fufu ve.",
+                "Bo ke dia fufu."
+              ],
+              "reponse": 0,
+              "explication": "Ke + verbe en -aka : ce qu'on fait d'habitude. Bo, ce serait « ils », pas « nous »."
+            }
+          ],
           "exercices": [
             {
               "type": "trou",
@@ -1854,6 +3980,44 @@
           "nouveaux": [
             "inki"
           ],
+          "scene": {
+            "decor": "cuisine-cour",
+            "moment": "soir",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Nzuzi",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "brun",
+                "coiffure": "tresses",
+                "pose": "salue",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mono ke wa nzala mingi."
+              },
+              {
+                "nom": "Maman",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "chignon",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Malembe, mono ke lamba."
+              }
+            ],
+            "objets": [
+              "marmite",
+              "mbabula",
+              "pondu",
+              "fufu"
+            ],
+            "recit": "Fin d'après-midi, enfin la maison. Maman est devant le feu dans la cuisine de la cour, et Nzuzi devine tout de suite ce qui cuit dans la marmite."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "À Kikwit, en fin d'après-midi. Nzuzi rentre de l'école et trouve sa mère devant le feu, dans la cuisine.",
@@ -1909,6 +4073,38 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Ta tante est devant la marmite. Tu veux savoir ce qu'elle prépare.",
+              "options": [
+                "Nge ke lamba inki?",
+                "Nge ke dia inki?",
+                "Nge ke teka inki?"
+              ],
+              "reponse": 0,
+              "explication": "Kulamba : cuisiner. Inki à la fin pour demander « quoi »."
+            },
+            {
+              "situation": "Ta mère te propose de l'eau. Tu as soif.",
+              "options": [
+                "Ee, mama. Mono kele na nzala ya masa.",
+                "Ve, mama. Mono ke wa nzala ve.",
+                "Mono ke zola madesu ve."
+              ],
+              "reponse": 0,
+              "explication": "Nzala ya masa, « la faim d'eau » : la soif."
+            },
+            {
+              "situation": "Le repas n'est pas prêt et ton petit frère s'impatiente. Tu lui dis d'attendre un peu.",
+              "options": [
+                "Malembe, mpangi.",
+                "Dia, mpangi.",
+                "Kwenda mbote, mpangi."
+              ],
+              "reponse": 0,
+              "explication": "Malembe : doucement, patience."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -1973,6 +4169,65 @@
             "lupangu",
             "tiya"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "midi",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Ntoni",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "ras",
+                "pose": "debout",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nzo na beno kele nene!"
+              },
+              {
+                "nom": "Lukau",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mama kele na kikuku."
+              }
+            ],
+            "objets": [
+              "chaise",
+              "seau",
+              "balai"
+            ],
+            "recit": "Samedi, à Bandundu-ville. Ntoni, le cousin de Lukau, arrive du village avec son sac : il va vivre chez eux pendant ses études. Lukau lui fait faire le tour de la maison.",
+            "echange": [
+              {
+                "qui": "Ntoni",
+                "texte": "Nzo na beno kele nene!",
+                "fr": "Votre maison est grande !"
+              },
+              {
+                "qui": "Lukau",
+                "texte": "Ee, kansi lupangu kele fioti.",
+                "fr": "Oui, mais la parcelle est petite."
+              },
+              {
+                "qui": "Ntoni",
+                "texte": "Mama kele wapi?",
+                "fr": "Où est maman ?"
+              },
+              {
+                "qui": "Lukau",
+                "texte": "Mama kele na kikuku.",
+                "fr": "Maman est à la cuisine."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Nzo na beto kele nene.",
@@ -2002,9 +4257,67 @@
             {
               "texte": "Lupangu na beto kele kitoko.",
               "fr": "Notre parcelle est belle."
+            },
+            {
+              "texte": "Nzo na beno kele wapi?",
+              "fr": "Où est votre maison ?"
+            },
+            {
+              "texte": "Mama ke lamba na tiya.",
+              "fr": "Maman cuisine sur le feu."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Ta mère cherche le grand-père. Il est assis dehors, dans la cour.",
+              "options": [
+                "Nkaka kele na lupangu.",
+                "Nkaka kele na kikuku.",
+                "Nkaka kele na mbeto."
+              ],
+              "reponse": 0,
+              "explication": "Lupangu : la parcelle, la cour. Kikuku, c'est la cuisine ; mbeto, le lit."
+            },
+            {
+              "situation": "Tu entres pour la première fois chez ton oncle et tu admires sa maison.",
+              "options": [
+                "Nzo na nge kele kitoko!",
+                "Nzo na nge kele fioti!",
+                "Nzo na nge kele wapi?"
+              ],
+              "reponse": 0,
+              "explication": "Kitoko : beau. Dire à quelqu'un que sa maison est petite (fioti) ne lui fera pas plaisir !"
+            },
+            {
+              "situation": "Ta petite sœur cherche maman. Elle est en train de faire le feu dans la cuisine.",
+              "options": [
+                "Mama kele na kikuku.",
+                "Mama kele na mbeto.",
+                "Tiya kele na kikuku."
+              ],
+              "reponse": 0,
+              "explication": "On te demande où est maman : mama kele na kikuku. La troisième phrase parle du feu, pas de maman."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "makala",
+              "fr": "le charbon de bois, la braise"
+            },
+            {
+              "mot": "nkuni",
+              "fr": "le bois de chauffage"
+            },
+            {
+              "mot": "nsinga",
+              "fr": "la corde, la ficelle"
+            },
+            {
+              "mot": "sanduku",
+              "fr": "une caisse, une malle"
+            }
+          ]
         },
         {
           "id": "u06-l2",
@@ -2020,6 +4333,64 @@
             "kuyobila",
             "kukomba"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Lukau",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ee, na suka."
+              },
+              {
+                "nom": "Ntoni",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mpi na nkokila?"
+              }
+            ],
+            "objets": [
+              "lampe",
+              "chaise"
+            ],
+            "recit": "Le soir, les deux garçons sont assis dans la cour, la lampe posée par terre. Ntoni veut savoir comment se passe une journée dans la maison de son oncle.",
+            "echange": [
+              {
+                "qui": "Ntoni",
+                "texte": "Beno ke telama na suka?",
+                "fr": "Vous vous levez de bonne heure ?"
+              },
+              {
+                "qui": "Lukau",
+                "texte": "Ee, na suka. Mayala ke komba lupangu, mono ke yobila.",
+                "fr": "Oui, le matin. Mayala balaie la parcelle, moi je me lave."
+              },
+              {
+                "qui": "Ntoni",
+                "texte": "Mpi na nkokila?",
+                "fr": "Et le soir ?"
+              },
+              {
+                "qui": "Lukau",
+                "texte": "Na nkokila beto ke dia, na mpimpa beto ke lala.",
+                "fr": "Le soir on mange, et la nuit on dort."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke telama na suka.",
@@ -2050,9 +4421,82 @@
             {
               "texte": "Tata ke dia madia ya nkokila.",
               "fr": "Papa prend le repas du soir."
+            },
+            {
+              "texte": "Mama ke komba lupangu na suka.",
+              "fr": "Maman balaie la parcelle le matin."
+            },
+            {
+              "texte": "Bana ke yobila na nkokila.",
+              "fr": "Les enfants se lavent le soir."
+            },
+            {
+              "texte": "Telama, mwana na mono!",
+              "fr": "Lève-toi, mon enfant !"
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Il est six heures du matin, ton petit frère dort encore et l'école commence bientôt.",
+              "options": [
+                "Telama, mpangi!",
+                "Lala, mpangi!",
+                "Kwenda mbote, mpangi!"
+              ],
+              "reponse": 0,
+              "explication": "Telama : lève-toi. Lala, ce serait lui dire de dormir !"
+            },
+            {
+              "situation": "Ta mère demande ce que fait ta sœur dans la cour avec le balai.",
+              "options": [
+                "Yandi ke komba lupangu.",
+                "Yandi ke yobila na lupangu.",
+                "Yandi ke lala na lupangu."
+              ],
+              "reponse": 0,
+              "explication": "Kukomba : balayer."
+            },
+            {
+              "situation": "Ton ami veut passer à l'heure du repas. Chez toi, on mange le soir.",
+              "options": [
+                "Beto ke dia na nkokila.",
+                "Beto ke dia na suka.",
+                "Beto ke lala na nkokila."
+              ],
+              "reponse": 0,
+              "explication": "Nkokila : le soir. Suka, c'est le matin."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kupedisa",
+              "fr": "allumer (le feu, la lampe)",
+              "aVerifier": true
+            },
+            {
+              "mot": "kuzima",
+              "fr": "éteindre"
+            },
+            {
+              "mot": "kusukula",
+              "fr": "laver, rincer"
+            },
+            {
+              "mot": "kupangusa",
+              "fr": "essuyer"
+            },
+            {
+              "mot": "kusanula",
+              "fr": "peigner",
+              "aVerifier": true
+            },
+            {
+              "mot": "kulota",
+              "fr": "rêver",
+              "aVerifier": true
+            }
+          ]
         },
         {
           "id": "u06-l3",
@@ -2066,6 +4510,61 @@
             "makasi",
             "kunata"
           ],
+          "scene": {
+            "decor": "chambre",
+            "moment": "nuit",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Ntoni",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Lukau, nge ke lala ve?"
+              },
+              {
+                "nom": "Lukau",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "allonge",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mono ke wa nzala."
+              }
+            ],
+            "objets": [
+              "lit",
+              "moustiquaire",
+              "lampe"
+            ],
+            "recit": "Il est tard. Dans la chambre des garçons, la lampe est éteinte depuis longtemps, mais Lukau se retourne sans arrêt sous la moustiquaire. Demain, il aura du mal à se lever.",
+            "echange": [
+              {
+                "qui": "Ntoni",
+                "texte": "Lukau, nge ke lala ve?",
+                "fr": "Lukau, tu ne dors pas ?"
+              },
+              {
+                "qui": "Lukau",
+                "texte": "Ve, mono ke lala ve. Mono ke wa nzala.",
+                "fr": "Non, je ne dors pas. J'ai faim."
+              },
+              {
+                "qui": "Ntoni",
+                "texte": "Kima mosi ve na kikuku. Lala!",
+                "fr": "Il n'y a rien à la cuisine. Dors !",
+                "aVerifier": true
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke lala ve.",
@@ -2093,9 +4592,62 @@
             {
               "texte": "Bantu yonso ke lala.",
               "fr": "Tout le monde dort."
+            },
+            {
+              "texte": "Ntangu kele makasi.",
+              "fr": "Le soleil tape fort.",
+              "variantesFr": [
+                "Il fait très chaud."
+              ]
+            },
+            {
+              "texte": "Mono ke wa nzala ve.",
+              "fr": "Je n'ai pas faim."
             }
           ],
           "fiche": "g-negation",
+          "situations": [
+            {
+              "situation": "Ton père demande si tu as faim. Tu as déjà mangé chez la voisine.",
+              "options": [
+                "Ve, tata, mono ke wa nzala ve.",
+                "Ee, tata, mono ke wa nzala.",
+                "Mono ke dia mbisi ve."
+              ],
+              "reponse": 0,
+              "explication": "Ve pour répondre non, puis la phrase normale avec ve à la fin."
+            },
+            {
+              "situation": "Ta mère demande ce que fait ton frère dans sa chambre. Il ne fait rien du tout.",
+              "options": [
+                "Yandi ke sala kima mosi ve.",
+                "Yandi ke sala mingi.",
+                "Yandi ke lala ve."
+              ],
+              "reponse": 0,
+              "explication": "Kima mosi ve : pas une seule chose, rien."
+            },
+            {
+              "situation": "À midi, ton petit frère veut sortir jouer en plein soleil. Tu le préviens.",
+              "options": [
+                "Ntangu kele makasi!",
+                "Bantu yonso ke lala!",
+                "Kwenda mbote!"
+              ],
+              "reponse": 0,
+              "explication": "Ntangu kele makasi : le soleil tape fort."
+            },
+            {
+              "situation": "Ton cousin s'endort sur une chaise du salon. Tu lui dis de ne pas dormir là.",
+              "options": [
+                "Lala ve na kiti!",
+                "Lala na kiti!",
+                "Mono ke lala ve."
+              ],
+              "reponse": 0,
+              "explication": "Pour défendre quelque chose : le verbe seul, puis ve."
+            }
+          ],
           "exercices": [
             {
               "type": "trou",
@@ -2201,6 +4753,42 @@
             "malonga",
             "kuyobisa"
           ],
+          "scene": {
+            "decor": "chambre",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Lukau",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "courts",
+                "pose": "allonge",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Tata, mono me lala mbote ve…"
+              },
+              {
+                "nom": "Papa Ngoma",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Lukau, telama!"
+              }
+            ],
+            "objets": [
+              "lit",
+              "moustiquaire"
+            ],
+            "recit": "Six heures, un jour d'école. Papa Ngoma ouvre la porte de la chambre : Lukau est encore roulé dans son drap, et dans la cour on entend déjà le balai de Mayala."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "À Bandundu-ville, un matin d'école. Papa Ngoma entre dans la chambre de son fils Lukau.",
@@ -2256,6 +4844,38 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Tu es en retard pour l'école et ta sœur traîne encore. Tu la presses.",
+              "options": [
+                "Sala nswalu!",
+                "Kwenda malembe!",
+                "Lala mbote!"
+              ],
+              "reponse": 0,
+              "explication": "Nswalu : vite. Malembe dit le contraire : doucement."
+            },
+            {
+              "situation": "Après le repas, ta mère te demande de faire la vaisselle. Tu lui réponds que tu y vas.",
+              "options": [
+                "Ee, mama, mono ke yobisa malonga.",
+                "Ee, mama, mono ke yobila.",
+                "Ve, mama, mono ke lala."
+              ],
+              "reponse": 0,
+              "explication": "Kuyobisa malonga : laver les assiettes. Kuyobila, c'est se laver soi-même."
+            },
+            {
+              "situation": "Il fait nuit et ton petit frère a peur dans la chambre. Il veut de la lumière.",
+              "options": [
+                "Mwinda kele wapi?",
+                "Shambre kele wapi?",
+                "Nzo-nkanda kele wapi?"
+              ],
+              "reponse": 0,
+              "explication": "Mwinda : la lampe, la lumière."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -2320,6 +4940,59 @@
             "dinu",
             "ntima"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Maman",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "foulard",
+                "pose": "porte",
+                "regard": "droite",
+                "tient": "bebe",
+                "bulle": "Yai kele mbombo."
+              },
+              {
+                "nom": "Malanda",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mama, yai kele inki?"
+              }
+            ],
+            "objets": [
+              "seau",
+              "savon"
+            ],
+            "recit": "Dimanche matin à Mbanza-Ngungu. Maman porte la petite Vuvu au dos. Malanda, le grand frère, joue avec elle : il touche son nez, sa bouche, ses yeux, et Maman nomme chaque chose.",
+            "echange": [
+              {
+                "qui": "Malanda",
+                "texte": "Mama, yai kele inki?",
+                "fr": "Maman, ça, c'est quoi ?"
+              },
+              {
+                "qui": "Maman",
+                "texte": "Yai kele mbombo. Yai kele munoko.",
+                "fr": "Ça, c'est le nez. Ça, c'est la bouche."
+              },
+              {
+                "qui": "Malanda",
+                "texte": "Mpi meso na yandi kele kitoko!",
+                "fr": "Et elle a de beaux yeux !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Meso na yandi kele nene.",
@@ -2354,9 +5027,87 @@
               "variantesFr": [
                 "Elle a de grandes oreilles."
               ]
+            },
+            {
+              "texte": "Meso na nge kele kitoko.",
+              "fr": "Tu as de beaux yeux."
+            },
+            {
+              "texte": "Ntu na mono kele nene.",
+              "fr": "J'ai une grosse tête.",
+              "variantesFr": [
+                "Ma tête est grosse."
+              ]
+            },
+            {
+              "texte": "Dikutu na mono kele mbote ve.",
+              "fr": "Mon oreille ne va pas bien.",
+              "variantesFr": [
+                "J'ai un problème à l'oreille."
+              ]
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Le petit voisin te montre son nez et demande comment on le dit en kikongo.",
+              "options": [
+                "Yai kele mbombo.",
+                "Yai kele munoko.",
+                "Yai kele dikutu."
+              ],
+              "reponse": 0,
+              "explication": "Mbombo : le nez. Munoko, c'est la bouche ; dikutu, l'oreille."
+            },
+            {
+              "situation": "Ton ami a une poussière dans l'œil. Il te dit que son œil ne va pas.",
+              "options": [
+                "Disu na mono kele mbote ve.",
+                "Dikutu na mono kele mbote ve.",
+                "Munoko na mono kele mbote ve."
+              ],
+              "reponse": 0,
+              "explication": "Disu : l'œil. Dikutu, c'est l'oreille."
+            },
+            {
+              "situation": "Ta tante admire le nouveau-né et ses grands yeux.",
+              "options": [
+                "Meso na yandi kele nene!",
+                "Meno na yandi kele nene!",
+                "Makutu na yandi kele nene!"
+              ],
+              "reponse": 0,
+              "explication": "Meso : les yeux. Meno, ce sont les dents : les deux mots se ressemblent, fais attention !"
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "nsuki",
+              "fr": "les cheveux"
+            },
+            {
+              "mot": "kingu",
+              "fr": "le cou",
+              "aVerifier": true
+            },
+            {
+              "mot": "ditama",
+              "fr": "la joue"
+            },
+            {
+              "mot": "mandefu",
+              "fr": "la barbe"
+            },
+            {
+              "mot": "ngongolo",
+              "fr": "la gorge",
+              "aVerifier": true
+            },
+            {
+              "mot": "musapi",
+              "fr": "le doigt"
+            }
+          ]
         },
         {
           "id": "u07-l2",
@@ -2373,6 +5124,61 @@
             "lupitalu",
             "nkisi"
           ],
+          "scene": {
+            "decor": "chambre",
+            "moment": "nuit",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Malanda",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "allonge",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mono ke wa mpasi na divumu."
+              },
+              {
+                "nom": "Maman",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "cacao",
+                "coiffure": "foulard",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "lampe",
+                "bulle": "Nge ke bela?"
+              }
+            ],
+            "objets": [
+              "lit",
+              "moustiquaire"
+            ],
+            "recit": "Onze heures du soir. Malanda n'arrive pas à dormir : il se tient le ventre. Sa mère allume la lampe et s'assoit au bord du lit.",
+            "echange": [
+              {
+                "qui": "Malanda",
+                "texte": "Mama, mono ke wa mpasi na divumu.",
+                "fr": "Maman, j'ai mal au ventre.",
+                "aVerifier": true
+              },
+              {
+                "qui": "Maman",
+                "texte": "Nge ke bela? Na suka, kwenda na lupitalu.",
+                "fr": "Tu es malade ? Demain matin, va au centre de santé.",
+                "aVerifier": true
+              },
+              {
+                "qui": "Malanda",
+                "texte": "Ee, mama.",
+                "fr": "Oui, maman."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke wa mpasi na ntu.",
@@ -2405,9 +5211,85 @@
               "texte": "Mono ke wa mpasi na divumu.",
               "fr": "J'ai mal au ventre.",
               "aVerifier": true
+            },
+            {
+              "texte": "Kwenda na lupitalu!",
+              "fr": "Va à l'hôpital !",
+              "variantesFr": [
+                "Va au centre de santé !"
+              ]
+            },
+            {
+              "texte": "Mono ke wa mpasi na diboko.",
+              "fr": "J'ai mal au bras.",
+              "aVerifier": true
+            },
+            {
+              "texte": "Mama kele na maladi ve.",
+              "fr": "Maman n'est pas malade."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Tu es tombé de vélo et ta jambe te fait mal. Ta mère demande ce qui ne va pas.",
+              "options": [
+                "Mono ke wa mpasi na dikulu.",
+                "Mono ke wa mpasi na diboko.",
+                "Mono ke wa nzala."
+              ],
+              "reponse": 0,
+              "explication": "Dikulu : la jambe. Diboko, c'est le bras.",
+              "aVerifier": true
+            },
+            {
+              "situation": "Ta petite sœur a de la fièvre depuis hier. Ta mère dit qu'il faut voir le médecin.",
+              "options": [
+                "Kwenda na lupitalu!",
+                "Kwenda na zandu!",
+                "Kwenda na nzo-nkanda!"
+              ],
+              "reponse": 0,
+              "explication": "Lupitalu : l'hôpital, le centre de santé. C'est là qu'on trouve le munganga."
+            },
+            {
+              "situation": "Le voisin demande des nouvelles de ton père, malade depuis trois jours.",
+              "options": [
+                "Yandi kele na maladi.",
+                "Yandi kele mbote mingi.",
+                "Yandi kele munganga."
+              ],
+              "reponse": 0,
+              "explication": "Kele na maladi : « être avec une maladie », être malade."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kukosola",
+              "fr": "tousser",
+              "aVerifier": true
+            },
+            {
+              "mot": "mputa",
+              "fr": "une blessure, une plaie"
+            },
+            {
+              "mot": "kuvimba",
+              "fr": "enfler, gonfler"
+            },
+            {
+              "mot": "pulupulu",
+              "fr": "la diarrhée"
+            },
+            {
+              "mot": "kulemba",
+              "fr": "se fatiguer, être fatigué"
+            },
+            {
+              "mot": "dokotolo",
+              "fr": "le docteur"
+            }
+          ]
         },
         {
           "id": "u07-l3",
@@ -2422,6 +5304,61 @@
             "kudila",
             "kubula"
           ],
+          "scene": {
+            "decor": "centre-de-sante",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Malanda",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Ve, mono me dia ve."
+              },
+              {
+                "nom": "L'infirmière",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "blouse",
+                "peau": "miel",
+                "coiffure": "chignon",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": "cahier",
+                "bulle": "Nge me nwa nkisi?"
+              }
+            ],
+            "objets": [],
+            "recit": "Sept heures du matin, au centre de santé de Mbanza-Ngungu. Malanda est venu seul. Sur le banc d'attente, une infirmière passe de malade en malade, un cahier à la main.",
+            "echange": [
+              {
+                "qui": "L'infirmière",
+                "texte": "Nge me dia na suka?",
+                "fr": "Tu as mangé ce matin ?"
+              },
+              {
+                "qui": "Malanda",
+                "texte": "Ve, mono me dia ve.",
+                "fr": "Non, je n'ai pas mangé."
+              },
+              {
+                "qui": "L'infirmière",
+                "texte": "Nge me nwa nkisi?",
+                "fr": "Tu as pris un médicament ?"
+              },
+              {
+                "qui": "Malanda",
+                "texte": "Ve, mama.",
+                "fr": "Non, madame."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono me dia.",
@@ -2451,9 +5388,62 @@
             {
               "texte": "Nwa nkisi mbala tatu.",
               "fr": "Prends le médicament trois fois."
+            },
+            {
+              "texte": "Mwana me dila mingi.",
+              "fr": "L'enfant a beaucoup pleuré."
+            },
+            {
+              "texte": "Nge me beluka?",
+              "fr": "Tu es guéri ?",
+              "variantesFr": [
+                "Tu vas mieux ?"
+              ]
             }
           ],
           "fiche": "g-accompli",
+          "situations": [
+            {
+              "situation": "Ta grand-mère t'appelle à table, mais tu sors de chez ta tante où tu as déjà mangé.",
+              "options": [
+                "Mono me dia, nkaka.",
+                "Mono ke wa nzala, nkaka.",
+                "Mono ke dia, nkaka."
+              ],
+              "reponse": 0,
+              "explication": "Me dia : j'ai mangé, c'est fait."
+            },
+            {
+              "situation": "Ton ami a eu le paludisme la semaine dernière. Il revient en classe. Tu lui demandes si c'est fini.",
+              "options": [
+                "Nge me beluka?",
+                "Nge me bela?",
+                "Nge ke wa madidi?"
+              ],
+              "reponse": 0,
+              "explication": "Me beluka : être guéri. Me bela, ce serait demander s'il vient de tomber malade."
+            },
+            {
+              "situation": "Le petit voisin a les yeux rouges et les joues mouillées. Tu expliques à ta mère.",
+              "options": [
+                "Yandi me dila.",
+                "Yandi me beluka.",
+                "Yandi me dia."
+              ],
+              "reponse": 0,
+              "explication": "Me dila : il a pleuré."
+            },
+            {
+              "situation": "Il pleut, les fenêtres du bus sont ouvertes et tu grelottes.",
+              "options": [
+                "Mono ke wa madidi.",
+                "Mono ke wa nzala.",
+                "Mono me beluka."
+              ],
+              "reponse": 0,
+              "explication": "Kuwa madidi : avoir froid."
+            }
+          ],
           "exercices": [
             {
               "type": "trou",
@@ -2553,6 +5543,42 @@
           "nouveaux": [
             "menga"
           ],
+          "scene": {
+            "decor": "centre-de-sante",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Le docteur",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "blouse",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nge ke wa mpasi wapi?"
+              },
+              {
+                "nom": "Malanda",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mono ke wa mpasi na divumu."
+              }
+            ],
+            "objets": [
+              "table",
+              "chaise"
+            ],
+            "recit": "Le docteur fait entrer Malanda dans la petite salle de consultation. Il pose son stylo, écoute, et pose ses questions une à une."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "Au centre de santé de Mbanza-Ngungu. Malanda, quinze ans, est venu seul parce qu'il a mal au ventre depuis la veille.",
@@ -2610,6 +5636,40 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Le médecin a dit : le matin, à midi et le soir. Ta mère te demande combien de fois par jour.",
+              "options": [
+                "Mbala tatu.",
+                "Mbala zole.",
+                "Mbala mosi."
+              ],
+              "reponse": 0,
+              "explication": "Matin, midi, soir : trois fois, mbala tatu."
+            },
+            {
+              "situation": "Le médecin veut savoir où tu as mal. Tu as mal à la tête.",
+              "options": [
+                "Mono ke wa mpasi na ntu.",
+                "Mono ke wa mpasi na divumu.",
+                "Mono ke wa nzala."
+              ],
+              "reponse": 0,
+              "explication": "Ntu : la tête. Divumu, c'est le ventre.",
+              "aVerifier": true
+            },
+            {
+              "situation": "Tu t'es coupé en épluchant le manioc, ta main saigne. Tu appelles ta mère.",
+              "options": [
+                "Mama, mono ke wa mpasi na diboko.",
+                "Mama, mono ke wa madidi.",
+                "Mama, mono me beluka."
+              ],
+              "reponse": 0,
+              "explication": "Diboko, c'est le bras et aussi la main.",
+              "aVerifier": true
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -2674,6 +5734,59 @@
             "shofere",
             "kumata"
           ],
+          "scene": {
+            "decor": "arret-bus",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Ndombasi",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Bisi yai ke kwenda na Matadi?"
+              },
+              {
+                "nom": "Le chauffeur",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "ebene",
+                "coiffure": "casquette",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ee, mata nswalu!"
+              }
+            ],
+            "objets": [
+              "taxi-bus",
+              "route"
+            ],
+            "recit": "Six heures du matin, au bord de la route, à Boma. Ndombasi a son sac et l'adresse de sa tante dans la poche : c'est la première fois qu'il va seul à Matadi. Le chauffeur crie sa destination.",
+            "echange": [
+              {
+                "qui": "Le chauffeur",
+                "texte": "Matadi! Matadi! Beno kwisa!",
+                "fr": "Matadi ! Matadi ! Venez !"
+              },
+              {
+                "qui": "Ndombasi",
+                "texte": "Shofere, bisi yai ke kwenda na Matadi?",
+                "fr": "Chauffeur, ce bus va à Matadi ?"
+              },
+              {
+                "qui": "Le chauffeur",
+                "texte": "Ee, mata nswalu!",
+                "fr": "Oui, monte vite !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke kwenda na zandu.",
@@ -2698,9 +5811,78 @@
             {
               "texte": "Mono ke mata na vwatire.",
               "fr": "Je monte dans la voiture."
+            },
+            {
+              "texte": "Kwisa nswalu!",
+              "fr": "Viens vite !"
+            },
+            {
+              "texte": "Beto ke kwenda na bisi.",
+              "fr": "Nous y allons en bus.",
+              "aVerifier": true
+            },
+            {
+              "texte": "Mono ke vutuka na nkokila.",
+              "fr": "Je rentre le soir."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Ton ami est de l'autre côté de la rue et tu veux qu'il te rejoigne.",
+              "options": [
+                "Kwisa, mpangi!",
+                "Kwenda, mpangi!",
+                "Mata, mpangi!"
+              ],
+              "reponse": 0,
+              "explication": "Kwisa : viens. Kwenda, c'est va, pars."
+            },
+            {
+              "situation": "Le taxi-bus roule beaucoup trop vite sur la route de Matadi. Tu as peur.",
+              "options": [
+                "Shofere, kwenda malembe!",
+                "Shofere, kwenda nswalu!",
+                "Shofere, mata!"
+              ],
+              "reponse": 0,
+              "explication": "Malembe : doucement. Nswalu voudrait dire « plus vite » !"
+            },
+            {
+              "situation": "Tu es chez ta tante et ta mère t'appelle : quand rentres-tu ? Tu rentres ce soir.",
+              "options": [
+                "Mono ke vutuka na nkokila.",
+                "Mono ke kwisa na suka.",
+                "Mono ke mata na bisi."
+              ],
+              "reponse": 0,
+              "explication": "Kuvutuka : rentrer. Na nkokila : le soir."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "masini",
+              "fr": "le train"
+            },
+            {
+              "mot": "bwatu",
+              "fr": "la pirogue, le bateau"
+            },
+            {
+              "mot": "kutambula",
+              "fr": "marcher"
+            },
+            {
+              "mot": "balabala",
+              "fr": "la rue, l’avenue",
+              "aVerifier": true
+            },
+            {
+              "mot": "mpepo",
+              "fr": "l'avion (le mot veut d'abord dire « le vent »)",
+              "aVerifier": true
+            }
+          ]
         },
         {
           "id": "u08-l2",
@@ -2716,6 +5898,65 @@
             "ntama",
             "kati"
           ],
+          "scene": {
+            "decor": "arret-bus",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Ndombasi",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mono ke lumuka na ntwala!"
+              },
+              {
+                "nom": "Le chauffeur",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "ebene",
+                "coiffure": "casquette",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Lumuka malembe, mwana."
+              }
+            ],
+            "objets": [
+              "taxi-bus"
+            ],
+            "recit": "Midi. Après des heures de route, le bus entre dans Matadi, et la ville se met à monter et à descendre de partout. Ndombasi voit le fleuve tout en bas, et une petite place où les bus s'arrêtent.",
+            "echange": [
+              {
+                "qui": "Ndombasi",
+                "texte": "Shofere, mono ke lumuka na ntwala!",
+                "fr": "Chauffeur, je descends là devant !",
+                "aVerifier": true
+              },
+              {
+                "qui": "Le chauffeur",
+                "texte": "Lumuka malembe, mwana.",
+                "fr": "Descends doucement, mon garçon."
+              },
+              {
+                "qui": "Ndombasi",
+                "texte": "Lupitalu kele pene-pene?",
+                "fr": "L'hôpital est tout près ?"
+              },
+              {
+                "qui": "Le chauffeur",
+                "texte": "Ve, yo kele ntama fioti.",
+                "fr": "Non, c'est un peu loin.",
+                "aVerifier": true
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Kwenda na diboko ya kitata.",
@@ -2748,9 +5989,67 @@
             {
               "texte": "Bisi kele na nima ya zandu.",
               "fr": "Le bus est derrière le marché."
+            },
+            {
+              "texte": "Nzo na mono kele pene-pene ya zandu.",
+              "fr": "Ma maison est près du marché."
+            },
+            {
+              "texte": "Kikwit kele ntama.",
+              "fr": "Kikwit est loin."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Le bus passe devant le marché, là où tu dois descendre.",
+              "options": [
+                "Shofere, mono ke lumuka!",
+                "Shofere, mono ke mata!",
+                "Shofere, kwenda nswalu!"
+              ],
+              "reponse": 0,
+              "explication": "Kulumuka : descendre. Kumata, c'est monter."
+            },
+            {
+              "situation": "Un passant te demande si la boutique de crédit est loin. Elle est juste à côté.",
+              "options": [
+                "Yo kele pene-pene.",
+                "Yo kele ntama mingi.",
+                "Mono ke zaba ve."
+              ],
+              "reponse": 0,
+              "explication": "Pene-pene : tout près. Ntama, c'est loin."
+            },
+            {
+              "situation": "Une dame cherche le marché. Il est à droite.",
+              "options": [
+                "Zandu kele na diboko ya kitata.",
+                "Zandu kele na diboko ya kimama.",
+                "Zandu kele na nima."
+              ],
+              "reponse": 0,
+              "explication": "Kitata, le côté du père : la droite. Kimama, la gauche."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "dibanga",
+              "fr": "une pierre (Matadi, ce sont les pierres)"
+            },
+            {
+              "mot": "kulanda",
+              "fr": "suivre"
+            },
+            {
+              "mot": "kuzunga",
+              "fr": "tourner autour, entourer"
+            },
+            {
+              "mot": "kubwa",
+              "fr": "tomber"
+            }
+          ]
         },
         {
           "id": "u08-l3",
@@ -2765,6 +6064,58 @@
             "kuzwa",
             "nsi"
           ],
+          "scene": {
+            "decor": "rue",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Ndombasi",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mono ke sosa lupitalu."
+              },
+              {
+                "nom": "Lutete",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "casquette",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": "telephone",
+                "bulle": "Lomba mama yina."
+              }
+            ],
+            "objets": [
+              "boutique"
+            ],
+            "recit": "Dans une rue en pente près de la place, Ndombasi s'arrête au kiosque où un garçon vend du crédit téléphonique. Il a beau regarder en haut et en bas, il ne voit aucun hôpital.",
+            "echange": [
+              {
+                "qui": "Ndombasi",
+                "texte": "Pardo, mono ke sosa lupitalu.",
+                "fr": "Pardon, je cherche l'hôpital."
+              },
+              {
+                "qui": "Lutete",
+                "texte": "Lupitalu? Mono ke zaba ve.",
+                "fr": "L'hôpital ? Je ne sais pas."
+              },
+              {
+                "qui": "Lutete",
+                "texte": "Lomba mama yina.",
+                "fr": "Demande à cette dame-là."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Kota na nzo!",
@@ -2789,9 +6140,62 @@
             {
               "texte": "Beno basika na nzo!",
               "fr": "Sortez de la maison !"
+            },
+            {
+              "texte": "Mono ke sosa lupitalu.",
+              "fr": "Je cherche l'hôpital."
+            },
+            {
+              "texte": "Mono me zwa mbongo.",
+              "fr": "J'ai trouvé de l'argent.",
+              "variantesFr": [
+                "J'ai reçu de l'argent."
+              ]
             }
           ],
           "fiche": "g-lieux",
+          "situations": [
+            {
+              "situation": "La pluie arrive et ton ami reste dans la cour. Tu l'invites à entrer.",
+              "options": [
+                "Kota na nzo!",
+                "Basika na nzo!",
+                "Luta na nima ya nzo!"
+              ],
+              "reponse": 0,
+              "explication": "Kukota : entrer. Kubasika, c'est sortir."
+            },
+            {
+              "situation": "Ta mère cherche son téléphone partout. Il est sur la table.",
+              "options": [
+                "Yo kele na zulu ya mesa.",
+                "Yo kele na nsi ya mesa.",
+                "Yo kele na nima ya nzo."
+              ],
+              "reponse": 0,
+              "explication": "Na zulu ya : sur, au-dessus de. Na nsi ya, c'est sous."
+            },
+            {
+              "situation": "Ton petit frère fouille sous tous les lits. Tu lui demandes ce qu'il cherche.",
+              "options": [
+                "Nge ke sosa inki?",
+                "Nge ke kwenda wapi?",
+                "Nge ke zola inki?"
+              ],
+              "reponse": 0,
+              "explication": "Kusosa : chercher. Et inki pour « quoi »."
+            },
+            {
+              "situation": "Tu as enfin trouvé la poule : elle s'est cachée sous le lit.",
+              "options": [
+                "Nsusu kele na nsi ya mbeto.",
+                "Nsusu kele na zulu ya mbeto.",
+                "Nsusu kele na kikuku."
+              ],
+              "reponse": 0,
+              "explication": "Na nsi ya mbeto : sous le lit."
+            }
+          ],
           "exercices": [
             {
               "type": "trou",
@@ -2897,6 +6301,42 @@
             "mfinda",
             "nzadi"
           ],
+          "scene": {
+            "decor": "rue",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Ndombasi",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "noisette",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Pardo, lupitalu kele wapi?"
+              },
+              {
+                "nom": "Mama Bazola",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "foulard",
+                "pose": "montre",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Yo kele ntama ve."
+              }
+            ],
+            "objets": [
+              "eglise",
+              "hopital"
+            ],
+            "recit": "Au coin de la rue, une vendeuse range sa bassine. Mama Bazola connaît Matadi par cœur, et elle a l'habitude des jeunes perdus qui descendent du bus."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "Ndombasi descend du bus à Matadi pour la première fois. Il doit rejoindre l'hôpital où travaille sa tante, et il interroge une vendeuse.",
@@ -2953,6 +6393,38 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Tu veux savoir où se trouve l'église.",
+              "options": [
+                "Dibundu kele wapi?",
+                "Lupitalu kele wapi?",
+                "Nge ke kwenda wapi?"
+              ],
+              "reponse": 0,
+              "explication": "Dibundu : l'église."
+            },
+            {
+              "situation": "On te demande jusqu'où il faut marcher. Jusqu'au marché.",
+              "options": [
+                "Tii na zandu.",
+                "Pene-pene ya zandu.",
+                "Na nima ya zandu."
+              ],
+              "reponse": 0,
+              "explication": "Tii : jusqu'à."
+            },
+            {
+              "situation": "Un visiteur demande où est le fleuve. Tu lui montres l'eau tout en bas, au loin.",
+              "options": [
+                "Nzadi kele kuna.",
+                "Mfinda kele kuna.",
+                "Nzadi kele ntama ve."
+              ],
+              "reponse": 0,
+              "explication": "Kuna : là-bas. Mfinda, c'est la forêt."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -3018,6 +6490,56 @@
             "mvula",
             "lumingu"
           ],
+          "scene": {
+            "decor": "eglise",
+            "moment": "matin",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Mbemba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Bubu kele lumingu!"
+              },
+              {
+                "nom": "Nkembo",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "ecoute",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ee, kilumbu ya dibundu."
+              }
+            ],
+            "objets": [],
+            "recit": "Dimanche matin à Boma. Mbemba et son grand frère Nkembo, en chemise repassée, arrivent devant l'église au milieu des familles endimanchées.",
+            "echange": [
+              {
+                "qui": "Mbemba",
+                "texte": "Bubu kele lumingu!",
+                "fr": "Aujourd'hui, c'est dimanche !"
+              },
+              {
+                "qui": "Nkembo",
+                "texte": "Ee, kilumbu ya dibundu.",
+                "fr": "Oui, le jour de l'église."
+              },
+              {
+                "qui": "Mbemba",
+                "texte": "Mbasi mono ke kwenda na nzo-nkanda.",
+                "fr": "Demain, je vais à l'école."
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Bubu kele lumingu.",
@@ -3045,9 +6567,78 @@
               "variantesFr": [
                 "Cette journée est belle."
               ]
+            },
+            {
+              "texte": "Mbasi kele lumingu.",
+              "fr": "Demain, c'est dimanche."
+            },
+            {
+              "texte": "Bilumbu yonso mono ke kwenda na nzo-nkanda.",
+              "fr": "Tous les jours, je vais à l'école."
+            },
+            {
+              "texte": "Tata kele ti bamvula makumi iya.",
+              "fr": "Papa a quarante ans."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Ton ami a perdu le fil des jours et te demande quel jour on est. C'est dimanche.",
+              "options": [
+                "Bubu kele lumingu.",
+                "Mbasi kele lumingu.",
+                "Mposo yai kele mbote."
+              ],
+              "reponse": 0,
+              "explication": "Bubu : aujourd'hui. Mbasi, c'est demain."
+            },
+            {
+              "situation": "Ton nouveau professeur te demande ton âge. Tu as quinze ans.",
+              "options": [
+                "Mono kele ti bamvula kumi na tanu.",
+                "Mono kele ti bamvula makumi tanu.",
+                "Nge kele ti bamvula ikwa?"
+              ],
+              "reponse": 0,
+              "explication": "Kumi na tanu : dix et cinq. Makumi tanu, ce serait cinquante ans !"
+            },
+            {
+              "situation": "Ta tante demande quand tu pars à Kikwit. Tu pars demain.",
+              "options": [
+                "Mbasi mono ke kwenda na Kikwit.",
+                "Bubu mono ke kwenda na Kikwit.",
+                "Mono ke zinga na Kikwit."
+              ],
+              "reponse": 0,
+              "explication": "Mbasi : demain."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "mwini",
+              "fr": "le soleil, la lumière du jour",
+              "aVerifier": true
+            },
+            {
+              "mot": "mupepe",
+              "fr": "le vent"
+            },
+            {
+              "mot": "mukiama",
+              "fr": "l'arc-en-ciel"
+            },
+            {
+              "mot": "kuduma",
+              "fr": "tonner",
+              "aVerifier": true
+            },
+            {
+              "mot": "dibungi",
+              "fr": "le brouillard, la brume",
+              "aVerifier": true
+            }
+          ]
         },
         {
           "id": "u09-l2",
@@ -3064,6 +6655,73 @@
             "ebuna",
             "kunoka"
           ],
+          "scene": {
+            "decor": "eglise",
+            "moment": "midi",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Mbemba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "debout",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mvula ke noka!"
+              },
+              {
+                "nom": "Nkembo",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cacao",
+                "coiffure": "ras",
+                "pose": "ecoute",
+                "regard": "droite",
+                "tient": null,
+                "bulle": null
+              },
+              {
+                "nom": "Mama Nzinga",
+                "age": "aine",
+                "genre": "f",
+                "tenue": "boubou",
+                "peau": "noisette",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mvula yai ke mana nswalu."
+              }
+            ],
+            "objets": [
+              "pluie",
+              "nuage"
+            ],
+            "recit": "L'office vient de finir quand le ciel devient noir. En une minute, la pluie tombe à verse sur Boma. Tout le monde se serre sous l'avancée du toit de l'église, et on en profite pour bavarder.",
+            "echange": [
+              {
+                "qui": "Mbemba",
+                "texte": "Mvula ke noka!",
+                "fr": "Il pleut !"
+              },
+              {
+                "qui": "Nkembo",
+                "texte": "Ee. Beto ke solula fioti ti mama Nzinga.",
+                "fr": "Oui. On va bavarder un peu avec maman Nzinga.",
+                "aVerifier": true
+              },
+              {
+                "qui": "Mama Nzinga",
+                "texte": "Mbote, bana! Mvula yai ke mana nswalu.",
+                "fr": "Bonjour, les enfants ! Cette pluie va vite s’arrêter.",
+                "aVerifier": true
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Madia me mana.",
@@ -3104,9 +6762,68 @@
             {
               "texte": "Bana ke yantika kudia.",
               "fr": "Les enfants commencent à manger."
+            },
+            {
+              "texte": "Beto ke solula mingi.",
+              "fr": "Nous bavardons beaucoup."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Tu as reçu ton bulletin : tu es premier de la classe. Ta mère te demande comment tu te sens.",
+              "options": [
+                "Mono me sepela mingi!",
+                "Madia me mana!",
+                "Mvula ke noka!"
+              ],
+              "reponse": 0,
+              "explication": "Kusepela : être content. Me sepela mingi : je suis très content."
+            },
+            {
+              "situation": "Ton frère soulève le couvercle de la marmite : elle est vide.",
+              "options": [
+                "Madia me mana.",
+                "Madia ke yantika.",
+                "Madia kele mbote."
+              ],
+              "reponse": 0,
+              "explication": "Me mana : c'est fini, il n'y en a plus."
+            },
+            {
+              "situation": "Ton ami veut passer devant toi au robinet, mais tu étais là le premier.",
+              "options": [
+                "Mono ntete, nge na nima.",
+                "Nge ntete, mono na nima.",
+                "Mono ke solula ti nge."
+              ],
+              "reponse": 0,
+              "explication": "Ntete : d'abord. Na nima : après.",
+              "aVerifier": true
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kubanda",
+              "fr": "commencer (comme kuyantika)"
+            },
+            {
+              "mot": "kusukisa",
+              "fr": "finir, terminer"
+            },
+            {
+              "mot": "kumeka",
+              "fr": "essayer"
+            },
+            {
+              "mot": "kupona",
+              "fr": "choisir"
+            },
+            {
+              "mot": "kundima",
+              "fr": "accepter, être d’accord ; croire"
+            }
+          ]
         },
         {
           "id": "u09-l3",
@@ -3119,6 +6836,61 @@
             "kuyibuka",
             "kuvila"
           ],
+          "scene": {
+            "decor": "terrain-foot",
+            "moment": "soir",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Mpemba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "sport",
+                "peau": "ebene",
+                "coiffure": "ras",
+                "pose": "debout",
+                "regard": "droite",
+                "tient": "ballon",
+                "bulle": "Mazono nge kwisaka ve!"
+              },
+              {
+                "nom": "Mbemba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "sport",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mono kwendaka na Matadi."
+              }
+            ],
+            "objets": [],
+            "recit": "Dimanche après-midi, le terrain de terre est plein. Mpemba, le gardien de l'équipe, n'a pas oublié que Mbemba a manqué le match de samedi.",
+            "echange": [
+              {
+                "qui": "Mpemba",
+                "texte": "Mazono nge kwisaka ve!",
+                "fr": "Hier, tu n'es pas venu !"
+              },
+              {
+                "qui": "Mbemba",
+                "texte": "Ve, mono kwendaka na Matadi.",
+                "fr": "Non, je suis allé à Matadi."
+              },
+              {
+                "qui": "Mpemba",
+                "texte": "Mbasi nge ta kwisa?",
+                "fr": "Demain, tu viendras ?"
+              },
+              {
+                "qui": "Mbemba",
+                "texte": "Ee, mbasi mono ta kwisa!",
+                "fr": "Oui, demain je viendrai !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mazono mono kwendaka na zandu.",
@@ -3151,9 +6923,59 @@
               "variantesFr": [
                 "Je ne suis pas venue hier."
               ]
+            },
+            {
+              "texte": "Vila ve!",
+              "fr": "N'oublie pas !"
+            },
+            {
+              "texte": "Mono ke yibuka nkaka na mono.",
+              "fr": "Je me souviens de ma grand-mère.",
+              "variantesFr": [
+                "Je me souviens de mon grand-père."
+              ]
+            },
+            {
+              "texte": "Mazono beto solulaka ti nkaka.",
+              "fr": "Hier, nous avons bavardé avec grand-mère.",
+              "variantesFr": [
+                "Hier, nous avons bavardé avec grand-père."
+              ]
             }
           ],
           "fiche": "g-passe",
+          "situations": [
+            {
+              "situation": "Ta mère part et te rappelle d'acheter le pain. Tu promets de ne pas oublier.",
+              "options": [
+                "Mono ta vila ve.",
+                "Mono vilaka.",
+                "Vila ve!"
+              ],
+              "reponse": 0,
+              "explication": "Ta + verbe : le futur ; ve à la fin : je n'oublierai pas. « Vila ve ! », c'est ce que ta mère te dit, elle."
+            },
+            {
+              "situation": "Ton professeur demande où tu étais hier, quand tu as manqué l'école. Tu étais à l'hôpital.",
+              "options": [
+                "Mono vandaka na lupitalu.",
+                "Mono ta vanda na lupitalu.",
+                "Mono ke kwenda na lupitalu."
+              ],
+              "reponse": 0,
+              "explication": "Vandaka : kele au passé, « j'étais »."
+            },
+            {
+              "situation": "Ton cousin repart à Kinshasa après les vacances. Tu lui promets que vous reviendrez le voir.",
+              "options": [
+                "Beto ta vutuka diaka.",
+                "Beto vutukaka diaka.",
+                "Beto ke vutuka ve."
+              ],
+              "reponse": 0,
+              "explication": "Ta vutuka : nous reviendrons. Vutukaka raconterait un retour déjà fait."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -3281,6 +7103,43 @@
             "mpongi",
             "kupema"
           ],
+          "scene": {
+            "decor": "parcelle",
+            "moment": "soir",
+            "paysage": "fleuve",
+            "personnages": [
+              {
+                "nom": "Nkaka Mabiala",
+                "age": "aine",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "brun",
+                "coiffure": "gris",
+                "pose": "assis",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Mazono nge vandaka wapi?"
+              },
+              {
+                "nom": "Mbemba",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "cannelle",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mono kwendaka na Matadi."
+              }
+            ],
+            "objets": [
+              "chaise",
+              "lampe",
+              "mbabula"
+            ],
+            "recit": "Dimanche soir. Avant de rentrer, Mbemba passe voir sa grand-mère, Nkaka Mabiala, qui l'attend devant sa porte. Elle veut tout savoir du voyage d'hier à Matadi."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "À Boma, un dimanche soir. Mbemba passe voir sa grand-mère, Nkaka Mabiala, et lui raconte sa journée de la veille à Matadi.",
@@ -3341,6 +7200,50 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Ta grand-mère t'a servi un grand plat. Tu voudrais aussi de l'eau.",
+              "options": [
+                "Nkaka, pesa mono masa, pardo.",
+                "Nkaka, nwa masa.",
+                "Nkaka, mono me nwa masa."
+              ],
+              "reponse": 0,
+              "explication": "Pesa mono : donne-moi. « Nwa masa », ce serait lui dire de boire, elle."
+            },
+            {
+              "situation": "Tu bâilles sans arrêt pendant que ta grand-mère raconte. Elle demande ce qui ne va pas.",
+              "options": [
+                "Mono ke wa mpongi, nkaka.",
+                "Mono ke wa nzala, nkaka.",
+                "Mono ke wa madidi, nkaka."
+              ],
+              "reponse": 0,
+              "explication": "Kuwa mpongi : avoir sommeil, comme kuwa nzala, avoir faim.",
+              "aVerifier": true
+            },
+            {
+              "situation": "Tu promets à ta grand-mère de venir la voir demain soir.",
+              "options": [
+                "Mbasi na nkokila, mono ta kwisa kutala nge.",
+                "Mazono mono kwisaka kutala nge.",
+                "Mono ke kwenda na nzo-nkanda."
+              ],
+              "reponse": 0,
+              "explication": "Mbasi et ta : demain, au futur. Kwisa kutala nge : venir te voir."
+            },
+            {
+              "situation": "C'est dimanche, et ton cousin veut partir travailler au champ. Tu lui rappelles quel jour on est.",
+              "options": [
+                "Lumingu kele kilumbu ya kupema.",
+                "Mbasi kele lumingu.",
+                "Mono me pema."
+              ],
+              "reponse": 0,
+              "explication": "Lumingu, kilumbu ya kupema : le dimanche, jour de repos.",
+              "aVerifier": true
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -3415,6 +7318,72 @@
             "kusonika",
             "mukanda"
           ],
+          "scene": {
+            "decor": "salle-de-classe",
+            "moment": "matin",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Tata Mukoko",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": "craie",
+                "bulle": "Zola, tanga mukanda yai."
+              },
+              {
+                "nom": "Zola",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": "livre",
+                "bulle": "Mbote, tata!"
+              },
+              {
+                "nom": "Kiala",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": null
+              }
+            ],
+            "objets": [
+              "tableau-noir",
+              "cahier"
+            ],
+            "recit": "Huit heures, dans une salle de classe de Kikwit. Tata Mukoko, le professeur de français, a déjà écrit la date au tableau. Zola est assise au premier banc, son livre ouvert.",
+            "echange": [
+              {
+                "qui": "Tata Mukoko",
+                "texte": "Mbote na beno! Bubu beto ke longuka Kifalansa.",
+                "fr": "Bonjour à tous ! Aujourd'hui, nous étudions le français."
+              },
+              {
+                "qui": "Zola",
+                "texte": "Mbote, tata!",
+                "fr": "Bonjour, monsieur !"
+              },
+              {
+                "qui": "Tata Mukoko",
+                "texte": "Zola, tanga mukanda yai.",
+                "fr": "Zola, lis ce livre.",
+                "aVerifier": true
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Mono ke kwenda na nzo-nkanda.",
@@ -3442,9 +7411,81 @@
             {
               "texte": "Mono ke zola kutanga mikanda.",
               "fr": "J'aime lire des livres."
+            },
+            {
+              "texte": "Mono ke longuka Kikongo.",
+              "fr": "J'apprends le kikongo."
+            },
+            {
+              "texte": "Longi na beto kele mbote.",
+              "fr": "Notre maître est gentil.",
+              "variantesFr": [
+                "Notre maîtresse est gentille."
+              ],
+              "aVerifier": true
+            },
+            {
+              "texte": "Tanga mukanda yai.",
+              "fr": "Lis ce livre."
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Le maître demande ce que fait ton voisin de banc, penché sur son cahier, un stylo à la main.",
+              "options": [
+                "Yandi ke sonika.",
+                "Yandi ke tanga.",
+                "Yandi ke lala."
+              ],
+              "reponse": 0,
+              "explication": "Kusonika : écrire. Kutanga, c'est lire."
+            },
+            {
+              "situation": "Ta grand-mère demande ce que fait ta mère à l'école du quartier. Elle est enseignante.",
+              "options": [
+                "Yandi ke longa bana.",
+                "Yandi ke longuka Kifalansa.",
+                "Yandi kele mwana ya nzo-nkanda."
+              ],
+              "reponse": 0,
+              "explication": "Kulonga : enseigner. Kulonguka, c'est apprendre : ça, c'est le travail des élèves."
+            },
+            {
+              "situation": "Un ami te prête un livre. Tu lui dis que tu aimes lire.",
+              "options": [
+                "Mono ke zola kutanga mikanda.",
+                "Mono ke zola kusonika mikanda.",
+                "Mono ke zola mikanda ve."
+              ],
+              "reponse": 0,
+              "explication": "Kutanga mikanda : lire des livres."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kizabi",
+              "fr": "un savant, une personne instruite",
+              "aVerifier": true
+            },
+            {
+              "mot": "kumonisa",
+              "fr": "montrer, faire voir"
+            },
+            {
+              "mot": "kuzibula",
+              "fr": "ouvrir"
+            },
+            {
+              "mot": "kusana",
+              "fr": "éduquer, instruire",
+              "aVerifier": true
+            },
+            {
+              "mot": "makelele",
+              "fr": "le bruit, le vacarme"
+            }
+          ]
         },
         {
           "id": "u10-l2",
@@ -3460,6 +7501,61 @@
             "bilo",
             "kubaka"
           ],
+          "scene": {
+            "decor": "champ",
+            "moment": "soir",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Maman",
+                "age": "adulte",
+                "genre": "f",
+                "tenue": "pagne",
+                "peau": "ebene",
+                "coiffure": "foulard",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Zola, sadisa mono na kilanga."
+              },
+              {
+                "nom": "Zola",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "tshirt",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "debout",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Kisalu yai kele ngolo!"
+              }
+            ],
+            "objets": [
+              "manioc",
+              "mais"
+            ],
+            "recit": "Après l'école, Zola rejoint sa mère au champ, à la sortie de Kikwit. Le soleil baisse sur les pieds de manioc, et il reste encore une rangée à désherber.",
+            "echange": [
+              {
+                "qui": "Maman",
+                "texte": "Zola, sadisa mono na kilanga.",
+                "fr": "Zola, aide-moi au champ."
+              },
+              {
+                "qui": "Zola",
+                "texte": "Ee, mama. Kisalu yai kele ngolo!",
+                "fr": "Oui, maman. Ce travail est dur !",
+                "aVerifier": true
+              },
+              {
+                "qui": "Maman",
+                "texte": "Ee. Kansi bilanga ke pesa beto madia.",
+                "fr": "Oui. Mais les champs nous donnent à manger.",
+                "aVerifier": true
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Tata ke sala kisalu na bilo.",
@@ -3494,9 +7590,84 @@
               "variantesFr": [
                 "Ma grande sœur m’aide dans mon travail."
               ]
+            },
+            {
+              "texte": "Kisalu yai kele mpasi.",
+              "fr": "Ce travail est difficile."
+            },
+            {
+              "texte": "Tata ke sala kisalu ya shofere.",
+              "fr": "Papa est chauffeur.",
+              "variantesFr": [
+                "Papa fait le métier de chauffeur."
+              ]
             }
           ],
-          "exercices": []
+          "situations": [
+            {
+              "situation": "Ton ami veut savoir où travaille ton père. Il travaille dans un bureau.",
+              "options": [
+                "Tata ke sala kisalu na bilo.",
+                "Tata ke sala bilanga.",
+                "Tata ke sala kisalu ya shofere."
+              ],
+              "reponse": 0,
+              "explication": "Bilo : le bureau. Kusala bilanga, c'est cultiver les champs."
+            },
+            {
+              "situation": "Ta voisine porte trois seaux d'eau et n'en peut plus. Tu proposes de l'aider.",
+              "options": [
+                "Mama, mono ke sadisa nge.",
+                "Mama, sadisa mono.",
+                "Mama, baka masa."
+              ],
+              "reponse": 0,
+              "explication": "Mono ke sadisa nge : je t'aide. « Sadisa mono », c'est demander de l'aide pour toi !"
+            },
+            {
+              "situation": "Ton petit frère n'ose pas prendre le livre que tu lui tends.",
+              "options": [
+                "Baka mukanda yai.",
+                "Sonika mukanda yai.",
+                "Kwenda na bilo."
+              ],
+              "reponse": 0,
+              "explication": "Kubaka : prendre."
+            },
+            {
+              "situation": "Ton camarade a trouvé la réponse au problème le plus difficile. Tu le félicites.",
+              "options": [
+                "Nge kele muntu ya mayele!",
+                "Nge kele mfumu!",
+                "Nge ke sala ngolo ve!"
+              ],
+              "reponse": 0,
+              "explication": "Muntu ya mayele : une personne intelligente."
+            }
+          ],
+          "exercices": [],
+          "plusLoin": [
+            {
+              "mot": "kutunga",
+              "fr": "coudre ; construire"
+            },
+            {
+              "mot": "kuloba",
+              "fr": "pêcher"
+            },
+            {
+              "mot": "soka",
+              "fr": "la hache"
+            },
+            {
+              "mot": "mbele",
+              "fr": "le couteau"
+            },
+            {
+              "mot": "luyalu",
+              "fr": "l'administration, le gouvernement"
+            }
+          ]
         },
         {
           "id": "u10-l3",
@@ -3513,6 +7684,77 @@
             "kuyula",
             "mbandu"
           ],
+          "scene": {
+            "decor": "salle-de-classe",
+            "moment": "midi",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Tata Mukoko",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nani lenda pesa mvutu?"
+              },
+              {
+                "nom": "Zola",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "salue",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Mono, tata!"
+              },
+              {
+                "nom": "Kiala",
+                "age": "ado",
+                "genre": "m",
+                "tenue": "uniforme",
+                "peau": "ebene",
+                "coiffure": "courts",
+                "pose": "assis",
+                "regard": "gauche",
+                "tient": null,
+                "bulle": "Ee, tata!"
+              }
+            ],
+            "objets": [
+              "tableau-noir",
+              "craie"
+            ],
+            "recit": "Fin de matinée. Tata Mukoko a écrit une question au tableau et attend. Dans le silence, la main de Zola se lève la première.",
+            "echange": [
+              {
+                "qui": "Tata Mukoko",
+                "texte": "Keti beno me tanga mukanda?",
+                "fr": "Est-ce que vous avez lu le livre ?"
+              },
+              {
+                "qui": "Kiala",
+                "texte": "Ee, tata!",
+                "fr": "Oui, monsieur !"
+              },
+              {
+                "qui": "Tata Mukoko",
+                "texte": "Nani lenda pesa mvutu?",
+                "fr": "Qui peut donner la réponse ?",
+                "aVerifier": true
+              },
+              {
+                "qui": "Zola",
+                "texte": "Mono, tata!",
+                "fr": "Moi, monsieur !"
+              }
+            ]
+          },
           "phrases": [
             {
               "texte": "Keti nge ke longuka mbote?",
@@ -3540,9 +7782,60 @@
             {
               "texte": "Longi ke yula bangiufula.",
               "fr": "Le maître pose des questions."
+            },
+            {
+              "texte": "Nge lenda tanga mukanda yai?",
+              "fr": "Tu peux lire ce livre ?"
+            },
+            {
+              "texte": "Mvutu na nge kele mbote.",
+              "fr": "Ta réponse est bonne."
             }
           ],
           "fiche": "g-questions",
+          "situations": [
+            {
+              "situation": "Ton ami n'est pas venu en classe hier. Tu lui demandes pourquoi.",
+              "options": [
+                "Sambu na inki nge kwisaka ve?",
+                "Inki mutindu nge kwisaka ve?",
+                "Nani kwisaka ve?"
+              ],
+              "reponse": 0,
+              "explication": "Sambu na inki : pourquoi. Inki mutindu, c'est « comment »."
+            },
+            {
+              "situation": "Tu ne sais pas écrire un mot difficile. Tu demandes au maître comment on l'écrit.",
+              "options": [
+                "Inki mutindu bo ke sonika yo?",
+                "Sambu na inki bo ke sonika yo?",
+                "Nani ke sonika yo?"
+              ],
+              "reponse": 0,
+              "explication": "Inki mutindu : de quelle manière, comment.",
+              "aVerifier": true
+            },
+            {
+              "situation": "Tu portes un gros sac et la porte de la classe est fermée. Tu demandes de l'aide à un camarade.",
+              "options": [
+                "Nge lenda sadisa mono?",
+                "Nge fwete sadisa mono!",
+                "Mono lenda sadisa nge."
+              ],
+              "reponse": 0,
+              "explication": "Lenda : pouvoir, pour demander gentiment. Fwete, c'est un ordre : tu dois !"
+            },
+            {
+              "situation": "Ton petit frère veut aller jouer au lieu d'apprendre ses leçons. Tu lui rappelles qu'il doit étudier.",
+              "options": [
+                "Nge fwete longuka.",
+                "Nge lenda longuka.",
+                "Keti nge ke longuka?"
+              ],
+              "reponse": 0,
+              "explication": "Fwete, devant le verbe : devoir."
+            }
+          ],
           "exercices": [
             {
               "type": "trou",
@@ -3660,6 +7953,39 @@
             "mpenza",
             "kibeni"
           ],
+          "scene": {
+            "decor": "cour-ecole",
+            "moment": "midi",
+            "paysage": "savane",
+            "personnages": [
+              {
+                "nom": "Tata Mukoko",
+                "age": "adulte",
+                "genre": "m",
+                "tenue": "chemise",
+                "peau": "brun",
+                "coiffure": "ras",
+                "pose": "parle",
+                "regard": "droite",
+                "tient": null,
+                "bulle": "Nge ke zola kusala inki?"
+              },
+              {
+                "nom": "Zola",
+                "age": "ado",
+                "genre": "f",
+                "tenue": "uniforme",
+                "peau": "cacao",
+                "coiffure": "tresses",
+                "pose": "parle",
+                "regard": "gauche",
+                "tient": "cartable",
+                "bulle": "Mono ke zola kuvanda munganga"
+              }
+            ],
+            "objets": [],
+            "recit": "La cloche a sonné. Les élèves se dispersent dans la cour, mais Tata Mukoko retient Zola un instant près du mât du drapeau : il a remarqué ses notes."
+          },
           "phrases": [],
           "dialogue": {
             "contexte": "À Kikwit, à la sortie des cours. Tata Mukoko, l'enseignant de français, discute avec son élève Zola.",
@@ -3715,6 +8041,39 @@
               }
             ]
           },
+          "situations": [
+            {
+              "situation": "Ton cousin a réussi son examen d'État. Tu le félicites.",
+              "options": [
+                "Nge me nunga! Mbote kibeni!",
+                "Nge fwete longuka mingi.",
+                "Sambu na inki nge kele ve na nzo-nkanda?"
+              ],
+              "reponse": 0,
+              "explication": "Me nunga : tu as réussi. Kibeni renforce : vraiment bien."
+            },
+            {
+              "situation": "La veille de l'examen, ta petite sœur a peur. Tu l'encourages.",
+              "options": [
+                "Longuka ngolo, nge ta nunga.",
+                "Nge ta nunga ve.",
+                "Kwenda kulala."
+              ],
+              "reponse": 0,
+              "explication": "Ta nunga : tu réussiras. Ngolo : avec force, dur.",
+              "aVerifier": true
+            },
+            {
+              "situation": "Le maître te demande quel métier tu veux faire plus tard. Tu veux être enseignant.",
+              "options": [
+                "Mono ke zola kuvanda longi.",
+                "Mono kele longi.",
+                "Mono ke zola kuvanda shofere."
+              ],
+              "reponse": 0,
+              "explication": "Kuzola kuvanda : vouloir devenir. « Mono kele longi » dirait que tu l'es déjà."
+            }
+          ],
           "exercices": [
             {
               "type": "choix",
@@ -3796,7 +8155,8 @@
       "nature": "nom",
       "pluriel": "batata",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "On dit tata à tout homme adulte qu'on respecte, pas seulement à son père."
+      "note": "On dit tata à tout homme adulte qu'on respecte, pas seulement à son père.",
+      "image": "pere"
     },
     {
       "id": "mama",
@@ -3809,7 +8169,8 @@
       "nature": "nom",
       "pluriel": "bamama",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Toute femme adulte est mama : la vendeuse, la voisine, la maîtresse."
+      "note": "Toute femme adulte est mama : la vendeuse, la voisine, la maîtresse.",
+      "image": "mere"
     },
     {
       "id": "ee",
@@ -4374,7 +8735,8 @@
       "nature": "nom",
       "pluriel": "bana",
       "classe": "1/2 (mw-/b-)",
-      "note": "Mwana ya bakala : un garçon ; mwana ya nkento : une fille. Mwana na mono : mon enfant, qu'un adulte dit aussi par affection à un enfant du quartier."
+      "note": "Mwana ya bakala : un garçon ; mwana ya nkento : une fille. Mwana na mono : mon enfant, qu'un adulte dit aussi par affection à un enfant du quartier.",
+      "image": "enfant"
     },
     {
       "id": "bakala",
@@ -4721,7 +9083,8 @@
       "nature": "nom",
       "pluriel": "bazandu",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "marche"
     },
     {
       "id": "kusumba",
@@ -4752,7 +9115,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Mbongo mingi : beaucoup d'argent ; mbongo fioti : un peu d'argent."
+      "note": "Mbongo mingi : beaucoup d'argent ; mbongo fioti : un peu d'argent.",
+      "image": "argent"
     },
     {
       "id": "ntalu",
@@ -4891,7 +9255,8 @@
       "pluriel": "malala",
       "classe": "5/6 (di-/ma-)",
       "note": "Masa ya dilala : du jus d'orange.",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "orange"
     },
     {
       "id": "kaka",
@@ -4958,7 +9323,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Selon les régions, on dit aussi maza."
+      "note": "Selon les régions, on dit aussi maza.",
+      "image": "eau"
     },
     {
       "id": "kuwa",
@@ -4990,7 +9356,8 @@
       "nature": "nom",
       "pluriel": "bakwanga",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "chikwangue"
     },
     {
       "id": "fufu",
@@ -5002,7 +9369,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "La pâte de farine de manioc (ou de maïs) qu'on mange avec la main."
+      "note": "La pâte de farine de manioc (ou de maïs) qu'on mange avec la main.",
+      "image": "fufu"
     },
     {
       "id": "mbisi",
@@ -5016,7 +9384,8 @@
       "pluriel": "bambisi",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Désigne l'animal et sa viande. Mbisi ya mfinda : une bête de la forêt.",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "viande"
     },
     {
       "id": "mbisi-ya-masa",
@@ -5025,7 +9394,8 @@
       "nature": "expression",
       "pluriel": null,
       "classe": null,
-      "note": "Mot à mot « la bête de l'eau »."
+      "note": "Mot à mot « la bête de l'eau ».",
+      "image": "poisson"
     },
     {
       "id": "saka-saka",
@@ -5037,7 +9407,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Ce que Kinshasa appelle pondu."
+      "note": "Ce que Kinshasa appelle pondu.",
+      "image": "pondu"
     },
     {
       "id": "madesu",
@@ -5046,7 +9417,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": null
+      "note": null,
+      "image": "haricots"
     },
     {
       "id": "mungwa",
@@ -5055,7 +9427,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": null
+      "note": null,
+      "image": "sel"
     },
     {
       "id": "mafuta",
@@ -5067,7 +9440,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": null
+      "note": null,
+      "image": "huile"
     },
     {
       "id": "mampa",
@@ -5079,7 +9453,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Un pain : dimpa ; des pains : mampa. Dans la conversation, mampa sert pour le pain en général."
+      "note": "Un pain : dimpa ; des pains : mampa. Dans la conversation, mampa sert pour le pain en général.",
+      "image": "pain"
     },
     {
       "id": "malafu",
@@ -5103,7 +9478,8 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot compris dans tout le pays, venu par le lingala.",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "poisson-sale"
     },
     {
       "id": "nsusu",
@@ -5115,7 +9491,8 @@
       "nature": "nom",
       "pluriel": "bansusu",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "poule"
     },
     {
       "id": "kana",
@@ -5201,7 +9578,8 @@
       "nature": "nom",
       "pluriel": "banzo",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Nzo-nkanda, mot à mot « la maison du papier », c'est l'école."
+      "note": "Nzo-nkanda, mot à mot « la maison du papier », c'est l'école.",
+      "image": "maison"
     },
     {
       "id": "kisika",
@@ -5226,7 +9604,8 @@
       "nature": "nom",
       "pluriel": "bakiti",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "chaise"
     },
     {
       "id": "mesa",
@@ -5235,7 +9614,8 @@
       "nature": "nom",
       "pluriel": "bamesa",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "table"
     },
     {
       "id": "mbeto",
@@ -5244,7 +9624,8 @@
       "nature": "nom",
       "pluriel": "bambeto",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "lit"
     },
     {
       "id": "kikuku",
@@ -5276,7 +9657,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": null
+      "note": null,
+      "image": "feu"
     },
     {
       "id": "suka",
@@ -5472,7 +9854,8 @@
       "nature": "nom",
       "pluriel": "banzo-nkanda",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Mot à mot « la maison du papier »."
+      "note": "Mot à mot « la maison du papier ».",
+      "image": "ecole"
     },
     {
       "id": "mwinda",
@@ -5484,7 +9867,8 @@
       "nature": "nom",
       "pluriel": "minda",
       "classe": "3/4 (mw-/mi-)",
-      "note": null
+      "note": null,
+      "image": "lampe"
     },
     {
       "id": "malonga",
@@ -5497,7 +9881,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": null
+      "note": null,
+      "image": "assiette"
     },
     {
       "id": "kuyobisa",
@@ -5527,7 +9912,8 @@
       "nature": "nom",
       "pluriel": "ba-ntu",
       "classe": null,
-      "note": "Au pluriel, on écrit ba-ntu avec un trait d'union, pour ne pas confondre avec bantu, les gens."
+      "note": "Au pluriel, on écrit ba-ntu avec un trait d'union, pour ne pas confondre avec bantu, les gens.",
+      "image": "tete"
     },
     {
       "id": "disu",
@@ -5539,7 +9925,8 @@
       "nature": "nom",
       "pluriel": "meso",
       "classe": "5/6 (di-/ma-)",
-      "note": null
+      "note": null,
+      "image": "oeil"
     },
     {
       "id": "dikutu",
@@ -5548,7 +9935,8 @@
       "nature": "nom",
       "pluriel": "makutu",
       "classe": "5/6 (di-/ma-)",
-      "note": null
+      "note": null,
+      "image": "oreille"
     },
     {
       "id": "mbombo",
@@ -5557,7 +9945,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": null
+      "note": null,
+      "image": "nez"
     },
     {
       "id": "munoko",
@@ -5569,7 +9958,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": null
+      "note": null,
+      "image": "bouche"
     },
     {
       "id": "dinu",
@@ -5578,7 +9968,8 @@
       "nature": "nom",
       "pluriel": "meno",
       "classe": "5/6 (di-/ma-)",
-      "note": null
+      "note": null,
+      "image": "dent"
     },
     {
       "id": "ntima",
@@ -5599,7 +9990,8 @@
       "nature": "nom",
       "pluriel": "maboko",
       "classe": "5/6 (di-/ma-)",
-      "note": "Diboko ya kitata : la droite ; diboko ya kimama : la gauche."
+      "note": "Diboko ya kitata : la droite ; diboko ya kimama : la gauche.",
+      "image": "bras"
     },
     {
       "id": "dikulu",
@@ -5611,7 +10003,8 @@
       "nature": "nom",
       "pluriel": "makulu",
       "classe": "5/6 (di-/ma-)",
-      "note": "Na makulu : à pied."
+      "note": "Na makulu : à pied.",
+      "image": "jambe"
     },
     {
       "id": "divumu",
@@ -5624,7 +10017,8 @@
       "pluriel": null,
       "classe": null,
       "note": "Kele ti divumu : être enceinte.",
-      "aVerifier": true
+      "aVerifier": true,
+      "image": "ventre"
     },
     {
       "id": "mpasi",
@@ -5673,7 +10067,8 @@
       "nature": "nom",
       "pluriel": "minganga",
       "classe": "1/4 (mu-/mi-)",
-      "note": null
+      "note": null,
+      "image": "medecin"
     },
     {
       "id": "lupitalu",
@@ -5686,7 +10081,8 @@
       "nature": "nom",
       "pluriel": "balupitalu",
       "classe": null,
-      "note": "Du français « hôpital »."
+      "note": "Du français « hôpital ».",
+      "image": "hopital"
     },
     {
       "id": "nkisi",
@@ -5837,7 +10233,8 @@
       "nature": "nom",
       "pluriel": "banzila",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Na nzila : en route. Na nzila ya… : au moyen de…"
+      "note": "Na nzila : en route. Na nzila ya… : au moyen de…",
+      "image": "route"
     },
     {
       "id": "bisi",
@@ -5846,7 +10243,8 @@
       "nature": "nom",
       "pluriel": "babisi",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "taxi-bus"
     },
     {
       "id": "vwatire",
@@ -5855,7 +10253,8 @@
       "nature": "nom",
       "pluriel": "bavwatire",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Du français « voiture » ; on entend aussi vwatili."
+      "note": "Du français « voiture » ; on entend aussi vwatili.",
+      "image": "voiture"
     },
     {
       "id": "shofere",
@@ -5864,7 +10263,8 @@
       "nature": "nom",
       "pluriel": "bashofere",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "chauffeur"
     },
     {
       "id": "kumata",
@@ -6077,7 +10477,8 @@
       "nature": "nom",
       "pluriel": "mabundu",
       "classe": "5/6 (di-/ma-)",
-      "note": "Désigne l'Église comme communauté et, dans la conversation, le bâtiment."
+      "note": "Désigne l'Église comme communauté et, dans la conversation, le bâtiment.",
+      "image": "eglise"
     },
     {
       "id": "tii",
@@ -6122,7 +10523,8 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Le grand fleuve Congo, c'est Nzadi ; de ce mot vient le nom « Zaïre »."
+      "note": "Le grand fleuve Congo, c'est Nzadi ; de ce mot vient le nom « Zaïre ».",
+      "image": "riviere"
     },
     {
       "id": "bubu",
@@ -6447,7 +10849,8 @@
       "nature": "nom",
       "pluriel": "balongi",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null
+      "note": null,
+      "image": "enseignant"
     },
     {
       "id": "mwana-ya-nzo-nkanda",
@@ -6520,7 +10923,8 @@
       "nature": "nom",
       "pluriel": "mikanda",
       "classe": "3/4 (mu-/mi-)",
-      "note": null
+      "note": null,
+      "image": "livre"
     },
     {
       "id": "kisalu",

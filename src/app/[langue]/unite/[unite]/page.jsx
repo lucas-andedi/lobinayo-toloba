@@ -6,6 +6,7 @@ import { metadonnees } from '@/lib/seo';
 import { EnteteLangue } from '@/components/langues/EnteteLangue';
 import { FicheGrammaire, Paragraphes } from '@/components/langues/Fiche';
 import { BoutonVoix, FournisseurVoix } from '@/components/langues/Voix';
+import { Scene } from '@/components/scenes/Scene';
 
 export const dynamicParams = false;
 
@@ -43,6 +44,32 @@ export default function PageUnite({ params }) {
       <FournisseurVoix audios={audios}>
         <div className="mx-auto mt-8 grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0 space-y-10">
+            {u.lecons.some((l) => l.scene) && (
+              <section aria-labelledby="histoire">
+                <h2 id="histoire" className="font-display text-2xl font-bold text-nuit-900">L’histoire de l’unité</h2>
+                <ol className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {u.lecons.filter((l) => l.scene).map((l, k) => (
+                    <li key={l.id} className="overflow-hidden rounded-3xl bg-paper shadow-soft ring-1 ring-nuit-900/5">
+                      <Scene scene={l.scene} className="block h-auto w-full" titre={l.scene.recit} />
+                      <div className="p-4">
+                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: c.meta.couleur }}>Épisode {k + 1} · {l.titre}</p>
+                        <p className="mt-1 leading-relaxed text-nuit-800">{l.scene.recit}</p>
+                        {(l.scene.echange ?? []).length > 0 && (
+                          <ul className="mt-2 space-y-1 text-sm">
+                            {l.scene.echange.map((r, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <BoutonVoix texte={r.texte} lent={false} />
+                                <span><strong className="text-nuit-900">{r.qui} :</strong> {r.texte} <span className="text-ardoise">({r.fr})</span></span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
             <section aria-labelledby="mots">
               <h2 id="mots" className="font-display text-2xl font-bold text-nuit-900">Les mots</h2>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -104,6 +131,19 @@ export default function PageUnite({ params }) {
             <Link href={`/${c.langue}/lecon/${u.lecons[0].id}`} className="flex min-h-[52px] items-center justify-center rounded-2xl bg-teal-500 px-4 font-display text-lg font-bold text-white shadow-[0_4px_0_#0E6B5A] hover:bg-teal-400">
               Faire les leçons
             </Link>
+            <nav className="rounded-3xl bg-paper p-4 ring-1 ring-nuit-900/10" aria-label="La même unité dans les autres langues">
+              <p className="text-sm font-bold text-nuit-900">« {u.titre} » dans les autres langues</p>
+              <ul className="mt-2 space-y-1">
+                {languesOuvertes().filter((o) => o.langue !== c.langue).map((o) => (
+                  <li key={o.langue}>
+                    <Link href={`/${o.langue}/unite/${u.id}`} className="inline-flex min-h-[40px] items-center gap-2 font-semibold text-nuit-800 hover:text-nuit-900">
+                      <span className="h-2.5 w-2.5 rounded-full" style={{ background: o.meta.couleur }} aria-hidden />
+                      {o.meta.nom} : {o.unites.find((x) => x.id === u.id)?.titre ?? u.titre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <nav className="flex justify-between gap-2 text-sm font-semibold" aria-label="Unités voisines">
               {voisine(-1) ? <Link href={`/${c.langue}/unite/${voisine(-1).id}`} className="text-teal-700">← {voisine(-1).titre}</Link> : <span />}
               {voisine(1) ? <Link href={`/${c.langue}/unite/${voisine(1).id}`} className="text-teal-700">{voisine(1).titre} →</Link> : <span />}

@@ -21,7 +21,7 @@ const DECALAGES = ['translate-x-0', 'translate-x-12 sm:translate-x-16', 'transla
  *
  * unites : [{ id, titre, objectif, lecons: [{ id, titre, type }] }]
  */
-export function Chemin({ langue, unites }) {
+export function Chemin({ langue, unites, vignettes = {} }) {
   const { etat } = useProgression();
   const toutes = unites.flatMap((u) => u.lecons);
   const prochaine = etat ? toutes.find((l) => !leconFaite(etat, langue.cle, l.id))?.id : toutes[0]?.id;
@@ -33,7 +33,12 @@ export function Chemin({ langue, unites }) {
           const faites = etat ? u.lecons.filter((l) => leconFaite(etat, langue.cle, l.id)).length : 0;
           return (
             <li key={u.id}>
-              <div className="flex flex-wrap items-center gap-3 rounded-3xl p-5 text-creme shadow-card" style={{ background: langue.couleur }}>
+              <div className="flex flex-wrap items-center gap-3 overflow-hidden rounded-3xl p-5 text-creme shadow-card sm:flex-nowrap" style={{ background: langue.couleur }}>
+                {vignettes[u.id] && (
+                  <div className="-mx-5 -mt-5 mb-1 w-[calc(100%+2.5rem)] sm:order-last sm:m-0 sm:-my-5 sm:-mr-5 sm:w-56 sm:shrink-0" aria-hidden="true">
+                    {vignettes[u.id]}
+                  </div>
+                )}
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-creme/80">Unité {iu + 1} · {faites}/{u.lecons.length}</p>
                   <h2 className="mt-0.5 font-display text-2xl font-bold text-creme">{u.titre}</h2>

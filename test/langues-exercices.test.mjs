@@ -59,3 +59,30 @@ test('revision', () => {
   assert.ok(r.some((x) => x.type === 'paires'));
   assert.ok(r.every((x) => x.cle));
 });
+
+test('version 2 : scene, situations, images', async () => {
+  const { exerciceImage } = await import('../src/lib/langues/exercices.js');
+  const mots = [
+    { id: 'tomate', mot: 'tomati', fr: 'tomate', nature: 'nom', image: 'tomate' },
+    { id: 'oignon', mot: 'litungulu', fr: 'oignon', nature: 'nom', image: 'oignon' },
+    { id: 'pain', mot: 'mampa', fr: 'pain', nature: 'nom', image: 'pain' },
+    { id: 'eau', mot: 'mai', fr: 'eau', nature: 'nom', image: 'eau' },
+    { id: 'merci', mot: 'matondi', fr: 'merci', nature: 'interjection' },
+  ];
+  const img = exerciceImage(mots[0], mots, alea);
+  assert.equal(img.type, 'image');
+  assert.equal(img.options[img.reponse].image, 'tomate');
+  assert.equal(new Set(img.options.map((o) => o.image)).size, img.options.length);
+  assert.equal(exerciceImage(mots[4], mots, alea), null);
+  const lecon = {
+    id: 'u05-l1', type: 'vocabulaire', phrases,
+    scene: { decor: 'marche', recit: 'Au marché.' },
+    situations: [{ situation: 'Tu dis merci.', options: ['matondi', 'mbote'], reponse: 0, explication: 'x' }],
+    exercices: [],
+  };
+  const items = construireLecon({ lecon, nouveaux: mots.slice(0, 4), connus: mots, autresPhrases: [] }, alea);
+  assert.equal(items[0].type, 'scene');
+  const sit = items.find((x) => x.type === 'situation');
+  assert.equal(sit.options[sit.reponse], 'matondi');
+  assert.ok(items.some((x) => x.type === 'image'));
+});
