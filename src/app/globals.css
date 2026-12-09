@@ -1,0 +1,684 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ring: 224 169 60;
+
+    /* Palette des illustrations du test d'orientation (SVG faits main).
+       Elle reprend les couleurs de la marque definies dans tailwind.config.js
+       pour que les scenes s'harmonisent avec le reste du site. */
+    --viz-1: #2e9c86; /* teal-400  : nature, croissance, eau */
+    --viz-2: #e8b355; /* or-300    : soleil, bois, chaleur */
+    --viz-3: #d97b55; /* brique-300: terre, energie, accents */
+    --viz-4: #143343; /* nuit-700  : objets techniques, encre */
+    --viz-5: #fffdf8; /* paper     : papier, ecrans, surfaces claires */
+    --viz-peau: #8a5a3b; /* ton chair neutre */
+    --viz-fond: #efe6d4; /* sable    : forme organique de fond */
+    --viz-trait: #0c2a3a; /* nuit-800 : couleur du trait (currentColor) */
+  }
+
+  /* Etat selectionne d'une reponse : la vignette prend de la couleur. */
+  .viz-selection {
+    --viz-fond: #c3e6df;
+    --viz-5: #ffffff;
+    --viz-trait: #0a4e45;
+  }
+
+  /* Accessibilite : aucune animation pour qui la desactive. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-creme text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv01';
+    text-rendering: optimizeLegibility;
+    /* Rien ne doit faire defiler la page sur le cote.
+     *
+     * Les animations d'apparition decalent leur element de 24 px a l'horizontale
+     * tant qu'il n'est pas entre dans l'ecran. Sur un telephone, cela suffisait a
+     * creer un defilement lateral de quelques pixels des l'arrivee sur l'accueil,
+     * qui disparaissait apres avoir tout fait defiler : un tremblement sans
+     * cause visible pour l'utilisateur.
+     *
+     * « clip » et non « hidden » : « hidden » ferait du corps un conteneur de
+     * defilement, ce qui casserait les elements colles en haut (« sticky »).
+     * « clip » coupe ce qui depasse sans rien changer d'autre. */
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display font-bold text-nuit-900;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(224, 169, 60, 0.28);
+    color: #081f2c;
+  }
+
+  /* Barre de défilement discrète */
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #cdbfa3;
+    border-radius: 999px;
+    border: 3px solid #faf5ec;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #b9a886; }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Champ de saisie des formulaires de Genie en herbe : repris tel quel sur
+     les trois ecrans (creation, composition, arbitrage) pour que l'organisateur
+     retrouve la meme forme partout. */
+  .entree {
+    @apply w-full rounded-xl border border-sable bg-paper px-4 py-2.5 text-nuit-900 transition focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-100;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Carte de base avec relief chaud */
+  .card {
+    @apply rounded-2xl bg-paper shadow-card ring-1 ring-nuit-900/5;
+  }
+
+  /* Lien souligné élégant au survol */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 2px;
+  }
+
+  /* Étiquette eyebrow (sur-titre) */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-teal-700;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Effet papier : léger grain pour casser l'aspect "plat numérique" */
+  .bg-paper-grain {
+    background-color: #fffdf8;
+    background-image: var(--tw-bg-grain, none);
+  }
+
+  /* Apparition au scroll (utilisée avec IntersectionObserver / Framer) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Trait décoratif manuscrit sous un mot */
+  .underline-sketch {
+    position: relative;
+    display: inline-block;
+  }
+  .underline-sketch::after {
+    content: '';
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: -0.12em;
+    height: 0.42em;
+    background: rgba(224, 169, 60, 0.45);
+    border-radius: 50%;
+    z-index: -1;
+    transform: rotate(-1.2deg);
+  }
+}
+
+/* =====================================================================
+   Éditeur de texte riche (components/ui/EditeurTexteRiche.jsx)
+
+   Ces règles ne concernent que l'apparence du contenu PENDANT la rédaction,
+   dans la zone contenteditable. Le rendu public, lui, passe par le composant
+   <TexteRiche /> et ses classes Tailwind : les deux sont volontairement
+   distincts, l'éditeur restant plus compact que l'article publié.
+   ===================================================================== */
+.editeur-riche h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0.75rem 0 0.35rem;
+}
+.editeur-riche h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0.6rem 0 0.3rem;
+}
+.editeur-riche p {
+  margin: 0 0 0.6rem;
+}
+.editeur-riche ul,
+.editeur-riche ol {
+  margin: 0 0 0.6rem;
+  padding-left: 1.4rem;
+}
+.editeur-riche ul {
+  list-style: disc;
+}
+.editeur-riche ol {
+  list-style: decimal;
+}
+.editeur-riche li {
+  margin: 0.15rem 0;
+}
+.editeur-riche blockquote {
+  margin: 0 0 0.6rem;
+  padding: 0.35rem 0.75rem;
+  border-left: 3px solid rgba(224, 169, 60, 0.6);
+  font-style: italic;
+}
+.editeur-riche a {
+  color: #0f766e;
+  text-decoration: underline;
+}
+.editeur-riche > *:last-child {
+  margin-bottom: 0;
+}
+
+/* =====================================================================
+   Animation des scènes du test d'orientation
+   (components/test/visuels/scenes.jsx + Illustration.jsx)
+
+   POURQUOI ce fichier plutôt qu'une bibliothèque d'animation :
+   le moteur Lottie pèse 45 Ko compressé et chaque animation 19 Ko de plus.
+   Pour les 160 scènes du test, cela ferait près de 5 Mo à télécharger, soit
+   l'équivalent de plusieurs milliers de francs de données mobiles pour passer
+   un test gratuit. Les dessins sont déjà dans la page : les animer en CSS ne
+   coûte que ces quelques lignes.
+
+   POURQUOI seulement « transform » et « opacity » :
+   ce sont les deux seules propriétés qu'un navigateur peut faire évoluer sans
+   recalculer la mise en page ni remesurer le texte. Sur un téléphone d'entrée
+   de gamme, animer « top » ou « width » à la place ferait saccader la page.
+
+   POURQUOI chaque animation revient à l'identité à 0% ET à 100% :
+   une animation mise en pause reste figée sur son image 0%. Les vignettes de
+   réponse sont en pause tant qu'on ne les survole pas ; si l'image 0% n'était
+   pas le dessin d'origine, elles s'afficheraient déformées au repos.
+   ===================================================================== */
+
+/* Base commune. La lecture est suspendue par défaut et n'est reprise que
+   là où --vp vaut « running » (voir plus bas la scène et la vignette). */
+.va {
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-play-state: var(--vp, paused);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Points de pivot. « vo-0 » vise l'origine locale de la primitive (son point
+   de pose), les autres visent un bord de la forme dessinée. Spécificité
+   doublée (.va.vo-x) pour passer devant le pivot par défaut de chaque
+   animation, déclaré plus bas dans ce fichier. */
+.va.vo-0 { transform-box: view-box; transform-origin: 0 0; }
+.va.vo-b { transform-origin: 50% 100%; }
+.va.vo-t { transform-origin: 50% 0; }
+.va.vo-l { transform-origin: 0 50%; }
+.va.vo-r { transform-origin: 100% 50%; }
+.va.vo-bl { transform-origin: 0 100%; }
+.va.vo-br { transform-origin: 100% 100%; }
+.va.vo-c { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* Décalages négatifs : rien n'attend au chargement, les éléments d'une même
+   scène sont simplement désynchronisés pour ne pas battre au même rythme. */
+.vd-1 { animation-delay: -0.45s; }
+.vd-2 { animation-delay: -0.9s; }
+.vd-3 { animation-delay: -1.35s; }
+.vd-4 { animation-delay: -1.8s; }
+.vd-5 { animation-delay: -2.4s; }
+.va.vt-lent { animation-duration: 6s; }
+.va.vt-vif { animation-duration: 2.4s; }
+
+/* --- Vocabulaire du mouvement ------------------------------------- */
+
+/* Respirer : l'objet est vivant, il ne raconte rien de plus. */
+@keyframes va-respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.va-respire { animation-name: va-respire; animation-duration: 4.5s; }
+
+/* Un corps qui respire : le buste se soulève à peine. */
+@keyframes va-souffle { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.02); } }
+.va-souffle { animation-name: va-souffle; animation-duration: 4.5s; }
+
+/* Vaciller : le contact qui saute, l'appareil qui lâche. */
+@keyframes va-vacille {
+  0%, 38%, 100% { transform: rotate(0) translate(0, 0); }
+  42% { transform: rotate(-1.8deg) translate(-0.6px, 0.3px); }
+  46% { transform: rotate(1.6deg) translate(0.6px, -0.3px); }
+  50% { transform: rotate(-1.2deg) translate(-0.4px, 0); }
+  55% { transform: rotate(0.6deg) translate(0.2px, 0); }
+  60% { transform: rotate(0) translate(0, 0); }
+}
+.va-vacille { animation-name: va-vacille; animation-duration: 3.4s; animation-timing-function: ease-in-out; }
+
+/* Clignoter : l'éclair, le court-circuit, l'alerte qui revient. */
+@keyframes va-clignote {
+  0%, 30%, 100% { opacity: 1; transform: scale(1); }
+  36% { opacity: 0.12; transform: scale(0.94); }
+  42% { opacity: 1; transform: scale(1.06); }
+  48% { opacity: 0.25; transform: scale(0.96); }
+  54% { opacity: 1; transform: scale(1); }
+}
+.va-clignote { animation-name: va-clignote; animation-duration: 3.6s; animation-timing-function: ease-out; }
+
+/* Pousser : la plante qui grandit, la récolte qui vient. Pivot au pied. */
+@keyframes va-pousse { 0%, 100% { transform: scaleY(1) scaleX(1); } 55% { transform: scaleY(1.07) scaleX(1.02); } }
+.va-pousse { animation-name: va-pousse; animation-duration: 4.6s; transform-origin: 50% 100%; }
+
+/* Rebondir : le ballon, le jeu, la cour de récréation. */
+@keyframes va-rebondit {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  10% { transform: translateY(0) scale(1.08, 0.9); }
+  50% { transform: translateY(-7px) scale(0.97, 1.03); }
+  90% { transform: translateY(0) scale(1.06, 0.93); }
+}
+.va-rebondit { animation-name: va-rebondit; animation-duration: 2.4s; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1); transform-origin: 50% 100%; }
+
+/* Flotter : l'idée, la bulle, la note de musique qui monte. */
+@keyframes va-flotte { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-2deg); } }
+.va-flotte { animation-name: va-flotte; animation-duration: 3.8s; }
+
+/* Battre : un cœur. L'attention portée à quelqu'un. */
+@keyframes va-bat {
+  0%, 100% { transform: scale(1); }
+  10% { transform: scale(1.13); }
+  22% { transform: scale(1); }
+  32% { transform: scale(1.07); }
+  45% { transform: scale(1); }
+}
+.va-bat { animation-name: va-bat; animation-duration: 3.2s; animation-timing-function: ease-out; }
+
+/* Rayonner : le soleil, l'ampoule, l'idée qui s'allume. */
+@keyframes va-rayonne { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.75; } }
+.va-rayonne { animation-name: va-rayonne; animation-duration: 4s; }
+
+/* Visser : la vis qu'on serre, l'écrou qu'on desserre. Pivot sur la pointe. */
+@keyframes va-visse { 0%, 100% { transform: rotate(0); } 28% { transform: rotate(-13deg); } 64% { transform: rotate(11deg); } }
+.va-visse { animation-name: va-visse; animation-duration: 3s; transform-origin: 50% 100%; }
+
+/* Balancer : la balance qui pèse, le fanion, la charge d'une grue. */
+@keyframes va-balance { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.6deg); } 75% { transform: rotate(2.6deg); } }
+.va-balance { animation-name: va-balance; animation-duration: 4.4s; }
+
+/* Frapper : le marteau qui tape, le maillet qui tranche. */
+@keyframes va-frappe {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-24deg); }
+  44% { transform: rotate(5deg); }
+  56% { transform: rotate(-3deg); }
+}
+.va-frappe { animation-name: va-frappe; animation-duration: 2.8s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); transform-origin: 50% 100%; }
+
+/* Couler : la goutte qui tombe, la fuite qu'on ne répare pas. */
+@keyframes va-coule {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  48% { transform: translateY(11px) scale(0.95); opacity: 1; }
+  60% { transform: translateY(14px) scale(1.4, 0.4); opacity: 0; }
+  61% { transform: translateY(-4px) scale(0.5); opacity: 0; }
+  78% { transform: translateY(-2px) scale(0.8); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.va-coule { animation-name: va-coule; animation-duration: 3.2s; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+
+/* Sonner : le téléphone qui vibre dans la main. */
+@keyframes va-sonne {
+  0%, 62%, 100% { transform: rotate(0); }
+  66% { transform: rotate(-5deg); }
+  70% { transform: rotate(5deg); }
+  74% { transform: rotate(-4deg); }
+  78% { transform: rotate(3deg); }
+  82% { transform: rotate(0); }
+}
+.va-sonne { animation-name: va-sonne; animation-duration: 3.6s; animation-timing-function: ease-in-out; }
+
+/* Onde : le son qui se propage depuis une enceinte ou un micro. */
+@keyframes va-onde {
+  0% { transform: scale(1); opacity: 0.55; }
+  55% { transform: scale(1.5); opacity: 0; }
+  56% { transform: scale(0.65); opacity: 0; }
+  100% { transform: scale(1); opacity: 0.55; }
+}
+.va-onde { animation-name: va-onde; animation-duration: 3s; animation-timing-function: ease-out; }
+
+/* Tracer : la main qui dessine, le pinceau qui pose la couleur. */
+@keyframes va-trace {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-2.5px, 1.5px) rotate(-4deg); }
+  50% { transform: translate(2px, -1px) rotate(3deg); }
+  75% { transform: translate(-1px, 2px) rotate(-2deg); }
+}
+.va-trace { animation-name: va-trace; animation-duration: 4s; transform-origin: 50% 100%; }
+
+/* Écrire : la pointe reste posée, le corps du stylo balaie la ligne. */
+@keyframes va-ecrit {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(-1.6px, 0) rotate(-5deg); }
+  65% { transform: translate(1.6px, 0) rotate(4deg); }
+}
+.va-ecrit { animation-name: va-ecrit; animation-duration: 3.4s; transform-origin: 50% 100%; }
+
+/* Saluer : le bras qui fait signe, l'accueil, la discussion animée. */
+@keyframes va-salue { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.va-salue { animation-name: va-salue; animation-duration: 2.6s; }
+
+/* Monter : la barre qui progresse, le résultat qui s'améliore. */
+@keyframes va-monte { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.12); } }
+.va-monte { animation-name: va-monte; animation-duration: 4s; transform-origin: 50% 100%; }
+
+/* Avancer : la flèche qui pousse vers la suite. */
+@keyframes va-avance { 0%, 100% { transform: translateX(0); opacity: 1; } 50% { transform: translateX(3.5px); opacity: 0.7; } }
+.va-avance { animation-name: va-avance; animation-duration: 3s; }
+
+/* Bouger : la silhouette qui se balance sur place. */
+@keyframes va-bouge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+.va-bouge { animation-name: va-bouge; animation-duration: 4.2s; }
+
+/* Picorer : la poule de la basse-cour. */
+@keyframes va-picore {
+  0%, 52%, 100% { transform: rotate(0); }
+  62% { transform: rotate(13deg); }
+  72% { transform: rotate(0); }
+  80% { transform: rotate(10deg); }
+  88% { transform: rotate(0); }
+}
+.va-picore { animation-name: va-picore; animation-duration: 4s; animation-timing-function: ease-in-out; transform-origin: 50% 100%; }
+
+/* Feuilleter : la page qu'on tourne. */
+@keyframes va-feuillette { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.93); } }
+.va-feuillette { animation-name: va-feuillette; animation-duration: 4.4s; }
+
+/* Valider : la case qu'on coche, l'étape faite. Décalée d'un élément à
+   l'autre pour se lire comme une liste qu'on remplit ligne par ligne. */
+@keyframes va-valide { 0%, 70%, 100% { transform: scale(1); opacity: 1; } 12% { transform: scale(1.3); opacity: 1; } 30% { transform: scale(1); } }
+.va-valide { animation-name: va-valide; animation-duration: 3.6s; animation-timing-function: ease-out; }
+
+/* Tinter : la pièce qu'on fait sauter dans la main, l'argent qu'on compte. */
+@keyframes va-tinte {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  28% { transform: translateY(-3.5px) rotate(-9deg); }
+  60% { transform: translateY(0) rotate(5deg); }
+  80% { transform: translateY(-1px) rotate(-2deg); }
+}
+.va-tinte { animation-name: va-tinte; animation-duration: 3.4s; animation-timing-function: ease-in-out; }
+
+/* Scruter : la loupe qui balaie, le regard qui cherche. */
+@keyframes va-scrute {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-4px, 2px); }
+  65% { transform: translate(3px, -2.5px); }
+}
+.va-scrute { animation-name: va-scrute; animation-duration: 5s; }
+
+/* Scintiller : l'étoile, la réussite, le sceau d'un diplôme. */
+@keyframes va-scintille { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.14) rotate(9deg); opacity: 0.85; } }
+.va-scintille { animation-name: va-scintille; animation-duration: 3.4s; }
+
+/* Tamponner : le cachet qui valide un document. */
+@keyframes va-tamponne {
+  0%, 55%, 100% { transform: translateY(0); }
+  66% { transform: translateY(3.5px); }
+  76% { transform: translateY(0); }
+}
+.va-tamponne { animation-name: va-tamponne; animation-duration: 3.2s; animation-timing-function: ease-in-out; }
+
+/* Tourner : l'orbite d'un atome, l'aiguille d'une horloge. */
+@keyframes va-tourne { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+.va-tourne { animation-name: va-tourne; animation-duration: 6s; animation-timing-function: linear; }
+
+/* Reprendre : la flèche circulaire du « on recommence, chacun son tour ». */
+@keyframes va-reprend { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+.va-reprend { animation-name: va-reprend; animation-duration: 3.6s; }
+
+/* Ondoyer : les épis d'un champ, les feuilles sous le vent. */
+@keyframes va-ondoie { 0%, 100% { transform: skewX(0); } 30% { transform: skewX(-2.4deg); } 70% { transform: skewX(2.4deg); } }
+.va-ondoie { animation-name: va-ondoie; animation-duration: 4.8s; transform-origin: 50% 100%; }
+
+/* Parler : la bulle de dialogue qui prend la parole. */
+@keyframes va-parle { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.035); } }
+.va-parle { animation-name: va-parle; animation-duration: 3.6s; transform-origin: 50% 100%; }
+
+/* --- Où le mouvement est-il autorisé ? ------------------------------ */
+
+/* La scène de question respire en continu : l'élève la regarde une fois,
+   elle installe la situation pendant qu'il lit l'énoncé. */
+.viz-scene { --vp: running; }
+
+/* La vignette de réponse reste immobile. Seize vignettes en mouvement
+   permanent transformeraient l'écran en sapin de Noël et videraient la
+   batterie ; elles ne s'animent qu'au survol, au focus clavier et une fois
+   choisies, c'est-à-dire quand l'élève s'y intéresse vraiment. */
+.viz-vignette { --vp: paused; }
+.group:hover .viz-vignette,
+.group:focus .viz-vignette,
+.group:focus-visible .viz-vignette,
+.viz-selection .viz-vignette,
+.viz-vignette:hover { --vp: running; }
+
+/* --- Petites récompenses du parcours -------------------------------- */
+
+/* La coche de confirmation arrive d'un coup, comme un tampon qu'on pose :
+   c'est le seul retour visuel qui dit « c'est enregistré » à un élève de
+   treize ans avant que la question suivante ne prenne la place. */
+@keyframes va-coche {
+  0% { transform: scale(0) rotate(-45deg); }
+  60% { transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.va-coche { animation: va-coche 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Le jalon de progression entre par le haut, puis reste posé. */
+@keyframes va-jalon {
+  0% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.va-jalon { animation: va-jalon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* --- prefers-reduced-motion : tout s'arrête ------------------------ */
+
+/* Ce n'est pas un confort. Une animation qui boucle peut déclencher un
+   vertige, une migraine ou une crise. Quand le système de l'élève demande
+   moins de mouvement, aucune scène ne bouge : « animation: none » supprime
+   l'animation elle-même et l'élément retrouve exactement son dessin d'origine
+   (toutes les images 0% sont l'identité). */
+@media (prefers-reduced-motion: reduce) {
+  .va,
+  .viz-scene .va,
+  .viz-vignette .va,
+  .va-coche,
+  .va-jalon {
+    animation: none !important;
+    transform: none !important;
+  }
+  .viz-scene,
+  .viz-vignette { --vp: paused !important; }
+}
+
+/* --- Le parcours du voyage dans le temps ---------------------------- */
+
+/* Petits mouvements du parcours (components/voyage/ParcoursVoyage.jsx et
+   voisins). Tous jouent UNE fois, sur un evenement : rien ne boucle ici, la
+   seule chose qui vit en continu est l'anneau de l'etape en cours, deja
+   eteint sous « prefers-reduced-motion » par la classe motion-reduce:hidden. */
+
+/* La couronne qui se pose sur l'etape quittee, a l'arrivee du voyageur :
+   elle tombe d'un peu plus haut, rebondit, puis se tient. */
+@keyframes va-couronne-pose {
+  0% { opacity: 0; transform: translate(-50%, -46px) scale(1.5) rotate(-18deg); }
+  55% { opacity: 1; transform: translate(-50%, 4px) scale(0.92) rotate(6deg); }
+  78% { transform: translate(-50%, -4px) scale(1.06) rotate(-2deg); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(0); }
+}
+.va-couronne-pose { animation: va-couronne-pose 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+
+/* La couronne du resultat du quiz. */
+@keyframes va-couronne {
+  0% { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.va-couronne { animation: va-couronne 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Le compteur qui gagne une couronne ou des points. */
+@keyframes va-compteur {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.22); background-color: rgba(224, 169, 60, 0.45); }
+}
+.va-compteur { animation: va-compteur 0.8s ease-out 0.35s both; }
+
+/* L'annonce de la couronne, en bas de l'ecran. */
+@keyframes va-annonce {
+  0% { opacity: 0; transform: translateY(24px); }
+  12%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+.va-annonce { animation: va-annonce 4.2s ease-out both; }
+
+/* La bulle d'un evenement sans fiche, et la feuille du quiz. */
+@keyframes va-bulle {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.va-bulle { animation: va-bulle 0.22s ease-out both; }
+@keyframes va-feuille {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.va-feuille { animation: va-feuille 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* La poussiere soulevee par les pas du voyageur. Couleur sable, jamais de
+   flou (« filter: blur » met un vieux portable a genoux) : de simples
+   ellipses qui grossissent et s'effacent. */
+@keyframes va-poussiere {
+  0% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.35); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--vp-dx, -10px)), -90%) scale(1.5); }
+}
+.va-poussiere {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(239, 230, 212, 0.6);
+  animation: va-poussiere 0.85s ease-out both;
+}
+.va-poussiere-2 { --vp-dx: 12px; width: 11px; height: 8px; animation-delay: 0.06s; }
+.va-poussiere-epaisse { width: 26px; height: 16px; background: rgba(239, 230, 212, 0.8); }
+
+@media (prefers-reduced-motion: reduce) {
+  .va-couronne-pose,
+  .va-couronne,
+  .va-compteur,
+  .va-annonce,
+  .va-bulle,
+  .va-feuille,
+  .va-poussiere {
+    animation: none !important;
+  }
+  .va-couronne-pose { transform: translate(-50%, 0) !important; }
+}
+
+/* Dans l'application de bureau (bureau/preload.cjs pose data-application sur
+   <html>), ce qui mene au telechargement n'a plus de sens : on a deja
+   l'application. Chacun la telecharge depuis le site. */
+html[data-application] .sur-site-seulement {
+  display: none !important;
+}
+
+/* L'inverse : ce qui n'a de sens que dans l'application (ou prendre un
+   abonnement qu'on ne peut pas payer hors ligne, par exemple). Masque sur le
+   site, affiche des que preload.cjs a pose data-application. */
+.sur-application-seulement {
+  display: none;
+}
+html[data-application] .sur-application-seulement {
+  display: block;
+}
+
+/* --- Arbres genealogiques (src/components/arbres/) ------------------- */
+/* La case de la question en cours pulse doucement ; la personne posee
+   arrive avec un petit rebond. */
+@keyframes arbre-cible {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 169, 60, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(224, 169, 60, 0); }
+}
+@keyframes arbre-pose {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.7); }
+  60% { opacity: 1; transform: translateY(2px) scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+.arbre-cible { animation: arbre-cible 1.6s ease-in-out infinite; }
+.arbre-pose { animation: arbre-pose 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+@media (prefers-reduced-motion: reduce) {
+  .arbre-cible,
+  .arbre-pose {
+    animation: none !important;
+  }
+}
+
+/* --- Parcours Magellan : le tampon qui se pose (ResultatPays) ----------- */
+@keyframes tampon {
+  0% { transform: scale(1.8) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[tampon'] {
+    animation: none !important;
+  }
+}
+
+/* Menu du telephone ouvert (Navbar pose data-menu-ouvert sur <html>) : la
+   bulle de Boussole s'efface, elle couvrait le bas du panneau. */
+html[data-menu-ouvert] .boussole-lanceur {
+  display: none;
+}
+
+/* Photos et vidéos : pas de menu « Enregistrer » à l'appui long sur iPhone, pas de
+   glisser-déposer (voir components/medias/ProtectionMedias.jsx). */
+img,
+video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+[data-telechargeable] img,
+img[data-telechargeable] {
+  -webkit-touch-callout: default;
+  -webkit-user-drag: auto;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 44 44" width="44" height="44" role="img" aria-label="Lobinayo">
+  <title>Lobinayo</title>
+  <rect x="0" y="0" width="36.0" height="36.0" rx="12.0" fill="#081F2C"/>
+  <g transform="translate(8.0 8.0) scale(0.8333333333333334)">
+    <path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3z" fill="#FAF5EC" opacity="0.9"/>
+  </g>
+  <circle cx="29.0" cy="3" r="7" fill="#FAF5EC"/>
+  <circle cx="29.0" cy="3" r="5" fill="#E0A93C"/>
+</svg>

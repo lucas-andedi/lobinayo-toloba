@@ -1,0 +1,38 @@
+import Link from 'next/link';
+
+import { LANGUES } from '@/lib/langues/langues';
+import { LEARNING_URL, LOBINAYO_URL } from '@/lib/seo';
+import { Logo } from './Navbar';
+
+export function Footer({ ouvertes = [] }) {
+  return (
+    <footer className="mt-16 bg-nuit-900 text-creme">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Logo clair />
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-creme/75">
+            Les quatre langues nationales de la RD Congo, apprises comme on les parle : à la maison, au marché, dans le taxi.
+          </p>
+        </div>
+        <nav aria-label="Les langues">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-or-300">Les langues</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {LANGUES.filter((l) => ouvertes.includes(l.cle)).map((l) => (
+              <li key={l.cle}><Link href={`/${l.cle}`} className="text-creme/85 hover:text-creme">{l.nom}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="La famille Lobinayo">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-or-300">La famille Lobinayo</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li><a href={LOBINAYO_URL} className="text-creme/85 hover:text-creme">Lobinayo, l’orientation</a></li>
+            <li><a href={LEARNING_URL} className="text-creme/85 hover:text-creme">Lobinayo Learning, l’encyclopédie</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p className="border-t border-creme/10 py-4 text-center text-xs text-creme/60">© {new Date().getFullYear()} Lobinayo · Kinshasa</p>
+    </footer>
+  );
+}
+
+export default Footer;

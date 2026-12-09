@@ -1,0 +1,21 @@
+import { languesOuvertes } from '@/lib/langues';
+import { SITE_URL } from '@/lib/seo';
+
+// Les pages a faire connaitre : l'accueil, et pour chaque langue son chemin,
+// ses guides d'unite, sa grammaire, ses mots, ses sons et ses proverbes.
+// Les lecons et la revision n'y sont pas : elles se jouent, elles ne se lisent pas.
+export default function sitemap() {
+  const page = (chemin, priorite = 0.6) => ({ url: `${SITE_URL}${chemin}`, changeFrequency: 'weekly', priority: priorite });
+  return [
+    page('/', 1),
+    ...languesOuvertes().flatMap((c) => [
+      page(`/${c.langue}`, 0.9),
+      ...c.unites.map((u) => page(`/${c.langue}/unite/${u.id}`, 0.7)),
+      page(`/${c.langue}/grammaire`, 0.8),
+      ...c.grammaire.map((f) => page(`/${c.langue}/grammaire/${f.id}`, 0.7)),
+      page(`/${c.langue}/lexique`, 0.8),
+      page(`/${c.langue}/sons`),
+      page(`/${c.langue}/proverbes`),
+    ]),
+  ];
+}

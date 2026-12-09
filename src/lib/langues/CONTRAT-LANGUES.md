@@ -1,0 +1,209 @@
+# Langues du Congo : le contrat du contenu
+
+Ce dossier porte les cours des quatre langues nationales de la RD Congo :
+
+| Clé        | Langue                       | Où on la parle surtout                                   |
+|------------|------------------------------|----------------------------------------------------------|
+| `lingala`  | Lingala                      | Kinshasa, Équateur, l'armée, la musique                  |
+| `kiswahili`| Kiswahili                    | l'Est : Kivu, Katanga, Maniema, Tanganyika, Ituri        |
+| `kikongo`  | Kikongo ya leta (kituba)     | Kongo-Central, Kwango, Kwilu, Mai-Ndombe                 |
+| `tshiluba` | Tshiluba (ciluba)            | Kasaï, Kasaï-Central, Kasaï-Oriental, Lomami, Sankuru     |
+
+Chaque langue tient dans UN fichier : `src/lib/langues/<clé>/cours.json`.
+Le site lit ce fichier tel quel ; la voix (Gemini) est fabriquée à partir de
+lui. Vérification : `node outils/verifier-langues.mjs <clé>` (sans argument :
+les quatre). Un fichier qui ne passe pas le vérificateur n'est pas publié.
+
+L'élève parle français. Toutes les explications sont en français, écrites
+comme un professeur qui parle à un élève de 15 ans : tutoiement, phrases
+vivantes, exemples concrets de la vie à Kinshasa, Lubumbashi, Goma,
+Mbuji-Mayi, Matadi, Kikwit. Pas de ton de rapport, pas de « il convient de
+noter », pas de morale de fin.
+
+## 1. La forme du fichier
+
+```jsonc
+{
+  "langue": "lingala",              // la clé
+  "nom": "Lingala",                 // le nom en français
+  "autonyme": "Lingála",            // le nom dans la langue
+  "accroche": "…",                  // 1 phrase pour la carte de la langue
+  "presentation": "…",              // 2 ou 3 paragraphes (séparés par \n\n) :
+                                    // qui la parle, où, pourquoi l'apprendre
+  "prononciation": {                // la page « Sons et tons »
+    "intro": "…",
+    "sons": [ { "graphie": "e", "comme": "é dans « été »", "exemple": "mbote", "fr": "bonjour" } ],
+    "tons": "…"                     // comment marchent les tons, ou null
+  },
+  "unites": [ /* 10 unités, voir §2 */ ],
+  "lexique": [ /* tous les mots, voir §3 */ ],
+  "grammaire": [ /* les fiches, voir §4 */ ],
+  "proverbes": [ { "texte": "…", "fr": "traduction mot à mot", "sens": "ce qu'il veut dire" } ]
+}
+```
+
+## 2. Les unités (le chemin de l'élève)
+
+Les quatre langues suivent LE MÊME chemin de 10 unités, pour que l'élève qui
+apprend deux langues s'y retrouve :
+
+| id   | titre (à garder)                 | ce qu'on y apprend                                            |
+|------|----------------------------------|----------------------------------------------------------------|
+| `u01`| Saluer                           | bonjour, ça va, merci, au revoir, s'il te plaît, les titres (papa, maman, grand frère…) |
+| `u02`| Se présenter                     | je m'appelle, je viens de, j'habite, je parle, les pronoms     |
+| `u03`| La famille                       | père, mère, enfants, frères et sœurs, mari, femme, possessifs  |
+| `u04`| Compter et acheter               | nombres 1 à 100 et l'argent, combien ?, cher, prix, marchander |
+| `u05`| Manger et boire                  | aliments de chez nous (fufu, pondu, poisson salé…), avoir faim, vouloir |
+| `u06`| La maison et la journée          | pièces, objets, verbes du quotidien au présent, le matin, le soir |
+| `u07`| Le corps et la santé             | parties du corps, j'ai mal à, être malade, l'hôpital           |
+| `u08`| En ville                         | aller, venir, où est ?, gauche, droite, taxi, marché, église   |
+| `u09`| Hier et demain                   | le passé et le futur, les jours, hier, demain, aujourd'hui     |
+| `u10`| L'école et le travail            | école, enseignant, élève, métier, travailler, étudier          |
+
+```jsonc
+{
+  "id": "u01",
+  "titre": "Saluer",
+  "objectif": "Saluer quelqu'un, prendre de ses nouvelles et lui dire au revoir.",
+  "grammaire": ["g-salutations"],     // ids des fiches (§4) liées à l'unité
+  "culture": { "titre": "…", "texte": "…" },  // 1 encadré vivant : un usage réel
+  "lecons": [ /* exactement 4 leçons, dans cet ordre : */ ]
+}
+```
+
+Les 4 leçons d'une unité :
+
+1. `"type": "vocabulaire"` : 6 à 8 mots nouveaux, et 4 à 6 phrases courtes.
+2. `"type": "vocabulaire"` : 6 à 8 autres mots, 5 à 7 phrases qui mêlent les
+   mots des deux leçons.
+3. `"type": "grammaire"` : la règle de l'unité (`"fiche"` : id d'une fiche),
+   au moins 6 exercices écrits (§5), et 3 à 5 phrases.
+4. `"type": "dialogue"` : une scène de 6 à 10 répliques entre A et B, puis
+   3 ou 4 questions de compréhension (exercices `choix`).
+
+```jsonc
+{
+  "id": "u01-l1",                     // <unité>-l<n>
+  "titre": "Bonjour !",
+  "type": "vocabulaire",              // vocabulaire | grammaire | dialogue
+  "nouveaux": ["mbote", "malamu"],    // ids du lexique, présentés au début
+  "phrases": [
+    {
+      "texte": "Mbote, tata.",        // dans la langue, ponctuation normale
+      "fr": "Bonjour, papa.",         // la traduction naturelle
+      "variantes": [],                // autres façons correctes de le dire dans la langue (facultatif)
+      "variantesFr": ["Bonjour, monsieur."]  // autres traductions acceptées (facultatif)
+    }
+  ],
+  "fiche": "g-…",                     // leçons de grammaire seulement
+  "dialogue": {                       // leçons de dialogue seulement
+    "contexte": "Au marché de la Liberté, Mado achète des tomates.",
+    "personnes": { "A": "Mado", "B": "La vendeuse" },
+    "repliques": [ { "qui": "A", "texte": "…", "fr": "…" } ]
+  },
+  "exercices": []                     // §5
+}
+```
+
+Règles des phrases (le moteur en fait des exercices « tuiles », où l'élève
+remet les mots dans l'ordre) :
+
+- 2 à 8 mots ; les mots se séparent par des espaces ;
+- n'employer que des mots déjà vus : ceux du lexique introduits dans cette
+  leçon ou avant, plus les petits mots grammaticaux ;
+- une traduction française naturelle, pas du mot à mot ;
+- si la phrase a deux traductions françaises courantes, mettre la seconde
+  dans `variantesFr`.
+
+## 3. Le lexique
+
+```jsonc
+{
+  "id": "mbote",                      // minuscules, sans accent ni espace (a-z0-9-)
+  "mot": "mbote",                     // la forme à apprendre (avec les tons si l'orthographe courante les note)
+  "fr": "bonjour",                    // le sens principal, court
+  "autresFr": ["salut"],              // autres sens acceptés (facultatif)
+  "nature": "interjection",           // nom | verbe | adjectif | adverbe | pronom | nombre | interjection | expression | mot-outil
+  "pluriel": null,                    // noms : la forme du pluriel ; sinon null
+  "classe": null,                     // noms : la classe nominale, ex. "1/2 (mo-/ba-)" ; sinon null
+  "exemple": { "texte": "Mbote na yo!", "fr": "Bonjour à toi !" },  // facultatif
+  "note": null                        // une remarque utile (usage, piège), ou null
+}
+```
+
+Environ 25 à 30 mots par unité, 250 à 300 en tout. Chaque mot d'un
+`nouveaux` est dans le lexique ; chaque mot du lexique est introduit par
+une leçon (et une seule).
+
+Les verbes s'écrivent à l'infinitif usuel de la langue (lingala `kolya`,
+kiswahili `kula`, kikongo `kudia`, tshiluba `kudia`), avec la forme la plus
+utile en note si l'infinitif est rare dans la conversation.
+
+## 4. Les fiches de grammaire
+
+C'est ce qui manque aux applications grand public : on EXPLIQUE la règle.
+8 à 12 fiches, une au moins par unité de grammaire.
+
+```jsonc
+{
+  "id": "g-pronoms",
+  "titre": "Les pronoms : moi, toi, lui…",
+  "resume": "1 phrase.",
+  "blocs": [
+    { "type": "texte", "texte": "…" },
+    { "type": "tableau", "entetes": ["Français", "Lingala"], "lignes": [["moi", "ngai"], ["toi", "yo"]] },
+    { "type": "exemples", "exemples": [ { "texte": "Ngai nazali moyekoli.", "fr": "Moi, je suis élève." } ] },
+    { "type": "astuce", "texte": "…" }         // un truc pour retenir, ou le piège classique
+  ]
+}
+```
+
+Sujets attendus (adapter à la langue) : salutations et politesse,
+pronoms et préfixes sujets, classes nominales (singulier/pluriel), possessifs,
+nombres, présent, négation, questions, locatifs (où, dans, à), passé, futur,
+accords de l'adjectif.
+
+## 5. Les exercices écrits
+
+Le moteur fabrique seul les exercices de vocabulaire (choisir la traduction,
+écouter et choisir, associer les paires, remettre les mots dans l'ordre).
+Les exercices ÉCRITS sont pour ce qu'il ne peut pas inventer : la grammaire,
+la compréhension d'un dialogue, un piège précis.
+
+```jsonc
+{ "type": "choix",
+  "consigne": "Comment dit-on « je suis » ?",
+  "options": ["nazali", "ozali", "azali"],     // 2 à 4, toutes différentes
+  "reponse": 0,                                 // index de la bonne
+  "explication": "na- marque « je » : na-zali." }   // dite après la réponse, toujours
+
+{ "type": "trou",
+  "phrase": "Ngai ___ moyekoli.",               // exactement un ___
+  "fr": "Je suis élève.",
+  "options": ["nazali", "ozali", "bazali"],
+  "reponse": 0,
+  "explication": "…" }
+```
+
+Dans un dialogue, les questions de compréhension sont des `choix` dont la
+consigne est en français (« Combien coûtent les tomates ? »).
+
+## 6. L'exigence d'exactitude
+
+Ce cours sera lu par des Congolais qui parlent ces langues depuis l'enfance.
+Une faute leur saute aux yeux et ruine la confiance.
+
+- N'écrire QUE ce dont on est sûr. Préférer le mot courant, celui qu'on
+  entend au marché, au mot rare ou savant.
+- Vérifier les mots et les formes douteux (dictionnaires en ligne,
+  grammaires, Wiktionnaire, Glosbe, corpus bibliques et de presse).
+- Ce qui reste incertain après vérification porte `"aVerifier": true` (sur le
+  mot du lexique, la phrase, l'exercice ou la réplique). Ces éléments seront
+  montrés en priorité au relecteur locuteur natif.
+- Orthographe : l'orthographe usuelle d'aujourd'hui en RD Congo (presse,
+  écoles, Bible récente). Tshiluba : ciluba standard (c, sh, ny, w ; « tsh »
+  seulement dans le nom de la langue). Kikongo ya leta : orthographe
+  usuelle (kele, mono, nge…). Kiswahili : le kiswahili standard, avec en
+  note les formes du Congo (Lubumbashi, Bukavu) quand elles diffèrent.
+- Les tons : ne les noter que si l'orthographe courante les note.
+- Le vérificateur ne juge pas la langue : il ne contrôle que la forme.
