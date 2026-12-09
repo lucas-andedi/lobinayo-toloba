@@ -35,7 +35,7 @@ export function lireCours(cle) {
       // l'exercice (le relecteur le corrigera) ; un proverbe, lui, se donne
       // comme une sagesse transmise : s'il n'est pas atteste, ce serait une
       // invention. Ceux qui portent « aVerifier » attendent leur relecture.
-      cours = { ...brut, aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), proverbes: (brut.proverbes ?? []).filter((p) => !p.aVerifier), proverbesEnAttente: (brut.proverbes ?? []).filter((p) => p.aVerifier).length, meta };
+      cours = { ...brut, aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), aConversations: existsSync(join(DOSSIER, cle, 'conversations.json')), aChansons: existsSync(join(DOSSIER, cle, 'chansons.json')), proverbes: (brut.proverbes ?? []).filter((p) => !p.aVerifier), proverbesEnAttente: (brut.proverbes ?? []).filter((p) => p.aVerifier).length, meta };
     } catch {
       cours = null;
     }
@@ -169,4 +169,24 @@ const cleTri = (mot) => normaliser(mot).replace(/^[\s'-]+/, '');
 export function lettreDe(mot) {
   const c = cleTri(mot).charAt(0);
   return /[a-z]/.test(c) ? c : 'autres';
+}
+
+function lireJson(cle, nom) {
+  const f = join(DOSSIER, cle, nom);
+  if (!existsSync(f)) return null;
+  try {
+    return JSON.parse(readFileSync(f, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/** Les conversations a jouer d'une langue (conversations.json), ou []. */
+export function lireConversations(cle) {
+  return lireJson(cle, 'conversations.json')?.conversations ?? [];
+}
+
+/** Les chansons d'une langue (chansons.json), ou []. */
+export function lireChansons(cle) {
+  return lireJson(cle, 'chansons.json')?.chansons ?? [];
 }
