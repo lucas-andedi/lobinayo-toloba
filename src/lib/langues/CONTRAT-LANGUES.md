@@ -272,3 +272,88 @@ chaque unité traite la règle qui sert le thème, à choisir dans la langue
 pour la cuisine, passé du récit pour la pêche, etc.), avec sa fiche.
 On peut livrer le niveau 2 en partie : les unités présentes doivent se suivre
 à partir de `u11`.
+
+## 9. Les conversations et les chansons
+
+Deux fichiers de plus par langue, à côté de `cours.json` : `conversations.json`
+et `chansons.json`. Le vérificateur les contrôle aussi.
+
+### 9.1 Les conversations (`conversations.json`)
+
+L'élève joue un rôle dans une vraie conversation. À chaque tour, l'autre
+personnage parle ; l'élève choisit sa réponse parmi trois. Une mauvaise
+réponse est expliquée et l'élève réessaie ; la bonne fait avancer la scène.
+10 conversations, une par unité du niveau 1 (`u01` à `u10`), 6 à 8 tours chacune.
+
+```jsonc
+{ "conversations": [ {
+  "id": "c01",
+  "titre": "Bonjour, la voisine",
+  "unite": "u01",
+  "objectif": "Saluer une voisine le matin et prendre de ses nouvelles.",
+  "toi": "Christelle",                 // le personnage que joue l'élève
+  "scene": { /* comme SCENES.md (décor, personnages, récit) ; pas d'échange */ },
+  "tours": [
+    { "qui": "Mama Ngalula",            // l'autre personnage (null au premier tour si c'est l'élève qui commence)
+      "texte": "Mbote, mwana na ngai!", "fr": "Bonjour, mon enfant !",
+      "reponses": [                     // exactement 3, une seule juste
+        { "texte": "Mbote, mama!", "fr": "Bonjour, maman !", "juste": true },
+        { "texte": "Tokomonana, mama!", "fr": "À bientôt, maman !", "juste": false, "pourquoi": "On dit cela en partant, pas en arrivant." },
+        { "texte": "Matondi mingi!", "fr": "Merci beaucoup !", "juste": false, "pourquoi": "Elle ne t'a rien donné : on la salue d'abord." }
+      ] }
+  ],
+  "fin": { "qui": "Mama Ngalula", "texte": "…", "fr": "…" }   // la dernière réplique, qui conclut
+} ] }
+```
+
+Les mauvaises réponses sont de VRAIES phrases, justes, mais qui ne vont pas à
+ce moment de la conversation (mauvaise politesse, mauvais sens, mauvais temps
+du verbe). La conversation reprend les mots de l'unité et va un peu plus loin
+que son dialogue. `aVerifier` s'applique comme partout.
+
+### 9.2 Les chansons (`chansons.json`)
+
+Deux sortes de chansons :
+- **pour apprendre** (`"genre": "apprendre"`) : des paroles écrites pour
+  Toloba sur un air du domaine public (comptine). Elles font chanter les mots
+  d'une unité (compter, saluer, la famille, le corps, les jours…). 6 par langue.
+- **traditionnelles** (`"genre": "traditionnelle"`) : un vrai chant congolais
+  anonyme, avec ses paroles telles qu'on les chante, et sa traduction. Seulement
+  s'il est vraiment traditionnel (auteur inconnu, transmis oralement) ET que tu
+  es sûr des paroles. Jamais une chanson d'un artiste (rumba, gospel, variétés) :
+  elles sont protégées.
+
+Les airs disponibles sont dans `src/lib/musique/melodies.js`, avec, pour
+chacun, le nombre de syllabes de chaque vers (`syllabes`) :
+
+| air (`melodie`) | vers et syllabes |
+|---|---|
+| `frere-jacques` | 8 vers : 4 4 3 3 6 6 3 3 |
+| `ah-vous-dirai-je-maman` | 6 vers : 7 7 7 7 7 7 |
+| `au-clair-de-la-lune` | 8 vers : 6 5 6 5 6 5 6 5 |
+| `sur-le-pont-d-avignon` | 4 vers : 6 8 6 7 |
+| `olele-moliba-makasi` | 6 vers : 12 12 15 15 12 12 (le chant de pêcheurs en lingala) |
+| `bebe-moke` | 6 vers : 4 6 4 6 10 5 (la berceuse en lingala) |
+
+```jsonc
+{ "chansons": [ {
+  "cle": "bonjour-bonjour",
+  "titre": "Mbote, mbote",
+  "genre": "apprendre",
+  "melodie": "frere-jacques",
+  "unite": "u01",
+  "vers": [                                   // un par vers de l'air, dans l'ordre
+    { "paroles": "Mbo·te, mbo·te", "fr": "Bonjour, bonjour" },   // 4 syllabes pour le vers 1 de Frère Jacques
+    …
+  ],
+  "note": "1 ou 2 phrases : ce que la chanson fait apprendre, ou d'où vient le chant."
+} ] }
+```
+
+- Les syllabes s'écrivent séparées par `·` dans un mot, et les mots par des
+  espaces : « Mbo·te, mbo·te » compte 4 syllabes, « Mo·ko, mi·ba·le » en compte 5. Une syllabe tenue sur deux
+  notes s'écrit avec `_` à la place de la seconde : « ma·ma _ ».
+- Chaque vers compte EXACTEMENT le nombre de syllabes de l'air ; un air
+  répète ses vers, la chanson peut donc répéter ses paroles.
+- Les paroles doivent sonner naturelles dans la langue, comme une comptine
+  qu'un enfant congolais chanterait ; pas une traduction mot à mot.

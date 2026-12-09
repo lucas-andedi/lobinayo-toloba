@@ -209,7 +209,58 @@ export function verifier(cours) {
   return { erreurs, avert, chiffres: { mots: lex.size, fiches: fiches.size, lecons: unites.reduce((s, u) => s + (u.lecons ?? []).length, 0), aVerifier } };
 }
 
+/** Les syllabes d'un vers : « Mo·ko, mi·ba·le » -> 4 (un « _ » compte une note). */
+export const compterSyllabes = (paroles) => String(paroles).replace(/[.,!?;:«»"“”…()]/g, ' ').split(/[\s·]+/).filter(Boolean).length;
+
+export function verifierAnnexes(conv, chants, melodies) {
+  const erreurs = [];
+  const e = (m) => erreurs.push(m);
+  if (conv) {
+    const cs = conv.conversations ?? [];
+    if (cs.length < 1) e('conversations : aucune');
+    const ids = new Set();
+    for (const c of cs) {
+      const ou = `conversation ${c.id ?? '?'}`;
+      if (!/^c\d\d$/.test(c.id ?? '') || ids.has(c.id)) e(`${ou} : id invalide ou en double`);
+      ids.add(c.id);
+      for (const k of ['titre', 'objectif', 'toi']) if (!texte(c[k])) e(`${ou} : ${k} attendu`);
+      if (!c.scene || !texte(c.scene.recit) || (SCENES && !SCENES.decors.includes(c.scene.decor))) e(`${ou} : scene (decor connu, recit) attendue`);
+      const tours = c.tours ?? [];
+      if (tours.length < 4 || tours.length > 10) e(`${ou} : 6 a 8 tours`);
+      tours.forEach((t, i) => {
+        const ot = `${ou}.tours[${i}]`;
+        if (t.qui !== null && (!texte(t.qui) || !texte(t.texte) || !texte(t.fr))) e(`${ot} : qui, texte et fr attendus`);
+        const rs = t.reponses ?? [];
+        if (rs.length !== 3) e(`${ot} : 3 reponses`);
+        if (rs.filter((r) => r.juste).length !== 1) e(`${ot} : une seule reponse juste`);
+        rs.forEach((r, k) => {
+          if (!texte(r.texte) || !texte(r.fr)) e(`${ot}.reponses[${k}] : texte et fr attendus`);
+          if (!r.juste && !texte(r.pourquoi)) e(`${ot}.reponses[${k}] : pourquoi attendu`);
+        });
+      });
+      if (c.fin && (!texte(c.fin.texte) || !texte(c.fin.fr))) e(`${ou} : fin incomplete`);
+    }
+  }
+  if (chants) {
+    for (const [i, ch] of (chants.chansons ?? []).entries()) {
+      const ou = `chanson ${ch.cle ?? i}`;
+      if (!texte(ch.titre) || !['apprendre', 'traditionnelle'].includes(ch.genre)) e(`${ou} : titre et genre (apprendre | traditionnelle) attendus`);
+      const m = melodies.find((x) => x.cle === ch.melodie);
+      if (!m) { e(`${ou} : air « ${ch.melodie} » inconnu`); continue; }
+      const vers = ch.vers ?? [];
+      if (vers.length !== m.syllabes.length) e(`${ou} : ${m.syllabes.length} vers attendus pour ${ch.melodie} (et non ${vers.length})`);
+      vers.forEach((v, k) => {
+        if (!texte(v.paroles) || !texte(v.fr)) e(`${ou}.vers[${k}] : paroles et fr attendues`);
+        const n = compterSyllabes(v.paroles);
+        if (m.syllabes[k] !== undefined && n !== m.syllabes[k]) e(`${ou}.vers[${k}] : ${n} syllabes au lieu de ${m.syllabes[k]} (« ${v.paroles} »)`);
+      });
+    }
+  }
+  return erreurs;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const { MELODIES } = await import('../src/lib/musique/melodies.js');
   // Sans argument : les langues dont le cours existe (une langue pas encore
   // ecrite n'est pas une erreur, elle n'est simplement pas publiee).
   const nommees = process.argv.slice(2);
@@ -227,6 +278,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const r = verifier(cours);
     const c = r.chiffres;
     console.log(`${r.erreurs.length ? '✗' : '✓'} ${cle} : ${c.lecons} lecons, ${c.mots} mots, ${c.fiches} fiches, ${c.aVerifier} elements a verifier, ${r.erreurs.length} erreurs, ${r.avert.length} avertissements`);
+    // Les conversations et les chansons, si elles existent
+    const lireSi = (nom) => { const g = join(RACINE, 'src/lib/langues', cle, nom); return existsSync(g) ? JSON.parse(readFileSync(g, 'utf8')) : null; };
+    const conv = lireSi('conversations.json');
+    const chants = lireSi('chansons.json');
+    if (conv || chants) {
+      const ea = verifierAnnexes(conv, chants, MELODIES);
+      console.log(`   ${ea.length ? '✗' : '✓'} ${conv ? (conv.conversations ?? []).length : 0} conversations, ${chants ? (chants.chansons ?? []).length : 0} chansons, ${ea.length} erreurs`);
+      for (const m of ea.slice(0, 40)) console.log(`   erreur : ${m}`);
+      if (ea.length) echec = true;
+    }
     for (const m of r.erreurs.slice(0, 60)) console.log(`   erreur : ${m}`);
     for (const m of r.avert.slice(0, 30)) console.log(`   attention : ${m}`);
     if (r.erreurs.length) echec = true;
