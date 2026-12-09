@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { Flag } from 'lucide-react';
 
 import { languesOuvertes, lireCours } from '@/lib/langues';
 import { metadonnees } from '@/lib/seo';
@@ -42,6 +43,12 @@ export default function PageLangue({ params }) {
         }
       />
       <div className="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6">
+        <p className="mb-8 flex max-w-3xl items-start gap-3 rounded-2xl bg-or-50 px-4 py-3 text-nuit-800 ring-1 ring-or-200">
+          <Flag className="mt-0.5 h-5 w-5 shrink-0 text-or-600" aria-hidden />
+          <span>
+            Ce cours vient d’ouvrir et des locuteurs le relisent. Si tu parles déjà le {c.meta.nom.toLowerCase()} et qu’une phrase te paraît fausse ou peu naturelle, touche « Signaler une erreur » après l’exercice : ta correction servira à tous les élèves.
+          </span>
+        </p>
         <Chemin langue={{ cle: c.meta.cle, nom: c.meta.nom, couleur: c.meta.couleur }} unites={unites} />
       </div>
     </main>

@@ -7,7 +7,7 @@ import { BoutonVoix, FournisseurVoix } from '@/components/langues/Voix';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return languesOuvertes().map((c) => ({ langue: c.langue }));
+  return languesOuvertes().filter((c) => c.proverbes.length > 0).map((c) => ({ langue: c.langue }));
 }
 export function generateMetadata({ params }) {
   const c = lireCours(params.langue);
@@ -17,7 +17,7 @@ export function generateMetadata({ params }) {
 
 export default function PageProverbes({ params }) {
   const c = lireCours(params.langue);
-  if (!c) notFound();
+  if (!c || !c.proverbes.length) notFound();
   return (
     <main className="pb-10">
       <EnteteLangue cours={c} actif="proverbes" titre="Les proverbes" intro="La sagesse des anciens, mot à mot, puis ce qu’elle veut dire." />

@@ -147,11 +147,18 @@ export function verifier(cours) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const demandees = process.argv.slice(2).length ? process.argv.slice(2) : LANGUES;
+  // Sans argument : les langues dont le cours existe (une langue pas encore
+  // ecrite n'est pas une erreur, elle n'est simplement pas publiee).
+  const nommees = process.argv.slice(2);
+  const demandees = nommees.length ? nommees : LANGUES;
   let echec = false;
   for (const cle of demandees) {
     const f = join(RACINE, 'src/lib/langues', cle, 'cours.json');
-    if (!existsSync(f)) { console.log(`✗ ${cle} : ${f} absent`); echec = true; continue; }
+    if (!existsSync(f)) {
+      console.log(`${nommees.length ? '✗' : '·'} ${cle} : pas encore de cours`);
+      if (nommees.length) echec = true;
+      continue;
+    }
     let cours;
     try { cours = JSON.parse(readFileSync(f, 'utf8')); } catch (err) { console.log(`✗ ${cle} : JSON illisible (${err.message})`); echec = true; continue; }
     const r = verifier(cours);

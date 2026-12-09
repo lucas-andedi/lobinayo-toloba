@@ -40,6 +40,9 @@ export function normaliser(t) {
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    // Les voyelles ouvertes du lingala (ɛ, ɔ) se tapent souvent e et o.
+    .replace(/ɛ/g, 'e')
+    .replace(/ɔ/g, 'o')
     .replace(/[’`ʼ]/g, "'")
     .replace(/[.,!?;:«»"“”…()-]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -166,7 +169,13 @@ export function construireLecon(d, alea = Math.random) {
   const { lecon, nouveaux = [], connus = [], autresPhrases = [], audios = {}, avance = false } = d;
   const aVoix = (t) => Boolean(audios[t]);
   const items = [];
-  const ecrits = (lecon.exercices ?? []).map((x) => ({ ...x }));
+  // UNE LECON TIENT EN CINQ MINUTES ENVIRON. Les exercices ecrits au-dela du
+  // plafond ne sont pas perdus : on les tire au sort, une autre fois ce seront
+  // d'autres (refaire une lecon n'est donc jamais tout a fait pareil).
+  const plafondEcrits = lecon.type === 'grammaire' ? 6 : lecon.type === 'dialogue' ? 4 : 3;
+  const tousEcrits = (lecon.exercices ?? []).map((x) => ({ ...x }));
+  // Les questions d'un dialogue suivent la scene : on garde leur ordre.
+  const ecrits = lecon.type === 'dialogue' ? tousEcrits.slice(0, plafondEcrits) : melanger(tousEcrits, alea).slice(0, plafondEcrits);
 
   if (lecon.type === 'grammaire' && lecon.fiche) items.push({ type: 'fiche', fiche: lecon.fiche });
   if (lecon.type === 'dialogue' && lecon.dialogue) items.push({ type: 'dialogue', dialogue: lecon.dialogue });
@@ -187,7 +196,7 @@ export function construireLecon(d, alea = Math.random) {
   }
 
   // Les phrases, en alternant les deux sens, et les exercices ecrits glisses entre elles.
-  const phrases = (lecon.phrases ?? []).slice(0, lecon.type === 'vocabulaire' ? 5 : 4);
+  const phrases = melanger(lecon.phrases ?? [], alea).slice(0, lecon.type === 'vocabulaire' ? 4 : 3);
   const dialogueCourt = lecon.type === 'dialogue'
     ? melanger((lecon.dialogue?.repliques ?? []).filter((r) => tuilesDe(r.texte).length >= 2 && tuilesDe(r.texte).length <= 7), alea).slice(0, 2)
     : [];
@@ -208,8 +217,8 @@ export function construireLecon(d, alea = Math.random) {
   }
 
   // A partir de la deuxieme unite : taper un ou deux mots de memoire.
-  if (avance && nouveaux.length) {
-    for (const m of melanger(nouveaux, alea).slice(0, 2)) items.push(ecrire(m));
+  if (avance && nouveaux.length && lecon.type === 'vocabulaire') {
+    for (const m of melanger(nouveaux, alea).slice(0, 1)) items.push(ecrire(m));
   }
   return items.map((x, i) => ({ ...x, cle: `${i}-${x.type}` }));
 }

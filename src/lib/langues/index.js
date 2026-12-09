@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { LANGUES } from './langues';
+import { normaliser } from './exercices';
 
 export { LANGUES, RACINE_LANGUES } from './langues';
 
@@ -29,7 +30,12 @@ export function lireCours(cle) {
   let cours = null;
   if (meta && existsSync(f)) {
     try {
-      cours = { ...JSON.parse(readFileSync(f, 'utf8')), meta };
+      const brut = JSON.parse(readFileSync(f, 'utf8'));
+      // UN PROVERBE DOUTEUX NE SE PUBLIE PAS. Un mot incertain sert encore a
+      // l'exercice (le relecteur le corrigera) ; un proverbe, lui, se donne
+      // comme une sagesse transmise : s'il n'est pas atteste, ce serait une
+      // invention. Ceux qui portent « aVerifier » attendent leur relecture.
+      cours = { ...brut, aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), proverbes: (brut.proverbes ?? []).filter((p) => !p.aVerifier), proverbesEnAttente: (brut.proverbes ?? []).filter((p) => p.aVerifier).length, meta };
     } catch {
       cours = null;
     }
@@ -106,4 +112,56 @@ export function textesDeLecon(cours, lecon) {
   for (const p of lecon.phrases ?? []) t.push(p.texte);
   for (const r of lecon.dialogue?.repliques ?? []) t.push(r.texte);
   return [...new Set(t.filter(Boolean))];
+}
+
+/**
+ * LE DICTIONNAIRE d'une langue : les mots du cours d'abord (relus avec le
+ * cours, et relies a leur lecon), puis ceux du dictionnaire libre
+ * (Wiktionnaire, etc. : src/lib/langues/<cle>/dictionnaire.json, construit par
+ * outils/dictionnaires/). Un meme mot n'apparait qu'une fois ; le cours gagne.
+ * Renvoie { entrees, credits } ou null si la langue n'a pas de dictionnaire.
+ */
+const memoireDico = new Map();
+export function lireDictionnaire(cle) {
+  if (memoireDico.has(cle)) return memoireDico.get(cle);
+  const cours = lireCours(cle);
+  const f = join(DOSSIER, cle, 'dictionnaire.json');
+  let dico = null;
+  if (cours && existsSync(f)) {
+    try {
+      dico = JSON.parse(readFileSync(f, 'utf8'));
+    } catch {
+      dico = null;
+    }
+  }
+  if (!dico) {
+    memoireDico.set(cle, null);
+    return null;
+  }
+  const ou = new Map();
+  for (const l of leconsAPlat(cours)) for (const id of l.nouveaux ?? []) ou.set(id, l.id);
+  const vus = new Set();
+  const entrees = [];
+  for (const m of cours.lexique) {
+    const k = normaliser(m.mot);
+    if (vus.has(k)) continue;
+    vus.add(k);
+    entrees.push({ mot: m.mot, sens: [m.fr, ...(m.autresFr ?? [])], nature: m.nature, pluriel: m.pluriel ?? null, exemple: m.exemple ?? null, source: 'cours', lecon: ou.get(m.id) ?? null });
+  }
+  for (const e of dico.entrees ?? []) {
+    const k = normaliser(e.mot);
+    if (!k || vus.has(k) || !e.sens?.length) continue;
+    vus.add(k);
+    entrees.push({ mot: e.mot, sens: e.sens, nature: e.nature ?? null, pluriel: e.pluriel ?? null, exemple: e.exemple ?? null, source: e.source, lien: e.lien ?? null, traduitDe: e.traduitDe ?? null });
+  }
+  entrees.sort((a, b) => normaliser(a.mot).localeCompare(normaliser(b.mot), 'fr'));
+  const r = { entrees, credits: dico.credits ?? [] };
+  memoireDico.set(cle, r);
+  return r;
+}
+
+/** La premiere lettre d'un mot, pour ranger le dictionnaire (a-z, sinon « autres »). */
+export function lettreDe(mot) {
+  const c = normaliser(mot).charAt(0);
+  return /[a-z]/.test(c) ? c : 'autres';
 }

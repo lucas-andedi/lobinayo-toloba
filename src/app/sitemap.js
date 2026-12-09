@@ -1,4 +1,4 @@
-import { languesOuvertes } from '@/lib/langues';
+import { languesOuvertes, lettreDe, lireDictionnaire } from '@/lib/langues';
 import { SITE_URL } from '@/lib/seo';
 
 // Les pages a faire connaitre : l'accueil, et pour chaque langue son chemin,
@@ -15,7 +15,10 @@ export default function sitemap() {
       ...c.grammaire.map((f) => page(`/${c.langue}/grammaire/${f.id}`, 0.7)),
       page(`/${c.langue}/lexique`, 0.8),
       page(`/${c.langue}/sons`),
-      page(`/${c.langue}/proverbes`),
+      ...(c.proverbes.length ? [page(`/${c.langue}/proverbes`)] : []),
+      ...(c.aDictionnaire
+        ? [page(`/${c.langue}/dictionnaire`, 0.8), ...[...new Set(lireDictionnaire(c.langue).entrees.map((e) => lettreDe(e.mot)))].map((l) => page(`/${c.langue}/dictionnaire/${l}`, 0.5))]
+        : []),
     ]),
   ];
 }
