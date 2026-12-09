@@ -1,0 +1,911 @@
+{
+  "conversations": [
+    {
+      "id": "c01",
+      "titre": "Mamu Kabedi devant l'église",
+      "unite": "u01",
+      "objectif": "Saluer une vieille maman le matin, prendre de ses nouvelles et de celles de tes parents, la remercier et lui dire au revoir.",
+      "toi": "Kabeya",
+      "scene": {
+        "decor": "eglise",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Kabeya", "age": "ado", "genre": "m", "tenue": "chemise", "peau": "brun", "coiffure": "courts", "pose": "salue", "regard": "droite", "tient": null, "bulle": "Moyo webe, mamu!" },
+          { "nom": "Mamu Kabedi", "age": "aine", "genre": "f", "tenue": "pagne", "peau": "cacao", "coiffure": "gris", "pose": "assis", "regard": "gauche", "tient": null, "bulle": "Moyo, Kabeya!" }
+        ],
+        "objets": [],
+        "recit": "Dimanche, huit heures moins le quart, devant l'église du quartier, à Mbuji-Mayi. Kabeya arrive dans sa chemise repassée. Mamu Kabedi, la vieille maman que toute la paroisse connaît, est déjà assise sur le banc près de la porte."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Moyo, Kabeya!",
+          "fr": "Bonjour, Kabeya !",
+          "reponses": [
+            { "texte": "Moyo webe, mamu!", "fr": "Bonjour à toi, maman !", "juste": true },
+            { "texte": "Shala bimpe, mamu!", "fr": "Au revoir, maman !", "juste": false, "pourquoi": "Tu viens d'arriver ! « Shala bimpe », on le dit au moment de partir. Là, on rend le bonjour." },
+            { "texte": "Tuasakidila be, mamu!", "fr": "Merci beaucoup, maman !", "juste": false, "pourquoi": "Elle ne t'a rien donné, elle t'a salué. Rends-lui d'abord son bonjour." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Mulala bishi?",
+          "fr": "Tu as bien dormi ?",
+          "reponses": [
+            { "texte": "Bimpe, kadi wewe, mamu?", "fr": "Bien, et toi, maman ?", "juste": true },
+            { "texte": "Moyo wenu!", "fr": "Bonjour à vous !", "juste": false, "pourquoi": "Vous vous êtes déjà salués, et « wenu » s'adresse à plusieurs personnes. Elle veut savoir comment tu as dormi." },
+            { "texte": "Netumonangane, mamu!", "fr": "À bientôt, maman !", "juste": false, "pourquoi": "« Netumonangane », c'est pour se quitter. La conversation commence à peine." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Bimpe kakese. Malu kayi?",
+          "fr": "À peu près bien. Quelles nouvelles ?",
+          "reponses": [
+            { "texte": "Malu mimpe, mamu.", "fr": "Ça va bien, maman.", "juste": true },
+            { "texte": "Mulala bishi, mamu?", "fr": "Tu as bien dormi, maman ?", "juste": false, "pourquoi": "Tu lui as déjà demandé comment elle a dormi, et elle t'a répondu. Maintenant, c'est elle qui attend tes nouvelles." },
+            { "texte": "Eyo, moyo!", "fr": "Oui, bonjour !", "juste": false, "pourquoi": "« Eyo, moyo » répond à un bonjour. Elle ne te salue plus : elle te demande des nouvelles." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Tatu webe ne mamu webe badi bimpe anyi?",
+          "fr": "Ton papa et ta maman vont bien ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, badi bimpe, mamu.", "fr": "Oui, ils vont bien, maman.", "juste": true, "aVerifier": true },
+            { "texte": "Eyo, ndi bimpe.", "fr": "Oui, je vais bien.", "juste": false, "pourquoi": "Elle te parle de tes parents, pas de toi. Pour eux, on dit « badi » (ils sont) ; « ndi », c'est toi." },
+            { "texte": "Ndi nkulomba, mamu.", "fr": "S'il te plaît, maman.", "juste": false, "pourquoi": "« Ndi nkulomba », c'est pour demander quelque chose. Elle, elle attend des nouvelles de ta famille." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Bimpe be. Sombaku, muananyi.",
+          "fr": "Très bien. Assieds-toi, mon enfant.",
+          "reponses": [
+            { "texte": "Tuasakidila, mamu.", "fr": "Merci, maman.", "juste": true },
+            { "texte": "Konkonko!", "fr": "Toc, toc !", "juste": false, "pourquoi": "On dit « konkonko » devant une porte pour s'annoncer. Tu es déjà à côté d'elle : elle te fait une place, tu la remercies." },
+            { "texte": "Malu kayi, mamu?", "fr": "Quelles nouvelles, maman ?", "juste": false, "pourquoi": "Vous avez déjà échangé les nouvelles. Elle t'offre une place sur le banc : on dit merci." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Shala bimpe, Kabeya. Ndi mbuela mu ekeleziya.",
+          "fr": "Reste bien, Kabeya. J'entre dans l'église.",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Waya bimpe, mamu! Netumonangane.", "fr": "Va bien, maman ! À bientôt.", "juste": true, "aVerifier": true },
+            { "texte": "Shala bimpe, mamu!", "fr": "Reste bien, maman !", "juste": false, "pourquoi": "C'est elle qui s'en va, toi tu restes sur le banc. « Shala bimpe », c'est pour celui qui reste ; à celle qui part, on dit « waya bimpe »." },
+            { "texte": "Moyo webe, mamu!", "fr": "Bonjour à toi, maman !", "juste": false, "pourquoi": "Vous vous êtes salués tout à l'heure. Elle te quitte : on lui dit au revoir." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mamu Kabedi", "texte": "Eyo, netumonangane, muananyi!", "fr": "Oui, à bientôt, mon enfant !" }
+    },
+    {
+      "id": "c02",
+      "titre": "Le nouveau devant le maître",
+      "unite": "u02",
+      "objectif": "Te présenter à ton nouvel enseignant : ton nom, d'où tu viens, où tu habites, les langues que tu parles.",
+      "toi": "Kanku",
+      "scene": {
+        "decor": "salle-de-classe",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Kanku", "age": "ado", "genre": "m", "tenue": "uniforme", "peau": "cannelle", "coiffure": "afro", "pose": "debout", "regard": "droite", "tient": "cahier", "bulle": "Dina dianyi ndi Kanku." },
+          { "nom": "Tatu Tshiamala", "age": "adulte", "genre": "m", "tenue": "chemise", "peau": "ebene", "coiffure": "courts", "pose": "parle", "regard": "gauche", "tient": "craie", "bulle": "Dina diebe nganyi?" },
+          { "nom": "Mbuyi", "age": "ado", "genre": "m", "tenue": "uniforme", "peau": "ebene", "coiffure": "ras", "pose": "assis", "regard": "gauche", "tient": null, "bulle": null }
+        ],
+        "objets": ["tableau-noir"],
+        "recit": "Le jour de la rentrée, à Mbuji-Mayi, la première heure de cours. Tatu Tshiamala, l'enseignant, fait l'appel ; il tombe sur un nom qu'il ne connaît pas et fait lever Kanku, le nouveau venu de Kinshasa."
+      },
+      "tours": [
+        {
+          "qui": "Tatu Tshiamala",
+          "texte": "Moyo! Dina diebe nganyi?",
+          "fr": "Bonjour ! Comment t'appelles-tu ?",
+          "reponses": [
+            { "texte": "Dina dianyi ndi Kanku, tatu.", "fr": "Je m'appelle Kanku, monsieur.", "juste": true },
+            { "texte": "Yeye udi Mbuyi.", "fr": "Lui, c'est Mbuyi.", "juste": false, "pourquoi": "Il veut ton nom à toi, pas celui de ton voisin. Pour toi, c'est « dina dianyi », mon nom." },
+            { "texte": "Dina diebe nganyi?", "fr": "Comment t'appelles-tu ?", "juste": false, "pourquoi": "Tu lui renvoies sa question ! C'est l'enseignant qui fait l'appel : réponds-lui d'abord." }
+          ]
+        },
+        {
+          "qui": "Tatu Tshiamala",
+          "texte": "Kanku, udi mufume penyi?",
+          "fr": "Kanku, tu viens d'où ?",
+          "reponses": [
+            { "texte": "Ndi mufume ku Kinshasa.", "fr": "Je viens de Kinshasa.", "juste": true },
+            { "texte": "Ndi musombele mu cimenga.", "fr": "J'habite en ville.", "juste": false, "pourquoi": "Il demande d'où tu viens (kufuma), pas où tu habites (kusomba). Ça, ce sera la question suivante." },
+            { "texte": "Meme ndi mulongi.", "fr": "Moi, je suis élève.", "juste": false, "pourquoi": "Il le voit bien, tu es dans sa classe en uniforme ! Il veut savoir de quelle ville tu arrives." }
+          ]
+        },
+        {
+          "qui": "Tatu Tshiamala",
+          "texte": "Kadi mu Mbujimayi, udi musombele penyi?",
+          "fr": "Et ici, à Mbuji-Mayi, tu habites où ?",
+          "reponses": [
+            { "texte": "Ndi musombele mu cimenga, ne Mamu Ngoyi.", "fr": "J'habite en ville, chez maman Ngoyi.", "juste": true, "aVerifier": true },
+            { "texte": "Ndi muena Mbujimayi.", "fr": "Je suis de Mbuji-Mayi.", "juste": false, "pourquoi": "Ce n'est pas vrai, tu viens de Kinshasa. Et puis il ne te demande pas ton origine, mais l'endroit où tu loges." },
+            { "texte": "Bobu badi basombele mu Kananga.", "fr": "Eux, ils habitent à Kananga.", "juste": false, "pourquoi": "Tu parles d'autres gens (bobu, eux). Il te demande où toi, tu habites : « ndi musombele »." }
+          ]
+        },
+        {
+          "qui": "Tatu Tshiamala",
+          "texte": "Udi wakula Ciluba anyi?",
+          "fr": "Tu parles ciluba ?",
+          "reponses": [
+            { "texte": "Kakese, tatu. Ndi ndonga Ciluba.", "fr": "Un peu, monsieur. J'apprends le ciluba.", "juste": true },
+            { "texte": "Nudi balongi anyi?", "fr": "Vous êtes élèves ?", "juste": false, "pourquoi": "Tu poses une question à plusieurs personnes, alors que c'est lui qui t'interroge. Réponds-lui : parles-tu ciluba ?" },
+            { "texte": "Yeye udi wakula Ciluba.", "fr": "Lui, il parle ciluba.", "juste": false, "pourquoi": "« Yeye », c'est « lui ». Il te demande si TOI tu le parles : commence par « ndi » ou réponds « kakese »." }
+          ]
+        },
+        {
+          "qui": "Tatu Tshiamala",
+          "texte": "Kadi Mfualanse?",
+          "fr": "Et le français ?",
+          "reponses": [
+            { "texte": "Eyo, ndi ngakula Mfualanse.", "fr": "Oui, je parle français.", "juste": true },
+            { "texte": "Eyo, udi wakula Mfualanse.", "fr": "Oui, tu parles français.", "juste": false, "pourquoi": "« Udi wakula », c'est « tu parles ». Tu parles de toi : « ndi ngakula »." },
+            { "texte": "Eyo, tudi balongi.", "fr": "Oui, nous sommes élèves.", "juste": false, "pourquoi": "Il te parle de la langue française, pas de ta classe." }
+          ]
+        },
+        {
+          "qui": "Tatu Tshiamala",
+          "texte": "Bimpe be! Yeye udi Mbuyi, muena Mbujimayi.",
+          "fr": "Très bien ! Lui, c'est Mbuyi, il est de Mbuji-Mayi.",
+          "reponses": [
+            { "texte": "Moyo, Mbuyi! Meme ndi Kanku.", "fr": "Salut, Mbuyi ! Moi, c'est Kanku.", "juste": true },
+            { "texte": "Mmeme, Kanku.", "fr": "C'est moi, Kanku.", "juste": false, "pourquoi": "« Mmeme », c'est ce qu'on répond quand quelqu'un demande « Nganyi ? » derrière une porte. Ici, on te présente Mbuyi : salue-le." },
+            { "texte": "Shala bimpe, Mbuyi!", "fr": "Au revoir, Mbuyi !", "juste": false, "pourquoi": "Vous venez à peine de faire connaissance ! On commence par le saluer." }
+          ]
+        },
+        {
+          "qui": "Tatu Tshiamala",
+          "texte": "Sombaku ne Mbuyi.",
+          "fr": "Assieds-toi à côté de Mbuyi.",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, tatu. Tuasakidila.", "fr": "Oui, monsieur. Merci.", "juste": true },
+            { "texte": "Konkonko!", "fr": "Toc, toc !", "juste": false, "pourquoi": "Tu es déjà dans la classe : « konkonko », c'est pour s'annoncer devant une porte." },
+            { "texte": "Netumonangane, tatu!", "fr": "À bientôt, monsieur !", "juste": false, "pourquoi": "Tu ne pars pas, tu vas t'asseoir. La journée de classe commence." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mbuyi", "texte": "Moyo webe, Kanku! Sombaku.", "fr": "Salut, Kanku ! Assieds-toi." }
+    },
+    {
+      "id": "c03",
+      "titre": "Les questions de Kaku",
+      "unite": "u03",
+      "objectif": "Donner à ta grand-mère des nouvelles de toute la famille, en disant bien « mon », « ton » et « son ».",
+      "toi": "Tshibola",
+      "scene": {
+        "decor": "salon",
+        "moment": "midi",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Kaku", "age": "aine", "genre": "f", "tenue": "pagne", "peau": "brun", "coiffure": "gris", "pose": "assis", "regard": "droite", "tient": null, "bulle": "Tatu webe udi penyi?" },
+          { "nom": "Tshibola", "age": "ado", "genre": "f", "tenue": "robe", "peau": "noisette", "coiffure": "nattes", "pose": "parle", "regard": "gauche", "tient": "verre", "bulle": "Tatu wanyi udi mu cimenga." }
+        ],
+        "objets": ["television"],
+        "recit": "Samedi, une heure de l'après-midi, à Kananga. Kaku, la grand-mère, vient d'arriver du village avec un sac d'arachides. Tshibola lui apporte un verre d'eau ; la vieille dame veut des nouvelles de tout le monde."
+      },
+      "tours": [
+        {
+          "qui": "Kaku",
+          "texte": "Moyo, muananyi! Malu kayi?",
+          "fr": "Bonjour, mon enfant ! Quelles nouvelles ?",
+          "reponses": [
+            { "texte": "Moyo webe, kaku! Malu mimpe.", "fr": "Bonjour, grand-mère ! Ça va bien.", "juste": true },
+            { "texte": "Moyo wenu!", "fr": "Bonjour à vous !", "juste": false, "pourquoi": "« Wenu », c'est pour plusieurs personnes. Kaku est seule : « moyo webe »." },
+            { "texte": "Mulala bishi, kaku?", "fr": "Tu as bien dormi, grand-mère ?", "juste": false, "pourquoi": "C'est la salutation du matin, et il est une heure de l'après-midi. Et puis elle t'a demandé tes nouvelles : réponds-lui." }
+          ]
+        },
+        {
+          "qui": "Kaku",
+          "texte": "Tatu webe udi penyi?",
+          "fr": "Où est ton papa ?",
+          "reponses": [
+            { "texte": "Tatu wanyi udi mu cimenga.", "fr": "Mon papa est en ville.", "juste": true },
+            { "texte": "Tatu webe udi mu cimenga.", "fr": "Ton papa est en ville.", "juste": false, "pourquoi": "« Webe », c'est « ton ». Tu parlerais du père de Kaku ! Ton papa à toi, c'est « tatu wanyi »." },
+            { "texte": "Mamu wanyi udi mu cimenga.", "fr": "Ma maman est en ville.", "juste": false, "pourquoi": "Elle t'a demandé où est ton papa, pas ta maman." }
+          ]
+        },
+        {
+          "qui": "Kaku",
+          "texte": "Kadi mamu webe?",
+          "fr": "Et ta maman ?",
+          "reponses": [
+            { "texte": "Mamu wanyi udi ku cisalu.", "fr": "Ma maman est au marché.", "juste": true },
+            { "texte": "Eu mmamu wanyi.", "fr": "C'est ma maman.", "juste": false, "pourquoi": "« Eu mmamu wanyi », on le dit pour montrer quelqu'un, sur une photo par exemple. Kaku veut savoir où elle est." },
+            { "texte": "Mamu wende udi ku cisalu.", "fr": "Sa maman à lui est au marché.", "juste": false, "pourquoi": "« Wende », c'est « son, sa » : la maman de quelqu'un d'autre. La tienne, c'est « mamu wanyi »." }
+          ]
+        },
+        {
+          "qui": "Kaku",
+          "texte": "Yaya webe Mbuyi udi ne bana bungi kayi?",
+          "fr": "Ta grande sœur Mbuyi a combien d'enfants ?",
+          "reponses": [
+            { "texte": "Udi ne muana umue, muana wa bakaji.", "fr": "Elle a un enfant, une fille.", "juste": true, "aVerifier": true },
+            { "texte": "Ndi ne yaya ne muakunyi.", "fr": "J'ai une grande sœur et un cadet.", "juste": false, "pourquoi": "Là, tu parles de toi. Kaku veut savoir combien d'enfants a Mbuyi." },
+            { "texte": "Bayende udi Kalala.", "fr": "Son mari, c'est Kalala.", "juste": false, "pourquoi": "C'est vrai, mais elle te demande les enfants de Mbuyi, pas le nom de son mari." }
+          ]
+        },
+        {
+          "qui": "Kaku",
+          "texte": "Muana wa bakaji! Dina diende nganyi?",
+          "fr": "Une fille ! Comment s'appelle-t-elle ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Dina diende ndi Kapinga.", "fr": "Elle s'appelle Kapinga.", "juste": true, "aVerifier": true },
+            { "texte": "Dina dianyi ndi Tshibola.", "fr": "Je m'appelle Tshibola.", "juste": false, "pourquoi": "Ça, c'est TON nom. Kaku demande le nom du bébé : « dina diende », son nom." },
+            { "texte": "Dina diebe nganyi?", "fr": "Comment t'appelles-tu ?", "juste": false, "pourquoi": "Tu demandes son nom à ta propre grand-mère ! Elle attend le nom du bébé." }
+          ]
+        },
+        {
+          "qui": "Kaku",
+          "texte": "Kadi muakunyi webe Tshimanga udi bimpe anyi?",
+          "fr": "Et ton petit frère Tshimanga, il va bien ?",
+          "reponses": [
+            { "texte": "Eyo, kaku. Udi bimpe be.", "fr": "Oui, grand-mère. Il va très bien.", "juste": true },
+            { "texte": "Eyo, ndi bimpe be.", "fr": "Oui, je vais très bien.", "juste": false, "pourquoi": "Elle parle de Tshimanga. Pour lui, c'est « udi » (il est) ; « ndi », c'est toi." },
+            { "texte": "Tshimanga udi muana wa balume.", "fr": "Tshimanga est un garçon.", "juste": false, "pourquoi": "Kaku le sait bien, c'est son petit-fils ! Elle veut savoir s'il va bien." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Kaku", "texte": "Bimpe be! Tuasakidila, muananyi.", "fr": "Très bien ! Merci, mon enfant." }
+    },
+    {
+      "id": "c04",
+      "titre": "Les bananes de Mamu Mbelu",
+      "unite": "u04",
+      "objectif": "Demander un prix au marché, dire que c'est trop cher, discuter, payer et réclamer ton petit supplément.",
+      "toi": "Mbuyi",
+      "scene": {
+        "decor": "marche",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Mbuyi", "age": "ado", "genre": "m", "tenue": "tshirt", "peau": "cacao", "coiffure": "courts", "pose": "montre", "regard": "droite", "tient": null, "bulle": "Bungi kayi, mamu?" },
+          { "nom": "Mamu Mbelu", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "miel", "coiffure": "foulard", "pose": "parle", "regard": "gauche", "tient": "banane", "bulle": "Bibote bisatu, cinunu." }
+        ],
+        "objets": ["bassine", "argent"],
+        "recit": "Samedi, neuf heures, au grand marché de Mbuji-Mayi. Mbuyi a six cents francs dans la poche et la liste de sa mère. Sous son parasol délavé, Mamu Mbelu a rangé ses bananes en petits tas de trois."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Mbelu",
+          "texte": "Moyo, muananyi! Udi usumba bibote anyi?",
+          "fr": "Bonjour, mon enfant ! Tu achètes des bananes ?",
+          "reponses": [
+            { "texte": "Eyo, mamu. Bibote bisatu bungi kayi?", "fr": "Oui, maman. Trois bananes, c'est combien ?", "juste": true },
+            { "texte": "Udi upana bibote anyi?", "fr": "Tu vends des bananes ?", "juste": false, "pourquoi": "Tu le vois bien, elle a des bananes plein son étal ! Elle te demande si tu en achètes : réponds et demande le prix." },
+            { "texte": "Ndi ne bana basatu.", "fr": "J'ai trois enfants.", "juste": false, "pourquoi": "Attention : « bana », ce sont des enfants ! Les bananes, c'est « bibote ». Et à quinze ans, trois enfants, ce serait beaucoup." }
+          ]
+        },
+        {
+          "qui": "Mamu Mbelu",
+          "texte": "Bibote bisatu, cinunu.",
+          "fr": "Trois bananes, mille francs.",
+          "reponses": [
+            { "texte": "Mmushinga mukole be! Puekesha, mamu.", "fr": "C'est trop cher ! Baisse un peu, maman.", "juste": true },
+            { "texte": "Mmushinga mutekete!", "fr": "C'est bon marché !", "juste": false, "pourquoi": "Mille francs pour trois bananes, ce n'est pas bon marché ! Et si tu dis ça, elle ne baissera jamais son prix." },
+            { "texte": "Mpeshaku nsakidilu, mamu!", "fr": "Donne-moi un petit supplément, maman !", "juste": false, "pourquoi": "Le supplément, on le demande à la fin, quand on a payé. Là, vous n'êtes même pas d'accord sur le prix." }
+          ]
+        },
+        {
+          "qui": "Mamu Mbelu",
+          "texte": "Udi ne makuta bungi kayi?",
+          "fr": "Tu as combien d'argent ?",
+          "reponses": [
+            { "texte": "Ndi ne nkama isambombo.", "fr": "J'ai six cents francs.", "juste": true },
+            { "texte": "Udi ne makuta bungi kayi?", "fr": "Tu as combien d'argent ?", "juste": false, "pourquoi": "Tu lui renvoies sa question ! C'est toi qui achètes : dis-lui combien tu as." },
+            { "texte": "Ndi nsumba bibote bibidi.", "fr": "J'achète deux bananes.", "juste": false, "pourquoi": "Elle te demande combien tu as dans la poche, pas combien de bananes tu veux." }
+          ]
+        },
+        {
+          "qui": "Mamu Mbelu",
+          "texte": "To, muananyi. Nkama muanda mukulu.",
+          "fr": "Non, mon enfant. Huit cents.",
+          "reponses": [
+            { "texte": "Nkama isambombo, mamu. Ndi nkulomba!", "fr": "Six cents, maman. S'il te plaît !", "juste": true },
+            { "texte": "Bimpe, nkama muanda mukulu.", "fr": "D'accord, huit cents.", "juste": false, "pourquoi": "Tu n'as que six cents francs ! Tiens bon et redis ton prix, poliment." },
+            { "texte": "Cinunu ne nkama itanu.", "fr": "Mille cinq cents.", "juste": false, "pourquoi": "Tu fais monter le prix au lieu de le faire descendre ! Elle va bien rire." }
+          ]
+        },
+        {
+          "qui": "Mamu Mbelu",
+          "texte": "Bimpe, nkama isambombo. Angataku.",
+          "fr": "D'accord, six cents. Prends.",
+          "reponses": [
+            { "texte": "Tuasakidila, mamu. Ndi mfuta nkama isambombo.", "fr": "Merci, maman. Je paie six cents.", "juste": true },
+            { "texte": "Mmushinga mukole be!", "fr": "C'est trop cher !", "juste": false, "pourquoi": "Elle vient d'accepter ton prix ! Maintenant, on remercie et on paie." },
+            { "texte": "Ndi nsumba bibote bibidi.", "fr": "J'achète deux bananes.", "juste": false, "pourquoi": "Vous avez discuté le prix d'un tas de trois. Si tu changes d'avis maintenant, elle va se fâcher." }
+          ]
+        },
+        {
+          "qui": "Mamu Mbelu",
+          "texte": "Tuasakidila, muananyi.",
+          "fr": "Merci, mon enfant.",
+          "reponses": [
+            { "texte": "Mpeshaku nsakidilu, mamu!", "fr": "Donne-moi un petit supplément, maman !", "juste": true },
+            { "texte": "Puekesha, mamu.", "fr": "Baisse un peu, maman.", "juste": false, "pourquoi": "Le prix est fixé et tu as payé. Maintenant, c'est le moment du petit supplément, le nsakidilu." },
+            { "texte": "Bungi kayi, mamu?", "fr": "C'est combien, maman ?", "juste": false, "pourquoi": "Tu connais déjà le prix, tu viens de payer six cents." }
+          ]
+        },
+        {
+          "qui": "Mamu Mbelu",
+          "texte": "Ah, wewe! Angataku cibote cimue.",
+          "fr": "Ah, toi alors ! Tiens, une banane de plus.",
+          "reponses": [
+            { "texte": "Tuasakidila be, mamu! Shala bimpe.", "fr": "Merci beaucoup, maman ! Au revoir.", "juste": true },
+            { "texte": "Waya bimpe, mamu!", "fr": "Va bien, maman !", "juste": false, "pourquoi": "C'est toi qui t'en vas ; elle reste à son étal. À celle qui reste, on dit « shala bimpe »." },
+            { "texte": "Ndi ne makuta kakese.", "fr": "J'ai un peu d'argent.", "juste": false, "pourquoi": "Elle t'offre une banane : c'est le moment de dire un grand merci, pas de parler d'argent." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mamu Mbelu", "texte": "Waya bimpe, muananyi!", "fr": "Va bien, mon enfant !", "aVerifier": true }
+    },
+    {
+      "id": "c05",
+      "titre": "Au malewa de Mamu Kabanga",
+      "unite": "u05",
+      "objectif": "Commander à manger et à boire dans un petit restaurant, dire ce que tu veux, remercier et payer.",
+      "toi": "Kalala",
+      "scene": {
+        "decor": "malewa",
+        "moment": "midi",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Kalala", "age": "ado", "genre": "m", "tenue": "tshirt", "peau": "ebene", "coiffure": "ras", "pose": "assis", "regard": "droite", "tient": null, "bulle": "Tudi basue bidia." },
+          { "nom": "Kabasele", "age": "ado", "genre": "m", "tenue": "sport", "peau": "cacao", "coiffure": "courts", "pose": "assis", "regard": "droite", "tient": null, "bulle": null },
+          { "nom": "Mamu Kabanga", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "brun", "coiffure": "foulard", "pose": "parle", "regard": "gauche", "tient": "assiette", "bulle": "Nudi basue cinyi?" }
+        ],
+        "objets": ["marmite", "eau"],
+        "recit": "Samedi, midi passé, à côté du marché de Kananga. Kalala et Kabasele ont joué au foot toute la matinée ; ils s'assoient sur le banc du malewa de Mamu Kabanga, où les marmites fument encore."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Kabanga",
+          "texte": "Moyo wenu, bana! Nudi basue kudia cinyi?",
+          "fr": "Bonjour, les enfants ! Vous voulez manger quoi ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Moyo, mamu! Tudi basue bidia ne matamba.", "fr": "Bonjour, maman ! Nous voulons du bidia et des feuilles de manioc.", "juste": true },
+            { "texte": "Ndi ne nyota.", "fr": "J'ai soif.", "juste": false, "pourquoi": "Elle te demande ce que vous voulez manger. La boisson viendra juste après." },
+            { "texte": "Mamu udi ulamba biakudia.", "fr": "Maman prépare à manger.", "juste": false, "pourquoi": "Tu racontes ce que fait ta maman à la maison. Ici, c'est Mamu Kabanga qui prend ta commande." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabanga",
+          "texte": "Kudi mushipa ne nzolo. Nudi basue cinyi?",
+          "fr": "Il y a du poisson et du poulet. Vous voulez quoi ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Meme, nzolo. Kabasele, mushipa.", "fr": "Moi, du poulet. Kabasele, du poisson.", "juste": true },
+            { "texte": "Kudi munyinyi anyi?", "fr": "Il y a de la viande ?", "juste": false, "pourquoi": "Elle vient de te dire ce qu'il y a dans ses marmites : du poisson et du poulet. Choisis !" },
+            { "texte": "Tuakadia bidia ne nzolo.", "fr": "Nous avons mangé du bidia avec du poulet.", "juste": false, "pourquoi": "C'est du passé : « tuakadia », nous avons mangé. Vous n'avez encore rien mangé, vous commandez." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabanga",
+          "texte": "Nudi ne nyota anyi?",
+          "fr": "Vous avez soif ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, mamu. Tudi basue kunua mayi.", "fr": "Oui, maman. Nous voulons boire de l'eau.", "juste": true, "aVerifier": true },
+            { "texte": "Eyo, tudi ne nzala.", "fr": "Oui, nous avons faim.", "juste": false, "pourquoi": "Elle parle de soif (nyota), pas de faim (nzala). Vous avez déjà commandé à manger." },
+            { "texte": "Bana badi ne nyota.", "fr": "Les enfants ont soif.", "juste": false, "pourquoi": "On dirait que tu parles d'autres enfants. Pour vous deux, c'est « tudi », nous sommes." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabanga",
+          "texte": "Angatayi bidia, matamba ne nzolo.",
+          "fr": "Tenez : le bidia, les feuilles de manioc et le poulet.",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Tuasakidila, mamu!", "fr": "Merci, maman !", "juste": true },
+            { "texte": "Ndi musue kudia bidia.", "fr": "Je veux manger du bidia.", "juste": false, "pourquoi": "Tu as déjà commandé, et l'assiette est devant toi ! On dit merci." },
+            { "texte": "Mpeshaku nsakidilu!", "fr": "Donne-moi un petit supplément !", "juste": false, "pourquoi": "Tu n'as même pas goûté ni payé. Le supplément, c'est une petite faveur qu'on demande à la fin, au marché." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabanga",
+          "texte": "Udi musue mukele anyi?",
+          "fr": "Tu veux du sel ?",
+          "reponses": [
+            { "texte": "Eyo, mamu, kakese.", "fr": "Oui, maman, un peu.", "juste": true },
+            { "texte": "Eyo, ne nsukadi kakese.", "fr": "Oui, avec un peu de sucre.", "juste": false, "pourquoi": "Du sucre sur ton bidia ? Elle te propose du sel (mukele) ; le sucre (nsukadi), c'est pour le café." },
+            { "texte": "To, kakuena mukele to.", "fr": "Non, il n'y a pas de sel.", "juste": false, "pourquoi": "C'est elle qui sait ce qu'il y a dans sa cuisine ! Elle te demande si tu en veux." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabanga",
+          "texte": "Mushinga udi cinunu ne nkama itanu.",
+          "fr": "Ça fait mille cinq cents francs.",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Angataku makuta, mamu. Tuasakidila!", "fr": "Prends l'argent, maman. Merci !", "juste": true },
+            { "texte": "Puekesha, mamu.", "fr": "Baisse un peu, maman.", "juste": false, "pourquoi": "Vous avez déjà tout mangé ! Il fallait discuter avant, pas après avoir vidé les assiettes." },
+            { "texte": "Ndi ne nzala be!", "fr": "J'ai très faim !", "juste": false, "pourquoi": "Tu viens de manger une grosse assiette de bidia. Elle attend son argent." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mamu Kabanga", "texte": "Tuasakidila, bana! Netumonangane.", "fr": "Merci, les enfants ! À bientôt." }
+    },
+    {
+      "id": "c06",
+      "titre": "Le grand ménage du samedi",
+      "unite": "u06",
+      "objectif": "Répondre à ta mère qui organise la journée : dire ce que tu fais maintenant, où sont les choses de la maison, et ce qui manque.",
+      "toi": "Ngalula",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "matin",
+        "paysage": "savane",
+        "personnages": [
+          { "nom": "Mamu Ngandu", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "cacao", "coiffure": "foulard", "pose": "parle", "regard": "droite", "tient": "balai", "bulle": "Udi wenza cinyi?" },
+          { "nom": "Ngalula", "age": "ado", "genre": "f", "tenue": "pagne", "peau": "brun", "coiffure": "foulard", "pose": "debout", "regard": "gauche", "tient": null, "bulle": "Ndi ngowa mayi, mamu." }
+        ],
+        "objets": ["bassine", "seau", "chaise"],
+        "recit": "Samedi, six heures et demie, dans une parcelle de Mwene-Ditu. Mamu Ngandu a déjà le balai à la main : aujourd'hui, c'est le grand ménage. Ngalula sort de la maison, une serviette sur l'épaule."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Ngalula, mulala bishi?",
+          "fr": "Ngalula, tu as bien dormi ?",
+          "reponses": [
+            { "texte": "Bimpe, mamu. Kadi wewe?", "fr": "Bien, maman. Et toi ?", "juste": true },
+            { "texte": "Ndi ndala dilolo.", "fr": "Je me couche le soir.", "juste": false, "pourquoi": "Elle ne te demande pas quand tu te couches, mais si tu as bien dormi." },
+            { "texte": "Shala bimpe, mamu.", "fr": "Au revoir, maman.", "juste": false, "pourquoi": "La journée commence à peine, et vous allez la passer ensemble ! On répond à sa salutation." }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Bimpe. Udi wenza cinyi mpindieu?",
+          "fr": "Bien. Qu'est-ce que tu fais maintenant ?",
+          "reponses": [
+            { "texte": "Ndi ngowa mayi, mamu.", "fr": "Je me lave, maman.", "juste": true },
+            { "texte": "Ngakaya ku cisalu.", "fr": "Je suis allée au marché.", "juste": false, "pourquoi": "C'est du passé (ngakaya), et ce n'est même pas vrai : tu sors du lit ! « Mpindieu », c'est maintenant." },
+            { "texte": "Kanku udi ulala.", "fr": "Kanku dort.", "juste": false, "pourquoi": "Elle te demande ce que TOI tu fais. Pour Kanku, elle va demander juste après." }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Kadi Kanku udi penyi?",
+          "fr": "Et Kanku, où est-il ?",
+          "reponses": [
+            { "texte": "Udi ulala mu cibambalu.", "fr": "Il dort dans la chambre.", "juste": true },
+            { "texte": "Muendu udi pa mesa.", "fr": "La lampe est sur la table.", "juste": false, "pourquoi": "Elle cherche Kanku, pas la lampe !" },
+            { "texte": "Ndi ndala mu cibambalu.", "fr": "Je dors dans la chambre.", "juste": false, "pourquoi": "« Ndi ndala », c'est « je dors ». Tu es debout devant elle ; c'est Kanku qui dort : « udi ulala »." }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Lelu tudi tukomba nzubu!",
+          "fr": "Aujourd'hui, on balaie la maison !",
+          "reponses": [
+            { "texte": "Eyo, mamu. Ndi nkomba cibambalu.", "fr": "D'accord, maman. Je balaie la chambre.", "juste": true },
+            { "texte": "Tatu udi ukomba nzubu.", "fr": "C'est papa qui balaie la maison.", "juste": false, "pourquoi": "Bien essayé ! C'est à toi que maman parle, et tu ne vas pas te décharger sur papa." },
+            { "texte": "Butuku badi balala.", "fr": "La nuit, ils dorment.", "juste": false, "pourquoi": "Elle parle du ménage d'aujourd'hui, pas de la nuit. Dis-lui ce que tu vas balayer." }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Nkuasa idi penyi?",
+          "fr": "Où sont les chaises ?",
+          "reponses": [
+            { "texte": "Nkuasa ibidi idi mu cikuku.", "fr": "Deux chaises sont dans la cuisine.", "juste": true },
+            { "texte": "Bulalu budi mu cibambalu.", "fr": "Le lit est dans la chambre.", "juste": false, "pourquoi": "Elle cherche les chaises (nkuasa), pas le lit (bulalu)." },
+            { "texte": "Nkuasa ibidi ne mesa.", "fr": "Deux chaises et une table.", "juste": false, "pourquoi": "Tu fais la liste des meubles, mais elle veut savoir OÙ sont les chaises." }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Kudi mayi mu kanti anyi?",
+          "fr": "Il y a de l'eau dans le seau ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "To, mamu. Kakuena mayi to.", "fr": "Non, maman. Il n'y a pas d'eau.", "juste": true },
+            { "texte": "Eyo, ndi ngowa mayi.", "fr": "Oui, je me lave.", "juste": false, "pourquoi": "Elle ne demande pas si tu te laves : elle regarde dans le seau. Y a-t-il de l'eau ?" },
+            { "texte": "Kudi nkunyi anyi?", "fr": "Il y a du bois ?", "juste": false, "pourquoi": "Tu réponds par une autre question, sur le bois. Elle parle de l'eau du seau." }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Pashishe, sunaku mayi ku musulu ne Kanku.",
+          "fr": "Ensuite, va puiser de l'eau à la rivière avec Kanku.",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, mamu. Tudi tuya mpindieu.", "fr": "D'accord, maman. Nous y allons maintenant.", "juste": true },
+            { "texte": "Makelela ngakaya ku musulu.", "fr": "Hier, je suis allée à la rivière.", "juste": false, "pourquoi": "C'est du passé. Elle te demande d'y aller aujourd'hui : réponds au présent." },
+            { "texte": "Tudi tupingana ku nzubu.", "fr": "Nous rentrons à la maison.", "juste": false, "pourquoi": "Vous êtes déjà à la maison ! Il faut d'abord aller à la rivière." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mamu Ngandu", "texte": "Bimpe be, muananyi!", "fr": "Très bien, mon enfant !" }
+    },
+    {
+      "id": "c07",
+      "titre": "Après le match, au dispensaire",
+      "unite": "u07",
+      "objectif": "Expliquer à l'infirmière et au médecin où tu as mal, répondre à leurs questions avec « non » et « je ne sais pas », puis payer et remercier.",
+      "toi": "Mbuyi",
+      "scene": {
+        "decor": "centre-de-sante",
+        "moment": "soir",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Mbuyi", "age": "ado", "genre": "m", "tenue": "sport", "peau": "ebene", "coiffure": "afro", "pose": "assis", "regard": "droite", "tient": null, "bulle": "Mukolo wanyi udi unsama." },
+          { "nom": "Mamu Musau", "age": "adulte", "genre": "f", "tenue": "blouse", "peau": "cacao", "coiffure": "chignon", "pose": "ecoute", "regard": "gauche", "tient": null, "bulle": "Malu kayi?" },
+          { "nom": "Docteur Ilunga", "age": "adulte", "genre": "m", "tenue": "blouse", "peau": "brun", "coiffure": "courts", "pose": "debout", "regard": "gauche", "tient": null, "bulle": null }
+        ],
+        "objets": [],
+        "recit": "Cinq heures du soir, au dispensaire du quartier, à Mbuji-Mayi. Mbuyi est tombé pendant le match et boite jusqu'au banc d'attente, couvert de poussière rouge. Mamu Musau, l'infirmière, s'approche de lui."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Musau",
+          "texte": "Moyo, muananyi. Malu kayi?",
+          "fr": "Bonjour, mon enfant. Qu'est-ce qui ne va pas ?",
+          "reponses": [
+            { "texte": "Moyo, mamu. Mukolo wanyi udi unsama.", "fr": "Bonjour, maman. J'ai mal à la jambe.", "juste": true },
+            { "texte": "Malu mimpe, mamu.", "fr": "Ça va bien, maman.", "juste": false, "pourquoi": "Au dispensaire, « malu kayi ? » veut dire « qu'est-ce qui ne va pas ? ». Si tout va bien, pourquoi boites-tu jusqu'ici ?" },
+            { "texte": "Muana udi usama.", "fr": "L'enfant est malade.", "juste": false, "pourquoi": "Tu parles d'un autre enfant. C'est toi qu'elle soigne : dis-lui où TU as mal." }
+          ]
+        },
+        {
+          "qui": "Mamu Musau",
+          "texte": "Udi ne disama dia luya anyi?",
+          "fr": "Tu as de la fièvre ?",
+          "reponses": [
+            { "texte": "To, mamu. Ciena ne luya to.", "fr": "Non, maman. Je n'ai pas de fièvre.", "juste": true, "aVerifier": true },
+            { "texte": "Eyo, ndi ne nzala.", "fr": "Oui, j'ai faim.", "juste": false, "pourquoi": "Tu as peut-être faim après le match, mais elle te demande si tu as de la fièvre." },
+            { "texte": "Lelu kudi luya.", "fr": "Il fait chaud aujourd'hui.", "juste": false, "pourquoi": "Tu parles du temps qu'il fait ! Elle, elle parle de la chaleur de ton corps, la fièvre." }
+          ]
+        },
+        {
+          "qui": "Mamu Musau",
+          "texte": "Kadi mutu udi ukusama anyi?",
+          "fr": "Et la tête, elle te fait mal ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "To, mamu. Mutu wanyi udi bimpe.", "fr": "Non, maman. Ma tête va bien.", "juste": true, "aVerifier": true },
+            { "texte": "Mutu wanyi ne maboko anyi.", "fr": "Ma tête et mes bras.", "juste": false, "pourquoi": "Tu récites ta leçon sur le corps ! Elle te pose une question : oui ou non, as-tu mal à la tête ?" },
+            { "texte": "Munganga udi mu nzubu.", "fr": "Le médecin est dans la maison.", "juste": false, "pourquoi": "Elle t'interroge sur ta tête, pas sur le médecin." }
+          ]
+        },
+        {
+          "qui": "Mamu Musau",
+          "texte": "Sombaku. Munganga udi ulua.",
+          "fr": "Assieds-toi. Le médecin arrive.",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, tuasakidila, mamu.", "fr": "D'accord, merci, maman.", "juste": true },
+            { "texte": "Shala bimpe, mamu!", "fr": "Au revoir, maman !", "juste": false, "pourquoi": "Tu partirais avant d'avoir vu le médecin ? Reste assis et remercie-la." },
+            { "texte": "Ndi nya ku makasa.", "fr": "J'y vais à pied.", "juste": false, "pourquoi": "Avec ta jambe, tu n'iras nulle part ! On te demande d'attendre." }
+          ]
+        },
+        {
+          "qui": "Docteur Ilunga",
+          "texte": "Moyo, Mbuyi. Mukolo udi ukusama be anyi?",
+          "fr": "Bonjour, Mbuyi. La jambe te fait très mal ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, munganga. Udi unsama be.", "fr": "Oui, docteur. Elle me fait très mal.", "juste": true, "aVerifier": true },
+            { "texte": "Moyo, mamu!", "fr": "Bonjour, maman !", "juste": false, "pourquoi": "Le docteur Ilunga est un homme : on lui dit « munganga » ou « tatu »." },
+            { "texte": "To, ndi bimpe be.", "fr": "Non, je vais très bien.", "juste": false, "pourquoi": "Alors pourquoi boites-tu ? Au médecin, on dit la vérité, sinon il ne peut pas te soigner." }
+          ]
+        },
+        {
+          "qui": "Docteur Ilunga",
+          "texte": "Angataku buanga. Lelu, lala bimpe.",
+          "fr": "Prends ce médicament. Aujourd'hui, repose-toi bien.",
+          "reponses": [
+            { "texte": "Tuasakidila, munganga. Bungi kayi?", "fr": "Merci, docteur. C'est combien ?", "juste": true },
+            { "texte": "Katuena ne buanga to.", "fr": "Nous n'avons pas de médicament.", "juste": false, "pourquoi": "Justement, il t'en donne ! Remercie-le et demande ce que tu dois payer." },
+            { "texte": "Mpeshaku nsakidilu!", "fr": "Donne-moi un petit supplément !", "juste": false, "pourquoi": "Le petit supplément, c'est au marché, chez la vendeuse de haricots. Pas chez le médecin !" }
+          ]
+        },
+        {
+          "qui": "Docteur Ilunga",
+          "texte": "Nkama inayi.",
+          "fr": "Quatre cents francs.",
+          "reponses": [
+            { "texte": "Bimpe. Tuasakidila be, munganga!", "fr": "D'accord. Merci beaucoup, docteur !", "juste": true },
+            { "texte": "Mmushinga mukole be! Puekesha.", "fr": "C'est trop cher ! Baisse un peu.", "juste": false, "pourquoi": "Tu n'es pas devant l'étal de bananes : on ne marchande pas avec le médecin qui vient de te soigner." },
+            { "texte": "Ndi nsumba bibote bisatu.", "fr": "J'achète trois bananes.", "juste": false, "pourquoi": "Tu n'es pas au marché ! Il t'annonce le prix des soins." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Docteur Ilunga", "texte": "Waya bimpe, Mbuyi!", "fr": "Rentre bien, Mbuyi !", "aVerifier": true }
+    },
+    {
+      "id": "c08",
+      "titre": "Une maman cherche l'église",
+      "unite": "u08",
+      "objectif": "Indiquer le chemin à quelqu'un qui ne connaît pas la ville : près ou loin, tout droit, à gauche, à pied.",
+      "toi": "Biaya",
+      "scene": {
+        "decor": "rue",
+        "moment": "soir",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Biaya", "age": "ado", "genre": "m", "tenue": "tshirt", "peau": "brun", "coiffure": "casquette", "pose": "montre", "regard": "droite", "tient": null, "bulle": "Ya kumpala, mamu!" },
+          { "nom": "Mamu Kanyinda", "age": "adulte", "genre": "f", "tenue": "pagne", "peau": "noisette", "coiffure": "foulard", "pose": "ecoute", "regard": "gauche", "tient": "bidon", "bulle": "Ndi nkeba ekeleziya." }
+        ],
+        "objets": ["boutique"],
+        "recit": "Six heures du soir, à Mbuji-Mayi. Biaya est assis sur son tabouret devant la boutique de son oncle. Une maman qu'il n'a jamais vue dans le quartier s'arrête devant lui, un petit bidon à la main : elle arrive de Kabinda."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Kanyinda",
+          "texte": "Moyo, muananyi!",
+          "fr": "Bonjour, mon enfant !",
+          "reponses": [
+            { "texte": "Moyo webe, mamu! Malu kayi?", "fr": "Bonjour à toi, maman ! Quelles nouvelles ?", "juste": true },
+            { "texte": "Waya bimpe, mamu!", "fr": "Va bien, maman !", "juste": false, "pourquoi": "Elle arrive, elle ne repart pas. On commence par lui rendre son bonjour." },
+            { "texte": "Ndi nkeba lupitadi.", "fr": "Je cherche l'hôpital.", "juste": false, "pourquoi": "C'est toi qui connais le quartier, tu ne cherches rien ! Salue-la." }
+          ]
+        },
+        {
+          "qui": "Mamu Kanyinda",
+          "texte": "Ndi nkeba ekeleziya. Udi kule anyi?",
+          "fr": "Je cherche l'église. Elle est loin ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "To, mamu. Udi pabuipi.", "fr": "Non, maman. Elle est tout près.", "juste": true, "aVerifier": true },
+            { "texte": "Kananga udi kule.", "fr": "Kananga est loin.", "juste": false, "pourquoi": "Elle ne va pas à Kananga ! Elle cherche l'église du quartier." },
+            { "texte": "Ndi nya ku ekeleziya.", "fr": "Je vais à l'église.", "juste": false, "pourquoi": "Tu parles de toi, mais tu ne bouges pas de ton tabouret. Elle veut savoir si c'est loin." }
+          ]
+        },
+        {
+          "qui": "Mamu Kanyinda",
+          "texte": "Njila udi penyi?",
+          "fr": "C'est par où ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Ya kumpala too ne ku cisalu.", "fr": "Va tout droit jusqu'au marché.", "juste": true, "aVerifier": true },
+            { "texte": "Udi uya kuepi?", "fr": "Où vas-tu ?", "juste": false, "pourquoi": "Elle te l'a déjà dit : à l'église. Montre-lui le chemin." },
+            { "texte": "Ndi mfika ku nzubu.", "fr": "J'arrive à la maison.", "juste": false, "pourquoi": "Tu parles de toi qui rentres. Elle attend que tu lui indiques la route." }
+          ]
+        },
+        {
+          "qui": "Mamu Kanyinda",
+          "texte": "Pashishe?",
+          "fr": "Et ensuite ?",
+          "reponses": [
+            { "texte": "Pashishe, ku dia bakaji.", "fr": "Ensuite, à gauche.", "juste": true },
+            { "texte": "Makelela ngakaya ku ekeleziya.", "fr": "Hier, je suis allé à l'église.", "juste": false, "pourquoi": "Tu racontes ta journée d'hier. Elle veut savoir où tourner après le marché." },
+            { "texte": "Pa mesa padi diampa.", "fr": "Il y a du pain sur la table.", "juste": false, "pourquoi": "Rien à voir avec le chemin ! Dis-lui de quel côté tourner." }
+          ]
+        },
+        {
+          "qui": "Mamu Kanyinda",
+          "texte": "Ndi mua kuya ku makasa anyi?",
+          "fr": "Je peux y aller à pied ?",
+          "reponses": [
+            { "texte": "Eyo, udi mua kuya ku makasa.", "fr": "Oui, tu peux y aller à pied.", "juste": true },
+            { "texte": "Eyo, ndi mua kuya ku makasa.", "fr": "Oui, je peux y aller à pied.", "juste": false, "pourquoi": "« Ndi mua », c'est « je peux » : tu parles de toi. Pour elle, c'est « udi mua », tu peux." },
+            { "texte": "Badi balua ku ndeke.", "fr": "Ils viennent en avion.", "juste": false, "pourquoi": "Personne ne prend l'avion pour aller à l'église du quartier ! Elle demande si elle peut marcher." }
+          ]
+        },
+        {
+          "qui": "Mamu Kanyinda",
+          "texte": "Udi muena Mbujimayi anyi?",
+          "fr": "Tu es de Mbuji-Mayi ?",
+          "reponses": [
+            { "texte": "Eyo, mamu, ndi muena Mbujimayi.", "fr": "Oui, maman, je suis de Mbuji-Mayi.", "juste": true },
+            { "texte": "Eyo, udi muena Mbujimayi.", "fr": "Oui, tu es de Mbuji-Mayi.", "juste": false, "pourquoi": "Elle vient de Kabinda, et elle te parle de toi. Pour toi : « ndi muena »." },
+            { "texte": "Tuetu tudi bena Kananga.", "fr": "Nous, nous sommes de Kananga.", "juste": false, "pourquoi": "Ce n'est pas ton cas, et elle ne te parle que de toi. Réponds avec « ndi »." }
+          ]
+        },
+        {
+          "qui": "Mamu Kanyinda",
+          "texte": "Tuasakidila be, muananyi!",
+          "fr": "Merci beaucoup, mon enfant !",
+          "reponses": [
+            { "texte": "Waya bimpe, mamu!", "fr": "Va bien, maman !", "juste": true, "aVerifier": true },
+            { "texte": "Shala bimpe, mamu!", "fr": "Reste bien, maman !", "juste": false, "pourquoi": "C'est elle qui s'en va vers l'église ; toi, tu restes sur ton tabouret. « Shala bimpe », c'est pour celui qui reste." },
+            { "texte": "Ndi nkulomba, mamu.", "fr": "S'il te plaît, maman.", "juste": false, "pourquoi": "Tu n'as rien à lui demander. Elle te remercie et s'en va : souhaite-lui bonne route." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mamu Kanyinda", "texte": "Shala bimpe, muananyi!", "fr": "Reste bien, mon enfant !" }
+    },
+    {
+      "id": "c09",
+      "titre": "Kalala rentre de Kananga",
+      "unite": "u09",
+      "objectif": "Raconter un voyage au passé (quand tu es rentré, ce que tu as vu et mangé), puis dire ce que tu feras demain et dimanche.",
+      "toi": "Kalala",
+      "scene": {
+        "decor": "cour-ecole",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Mbuyi", "age": "ado", "genre": "m", "tenue": "uniforme", "peau": "cacao", "coiffure": "ras", "pose": "parle", "regard": "droite", "tient": "cartable", "bulle": "Wakafika dituku kayi?" },
+          { "nom": "Kalala", "age": "ado", "genre": "m", "tenue": "uniforme", "peau": "noisette", "coiffure": "courts", "pose": "rit", "regard": "gauche", "tient": null, "bulle": "Ngakafika mu disambombo." }
+        ],
+        "objets": ["ecole"],
+        "recit": "Lundi matin, sept heures, dans la cour de l'école, à Mbuji-Mayi. Kalala est revenu de son voyage chez son oncle, à Kananga. Mbuyi l'aperçoit près du mât du drapeau et court vers lui."
+      },
+      "tours": [
+        {
+          "qui": "Mbuyi",
+          "texte": "Kalala! Wakafika dituku kayi?",
+          "fr": "Kalala ! Tu es arrivé quel jour ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Ngakafika mu disambombo.", "fr": "Je suis arrivé samedi.", "juste": true, "aVerifier": true },
+            { "texte": "Nempingane mu disambombo.", "fr": "Je reviendrai samedi.", "juste": false, "pourquoi": "C'est le futur : « je reviendrai ». Tu es déjà rentré ! Il faut le passé, avec -aka- : ngakafika." },
+            { "texte": "Lelu tudi mu dimue.", "fr": "Aujourd'hui, c'est lundi.", "juste": false, "pourquoi": "Il ne te demande pas la date d'aujourd'hui, mais le jour où tu es arrivé." }
+          ]
+        },
+        {
+          "qui": "Mbuyi",
+          "texte": "Mu Kananga, wakaya kuepi?",
+          "fr": "À Kananga, tu es allé où ?",
+          "reponses": [
+            { "texte": "Ngakaya kudi manseba wanyi.", "fr": "Je suis allé chez mon oncle.", "juste": true },
+            { "texte": "Ndi nya kudi manseba.", "fr": "Je vais chez mon oncle.", "juste": false, "pourquoi": "C'est le présent. Le voyage est fini : « ngakaya », je suis allé." },
+            { "texte": "Mu disambombo ndi nya ku cisalu.", "fr": "Le samedi, je vais au marché.", "juste": false, "pourquoi": "Ça, c'est ce que tu fais d'habitude. Mbuyi veut savoir où tu es allé pendant ton voyage." }
+          ]
+        },
+        {
+          "qui": "Mbuyi",
+          "texte": "Wakamona cinyi?",
+          "fr": "Qu'est-ce que tu as vu ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Ngakamona cisalu cinene cia Kananga.", "fr": "J'ai vu le grand marché de Kananga.", "juste": true, "aVerifier": true },
+            { "texte": "Tuakamona Kalala ku ekeleziya.", "fr": "Nous avons vu Kalala à l'église.", "juste": false, "pourquoi": "Kalala, c'est toi ! Tu ne t'es pas vu toi-même à l'église. Raconte ce que tu as vu à Kananga." },
+            { "texte": "Ngakapeta makuta.", "fr": "J'ai reçu de l'argent.", "juste": false, "pourquoi": "Le verbe est bien au passé, mais il te demande ce que tu as VU (kumona), pas ce que tu as reçu." }
+          ]
+        },
+        {
+          "qui": "Mbuyi",
+          "texte": "Wakadia cinyi kudi manseba?",
+          "fr": "Qu'est-ce que tu as mangé chez ton oncle ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Tuakadia bidia ne mushipa.", "fr": "Nous avons mangé du bidia avec du poisson.", "juste": true },
+            { "texte": "Ndi ndia bidia ne mushipa.", "fr": "Je mange du bidia avec du poisson.", "juste": false, "pourquoi": "C'est le présent, comme si tu mangeais en ce moment dans la cour. Pour ton voyage, il faut le passé : tuakadia." },
+            { "texte": "Ndi ne nzala.", "fr": "J'ai faim.", "juste": false, "pourquoi": "Tu as peut-être faim, mais il te demande ce que tu as mangé chez ton oncle." }
+          ]
+        },
+        {
+          "qui": "Mbuyi",
+          "texte": "Bimpe be! Kadi malaba neuye kuepi?",
+          "fr": "Super ! Et demain, tu vas où ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Malaba nenye ku cisalu ne tatu.", "fr": "Demain, j'irai au marché avec papa.", "juste": true, "aVerifier": true },
+            { "texte": "Makelela ngakaya ku cisalu.", "fr": "Hier, je suis allé au marché.", "juste": false, "pourquoi": "Il parle de demain. Souviens-toi : makelela et malaba veulent dire « hier » ou « demain », c'est le verbe qui décide. Ici « ngakaya » est au passé : ça ne va pas." },
+            { "texte": "Lelu ndituku kayi?", "fr": "Quel jour sommes-nous ?", "juste": false, "pourquoi": "Tu sais bien qu'on est lundi ! Il attend ton programme de demain." }
+          ]
+        },
+        {
+          "qui": "Mbuyi",
+          "texte": "Neupingane diba kayi?",
+          "fr": "Tu rentreras à quelle heure ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Nempingane mu midi.", "fr": "Je rentrerai à midi.", "juste": true, "aVerifier": true },
+            { "texte": "Ngakapingana mu midi.", "fr": "Je suis rentré à midi.", "juste": false, "pourquoi": "C'est du passé. Mbuyi parle de demain : il faut le futur, nempingane.", "aVerifier": true },
+            { "texte": "Mu dialumingu tudi tuya ku ekeleziya.", "fr": "Le dimanche, nous allons à l'église.", "juste": false, "pourquoi": "Ça, c'est ton habitude du dimanche. Il te demande à quelle heure tu rentreras demain." }
+          ]
+        },
+        {
+          "qui": "Mbuyi",
+          "texte": "Kadi mu dialumingu neuye ku ekeleziya anyi?",
+          "fr": "Et dimanche, tu iras à l'église ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, nenye ne mamu.", "fr": "Oui, j'irai avec maman.", "juste": true, "aVerifier": true },
+            { "texte": "Eyo, ngakaya ne mamu.", "fr": "Oui, j'y suis allé avec maman.", "juste": false, "pourquoi": "Ça, c'était dimanche dernier. Mbuyi parle du dimanche qui vient : il faut le futur." },
+            { "texte": "Lelu tudi mu dialumingu.", "fr": "Aujourd'hui, c'est dimanche.", "juste": false, "pourquoi": "Mais non, on est lundi ! Tu es à l'école." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mbuyi", "texte": "Bimpe! Netumonangane ku ekeleziya.", "fr": "Bien ! On se verra à l'église." }
+    },
+    {
+      "id": "c10",
+      "titre": "La première question de Mamu Kabedi",
+      "unite": "u10",
+      "objectif": "Répondre à ton enseignante en classe : ce que tu écris, le métier de ton papa, comment tu l'aides et ce que tu veux faire plus tard.",
+      "toi": "Ngalula",
+      "scene": {
+        "decor": "salle-de-classe",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          { "nom": "Mamu Kabedi", "age": "adulte", "genre": "f", "tenue": "robe", "peau": "brun", "coiffure": "chignon", "pose": "parle", "regard": "droite", "tient": "craie", "bulle": "Udi ufunda cinyi?" },
+          { "nom": "Ngalula", "age": "ado", "genre": "f", "tenue": "uniforme", "peau": "cannelle", "coiffure": "tresses", "pose": "ecrit", "regard": "gauche", "tient": "stylo", "bulle": "Ndi mfunda mu kaye." },
+          { "nom": "Mbelu", "age": "ado", "genre": "f", "tenue": "uniforme", "peau": "ebene", "coiffure": "nattes", "pose": "assis", "regard": "gauche", "tient": null, "bulle": null }
+        ],
+        "objets": ["tableau-noir", "cahier"],
+        "recit": "Lundi, huit heures, dans une salle de classe de Kananga. Mamu Kabedi passe entre les bancs pendant que les élèves recopient le tableau. Elle s'arrête devant Ngalula, assise au premier rang à côté de Mbelu."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Moyo wenu, balongi!",
+          "fr": "Bonjour, les élèves !",
+          "reponses": [
+            { "texte": "Moyo webe, mamu!", "fr": "Bonjour à toi, madame !", "juste": true },
+            { "texte": "Moyo wenu!", "fr": "Bonjour à vous !", "juste": false, "pourquoi": "Elle peut dire « wenu », elle parle à toute la classe. Toi, tu réponds à une seule personne : « moyo webe »." },
+            { "texte": "Shala bimpe, mamu!", "fr": "Au revoir, madame !", "juste": false, "pourquoi": "Le cours commence à peine ! On salue." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Ngalula, udi ufunda cinyi?",
+          "fr": "Ngalula, qu'est-ce que tu écris ?",
+          "reponses": [
+            { "texte": "Ndi mfunda dina dianyi mu kaye.", "fr": "J'écris mon nom dans le cahier.", "juste": true },
+            { "texte": "Ndi mbala mukanda.", "fr": "Je lis un livre.", "juste": false, "pourquoi": "Elle te voit le stylo à la main : elle demande ce que tu ÉCRIS (kufunda), pas ce que tu lis (kubala)." },
+            { "texte": "Mulongeshi udi ufunda ku cibasa.", "fr": "L'enseignante écrit au tableau.", "juste": false, "pourquoi": "C'est elle, l'enseignante, et elle est devant toi, pas au tableau. Elle t'interroge sur ce que TU écris." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Bimpe. Tatu webe udi wenza mudimu kayi?",
+          "fr": "Bien. Quel travail fait ton papa ?",
+          "reponses": [
+            { "texte": "Tatu wanyi udi udima budimi.", "fr": "Mon papa cultive un champ.", "juste": true },
+            { "texte": "Tatu webe udi udima budimi.", "fr": "Ton papa cultive un champ.", "juste": false, "pourquoi": "« Webe », c'est « ton » : tu parlerais du père de l'enseignante ! Ton papa, c'est « tatu wanyi »." },
+            { "texte": "Mamu udi ngenda mushinga.", "fr": "Maman est commerçante.", "juste": false, "pourquoi": "Elle t'a demandé le métier de ton papa, pas celui de ta maman." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Udi umuambuluisha anyi?",
+          "fr": "Tu l'aides ?",
+          "aVerifier": true,
+          "reponses": [
+            { "texte": "Eyo, mu disambombo ndi ngambuluisha tatu.", "fr": "Oui, le samedi, j'aide papa.", "juste": true },
+            { "texte": "Bangenda mushinga badi ku cisalu.", "fr": "Les commerçants sont au marché.", "juste": false, "pourquoi": "Elle te demande si tu aides ton papa, pas où sont les commerçants." },
+            { "texte": "Eyo, tatu udi muimpe.", "fr": "Oui, papa est gentil.", "juste": false, "pourquoi": "C'est gentil pour ton papa, mais elle veut savoir si TU l'aides au champ." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Kadi wewe, udi musue kuenza mudimu kayi?",
+          "fr": "Et toi, quel travail veux-tu faire ?",
+          "reponses": [
+            { "texte": "Ndi musue kuikala munganga.", "fr": "Je veux être médecin.", "juste": true },
+            { "texte": "Ndi musue kudia bidia.", "fr": "Je veux manger du bidia.", "juste": false, "pourquoi": "Il est huit heures du matin et elle te parle de ton futur métier, pas de ton repas !" },
+            { "texte": "Munganga udi mu nzubu.", "fr": "Le médecin est dans la maison.", "juste": false, "pourquoi": "Tu parles d'un médecin qui est quelque part. Elle veut savoir ce que TOI tu veux devenir : « ndi musue kuikala… »." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Munganga! Bimpe be. Udi ulonga bimpe anyi?",
+          "fr": "Médecin ! Très bien. Tu travailles bien à l'école ?",
+          "reponses": [
+            { "texte": "Eyo, mamu. Ndi ndonga bimpe be.", "fr": "Oui, madame. J'apprends très bien.", "juste": true },
+            { "texte": "Kalasa kadi kanene.", "fr": "La classe est grande.", "juste": false, "pourquoi": "La classe est grande, c'est vrai, mais elle te demande si toi tu apprends bien." },
+            { "texte": "Ndi ndala dilolo.", "fr": "Je me couche le soir.", "juste": false, "pourquoi": "Elle parle de ton travail à l'école, pas de l'heure où tu dors." }
+          ]
+        },
+        {
+          "qui": "Mamu Kabedi",
+          "texte": "Bimpe! Mpindieu, tudi tubala.",
+          "fr": "Bien ! Maintenant, nous lisons.",
+          "reponses": [
+            { "texte": "Eyo, mamu. Tuasakidila!", "fr": "Oui, madame. Merci !", "juste": true },
+            { "texte": "Tudi tupingana ku nzubu.", "fr": "Nous rentrons à la maison.", "juste": false, "pourquoi": "Il est huit heures, la journée d'école ne fait que commencer !" },
+            { "texte": "Ndi mfunda mu kaye.", "fr": "J'écris dans le cahier.", "juste": false, "pourquoi": "Elle vient de dire qu'on passe à la lecture : on pose le stylo." }
+          ]
+        }
+      ],
+      "fin": { "qui": "Mamu Kabedi", "texte": "Balongi, angatayi mikanda yenu!", "fr": "Les élèves, prenez vos livres !", "aVerifier": true }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "chansons": [
+    {
+      "cle": "moyo-tatu",
+      "titre": "Moyo, tatu",
+      "genre": "apprendre",
+      "melodie": "frere-jacques",
+      "unite": "u01",
+      "vers": [
+        { "paroles": "Mo·yo, ta·tu!", "fr": "Bonjour, papa !" },
+        { "paroles": "Mo·yo, ma·mu!", "fr": "Bonjour, maman !" },
+        { "paroles": "Ee, mo·yo!", "fr": "Oui, bonjour !", "aVerifier": true },
+        { "paroles": "Ee, mo·yo!", "fr": "Oui, bonjour !", "aVerifier": true },
+        { "paroles": "Ma·lu ka·yi, ta·tu?", "fr": "Quelles nouvelles, papa ?" },
+        { "paroles": "Ma·lu ka·yi, ma·mu?", "fr": "Quelles nouvelles, maman ?" },
+        { "paroles": "Ndi bi·mpe!", "fr": "Je vais bien !" },
+        { "paroles": "Bi·mpe be!", "fr": "Très bien !" }
+      ],
+      "note": "On salue papa et maman, ils répondent « ee, moyo », puis on prend de leurs nouvelles. Chantez-la à deux : l'enfant chante les vers 1, 2, 5 et 6, les parents répondent avec les autres."
+    },
+    {
+      "cle": "bala-umue-ibidi",
+      "titre": "Bala : umue, ibidi",
+      "genre": "apprendre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": "u04",
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Ba·la: u·mue, i·bi·di", "fr": "Compte : un, deux,", "aVerifier": true },
+        { "paroles": "I·sa·tu ne i·na·yi", "fr": "trois et quatre,", "aVerifier": true },
+        { "paroles": "I·ta·nu, i·sa·mbo·mbo", "fr": "cinq, six," },
+        { "paroles": "Ne mua·nda mu·te·ke·te", "fr": "et sept," },
+        { "paroles": "Ne mua·nda mu·ku·lu _", "fr": "et huit," },
+        { "paroles": "Ci·te·ma ne di·ku·mi", "fr": "neuf et dix !" }
+      ],
+      "note": "Les dix premiers nombres, dans l'ordre, à compter sur les doigts. « Umue » se chante en deux temps (u-mwe), comme on le dit ; sur « mukulu », on tient la dernière note avant de finir sur dix."
+    },
+    {
+      "cle": "diku-dietu",
+      "titre": "Diku dietu",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u03",
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Ta·tu wa·nyi, ma·mu", "fr": "Mon papa, maman :" },
+        { "paroles": "Ba·di ba·le·di", "fr": "ce sont mes parents." },
+        { "paroles": "Ya·ya ne mua·ku·nyi", "fr": "La grande sœur et le cadet," },
+        { "paroles": "Ba·na ba ma·mu", "fr": "les enfants de maman." },
+        { "paroles": "Ka·ku ne ma·nse·ba", "fr": "Grand-mère et l'oncle," },
+        { "paroles": "Ba·di ku·le be", "fr": "ils sont bien loin.", "aVerifier": true },
+        { "paroles": "Tu·di di·ku di·mue", "fr": "Nous sommes une seule famille,", "aVerifier": true },
+        { "paroles": "Tu·di bi·mpe be", "fr": "et nous allons très bien." }
+      ],
+      "note": "Toute la famille de l'unité 3 en une chanson : les parents, la grande sœur, le cadet, la grand-mère et l'oncle maternel. On peut montrer chaque personne sur une photo de famille en chantant."
+    },
+    {
+      "cle": "mutu-disu-dici",
+      "titre": "Mutu, disu, dici",
+      "genre": "apprendre",
+      "melodie": "sur-le-pont-d-avignon",
+      "unite": "u07",
+      "vers": [
+        { "paroles": "Mu·tu, di·su, di·ci", "fr": "La tête, l'œil, l'oreille," },
+        { "paroles": "Diu·lu ne mu·ka·na, di·nu", "fr": "le nez et la bouche, la dent," },
+        { "paroles": "Cia·nza ne di·bo·ko", "fr": "la main et le bras," },
+        { "paroles": "Mu·ko·lo ne di·ka·sa", "fr": "la jambe et le pied." }
+      ],
+      "note": "On touche chaque partie du corps en la chantant, de la tête jusqu'aux pieds, et on recommence de plus en plus vite. « Diulu » et « cianza » se chantent en deux temps (dyu-lu, cya-nza)."
+    },
+    {
+      "cle": "matuku-a-lumingu",
+      "titre": "Les jours de la semaine",
+      "genre": "apprendre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": "u09",
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Ndi nya ku ka·la·sa", "fr": "Je vais à l'école" },
+        { "paroles": "Di·mue, di·bi·di", "fr": "lundi, mardi," },
+        { "paroles": "Di·sa·tu, di·na·yi", "fr": "mercredi, jeudi," },
+        { "paroles": "Ne mu di·ta·nu", "fr": "et le vendredi." },
+        { "paroles": "Ndi nya ku ci·sa·lu", "fr": "Je vais au marché" },
+        { "paroles": "Mu di·sa·mbo·mbo", "fr": "le samedi," },
+        { "paroles": "Ku e·ke·le·zi·ya", "fr": "et à l'église," },
+        { "paroles": "Mu dia·lu·mi·ngu", "fr": "le dimanche." }
+      ],
+      "note": "Les sept jours, dans l'ordre, avec ce qu'on fait chaque jour : l'école du lundi au vendredi, le marché le samedi, l'église le dimanche. En ciluba, les jours se comptent : dimue, le jour un ; dibidi, le jour deux…"
+    },
+    {
+      "cle": "ndi-ne-nzala",
+      "titre": "Ndi ne nzala",
+      "genre": "apprendre",
+      "melodie": "frere-jacques",
+      "unite": "u05",
+      "vers": [
+        { "paroles": "Ndi ne nza·la", "fr": "J'ai faim," },
+        { "paroles": "Ndi ne nza·la", "fr": "j'ai faim !" },
+        { "paroles": "Mpe·sha·ku", "fr": "Donne-moi," },
+        { "paroles": "Mpe·sha·ku", "fr": "s'il te plaît !" },
+        { "paroles": "Bi·dia ne ma·ta·mba", "fr": "Du bidia et des feuilles de manioc," },
+        { "paroles": "Mu·shi·pa ne nzo·lo", "fr": "du poisson et du poulet," },
+        { "paroles": "Ne ma·yi!", "fr": "et de l'eau !" },
+        { "paroles": "Bi·mpe be!", "fr": "Très bien !" }
+      ],
+      "note": "La chanson de l'enfant qui rentre de l'école le ventre vide et réclame tout le repas de l'unité 5. « Mpeshaku » est la manière polie de demander : le -ku de la fin adoucit l'ordre."
+    }
+  ]
+}

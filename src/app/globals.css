@@ -682,3 +682,88 @@ img[data-telechargeable] {
   -webkit-touch-callout: default;
   -webkit-user-drag: auto;
 }
+
+/* =====================================================================
+   L'ACCUEIL VIVANT (src/app/page.jsx, components/accueil/)
+   Seulement transform et opacity : fluide sur les telephones d'entree de
+   gamme. La regle « prefers-reduced-motion » du haut de ce fichier ramene
+   tout a l'etat final, visible.
+   ===================================================================== */
+
+/* Les bulles de la scene du heros apparaissent une a une (le dernier <g> du
+   dessin est celui des bulles, voir components/scenes/Scene.jsx). */
+.salut svg > g:last-child > g { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.salut-actif svg > g:last-child > g { animation: bulle-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 0.5s; }
+.salut-actif svg > g:last-child > g:nth-child(2) { animation-delay: 1.8s; }
+.salut-actif svg > g:last-child > g:nth-child(3) { animation-delay: 3.1s; }
+.salut-actif svg > g:last-child > g:nth-child(4) { animation-delay: 4.4s; }
+.salut-actif svg { animation: zoom-doux 9s ease-out both; transform-origin: 50% 70%; }
+@keyframes bulle-pop { 0% { opacity: 0; transform: translateY(10px) scale(0.6); } 100% { opacity: 1; transform: none; } }
+@keyframes zoom-doux { 0% { transform: scale(1.07); } 100% { transform: scale(1); } }
+
+.ligne-salut { animation: monte 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* La scene de l'apercu : les bulles reviennent en boucle. */
+.scene-boucle svg > g:last-child > g { transform-box: fill-box; transform-origin: 50% 100%; animation: bulle-boucle 9s ease-in-out infinite both; }
+.scene-boucle svg > g:last-child > g:nth-child(2) { animation-delay: 1.4s; }
+.scene-boucle svg > g:last-child > g:nth-child(3) { animation-delay: 2.8s; }
+@keyframes bulle-boucle {
+  0%, 4% { opacity: 0; transform: translateY(8px) scale(0.7); }
+  9%, 82% { opacity: 1; transform: none; }
+  90%, 100% { opacity: 0; transform: translateY(-4px) scale(0.95); }
+}
+
+/* « chez nous » souligne d'un trait qui se dessine. */
+.soulignage { position: relative; white-space: nowrap; }
+.soulignage::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -0.08em; height: 0.12em; border-radius: 999px;
+  background: currentColor; opacity: 0.55; transform-origin: 0 50%; animation: trait 1s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes trait { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+
+/* Le bandeau des mots qui defile. */
+.bandeau { animation: defile 70s linear infinite; }
+.bandeau:hover { animation-play-state: paused; }
+@keyframes defile { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* Le jeu : apparition, bonne reponse, erreur. */
+.pop { animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.85); } 100% { opacity: 1; transform: none; } }
+.secoue { animation: secoue 0.4s ease both; }
+@keyframes secoue { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.dessin-vit { animation: flotte-doux 4s ease-in-out infinite; }
+@keyframes flotte-doux { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-2deg); } }
+.fondu { animation: apparait 0.7s ease both; }
+@keyframes apparait { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes monte { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: none; } }
+
+/* La conversation qui s'ecrit toute seule (boucle de 10 s). */
+.discussion .msg { opacity: 0; animation: msg 10s ease infinite both; }
+.discussion .msg-1 { animation-delay: 0.3s; }
+.discussion .msg-2 { animation-name: msg-court; animation-delay: 1.5s; }
+.discussion .msg-3 { animation-delay: 3s; }
+.discussion .msg-4 { animation-delay: 4.5s; }
+@keyframes msg { 0% { opacity: 0; transform: translateY(10px); } 5%, 85% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes msg-court { 0% { opacity: 0; transform: translateY(10px); } 4%, 13% { opacity: 1; transform: none; } 15%, 100% { opacity: 0; } }
+.points { display: inline-flex; gap: 4px; }
+.points i { width: 7px; height: 7px; border-radius: 99px; background: currentColor; opacity: 0.6; animation: point 1s ease-in-out infinite; }
+.points i:nth-child(2) { animation-delay: 0.15s; }
+.points i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes point { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* Le karaoke : chaque vers s'allume a son tour. */
+.karaoke li { opacity: 0.45; animation: chante 4.8s ease-in-out infinite; }
+@keyframes chante { 0%, 30%, 100% { opacity: 0.45; transform: none; } 5%, 22% { opacity: 1; transform: translateX(4px); } }
+.note-flotte { opacity: 0.7; animation: note 3s ease-in-out infinite; }
+@keyframes note { 0% { transform: translateY(6px) rotate(-8deg); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: translateY(-22px) rotate(10deg); opacity: 0; } }
+
+/* Les mots du dictionnaire qui passent (6 mots + le premier repete). */
+.defile-mots ul { animation: mots 15s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+@keyframes mots {
+  0%, 13% { transform: translateY(0); } 16.6%, 30% { transform: translateY(-3.5rem); } 33.3%, 46% { transform: translateY(-7rem); }
+  50%, 63% { transform: translateY(-10.5rem); } 66.6%, 80% { transform: translateY(-14rem); } 83.3%, 96% { transform: translateY(-17.5rem); } 100% { transform: translateY(-21rem); }
+}
+
+/* Le micro et ses ondes. */
+.micro .onde { position: absolute; inset: 0; border-radius: 999px; border: 2px solid rgba(232, 179, 85, 0.55); animation: onde 3s ease-out infinite; }
+@keyframes onde { 0% { transform: scale(0.55); opacity: 0.9; } 100% { transform: scale(1.15); opacity: 0; } }
