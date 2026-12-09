@@ -64,7 +64,7 @@ export function verifier(cours) {
     if (m.autresFr && !Array.isArray(m.autresFr)) e(`${ou} : autresFr doit etre une liste`);
     if (m.image && SCENES && !SCENES.imagier.includes(m.image)) e(`${ou} : image « ${m.image} » absente de l'imagier`);
   }
-  if (lex.size < 200) a(`lexique court : ${lex.size} mots (250 a 300 attendus)`);
+  if (lex.size < 200) a(`lexique court : ${lex.size} mots (250 a 300 attendus pour le niveau 1)`);
 
   // Fiches
   const fiches = new Map();
@@ -109,7 +109,12 @@ export function verifier(cours) {
   // Unites
   const introduits = new Map();
   const unites = cours.unites ?? [];
-  if (unites.map((u) => u.id).join() !== UNITES.join()) e(`unites : ${UNITES.join(', ')} attendues dans cet ordre`);
+  // Niveau 1 : u01 a u10, obligatoires. Niveau 2 : u11 a u20, facultatif, dans l'ordre.
+  const NIVEAU2 = ['u11', 'u12', 'u13', 'u14', 'u15', 'u16', 'u17', 'u18', 'u19', 'u20'];
+  const ids = unites.map((u) => u.id);
+  if (ids.slice(0, 10).join() !== UNITES.join() || ids.slice(10).join() !== NIVEAU2.slice(0, ids.length - 10).join()) {
+    e(`unites : ${UNITES.join(', ')} attendues dans cet ordre, puis eventuellement u11 a u20`);
+  }
   for (const u of unites) {
     if (!texte(u.titre) || !texte(u.objectif)) e(`${u.id} : titre et objectif attendus`);
     if (!u.culture || !texte(u.culture.titre) || !texte(u.culture.texte)) e(`${u.id} : culture (titre, texte) attendue`);

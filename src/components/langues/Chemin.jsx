@@ -33,6 +33,11 @@ export function Chemin({ langue, unites, vignettes = {} }) {
           const faites = etat ? u.lecons.filter((l) => leconFaite(etat, langue.cle, l.id)).length : 0;
           return (
             <li key={u.id}>
+              {(iu === 0 || iu === 10) && (
+                <p className="mb-4 text-sm font-bold uppercase tracking-wider text-ardoise">
+                  {iu === 0 ? 'Niveau 1 · Découverte' : 'Niveau 2 · Le monde autour de toi'}
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-3 overflow-hidden rounded-3xl p-5 text-creme shadow-card sm:flex-nowrap" style={{ background: langue.couleur }}>
                 {vignettes[u.id] && (
                   <div className="-mx-5 -mt-5 mb-1 w-[calc(100%+2.5rem)] sm:order-last sm:m-0 sm:-my-5 sm:-mr-5 sm:w-56 sm:shrink-0" aria-hidden="true">

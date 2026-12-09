@@ -243,3 +243,32 @@ Chaque leçon reçoit, EN PLUS de ce qu'elle a déjà :
    Le moteur en fait l'exercice « choisis l'image ».
 
 Le vérificateur contrôle tout cela (`npm run verifier`).
+
+## 8. Le niveau 2 : dix unités de plus (u11 à u20)
+
+Après les dix unités de découverte, le cours continue avec dix unités sur le
+monde autour de l'élève. Les thèmes viennent de ce que les apprenants
+congolais cherchent le plus (urgences, saisons, animaux, calcul…) ; les
+textes sont les nôtres, écrits pour Toloba.
+
+| id   | titre (à garder)                      | ce qu'on y apprend                                                    |
+|------|---------------------------------------|------------------------------------------------------------------------|
+| `u11`| Les urgences                          | à l'aide !, au voleur !, au feu !, appeler, la police, l'hôpital, se blesser, se perdre |
+| `u12`| Couleurs et vêtements                 | les couleurs, chemise, pagne, chaussures, s'habiller, acheter un habit, c'est trop grand |
+| `u13`| Les animaux                           | animaux de la parcelle et de la brousse, insectes, oiseaux, le pluriel des noms d'animaux |
+| `u14`| La nature et les saisons              | saison des pluies, saison sèche, les mois, le soleil, la pluie, le fleuve, la forêt |
+| `u15`| Fruits et produits des champs         | mangue, avocat, arachide, maïs, manioc, cultiver, récolter, vendre sa récolte |
+| `u16`| La cuisine                            | ustensiles (marmite, mortier, mbabula), préparer un plat, les verbes de la cuisine, l'impératif |
+| `u17`| Chasse, pêche et travail des champs   | pêcher, la pirogue, le filet, chasser, la houe, raconter une journée de travail au passé |
+| `u18`| Transports et orientation             | taxi-bus, moto, bateau, avion, prendre un transport, le nord, loin, près, combien de temps |
+| `u19`| Compter et calculer                   | les nombres jusqu'à 1 000 et plus, additionner, soustraire, multiplier, partager, rendre la monnaie |
+| `u20`| Les idées                             | la paix, la vérité, le courage, l'amitié, la joie, la peur, donner son avis simplement |
+
+Chaque unité suit le même modèle que le niveau 1 : 4 leçons (vocabulaire,
+vocabulaire, grammaire, dialogue), avec tout le §7 (scène et feuilleton,
+situations, 8 à 10 phrases, `plusLoin`, images). La leçon de grammaire de
+chaque unité traite la règle qui sert le thème, à choisir dans la langue
+(accord de l'adjectif pour les couleurs, pluriel des noms d'animaux, impératif
+pour la cuisine, passé du récit pour la pêche, etc.), avec sa fiche.
+On peut livrer le niveau 2 en partie : les unités présentes doivent se suivre
+à partir de `u11`.
