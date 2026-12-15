@@ -5,7 +5,7 @@
 import { P, E, S, L, p } from './h.mjs';
 
 export const images = {
-  shule: 'ecole', mwalimu: 'enseignant', kitabu: 'livre', daftari: 'cahier', kalamu: 'stylo',
+  shule: 'ecole', mwalimu: 'enseignant', kitabu: 'livre', buku: 'cahier', kalamu: 'stylo',
   mkulima: 'cultivateur', mvuvi: 'pecheur', dereva: 'chauffeur',
 };
 
@@ -30,20 +30,20 @@ export default [
       ],
     },
     situations: [
-      S("Tu ne trouves plus ton stylo dans ton sac.", ['Kalamu yangu iko wapi?', 'Kalamu yako iko wapi?', 'Ninaandika katika daftari langu.'], "C'est ton stylo à toi : kalamu yangu. « Kalamu yako », ce serait celui de l'autre."),
-      S("Ta mère te demande ce que tu fais, penché sur un livre.", ['Ninasoma kitabu.', 'Ninaandika kitabu.', 'Ninakwenda shuleni.'], "Kusoma : lire. « Ninaandika kitabu » voudrait dire que tu écris un livre."),
+      S("Tu ne trouves plus ton stylo dans ton sac.", ['Kalamu yangu iko wapi?', 'Kalamu yako iko wapi?', 'Ninaandika katika buku yangu.'], "C'est ton stylo à toi : kalamu yangu. « Kalamu yako », ce serait celui de l'autre."),
+      S("Ta mère te demande ce que tu fais, penché sur un livre.", ['Ninasoma kitabu.', 'Ninaandika kitabu.', 'Ninaenda shuleni.'], "Kusoma : lire. « Ninaandika kitabu » voudrait dire que tu écris un livre."),
       S("Un visiteur demande d'où vient ton professeur. Il vient de Kindu.", ['Mwalimu wetu anatoka Kindu.', 'Mwalimu wetu anakaa Kindu.', 'Mwanafunzi anatoka Kindu.'], "« Anatoka » : il vient de. « Anakaa », il habite."),
-      S("Un voisin te demande si tu vas à l'école tous les jours. C'est le cas.", ['Ndiyo, ninakwenda shuleni kila siku.', 'Ndiyo, ninasoma kitabu.', 'Mwalimu wetu anatoka Kindu.'], "Kila siku : tous les jours ; shuleni : à l'école."),
+      S("Un voisin te demande si tu vas à l'école tous les jours. C'est le cas.", ['Ndiyo, ninaenda shuleni kila siku.', 'Ndiyo, ninasoma kitabu.', 'Mwalimu wetu anatoka Kindu.'], "Kila siku : tous les jours ; shuleni : à l'école."),
     ],
     phrases: [
-      p('Kitabu changu ni kikubwa.', 'Mon livre est gros.', { vfr: ['Mon livre est grand.'] }),
+      p('Kitabu cangu ni kikubwa.', 'Mon livre est gros.', { vfr: ['Mon livre est grand.'] }),
       p('Mwalimu anaandika.', 'Le professeur écrit.'),
-      p('Daftari langu liko wapi?', 'Où est mon cahier ?'),
+      p('Buku yangu iko wapi?', 'Où est mon cahier ?'),
       p('Wanafunzi wanasoma vitabu.', 'Les élèves lisent des livres.'),
     ],
     plusLoin: [
       L('ubao', 'tableau (noir)'),
-      L('chaki', 'craie'),
+      L('caki', 'craie'),
       L('kifutio', 'gomme'),
       L('mkoba', 'sac, cartable'),
       L('somo', 'leçon'),
@@ -75,7 +75,7 @@ export default [
       S("Un cousin venu de Kinshasa te demande ce que tu fais au cours du soir.", ['Ninajifunza Kifaransa.', 'Ninafundisha Kifaransa.', 'Mwalimu anafundisha Kifaransa.'], "Kujifunza : apprendre, pour soi. Kufundisha : enseigner aux autres."),
     ],
     phrases: [
-      p('Dereva anakwenda Goma.', 'Le chauffeur va à Goma.'),
+      p('Dereva anaenda Goma.', 'Le chauffeur va à Goma.'),
       p('Wavuvi wanakaa karibu na mto.', 'Les pêcheurs habitent près du fleuve.', { vfr: ['Les pêcheurs habitent près de la rivière.'] }),
       p('Mkulima anafanya kazi asubuhi.', 'Le cultivateur travaille le matin.'),
     ],
@@ -95,26 +95,26 @@ export default [
       decor: 'parcelle', moment: 'soir', paysage: 'fleuve',
       personnages: [
         furaha('parle', 'droite', 'Fungueni vitabu vyenu!', 'pagne', 'livre'),
-        P('Juma', 'enfant', 'm', 'tshirt', 'cacao', 'ras', 'assis', 'gauche', 'cahier', 'Furaha, rudia tafadhali.'),
+        P('Juma', 'enfant', 'm', 'tshirt', 'cacao', 'ras', 'assis', 'gauche', 'cahier', 'Furaha, rudia tafazali.'),
         P('Asha', 'enfant', 'f', 'robe', 'miel', 'nattes', 'assis', 'gauche', 'cahier', null),
       ],
       objets: ['chaise', 'lampe'],
       recit: "Le soir, dans la cour de sa mère, Furaha aide les petits du voisinage à faire leurs devoirs. Juma et Asha sont assis devant elle, leurs cahiers sur les genoux.",
       echange: [
         E('Furaha', 'Fungueni vitabu vyenu!', 'Ouvrez vos livres !'),
-        E('Juma', 'Furaha, rudia tafadhali.', "Furaha, répète s'il te plaît."),
+        E('Juma', 'Furaha, rudia tafazali.', "Furaha, répète s'il te plaît."),
         E('Furaha', 'Sikilizeni! Fungueni vitabu vyenu.', 'Écoutez ! Ouvrez vos livres.'),
       ],
     },
     situations: [
-      S("Tu es le professeur. Tu veux que toute la classe ouvre ses livres.", ['Fungueni vitabu vyenu.', 'Fungua kitabu chako.', 'Funga mlango.'], "À plusieurs, l'impératif finit en -eni : fungueni. « Fungua kitabu chako » ne vise qu'un élève."),
-      S("Tu n'as pas entendu ce que le professeur a dit. Tu lui demandes de répéter.", ['Mwalimu, rudia tafadhali.', 'Sikiliza, tafadhali.', 'Funga mlango.'], "Kurudia : répéter. Rudia ! : répète !"),
+      S("Tu es le professeur. Tu veux que toute la classe ouvre ses livres.", ['Fungueni vitabu vyenu.', 'Fungua kitabu cako.', 'Funga mlango.'], "À plusieurs, l'impératif finit en -eni : fungueni. « Fungua kitabu cako » ne vise qu'un élève."),
+      S("Tu n'as pas entendu ce que le professeur a dit. Tu lui demandes de répéter.", ['Mwalimu, rudia tafazali.', 'Sikiliza, tafazali.', 'Funga mlango.'], "Kurudia : répéter. Rudia ! : répète !"),
       S("Le vent fait claquer la porte. Tu demandes à ton frère de la fermer.", ['Funga mlango.', 'Fungua mlango.', 'Usifunge mlango.'], "Kufunga : fermer. « Fungua », c'est ouvrir ; « usifunge », ne ferme pas."),
-      S("Ta petite sœur commence à écrire sur la table. Tu l'arrêtes.", ['Usiandike sasa!', 'Andikeni katika madaftari yenu.', 'Sikiliza, tafadhali.'], "Pour défendre à une personne : usi- … -e. Usiandike : n'écris pas."),
+      S("Ta petite sœur commence à écrire sur la table. Tu l'arrêtes.", ['Usiandike sasa!', 'Andikeni katika buku zenu.', 'Sikiliza, tafazali.'], "Pour défendre à une personne : usi- … -e. Usiandike : n'écris pas."),
     ],
     phrases: [
       p('Sikilizeni mwalimu wenu.', 'Écoutez votre professeur.'),
-      p('Fungua mlango, tafadhali.', "Ouvre la porte, s'il te plaît."),
+      p('Fungua mlango, tafazali.', "Ouvre la porte, s'il te plaît."),
     ],
   },
   // l4 : Plus tard, je serai… (dialogue)
@@ -130,8 +130,8 @@ export default [
     },
     situations: [
       S("Ton amie te confie qu'elle a peur de l'examen. Tu l'encourages.", ['Utafaulu!', 'Mtihani ni mgumu.', 'Ninasoma usiku.'], "« Utafaulu » : tu réussiras. Lui rappeler que l'examen est difficile ne l'aidera pas."),
-      S("On te demande quel métier tu veux faire plus tard. Tu veux être médecin.", ['Ninataka kuwa daktari.', 'Ninataka kuwa mwalimu.', 'Mimi ni daktari.'], "« Ninataka kuwa… » : je veux être… « Mimi ni daktari » dirait que tu l'es déjà."),
-      S("Tu veux faire le même métier que ta mère, qui est enseignante.", ['Ninataka kuwa mwalimu, kama mama yangu.', 'Ninataka kuwa daktari.', 'Mama yangu ni mwalimu.'], "« Kama mama yangu » : comme ma mère."),
+      S("On te demande quel métier tu veux faire plus tard. Tu veux être médecin.", ['Ninataka kuwa mganga.', 'Ninataka kuwa mwalimu.', 'Mimi ni mganga.'], "« Ninataka kuwa… » : je veux être… « Mimi ni mganga » dirait que tu l'es déjà."),
+      S("Tu veux faire le même métier que ta mère, qui est enseignante.", ['Ninataka kuwa mwalimu, kama mama yangu.', 'Ninataka kuwa mganga.', 'Mama yangu ni mwalimu.'], "« Kama mama yangu » : comme ma mère."),
     ],
   },
 ];

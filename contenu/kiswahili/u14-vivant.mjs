@@ -44,7 +44,7 @@ export default [
       L('ukungu', 'brouillard, brume'),
       L('mvua ya mawe', 'grêle'),
       L('upinde wa mvua', 'arc-en-ciel'),
-      L('theluji', 'neige'),
+      L('seluji', 'neige'),
     ],
   },
   // l2 : Collines, lac et forêt
@@ -52,30 +52,30 @@ export default [
     scene: {
       decor: 'fleuve', moment: 'midi', paysage: 'collines-lac',
       personnages: [
-        bahati('montre', 'droite', 'Kisiwa cha Idjwi kiko pale.'),
+        bahati('montre', 'droite', 'Kisiwa ca Idjwi kiko pale.'),
         byamungu('ecoute', 'gauche', 'Kuna miti mingi!'),
       ],
       objets: ['pirogue', 'arbre', 'montagne'],
       recit: "Samedi. Bahati emmène Byamungu au bord du lac. Derrière les pirogues des pêcheurs, on voit la grande île d'Idjwi, verte, couverte d'arbres.",
       echange: [
-        E('Bahati', 'Angalia! Kisiwa cha Idjwi kiko pale.', "Regarde ! L'île d'Idjwi est là-bas."),
+        E('Bahati', 'Angalia! Kisiwa ca Idjwi kiko pale.', "Regarde ! L'île d'Idjwi est là-bas."),
         E('Byamungu', 'Ni kikubwa! Kuna miti mingi!', "Elle est grande ! Il y a beaucoup d'arbres !"),
         E('Bahati', 'Ndiyo, na milima mingi pia.', 'Oui, et beaucoup de collines aussi.'),
       ],
     },
     situations: [
-      S("Ton ami demande ce qu'on voit au milieu du lac Kivu.", ['Kisiwa cha Idjwi.', 'Msitu mkubwa.', 'Maua mazuri.'], "Kisiwa : l'île. Idjwi est la grande île du lac Kivu."),
+      S("Ton ami demande ce qu'on voit au milieu du lac Kivu.", ['Kisiwa ca Idjwi.', 'Msitu mkubwa.', 'Maua mazuri.'], "Kisiwa : l'île. Idjwi est la grande île du lac Kivu."),
       S("Tu montres à ta petite sœur les belles fleurs du jardin.", ['Angalia maua mazuri!', 'Angalia mawe mengi!', 'Angalia mti mrefu!'], "Maua : les fleurs, pluriel de ua."),
       S("Un visiteur demande pourquoi, à Bukavu, les rues montent et descendent sans arrêt.", ['Bukavu ina milima mingi.', 'Bukavu ina misitu mingi.', 'Bukavu ina maua mengi.'], "Milima : les collines. Mingi s'accorde avec milima, famille mi-."),
     ],
     phrases: [
       p('Mvua inanyesha msituni.', 'Il pleut dans la forêt.'),
-      p('Watoto wengi wanacheza nje.', "Beaucoup d'enfants jouent dehors."),
+      p('Watoto wengi wanaceza nje.', "Beaucoup d'enfants jouent dehors."),
     ],
     plusLoin: [
       L('bonde', 'vallée'),
       L('mwamba', 'rocher'),
-      L('chemchemi', 'source'),
+      L('cemcemi', 'source'),
       L('pango', 'grotte'),
       L('volkano', 'volcan'),
       L('maporomoko ya maji', "chutes d'eau"),
@@ -120,7 +120,7 @@ export default [
     },
     situations: [
       S("Le tonnerre gronde et ton petit frère joue encore dans la cour.", ['Ingia ndani, haraka!', 'Nenda nje, haraka!', 'Anika nguo, haraka!'], "Ingia ndani : rentre à l'intérieur. Avec l'orage, ce n'est pas le moment d'étendre le linge."),
-      S("Il pleut, et ta grand-mère doit aller au marché.", ['Bibi, chukua mwavuli.', 'Bibi, anika nguo.', 'Bibi, radi!'], "Chukua mwavuli : prends le parapluie."),
+      S("Il pleut, et ta grand-mère doit aller au marché.", ['Bibi, cukua mwavuli.', 'Bibi, anika nguo.', 'Bibi, radi!'], "Cukua mwavuli : prends le parapluie."),
       S("Le soleil brille depuis le matin. Ta mère te demande ce que tu fais du linge que tu viens de laver.", ['Ninaanika nguo.', 'Ninafua nguo.', 'Ninavaa nguo.'], "Kuanika : étendre au soleil. Kufua, c'est laver le linge : c'est déjà fait."),
     ],
   },

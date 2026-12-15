@@ -57,7 +57,7 @@ export function lireCours(cle) {
       // l'exercice (le relecteur le corrigera) ; un proverbe, lui, se donne
       // comme une sagesse transmise : s'il n'est pas atteste, ce serait une
       // invention. Ceux qui portent « aVerifier » attendent leur relecture.
-      cours = { ...brut, aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), aConversations: existsSync(join(DOSSIER, cle, 'conversations.json')), aChansons: existsSync(join(DOSSIER, cle, 'chansons.json')), proverbes: (brut.proverbes ?? []).filter((p) => !p.aVerifier), proverbesEnAttente: (brut.proverbes ?? []).filter((p) => p.aVerifier).length, meta };
+      cours = { ...brut, aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), aConversations: existsSync(join(DOSSIER, cle, 'conversations.json')), aChansons: existsSync(join(DOSSIER, cle, 'chansons.json')), aLecture: existsSync(join(DOSSIER, cle, 'lecture.json')), proverbes: (brut.proverbes ?? []).filter((p) => !p.aVerifier), proverbesEnAttente: (brut.proverbes ?? []).filter((p) => p.aVerifier).length, meta };
     } catch {
       cours = null;
     }
@@ -170,13 +170,16 @@ export function lireDictionnaire(cle) {
     const k = normaliser(m.mot);
     if (vus.has(k)) continue;
     vus.add(k);
-    entrees.push({ mot: m.mot, sens: [m.fr, ...(m.autresFr ?? [])], nature: m.nature, pluriel: m.pluriel ?? null, exemple: m.exemple ?? null, source: 'cours', lecon: ou.get(m.id) ?? null });
+    entrees.push({ mot: m.mot, sens: [m.fr, ...(m.autresFr ?? [])], nature: m.nature, pluriel: m.pluriel ?? null, exemple: m.exemple ?? null, source: 'cours', lecon: ou.get(m.id) ?? null, standard: m.standard ?? null });
   }
   for (const e of dico.entrees ?? []) {
     const k = normaliser(e.mot) + (e.variete && e.variete !== 'les deux' ? `|${e.variete}` : '');
     if (!k || vus.has(k) || !e.sens?.length) continue;
     vus.add(k);
-    entrees.push({ mot: e.mot, sens: e.sens, nature: e.nature ?? null, pluriel: e.pluriel ?? null, exemple: e.exemple ?? null, source: e.source, lien: e.lien ?? null, traduitDe: e.traduitDe ?? null, variete: e.variete ?? null });
+    // Deux formes d'exemple : { texte, fr } (Wiktionary) ou une chaine et sa
+    // traduction a part, « exempleFr » (mots du programme national, contrat §11).
+    const exemple = typeof e.exemple === 'string' ? { texte: e.exemple, fr: e.exempleFr ?? null } : e.exemple ?? null;
+    entrees.push({ mot: e.mot, sens: e.sens, nature: e.nature ?? null, pluriel: e.pluriel ?? null, exemple, source: e.source, lien: e.lien ?? null, traduitDe: e.traduitDe ?? null, variete: e.variete ?? null, aVerifier: e.aVerifier ?? false, standard: e.standard ?? null });
   }
   entrees.sort((a, b) => cleTri(a.mot).localeCompare(cleTri(b.mot), 'fr'));
   const r = { entrees, credits: dico.credits ?? [] };
@@ -216,4 +219,13 @@ export function lireConversations(cle) {
  */
 export function lireChansons(cle) {
   return (lireJson(cle, 'chansons.json')?.chansons ?? []).filter((c) => !(c.genre === 'traditionnelle' && c.aVerifier));
+}
+
+/**
+ * LIRE ET ECRIRE : le parcours de lecture d'une langue (lecture.json, contrat
+ * LECTURE.md), corrections publiees comprises, ou null.
+ */
+export function lireLecture(cle) {
+  const l = lireJson(cle, 'lecture.json');
+  return l && Array.isArray(l.etapes) && l.etapes.length ? l : null;
 }

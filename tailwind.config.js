@@ -10,6 +10,8 @@ module.exports = {
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        // Lire et ecrire : Andika (src/lib/fonts-lecture.js), sur ces pages seulement.
+        lecture: ['var(--font-lecture)', 'Andika', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       colors: {
         // Fonds chauds (évite le blanc froid "généré par IA")

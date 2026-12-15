@@ -51,13 +51,13 @@ export default [
     scene: {
       decor: 'cour-ecole', moment: 'midi', paysage: 'volcan',
       personnages: [
-        furaha('parle', 'droite', 'Kitabu changu kiko wapi?'),
+        furaha('parle', 'droite', 'Kitabu cangu kiko wapi?'),
         amani('ecoute', 'gauche', 'Kiko nyumbani.'),
       ],
       objets: ['ecole'],
       recit: "À la récréation, Furaha réclame le livre de géographie qu'elle a prêté à Amani la semaine dernière. Amani regarde ailleurs : en vérité, il l'a perdu.",
       echange: [
-        E('Furaha', 'Amani, kitabu changu kiko wapi?', 'Amani, où est mon livre ?'),
+        E('Furaha', 'Amani, kitabu cangu kiko wapi?', 'Amani, où est mon livre ?'),
         E('Amani', 'Kiko nyumbani.', "Il est à la maison."),
         E('Furaha', 'Tena? Nina hasira sana!', "Encore ? Je suis très en colère !"),
       ],

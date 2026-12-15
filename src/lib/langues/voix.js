@@ -7,10 +7,12 @@ import { createHash } from 'node:crypto';
 /** L'identifiant d'un texte : 10 signes, les memes partout. */
 export const idTexte = (langue, texte) => createHash('sha1').update(`${langue}|${String(texte).trim()}`).digest('hex').slice(0, 10);
 
-export const PRIORITES = { 1: 'niveau 1 : mots et phrases', 2: 'niveau 1 : exemples, situations, conversations', 3: 'niveau 2 : mots et phrases', 4: 'niveau 2 et grammaire', 5: 'mots en plus' };
+export const PRIORITES = { 0: 'lire et écrire : lettres-sons et syllabes', 1: 'niveau 1 : mots et phrases (et mots à lire)', 2: 'niveau 1 : exemples, situations, conversations', 3: 'niveau 2 : mots et phrases', 4: 'niveau 2 et grammaire', 5: 'mots en plus (dont les mots des manuels du programme national)' };
 
 // Le ton a donner, devine a la ponctuation : la voix d'une question monte.
 function ton(texte, genre) {
+  if (genre === 'son') return 'le SON de la lettre, comme le maître à l’école (pas son nom) : bref, net, deux fois de suite';
+  if (genre === 'syllabe') return 'syllabe seule, nette, comme on la lit au tableau';
   if (genre === 'mot') return 'mot seul, clair, comme dans un dictionnaire';
   if (/\?\s*$/.test(texte)) return 'question';
   if (/!\s*$/.test(texte)) return 'exclamation, vivant';
@@ -20,8 +22,15 @@ function ton(texte, genre) {
 /**
  * Tout ce qui merite une voix dans une langue, une seule fois, par ordre de
  * priorite : [{ id, priorite, genre, texte, traduction, ton, ou }].
+ *
+ * lecture (facultatif) : le parcours « Lire et ecrire » (lecture.json). Ses
+ * lettres-sons et ses syllabes passent avant tout (priorite 0) : un enfant
+ * qui apprend a lire en a besoin des la premiere etape, et rien ne les
+ * remplace ; ses mots et ses phrases vont avec le niveau 1, ses petits textes
+ * avec les exemples. Les identifiants ne dependent que du texte : ceux des
+ * textes deja enregistres ne changent pas.
  */
-export function textesAEnregistrer(langue, cours, conv) {
+export function textesAEnregistrer(langue, cours, conv, lecture = null, dictionnaire = null) {
   const textes = new Map();
   const ajouter = (texte, fr, genre, priorite, ou) => {
     const t = String(texte ?? '').trim();
@@ -59,6 +68,27 @@ export function textesAEnregistrer(langue, cours, conv) {
       for (const r of t.reponses) ajouter(r.texte, r.fr, 'replique', 2, c.id);
     }
     if (c.fin) ajouter(c.fin.texte, c.fin.fr, 'replique', 2, c.id);
+  }
+  for (const e of lecture?.etapes ?? []) {
+    const ou = `lire-${e.id}`;
+    for (const l of e.lettres ?? []) {
+      ajouter(l.graphie, `la lettre-son ${l.graphie} (${l.comme})`, 'son', 0, ou);
+      if (l.repere) ajouter(l.repere.mot, l.repere.fr, 'mot', 1, ou);
+    }
+    for (const s of e.syllabes ?? []) ajouter(s, 'syllabe', 'syllabe', 0, ou);
+    for (const m of e.mots ?? []) ajouter(m.mot, m.fr, 'mot', 1, ou);
+    for (const p of e.phrases ?? []) ajouter(p.texte, p.fr, 'phrase', 1, ou);
+    for (const p of e.texte?.phrases ?? []) ajouter(p.texte, p.fr, 'phrase', 2, ou);
+    for (const q of e.texte?.questions ?? []) ajouter(q.question, q.fr, 'phrase', 2, ou);
+  }
+  // Les mots des manuels du programme national (dictionnaire.json, contrat §11)
+  // et leurs exemples : en dernier, ils completent la voix de la langue.
+  // Un radical (« -soma ») ne se prononce pas seul : on le laisse.
+  for (const e of dictionnaire?.entrees ?? []) {
+    if (e.source !== 'programme-national' || /^-|-$/.test(String(e.mot).trim())) continue;
+    ajouter(e.mot, e.sens?.[0], 'mot', 5, 'programme national');
+    const ex = typeof e.exemple === 'string' ? { texte: e.exemple, fr: e.exempleFr } : e.exemple;
+    if (ex?.texte) ajouter(ex.texte, ex.fr, 'phrase', 5, 'programme national');
   }
   return [...textes.values()].sort((a, b) => a.priorite - b.priorite || a.ou.localeCompare(b.ou) || a.genre.localeCompare(b.genre));
 }

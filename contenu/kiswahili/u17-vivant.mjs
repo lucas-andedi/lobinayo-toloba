@@ -32,11 +32,11 @@ export default [
     },
     situations: [
       S("Il fait nuit noire sur le lac. Tu demandes la lampe à ton père.", ['Baba, nipe taa.', 'Baba, nipe kasia.', 'Baba, taa yangu haina mafuta.'], "Nipe taa : donne-moi la lampe. Kasia, c'est la rame."),
-      S("Ton ami te demande ce que fait ton père la nuit. Il pêche sur le lac.", ['Baba anavua samaki ziwani.', 'Baba analala usiku.', 'Baba anauza dagaa sokoni.'], "Kuvua samaki : pêcher du poisson."),
+      S("Ton ami te demande ce que fait ton père la nuit. Il pêche sur le lac.", ['Baba anavua samaki ziwani.', 'Baba analala usiku.', 'Baba anauzisha dagaa sokoni.'], "Kuvua samaki : pêcher du poisson."),
       S("Au matin, tu montres le filet à ta mère : il déborde de sardines.", ['Wavu una dagaa wengi!', 'Wavu ni mdogo sana.', 'Ndoano ni ndogo sana.'], "Wavu una dagaa wengi : il y a beaucoup de sardines dans le filet."),
     ],
     phrases: [
-      p('Mama anauza dagaa sokoni.', 'Maman vend des sardines au marché.'),
+      p('Mama anauzisha dagaa sokoni.', 'Maman vend des sardines au marché.'),
       p('Mitumbwi mingi iko pwani.', 'Beaucoup de pirogues sont au rivage.'),
     ],
     plusLoin: [
@@ -64,8 +64,8 @@ export default [
       ],
     },
     situations: [
-      S("Ta mère te demande avec quoi tu creuses. Avec la houe.", ['Ninachimba kwa jembe.', 'Ninachimba kwa panga.', 'Ninakata miti kwa jembe.'], "Kwa jembe : avec la houe. Le panga, la machette, sert à couper."),
-      S("Ton cousin veut aller seul en brousse à la nuit tombée.", ['Pori ni hatari usiku.', 'Mwindaji anakwenda porini.', 'Tunapalilia shamba.'], "Pori ni hatari usiku : la brousse est dangereuse la nuit."),
+      S("Ta mère te demande avec quoi tu creuses. Avec la houe.", ['Ninacimba kwa jembe.', 'Ninacimba kwa panga.', 'Ninakata miti kwa jembe.'], "Kwa jembe : avec la houe. Le panga, la machette, sert à couper."),
+      S("Ton cousin veut aller seul en brousse à la nuit tombée.", ['Pori ni hatari usiku.', 'Mwindaji anaenda porini.', 'Tunapalilia shamba.'], "Pori ni hatari usiku : la brousse est dangereuse la nuit."),
       S("On te demande ce que fait ton oncle, qui part en brousse avec sa lance et ses chiens.", ['Yeye ni mwindaji.', 'Yeye ni mvuvi.', 'Yeye ni mkulima.'], "Mwindaji : le chasseur. Mvuvi, c'est le pêcheur."),
     ],
     phrases: [
@@ -93,18 +93,18 @@ export default [
       recit: "Lundi, à la récréation. Samedi, Tumaini a passé pour la première fois toute la nuit sur le lac avec son père, et il ne parle que de ça.",
       echange: [
         E('Juma', 'Jana ulifanya nini?', "Qu'est-ce que tu as fait hier ?"),
-        E('Tumaini', 'Nilikwenda ziwani na baba, tukavua dagaa.', 'Je suis allé au lac avec papa, et nous avons pêché des sardines.'),
-        E('Juma', 'Mlipata wengi?', 'Vous en avez pris beaucoup ?'),
+        E('Tumaini', 'Nilienda ziwani na baba, tukavua dagaa.', 'Je suis allé au lac avec papa, et nous avons pêché des sardines.'),
+        E('Juma', 'Mulipata wengi?', 'Vous en avez pris beaucoup ?'),
         E('Tumaini', 'Ndiyo! Wavu ulijaa!', 'Oui ! Le filet était plein !'),
       ],
     },
     situations: [
-      S("Ton ami te demande ce que tu as fait hier. Tu es allé au lac, puis tu as pêché.", ['Nilikwenda ziwani, nikavua samaki.', 'Nitakwenda ziwani, nitavua samaki.', 'Ninakwenda ziwani, ninavua samaki.'], "Nili- puis nika- : deux actions passées qui se suivent."),
-      S("Tu racontes la fin de ta journée : tu es rentré, tu as mangé, puis tu as dormi.", ['Nilirudi, nikala, kisha nikalala.', 'Ninarudi, ninakula, kisha ninalala.', 'Nitarudi, nitakula, kisha nitalala.'], "C'est passé : nili- pour commencer, puis nika-. Kula devient nikala."),
+      S("Ton ami te demande ce que tu as fait hier. Tu es allé au lac, puis tu as pêché.", ['Nilienda ziwani, nikavua samaki.', 'Nitaenda ziwani, nitavua samaki.', 'Ninaenda ziwani, ninavua samaki.'], "Nili- puis nika- : deux actions passées qui se suivent."),
+      S("Tu racontes la fin de ta journée : tu es rentré, tu as mangé, puis tu as dormi.", ['Nilirudi, nikala, kiisha nikalala.', 'Ninarudi, ninakula, kiisha ninalala.', 'Nitarudi, nitakula, kiisha nitalala.'], "C'est passé : nili- pour commencer, puis nika-. Kula devient nikala."),
       S("Ton père arrive avec un gros sac sur l'épaule. Tu proposes de l'aider.", ['Gunia ni zito, nikusaidie?', 'Gunia ni dogo, nikusaidie?', 'Gunia lilikuwa zito.'], "Zito : lourd. Nikusaidie ? : je t'aide ?"),
     ],
     phrases: [
-      p('Tulivua dagaa, tukauza sokoni.', 'Nous avons pêché des sardines, puis nous les avons vendues au marché.'),
+      p('Tulivua dagaa, tukauzisha sokoni.', 'Nous avons pêché des sardines, puis nous les avons vendues au marché.'),
     ],
   },
   // l4 : Une nuit de tempête (dialogue)
@@ -120,7 +120,7 @@ export default [
     },
     situations: [
       S("Ton oncle rentre du lac après une nuit de tempête. Tu es soulagé de le voir.", ['Pole sana! Umefika salama.', 'Mtumbwi umezama!', 'Tunarudi pwani asubuhi.'], "Umefika salama : tu es arrivé sain et sauf. C'est ce qu'on dit à celui qui revient d'un danger."),
-      S("Ton ami demande pourquoi les pêcheurs ne sont pas sortis hier soir.", ['Kulikuwa na dhoruba.', 'Kulikuwa na dagaa wengi.', 'Taa ilikuwa nzuri.'], "Kulikuwa na dhoruba : il y avait une tempête."),
+      S("Ton ami demande pourquoi les pêcheurs ne sont pas sortis hier soir.", ['Kulikuwa na zoruba.', 'Kulikuwa na dagaa wengi.', 'Taa ilikuwa nzuri.'], "Kulikuwa na zoruba : il y avait une tempête."),
       S("Les vagues sont énormes. Tu conseilles aux pêcheurs de rester au rivage.", ['Mawimbi ni makubwa, kaeni pwani!', 'Mawimbi ni madogo, nendeni!', 'Wavu umejaa dagaa.'], "Mawimbi ni makubwa : les vagues sont grosses. Kaeni pwani : restez au rivage."),
     ],
   },

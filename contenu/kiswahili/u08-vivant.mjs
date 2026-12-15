@@ -65,7 +65,7 @@ export default [
       ],
     },
     situations: [
-      S("Tu croises un ami qui marche vite. Tu veux savoir où il va.", ['Unakwenda wapi?', 'Unatoka wapi?', 'Unakuja Goma?'], "« Unakwenda wapi ? » : où vas-tu ? « Unatoka wapi ? » demande d'où il vient."),
+      S("Tu croises un ami qui marche vite. Tu veux savoir où il va.", ['Unaenda wapi?', 'Unatoka wapi?', 'Unakuja Goma?'], "« Unaenda wapi ? » : où vas-tu ? « Unatoka wapi ? » demande d'où il vient."),
       S("Un passant te demande si l'hôpital est loin. Il est à deux minutes.", ['Hapana, iko karibu.', 'Ndiyo, iko mbali.', 'Nyumba yetu iko kushoto.'], "« Karibu » : tout près. « Mbali », c'est loin."),
       S("Tu expliques à un visiteur que votre maison est à gauche.", ['Nyumba yetu iko kushoto.', 'Nyumba yetu iko kulia.', 'Nyumba yetu iko mbali.'], "Kushoto : à gauche. Kulia : à droite."),
       S("En route, tu appelles ta mère pour lui dire que vous arriverez à Bukavu le soir.", ['Tunafika Bukavu jioni.', 'Tunafika Bukavu asubuhi.', 'Ninatoka Bukavu.'], "« Jioni » : le soir. « Asubuhi », c'est le matin."),
@@ -83,7 +83,7 @@ export default [
       L('mbele', 'devant'),
       L('nyuma', 'derrière'),
       L('juu', 'en haut'),
-      L('chini', 'en bas'),
+      L('cini', 'en bas'),
     ],
   },
   // l3 : Où ? Ici, là-bas, dedans
@@ -104,12 +104,12 @@ export default [
     },
     situations: [
       S("Ta mère t'appelle et te demande où tu es. Tu es juste devant la maison, dehors.", ['Niko nje!', 'Niko ndani!', 'Watoto wako nje.'], "Niko : je suis (quelque part). Nje : dehors ; ndani : dedans."),
-      S("Un ami demande où est ton père. Il est à l'hôpital.", ['Baba yuko hospitalini.', 'Baba yuko kanisani.', 'Mama yuko hospitalini.'], "Pour une personne, « est (quelque part) » se dit yuko ; « hospitalini », à l'hôpital."),
-      S("Tu dis à ta sœur que tu vas au marché.", ['Ninakwenda sokoni.', 'Ninakwenda kanisani.', 'Niko sokoni.'], "« Sokoni » : au marché. « Niko sokoni » voudrait dire que tu y es déjà."),
-      S("Tu cherches ton petit frère. Tu demandes à ta mère où il est.", ['Yuko wapi?', 'Uko wapi?', 'Wako wapi?'], "Pour « il », c'est yuko. « Uko wapi ? », c'est « où es-tu ? », et « wako wapi ? », « où sont-ils ? »."),
+      S("Un ami demande où est ton père. Il est à l'hôpital.", ['Baba iko hospitalini.', 'Baba iko kanisani.', 'Mama iko hospitalini.'], "Pour une personne, « est (quelque part) » se dit iko ; « hospitalini », à l'hôpital."),
+      S("Tu dis à ta sœur que tu vas au marché.", ['Ninaenda sokoni.', 'Ninaenda kanisani.', 'Niko sokoni.'], "« Sokoni » : au marché. « Niko sokoni » voudrait dire que tu y es déjà."),
+      S("Tu cherches ton petit frère. Tu demandes à ta mère où il est.", ['Iko wapi?', 'Uko wapi?', 'Wako wapi?'], "Pour « il », c'est iko. « Uko wapi ? », c'est « où es-tu ? », et « wako wapi ? », « où sont-ils ? »."),
     ],
     phrases: [
-      p('Mjomba yuko hospitalini.', "L'oncle est à l'hôpital."),
+      p('Mjomba iko hospitalini.', "L'oncle est à l'hôpital."),
       p('Uko wapi sasa?', 'Où es-tu maintenant ?', { vfr: ['Tu es où maintenant ?'] }),
     ],
   },
@@ -127,7 +127,7 @@ export default [
     situations: [
       S("Tu veux aborder une inconnue pour lui demander ton chemin.", ['Samahani, mama.', 'Pole, mama.', 'Kwaheri, mama.'], "Pour aborder quelqu'un, on dit « samahani », pardon. « Pole » compatit à une peine."),
       S("Ton ami part en voyage pour Kalemie. Tu lui souhaites bonne route.", ['Safari njema!', 'Karibu tena!', 'Ugua pole!'], "« Safari njema » : bon voyage, bonne route."),
-      S("L'hôpital est trop loin pour y aller à pied. Tu conseilles à ton cousin de prendre une moto.", ['Chukua pikipiki.', 'Ninakwenda kwa miguu.', 'Pikipiki ziko wapi?'], "« Chukua pikipiki » : prends une moto. À Goma, on dit surtout « moto »."),
+      S("L'hôpital est trop loin pour y aller à pied. Tu conseilles à ton cousin de prendre une moto.", ['Cukua pikipiki.', 'Ninaenda kwa miguu.', 'Pikipiki ziko wapi?'], "« Cukua pikipiki » : prends une moto. À Goma, on dit surtout « moto »."),
       S("Dans la foule du marché, tu bouscules quelqu'un. Tu t'excuses.", ['Samahani!', 'Pole!', 'Asante!'], "Pour une faute que tu as commise, c'est « samahani ». « Pole » se dit plutôt à celui qui a mal."),
     ],
   },

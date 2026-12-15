@@ -1,8 +1,9 @@
 // Assemble le cours de kiswahili : contenu/kiswahili/*.mjs → src/lib/langues/kiswahili/cours.json
 //   node contenu/kiswahili/build.mjs
 //
-// Niveau 1 : u01 à u10 ; niveau 2 : u11 à u20 (contrat §8), assemblés à la
-// suite, tant que les fichiers existent.
+// Niveau 1 : u01 à u10 ; niveau 2 : u11 à u20 (contrat §8) ; niveau 3 : u21 à
+// u27, les thèmes du programme national (contrat §10). Assemblés à la suite,
+// tant que les fichiers existent.
 //
 // Chaque unité tient dans deux fichiers :
 //   uNN.mjs          les mots, les phrases, la fiche, le dialogue, les exercices (version 1) ;
@@ -23,7 +24,7 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = join(ICI, '../../src/lib/langues/kiswahili/cours.json');
 
 const unites = [];
-for (let i = 1; i <= 20; i++) {
+for (let i = 1; i <= 27; i++) {
   const n = String(i).padStart(2, '0');
   if (!existsSync(join(ICI, `u${n}.mjs`))) break;
   const u = (await import(`./u${n}.mjs`)).default;
@@ -33,12 +34,12 @@ for (let i = 1; i <= 20; i++) {
 
 // ---- Le contrôle « seulement des mots déjà vus » ----
 // Petits mots grammaticaux admis sans introduction.
-const OUTILS = 'na ya wa za la cha vya au si kuna hakuna je hii huu hawa ijayo'.split(' ');
+const OUTILS = 'na ya wa za la ca vya au si kuna hakuna je hii huu hawa ijayo'.split(' ');
 // Formes enseignées par une fiche de grammaire, admises à partir de sa leçon.
 const FORMES_DE_FICHE = {
   'u05-l3': 'sina huna hana hatuna hamna hawana haina hakina halina hauna hayana hazina havina'.split(' '),
   'u09-l3': 'nimekula umekula amekula tumekula wamekula hatakuja hatukuja nimekuja umekuja amekuja'.split(' '),
-  'u08-l3': 'niko uko yuko tuko mko wako iko ziko kiko viko liko yako ko'.split(' '),
+  'u08-l3': 'niko uko iko tuko muko wako ziko kiko viko liko yako ko'.split(' '),
 };
 // Noms propres admis partout (villes, quartiers, personnages, équipes).
 const NOMS_PROPRES = new Set(`goma bukavu kalemie kisangani kindu uvira kivu kongo lubumbashi kinshasa
@@ -47,7 +48,7 @@ const NOMS_PROPRES = new Set(`goma bukavu kalemie kisangani kindu uvira kivu kon
   asha ramazani kavira kasereka kahambu kyungu kapinga odile tumaini amina shukuru nabintu muhindo kahindo
   asumani salama`.split(/\s+/).filter(Boolean));
 
-// Niveau 2 : chaque unité apporte elle-même sa fiche (u.fiche), les formes
+// Niveaux 2 et 3 : chaque unité apporte elle-même sa fiche (u.fiche), les formes
 // que cette fiche enseigne (u.formes, par leçon) et ses noms propres (u.nomsPropres).
 const fichesNiveau2 = [];
 for (const { u } of unites) {
@@ -71,15 +72,15 @@ const ajouter = (e) => {
     if (theme.length >= 3) racinesVerbes.push(theme.endsWith('a') ? theme.slice(0, -1) : theme);
   }
   if (e.nature === 'adjectif' && e.mot.startsWith('-')) racinesAdj.push(e.mot.slice(1));
-  // Les nombres qui s'accordent : mtu mmoja, kichwa kimoja, vitu viwili…
-  if (['moja', 'tatu', 'nne', 'tano', 'nane', 'ngapi'].includes(e.mot)) racinesAdj.push(e.mot);
+  // Les nombres qui s'accordent : mtu mmoja, kicwa kimoja, vitu viwili…
+  if (['moja', 'tatu', 'tano', 'ngapi'].includes(e.mot)) racinesAdj.push(e.mot);
   if (e.mot === 'mbili') racinesAdj.push('wili');
 };
 // Un verbe conjugué : des préfixes (sujet, négation, temps, objet), la racine, une finale.
 const PREF = '(?:ni|u|a|tu|m|mu|mw|wa|ki|vi|i|li|ya|zi|ku|pa|ha|hu|si|na|ta|me|ja|li|ka|nge|ji)';
 const FIN = '(?:a|i|e|eni|ni|wa|iwa|ewa)?';
 const formeVerbale = (w) => racinesVerbes.some((r) => new RegExp(`^${PREF}{0,4}${r}${FIN}$`).test(w));
-const formeAdj = (w) => racinesAdj.some((r) => new RegExp(`^(?:m|mw|wa|mi|ma|ki|ch|vi|vy|n|ji|li|u|pa|ku|ny|nd|)${r}$`).test(w));
+const formeAdj = (w) => racinesAdj.some((r) => new RegExp(`^(?:m|mw|wa|mi|ma|ki|c|vi|vy|n|ji|li|u|pa|ku|ny|nd|)${r}$`).test(w));
 const connu = (w) => vus.has(w) || vus.has(w.replace(/ni$/, '')) || formeVerbale(w) || formeAdj(w);
 const inconnusDe = (texte) => {
   const r = [];

@@ -31,15 +31,15 @@ export default [
       ],
     },
     situations: [
-      S("Tu visites la nouvelle maison de ta tante. Elle est très grande.", ['Nyumba yako ni kubwa!', 'Nyumba yetu ni kubwa!', 'Kitanda changu ni kidogo.'], "C'est sa maison à elle : nyumba yako, ta maison."),
-      S("Un camarade te demande combien de chambres il y a chez toi. Il y en a trois.", ['Nyumba yetu ina vyumba vitatu.', 'Nyumba yetu ina viti vitatu.', 'Chumba changu kina kitanda.'], "Les chambres, c'est « vyumba » ; « viti », ce sont des chaises."),
-      S("Ta cousine dort chez toi et trouve ton lit étroit. Tu t'excuses : il est petit.", ['Kitanda changu ni kidogo.', 'Nyumba yako ni kubwa.', 'Jiko letu ni dogo.'], "Le lit, « kitanda », est de la classe ki- : kitanda changu, kidogo."),
+      S("Tu visites la nouvelle maison de ta tante. Elle est très grande.", ['Nyumba yako ni kubwa!', 'Nyumba yetu ni kubwa!', 'Kitanda cangu ni kidogo.'], "C'est sa maison à elle : nyumba yako, ta maison."),
+      S("Un camarade te demande combien de chambres il y a chez toi. Il y en a trois.", ['Nyumba yetu ina vyumba vitatu.', 'Nyumba yetu ina viti vitatu.', 'Cumba cangu kina kitanda.'], "Les chambres, c'est « vyumba » ; « viti », ce sont des chaises."),
+      S("Ta cousine dort chez toi et trouve ton lit étroit. Tu t'excuses : il est petit.", ['Kitanda cangu ni kidogo.', 'Nyumba yako ni kubwa.', 'Jiko letu ni dogo.'], "Le lit, « kitanda », est de la classe ki- : kitanda cangu, kidogo."),
     ],
     phrases: [
       p('Nyumba ina milango miwili.', 'La maison a deux portes.'),
-      p('Kiti changu ni kidogo.', 'Ma chaise est petite.'),
+      p('Kiti cangu ni kidogo.', 'Ma chaise est petite.'),
       p('Meza yetu ni kubwa.', 'Notre table est grande.'),
-      p('Nyumba yetu ina choo.', 'Notre maison a des toilettes.'),
+      p('Nyumba yetu ina coo.', 'Notre maison a des toilettes.'),
     ],
     plusLoin: [
       L('dirisha', 'fenêtre'),
@@ -70,7 +70,7 @@ export default [
     },
     situations: [
       S("Ta mère te voit avec un balai et te demande ce que tu fais.", ['Ninafagia, mama.', 'Ninaoga, mama.', 'Ninalala, mama.'], "Avec un balai, tu balaies : « ninafagia ». « Ninaoga », c'est je me lave."),
-      S("Tu veux savoir ce que ton ami fait l'après-midi.", ['Unafanya nini mchana?', 'Unafanya nini usiku?', 'Ninaamka asubuhi.'], "L'après-midi, c'est « mchana » ; « usiku », c'est la nuit."),
+      S("Tu veux savoir ce que ton ami fait l'après-midi.", ['Unafanya nini mcana?', 'Unafanya nini usiku?', 'Ninaamka asubuhi.'], "L'après-midi, c'est « mcana » ; « usiku », c'est la nuit."),
       S("Il est neuf heures du soir et ton petit frère joue encore. Tu lui rappelles que les enfants dorment la nuit.", ['Watoto wanalala usiku.', 'Watoto wanaamka asubuhi.', 'Ninaoga kila asubuhi.'], "« Wanalala usiku » : ils dorment la nuit."),
       S("Le médecin te demande si tu te laves chaque matin. C'est le cas.", ['Ninaoga kila asubuhi.', 'Ninafagia kila asubuhi.', 'Ninalala kila asubuhi.'], "Se laver soi-même, c'est « kuoga » : ninaoga, je me lave."),
     ],
@@ -94,7 +94,7 @@ export default [
     scene: {
       decor: 'cuisine-cour', moment: 'midi', paysage: 'collines-lac',
       personnages: [
-        pascaline('montre', 'droite', 'Ninyi hamfanyi kitu!'),
+        pascaline('montre', 'droite', 'Nyinyi hamfanyi kitu!'),
         tumaini('allonge', 'gauche', 'Hapana, mama. Ninalala.'),
         amina('assis', 'gauche', null),
       ],
@@ -103,13 +103,13 @@ export default [
       echange: [
         E('Pascaline', 'Tumaini, unaosha sahani?', 'Tumaini, tu laves la vaisselle ?'),
         E('Tumaini', 'Hapana, mama. Ninalala.', 'Non, maman. Je dors.'),
-        E('Pascaline', 'Ninyi hamfanyi kitu!', 'Vous ne faites rien !'),
+        E('Pascaline', 'Nyinyi hamfanyi kitu!', 'Vous ne faites rien !'),
       ],
     },
     situations: [
       S("Une vendeuse te propose sa marchandise, mais tu ne veux rien.", ['Sitaki kitu, asante.', 'Ninataka kitu, asante.', 'Sina njaa, asante.'], "« Sitaki kitu » : je ne veux rien. Avec un verbe au négatif, « kitu » veut dire « rien »."),
       S("Tu rapportes à ta mère que ton frère ne lave pas son linge.", ['Kaka hafui nguo zake.', 'Kaka anafua nguo zake.', 'Sifui nguo zangu.'], "Pour « il », le négatif commence par ha- : ha-fu-i. « Sifui », c'est toi qui ne laves pas."),
-      S("Ta tante demande si tu dors l'après-midi. Ce n'est pas ton habitude.", ['Hapana, silali mchana.', 'Ndiyo, ninalala mchana.', 'Hatulali usiku.'], "Silali : je ne dors pas. Si- au début, -i à la fin, et le -na- disparaît."),
+      S("Ta tante demande si tu dors l'après-midi. Ce n'est pas ton habitude.", ['Hapana, silali mcana.', 'Ndiyo, ninalala mcana.', 'Hatulali usiku.'], "Silali : je ne dors pas. Si- au début, -i à la fin, et le -na- disparaît."),
       S("Tu remarques que les enfants n'ont pas fait la vaisselle.", ['Watoto hawaoshi sahani.', 'Watoto wanaosha sahani.', 'Sioshi sahani.'], "Pour « ils », le négatif est hawa- : hawaoshi, ils ne lavent pas."),
     ],
     phrases: [
@@ -130,8 +130,8 @@ export default [
     },
     situations: [
       S("Ta cousine lave une montagne de linge. Tu arrives et tu l'encourages.", ['Pole, dada!', 'Karibu, dada!', 'Kwaheri, dada!'], "Devant quelqu'un qui travaille dur, on dit « pole » : courage."),
-      S("Après une journée au champ, ta mère te demande comment tu vas. Tu es épuisé.", ['Nimechoka sana.', 'Nimeshiba sana.', 'Umechoka?'], "« Nimechoka » : je suis fatigué. « Nimeshiba », c'est j'ai assez mangé."),
-      S("Ta voisine porte deux seaux d'eau. Tu proposes de l'aider.", ['Ninakusaidia!', 'Watoto hawasaidii!', 'Nimechoka.'], "« Ninakusaidia » : je t'aide. Le -ku- au milieu veut dire « toi »."),
+      S("Après une journée au champ, ta mère te demande comment tu vas. Tu es épuisé.", ['Nimecoka sana.', 'Nimeshiba sana.', 'Umecoka?'], "« Nimecoka » : je suis fatigué. « Nimeshiba », c'est j'ai assez mangé."),
+      S("Ta voisine porte deux seaux d'eau. Tu proposes de l'aider.", ['Ninakusaidia!', 'Watoto hawasaidii!', 'Nimecoka.'], "« Ninakusaidia » : je t'aide. Le -ku- au milieu veut dire « toi »."),
     ],
   },
 ];

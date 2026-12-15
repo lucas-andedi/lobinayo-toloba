@@ -66,15 +66,26 @@ export function distance(a, b) {
 /**
  * Corrige une reponse tapee. Renvoie { juste, presque } :
  * presque = juste a une faute de frappe pres (acceptee, mais signalee).
+ *
+ * `acceptees` : les formes justes (des chaines). Une entree { texte, signaler: true }
+ * est une forme admise qu'on signale : la forme standard est-africaine d'un mot
+ * du kiswahili du programme congolais (« chakula » pour « cakula »). Elle compte
+ * juste, avec « presque » (la forme du cours est alors montree), et seulement si
+ * elle est tapee exactement : pas de faute de frappe pardonnee sur elle.
  */
 export function corrigerTexte(reponse, acceptees) {
   const r = normaliser(reponse);
   if (!r) return { juste: false, presque: false };
-  for (const a of acceptees) {
+  const justes = acceptees.filter((a) => typeof a === 'string');
+  const signalees = acceptees.filter((a) => a && typeof a === 'object' && a.signaler).map((a) => a.texte);
+  for (const a of justes) {
     const n = normaliser(a);
     if (r === n) return { juste: true, presque: false };
   }
-  for (const a of acceptees) {
+  for (const a of signalees) {
+    if (r === normaliser(a)) return { juste: true, presque: true };
+  }
+  for (const a of justes) {
     const n = normaliser(a);
     if (n.length >= 4 && distance(r, n) <= (n.length >= 9 ? 2 : 1)) return { juste: true, presque: true };
   }
@@ -158,7 +169,15 @@ export function corrigerTuiles(mots, attendues) {
 const choixTraduction = (mot, connus, alea) => ({ type: 'choixTraduction', mot, motIds: [mot.id], ...options(mot, connus, (m) => m.fr, alea) });
 const choixMot = (mot, connus, alea) => ({ type: 'choixMot', mot, motIds: [mot.id], ...options(mot, connus, (m) => m.mot, alea) });
 const ecoute = (mot, connus, alea) => ({ type: 'ecoute', mot, motIds: [mot.id], ...options(mot, connus, (m) => m.mot, alea) });
-const ecrire = (mot) => ({ type: 'ecrire', mot, motIds: [mot.id], acceptees: [mot.mot] });
+// Les autres formes du mot : `variantes` (que le cours admet aussi, acceptees
+// sans remarque) et `standard` (la forme est-africaine d'un mot du kiswahili du
+// programme, acceptee mais signalee). Voir kiswahili/ORTHOGRAPHE.md.
+const ecrire = (mot) => ({
+  type: 'ecrire',
+  mot,
+  motIds: [mot.id],
+  acceptees: [mot.mot, ...(mot.variantes ?? []), ...(mot.standard ? [{ texte: mot.standard, signaler: true }] : [])],
+});
 
 /**
  * « Choisis l'image » : le mot dans la langue, quatre dessins de l'imagier.

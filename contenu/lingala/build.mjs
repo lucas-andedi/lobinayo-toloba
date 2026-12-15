@@ -5,11 +5,11 @@
 // Sources : src/uNN.mjs (le cours : mots, phrases, fiches, dialogues, exercices)
 //           src/vivant/uNN.mjs (version 2, contrat §7 : scène, situations, phrases en plus, plusLoin)
 //           src/vivant/images.mjs (le dessin de l'imagier de chaque mot concret, et les noms propres en plus)
-//           niveau 2 : src/u11.mjs à src/u20.mjs (exports fiches, images, propres en plus) et src/vivant/u11.mjs…
+//           niveaux 2 et 3 : src/u11.mjs à src/u27.mjs (exports fiches, images, propres en plus) et src/vivant/u11.mjs…
 import { existsSync, writeFileSync } from 'node:fs';
 import meta from './src/meta.mjs';
 import { IMAGES as IMAGES_N1, PROPRES_EN_PLUS } from './src/vivant/images.mjs';
-// Niveau 2 (contrat §8) : src/u11.mjs à src/u20.mjs, avec leur src/vivant/uNN.mjs. Chaque source du niveau 2
+// Niveaux 2 et 3 (contrat §8 et §10) : src/u11.mjs à src/u27.mjs, avec leur src/vivant/uNN.mjs. Chaque source de ces niveaux
 // apporte en plus ses fiches de grammaire (export fiches), les dessins de ses mots (export images) et ses
 // noms propres (export propres). On s'arrête à la première unité absente : les unités présentes se suivent.
 const unites = [];
@@ -17,7 +17,7 @@ const vivant = {};
 const fichesN2 = [];
 const IMAGES = { ...IMAGES_N1 };
 const propresN2 = [];
-for (let i = 1; i <= 20; i++) {
+for (let i = 1; i <= 27; i++) {
   const n = String(i).padStart(2, '0');
   if (i > 10 && !existsSync(new URL(`./src/u${n}.mjs`, import.meta.url))) break;
   const mod = await import(`./src/u${n}.mjs`);

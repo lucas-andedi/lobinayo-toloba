@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import { Flag } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Flag } from 'lucide-react';
 
 import { languesOuvertes, lireCours } from '@/lib/langues';
 import { metadonnees } from '@/lib/seo';
@@ -55,6 +56,16 @@ export default function PageLangue({ params }) {
             Ce cours vient d’ouvrir et des locuteurs le relisent. Si tu parles déjà le {c.meta.nom.toLowerCase()} et qu’une phrase te paraît fausse ou peu naturelle, touche « Signaler une erreur » après l’exercice : ta correction servira à tous les élèves.
           </span>
         </p>
+        {c.aLecture && (
+          <Link href={`/${c.langue}/lire`} className="group mb-8 flex max-w-3xl items-center gap-4 rounded-3xl bg-paper p-5 shadow-card ring-2 ring-nuit-900/5 transition hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 motion-reduce:transition-none">
+            <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl font-display text-3xl font-bold text-creme" style={{ background: c.meta.couleur }} aria-hidden>Aa</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-xl font-bold text-nuit-900 sm:text-2xl">Apprendre à lire en {c.meta.nom.toLowerCase()}</span>
+              <span className="mt-1 block text-nuit-700">Les lettres, les syllabes, les mots, comme à l’école primaire. Pour un enfant avec un parent, ou pour un adulte.</span>
+            </span>
+            <ArrowRight className="h-6 w-6 shrink-0 text-nuit-700 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+          </Link>
+        )}
         <Chemin langue={{ cle: c.meta.cle, nom: c.meta.nom, couleur: c.meta.couleur }} unites={unites} vignettes={vignettes} />
       </div>
     </main>

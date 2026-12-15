@@ -30,7 +30,7 @@ export function RechercheDico({ langue }) {
     fetch(`/dictionnaires/${langue.cle}`)
       .then((r) => r.json())
       .then((d) => {
-        setDonnees(d.e.map((x) => ({ x, mot: normaliser(x[0]).replace(/^-+/, ''), sens: normaliser(x[1]) })));
+        setDonnees(d.e.map((x) => ({ x, mot: normaliser(x[0]).replace(/^-+/, ''), sens: normaliser(x[1]), std: x[6] ? normaliser(x[6]).replace(/^-+/, '') : '' })));
         setEtat('pret');
       })
       .catch(() => setEtat('echec'));
@@ -53,8 +53,10 @@ export function RechercheDico({ langue }) {
     const score = (d) => {
       if (d.mot === n) return 0;
       if (radical && d.mot === radical) return 0;
+      // Un mot tape dans la forme est-africaine (chakula) trouve celle du programme (cakula).
+      if (d.std && (d.std === n || (radical && d.std === radical))) return 0;
       if (d.sens.split(' ; ').includes(n) || new RegExp(`(^|[ ,;])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([ ,;]|$)`).test(d.sens)) return 1;
-      if (d.mot.startsWith(n)) return 2;
+      if (d.mot.startsWith(n) || (d.std && d.std.startsWith(n))) return 2;
       if (d.mot.includes(n)) return 3;
       if (d.sens.includes(n)) return 4;
       return 9;
@@ -92,6 +94,7 @@ export function RechercheDico({ langue }) {
                 <p className="text-nuit-800">{sens}</p>
                 {source === 'c' && lecon && <Link href={`/${langue.cle}/lecon/${lecon}`} className="text-xs font-semibold text-teal-700">Dans le cours</Link>}
                 {source === 't' && <span className="text-xs text-ardoise">sens traduit de l’anglais</span>}
+                {source === 'p' && <span className="text-xs text-ardoise">manuels du programme national</span>}
               </li>
             ))}
           </ul>

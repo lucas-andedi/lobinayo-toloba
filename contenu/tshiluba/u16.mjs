@@ -16,7 +16,7 @@ export const fiches = [
   {
     id: 'g-imperatif',
     titre: "Coupe ! Ne coupe pas ! : l'impératif",
-    resume: "Pour donner un ordre, on prend le verbe sans ku- ; on ajoute -ku pour être poli, -yi pour parler à plusieurs ; pour défendre, on dit ku-…-i : kukosi, ne coupe pas.",
+    resume: "Pour donner un ordre, on prend le verbe sans ku- ; on ajoute -ku pour être poli, -yi pour parler à plusieurs ; pour défendre, on dit ku-…-i : kukoshi, ne coupe pas (devant i, le s s'écrit sh).",
     blocs: [
       texte("Dans la cuisine, on donne beaucoup d'ordres ! En ciluba, c'est facile : enlève le ku- de l'infinitif et tu as l'ordre pour une personne. Kukosa, couper : kosa !, coupe ! Kuteka, mettre sur le feu : teka !, mets sur le feu ! Tu connais déjà ce -ku qui adoucit tout (sombaku, mpeshaku) : kosaku, coupe s'il te plaît. Et si tu parles à plusieurs personnes, ajoute -yi : kosayi, coupez !"),
       tableau(['Verbe', 'À une personne', 'Poliment', 'À plusieurs'], [
@@ -25,9 +25,9 @@ export const fiches = [
         ['kukanga (frire)', 'Kanga !', 'Kangaku !', 'Kangayi !'],
         ['kutemesha (allumer)', 'Temesha !', 'Temeshaku !', 'Temeshayi !']
       ]),
-      texte("Pour défendre quelque chose, on remet ku- devant le verbe, et le a de la fin devient i : kukosi, ne coupe pas ; kuteki, ne mets pas sur le feu. À plusieurs personnes, ku- devient kanu- : kanukosi, ne coupez pas. Tu connais déjà kucinyi, n'aie pas peur. Et pour dire « faisons ! », on met tu- devant et -e à la fin : tuipike, préparons !"),
+      texte("Pour défendre quelque chose, on remet ku- devant le verbe, et le a de la fin devient i : kukoshi, ne coupe pas (devant i, le s devient sh, comme dans le programme scolaire) ; kuteki, ne mets pas sur le feu. À plusieurs personnes, ku- devient kanu- : kanukoshi, ne coupez pas. Tu connais déjà kucinyi, n'aie pas peur. Et pour dire « faisons ! », on met tu- devant et -e à la fin : tuipike, préparons !"),
       tableau(['Verbe', 'Ne… pas ! (à une personne)', 'Ne… pas ! (à plusieurs)'], [
-        ['kukosa (couper)', 'Kukosi !', 'Kanukosi !'],
+        ['kukosa (couper)', 'Kukoshi !', 'Kanukoshi !'],
         ['kuteka (mettre au feu)', 'Kuteki !', 'Kanuteki !'],
         ['kukanga (frire)', 'Kukangi !', 'Kanukangi !'],
         ['kuya (aller)', 'Kuyi !', 'Kanuyi !'],
@@ -40,7 +40,7 @@ export const fiches = [
         X('Kuteki nyingu mpindieu.', 'Ne mets pas la marmite sur le feu maintenant.'),
         X('Tuipike bidia !', 'Préparons le bidia !', true)
       ),
-      astuce("La défense ressemble beaucoup à l'infinitif : kukosa, couper ; kukosi, ne coupe pas. Seule la dernière voyelle change. Attention au piège de kudia, manger : la défense se dit kudi, ne mange pas… exactement comme kudi, « il y a ». C'est la situation qui tranche !")
+      astuce("La défense ressemble beaucoup à l'infinitif : kukosa, couper ; kukoshi, ne coupe pas. Seule la fin change (et le s devient sh devant i). Attention au piège de kudia, manger : la défense se dit kudi, ne mange pas… exactement comme kudi, « il y a ». C'est la situation qui tranche !")
     ]
   }
 ];
@@ -183,7 +183,7 @@ export const unite = {
       ],
       exercices: [
         T('___ nyingu pa mbabula !', 'Mets la marmite sur le brasero !', ['Teka', 'Tekayi', 'Kuteki'], 0, "À une seule personne : le verbe tout nu, teka. Tekayi est pour plusieurs ; kuteki veut dire « ne mets pas »."),
-        T('___ matamata, bana !', 'Coupez les tomates, les enfants !', ['Kosayi', 'Kosa', 'Kukosi'], 0, 'À plusieurs : -yi au bout, kosayi.'),
+        T('___ matamata, bana !', 'Coupez les tomates, les enfants !', ['Kosayi', 'Kosa', 'Kukoshi'], 0, 'À plusieurs : -yi au bout, kosayi.'),
         T('___ mushipa mpindieu !', 'Ne fais pas frire le poisson maintenant !', ['Kukangi', 'Kanga', 'Kangayi'], 0, 'La défense : ku- devant, et le a final devient i : ku-kang-i.'),
         C('Comment demander poliment « Couvre la marmite » ?', ['Buikilaku nyingu.', 'Buikila nyingu !', 'Buikilayi nyingu.'], 0, "-ku adoucit l'ordre : buikilaku. Buikilayi s'adresse à plusieurs personnes."),
         C('Que veut dire « Kanucinyi ! » ?', ["N'ayez pas peur !", "N'aie pas peur !", 'Ayez peur !'], 0, 'kanu- : la défense adressée à plusieurs. Kucinyi, c’est pour une seule personne.'),

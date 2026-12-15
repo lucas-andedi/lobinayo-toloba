@@ -1,0 +1,156 @@
+// Niveau 3, unité 21 : Les fêtes (contrat §10).
+// Vocabulaire du programme national (3e année, « Ndoa », « Sherehe ya ceti » ;
+// CRS-N2, « Mali ya ndoa ») : ndoa, mali ya ndoa, jamaa, bibi arusi, bwana arusi,
+// karamu, sherehe, vigelegele, zawadi, ceti, cuo kikuu, alama.
+import { m, nom, verbe, p, c, t, r } from './h.mjs';
+import { tx, ast, tab, ex } from './fiche.mjs';
+
+export default {
+  id: 'u21',
+  titre: 'Les fêtes',
+  objectif: "Parler d'un mariage, d'un anniversaire et d'une remise de diplômes, féliciter, offrir un cadeau et dire ce qu'on fait pour quelqu'un.",
+  grammaire: ['g-kutendea'],
+  nomsPropres: 'kabibi nehema lwango sefu kalwa tambwe kenya',
+  // Formes applicatives de verbes déjà vus, enseignées par la fiche.
+  formes: {
+    'u21-l3': ['ananipikia', 'anatupikia', 'nitakupikia', 'wanawaimbia', 'tunawaimbia', 'tuliwaimbia', 'nikuimbie', 'alituandikia', 'ninakuandikia', 'niandikie'],
+  },
+  culture: {
+    titre: 'Mali ya ndoa, puis la fête',
+    texte: "Dans l'Est du Congo comme ailleurs, un mariage se fait en plusieurs temps. La famille du garçon vient d'abord se présenter chez celle de la fille. Puis vient le jour de la dot, la « mali ya ndoa » : les oncles des deux familles se retrouvent dans la parcelle des parents de la fille, parlent longtemps, et la famille du garçon remet ce qu'on lui a demandé. Le livre de lecture des adultes en donne une liste : deux vaches, quatre chèvres, une grande marmite, un vélo, un pagne, une veste, des chaussures, des boissons et de l'argent. Quand la dot est reçue, les femmes poussent des vigelegele, ces youyous aigus qui annoncent à tout le quartier que l'affaire est conclue.\n\nViennent ensuite la mairie, l'église et la grande fête, la karamu, avec la musique, les danses et les discours. On fête aussi les réussites : à Lubumbashi, le jour où les étudiants de l'université reçoivent leur diplôme, on les voit sortir avec une couronne de fleurs sur la tête, suivis de toute la famille. Et dans les livres de l'école, ce diplôme s'appelle ceti, le même mot que le certificat de fin d'études primaires.",
+  },
+  fiche: {
+    id: 'g-kutendea',
+    titre: "Je t'ai apporté un cadeau : faire pour quelqu'un (-ia, -ea)",
+    resume: "Pour dire qu'on fait une action pour quelqu'un ou vers quelqu'un, on glisse -i- ou -e- avant le -a final du verbe : kuleta (apporter) → kuletea (apporter à), kupika (cuisiner) → kupikia (cuisiner pour).",
+    blocs: [
+      tx("Aux fêtes, on passe son temps à faire des choses POUR les autres : on apporte un cadeau à la mariée, on chante pour les invités, on achète une robe à sa fille. Le français ajoute « à » ou « pour ». Le kiswahili, lui, change le verbe : il glisse un petit -i- ou -e- juste avant le -a final. C'est ce qu'on appelle la forme applicative. La personne qui reçoit l'action se met dans le verbe, comme un objet (-ni-, -ku-, -m-, -tu-, -wa-), ou juste après."),
+      tab(['Verbe simple', 'Pour quelqu\'un', 'Exemple'], [
+        ['kuleta (apporter)', 'kuletea (apporter à)', 'Nimekuletea zawadi. (Je t\'ai apporté un cadeau.)'],
+        ['kununua (acheter)', 'kununulia (acheter pour)', 'Baba alininunulia viatu. (Papa m\'a acheté des chaussures.)'],
+        ['kupeleka (porter)', 'kupelekea (porter à)', 'Tunawapelekea zawadi. (Nous leur portons un cadeau.)'],
+        ['kupika (cuisiner)', 'kupikia (cuisiner pour)', 'Mama ananipikia ugali. (Maman me prépare l\'ugali.)'],
+        ['kuimba (chanter)', 'kuimbia (chanter pour)', 'Tunawaimbia bibi na bwana arusi. (Nous chantons pour les mariés.)'],
+        ['kuandika (écrire)', 'kuandikia (écrire à)', 'Aliniandikia. (Il m\'a écrit.)'],
+      ]),
+      tx("-i- ou -e- ? On suit la voyelle du verbe. Si la racine a un a, un i ou un u, on met -i- : pika → pikia, imba → imbia, andika → andikia. Si elle a un e ou un o, on met -e- : leta → letea, peleka → pelekea, soma → somea. Quand le verbe finit déjà par deux voyelles, on ajoute -li- : nunua → nunulia, fungua → fungulia."),
+      ex(['Nimekuletea zawadi.', "Je t'ai apporté un cadeau."], ['Mama ananipikia ugali.', "Maman me prépare de l'ugali."], ['Mjomba alituletea samaki.', "L'oncle nous a apporté du poisson."], ['Tunawaimbia bibi na bwana arusi.', 'Nous chantons pour la mariée et le marié.']),
+      ast("Les livres de l'école en sont pleins : « Wanamtolea Nehema msaada » (ils offrent une aide à Nehema), « tunawapelekea zawadi » (nous leur apportons des cadeaux). Quand tu entends un verbe qui finit en -ia ou -ea, demande-toi : pour qui ?"),
+    ],
+  },
+  lecons: [
+    {
+      titre: 'Le jour de la dot',
+      type: 'vocabulaire',
+      mots: [
+        nom('ndoa', 'mariage', 'ndoa', '9/10 (n-)', { note: "Kufunga ndoa : se marier, à la mairie ou à l'église." }),
+        m('mali ya ndoa', 'dot', 'expression', { autres: ['les biens de la dot'], note: "Mot à mot « les biens du mariage » : ce que la famille du garçon remet à celle de la fille. C'est le mot des livres de l'école ; en Tanzanie, on dit mahari." }),
+        nom('jamaa', 'famille', 'jamaa', '9/10 (n-)', { autres: ['parenté', 'parents'], note: "La grande famille, avec les oncles, les tantes et les cousins : jamaa ya bibi arusi, la famille de la mariée." }),
+        nom('bibi arusi', 'mariée', null, '1/2', { note: "Bibi veut dire grand-mère, mais aussi « madame ». En Tanzanie, on écrit bibi harusi." }),
+        nom('bwana arusi', 'marié', null, '1/2', { note: "Bwana : monsieur. Les deux ensemble : bibi na bwana arusi, les mariés." }),
+        verbe('kuoa', 'épouser', { autres: ['se marier'], note: "Se dit de l'homme : Lwango anaoa Nehema. Pour la femme, on dit kuolewa.", f: ['anaoa', 'ameoa', 'alioa', 'ataoa', 'wanaoa', 'kuoa'] }),
+        verbe('kuolewa', 'se marier', { autres: ['être épousée'], note: "Se dit de la femme : Nehema anaolewa na Lwango, Nehema se marie avec Lwango." }),
+        verbe('kuleta', 'apporter', { autres: ['amener'] }),
+      ],
+      phrases: [
+        p('Leo ni siku ya mali ya ndoa.', "Aujourd'hui, c'est le jour de la dot."),
+        p('Jamaa ya bwana arusi imefika.', 'La famille du marié est arrivée.'),
+        p('Lwango anaoa Nehema.', 'Lwango épouse Nehema.'),
+        p('Nehema anaolewa na Lwango.', 'Nehema se marie avec Lwango.'),
+        p('Wameleta mali ya ndoa.', 'Ils ont apporté la dot.'),
+        p('Mali ya ndoa ni mbuzi ine na feza.', "La dot, c'est quatre chèvres et de l'argent."),
+        p('Mjomba anahesabu feza.', "L'oncle compte l'argent."),
+        p('Jamaa zote mbili zinafurahi.', 'Les deux familles sont contentes.'),
+      ],
+    },
+    {
+      titre: 'La fête',
+      type: 'vocabulaire',
+      mots: [
+        nom('mgeni', 'invité', 'wageni', '1/2 (m-/wa-)', { autres: ['visiteur', 'étranger'], note: "Les livres de l'école écrivent aussi mugeni. Karibu, mgeni ! : bienvenue !" }),
+        nom('karamu', 'fête', 'karamu', '9/10 (n-)', { autres: ['festin', 'banquet'], note: "La fête où l'on mange et boit ensemble : karamu ya ndoa, le repas de noces." }),
+        nom('sherehe', 'cérémonie', 'sherehe', '9/10 (n-)', { autres: ['fête', 'célébration'] }),
+        verbe('kuimba', 'chanter'),
+        nom('wimbo', 'chanson', 'nyimbo', '11/10 (u-/n-)', { autres: ['chant'] }),
+        nom('ngoma', 'tambour', 'ngoma', '9/10 (n-)', { autres: ['tam-tam', 'danse'], note: "Kupiga ngoma : jouer du tambour. Le mot désigne aussi la danse au son du tambour." }),
+        nom('vigelegele', 'youyous', null, '8 (vi-)', { note: "Les cris de joie aigus des femmes : kupiga vigelegele, pousser des youyous." }),
+        m('siku ya kuzaliwa', 'anniversaire', 'expression', { note: "Mot à mot « le jour de naître ». Kuzaliwa : naître." }),
+      ],
+      phrases: [
+        p('Karibu, wageni wetu!', 'Bienvenue, nos invités !'),
+        p('Leo jioni kuna karamu kubwa.', 'Ce soir, il y a une grande fête.'),
+        p('Wageni wanaimba nyimbo nzuri.', 'Les invités chantent de belles chansons.'),
+        p('Mjomba anapiga ngoma.', "L'oncle joue du tambour."),
+        p('Mama anapiga vigelegele.', 'Maman pousse des youyous.'),
+        p('Leo ni siku yangu ya kuzaliwa.', "Aujourd'hui, c'est mon anniversaire."),
+        p('Nina miaka kumi na tano leo.', "J'ai quinze ans aujourd'hui."),
+        p('Bibi na bwana arusi wanaceza.', 'Les mariés dansent.'),
+      ],
+    },
+    {
+      titre: "Je t'ai apporté un cadeau",
+      type: 'grammaire',
+      fiche: 'g-kutendea',
+      mots: [
+        nom('zawadi', 'cadeau', 'zawadi', '9/10 (n-)', { note: "C'est aussi un prénom de fille." }),
+        verbe('kuletea', 'apporter à', { note: "De kuleta, apporter : nimekuletea, je t'ai apporté." }),
+        verbe('kununulia', 'acheter pour', { note: "De kununua, acheter : alininunulia, il m'a acheté." }),
+        verbe('kupelekea', 'porter à', { autres: ['envoyer à'], note: "De kupeleka, porter, emmener." }),
+        verbe('kupongeza', 'féliciter', { note: "Les livres de l'école : « wanapongezwa na watu wote », tout le monde les félicite." }),
+        m('hongera', 'félicitations', 'interjection', { autres: ['bravo'], note: "Hongera sana ! : toutes mes félicitations ! On entend aussi le mot français." }),
+      ],
+      phrases: [
+        p('Nimekuletea zawadi.', "Je t'ai apporté un cadeau."),
+        p('Baba alininunulia viatu vipya.', "Papa m'a acheté des chaussures neuves."),
+        p('Tunawapelekea bibi na bwana arusi zawadi.', 'Nous apportons un cadeau aux mariés.'),
+        p('Mama ananipikia ugali.', "Maman me prépare de l'ugali."),
+        p('Wageni wanawaimbia bibi na bwana arusi.', 'Les invités chantent pour les mariés.'),
+        p('Hongera sana, Tambwe!', 'Toutes mes félicitations, Tambwe !'),
+        p('Watu wote wanampongeza.', 'Tout le monde le félicite.'),
+      ],
+      exercices: [
+        t('Nime___ zawadi.', "Je t'ai apporté un cadeau.", ['kuletea', 'kuleta', 'letea'], "Pour quelqu'un : kuleta devient kuletea, et « toi » (-ku-) se met dans le verbe : nime-ku-letea."),
+        c("Comment dit-on « Papa m'a acheté des chaussures » ?", ['Baba alininunulia viatu.', 'Baba alinunua viatu.', 'Baba aliniuzishia viatu.'], "Ali-ni-nunulia : il a acheté POUR moi. Alinunua viatu, c'est seulement « il a acheté des chaussures »."),
+        t('Mama ananipik___ ugali.', "Maman me prépare de l'ugali.", ['ia', 'ea', 'a'], "La racine pik- a un i : on ajoute -i-, pika → pikia."),
+        t('Tunawapelek___ zawadi.', 'Nous leur apportons un cadeau.', ['ea', 'ia', 'a'], "La racine pelek- a un e : on ajoute -e-, peleka → pelekea."),
+        c('Que veut dire « Wageni wanawaimbia » ?', ['Les invités chantent pour eux.', 'Les invités chantent.', 'Ils chantent pour les invités.'], "Wageni est le sujet ; -wa- dans le verbe, c'est « pour eux », et -imbia, « chanter pour »."),
+        c('Quel verbe veut dire « acheter pour » ?', ['kununulia', 'kununua', 'kunulia'], "Nunua finit déjà par deux voyelles : on ajoute -li-, nunu-li-a."),
+        c("Ton cousin a réussi son examen. Que lui dis-tu ?", ['Hongera sana!', 'Pole sana!', 'Samahani sana!'], "Hongera : félicitations. Pole, c'est pour un malheur ; samahani, pour s'excuser."),
+        t('Mjomba ___ samaki.', "L'oncle nous a apporté du poisson.", ['alituletea', 'alileta', 'tuliletea'], "Ali- : il, au passé ; -tu- : nous ; -letea : apporter à. Tuliletea voudrait dire « nous avons apporté à… »."),
+      ],
+    },
+    {
+      titre: 'Le diplôme de Tambwe',
+      type: 'dialogue',
+      mots: [
+        nom('ceti', 'diplôme', 'vyeti', '7/8 (ki-/vi-)', { autres: ['certificat'], note: "Le mot des livres de l'école pour le diplôme et le certificat : « wanapata vyeti vyao », ils reçoivent leurs diplômes." }),
+        m('cuo kikuu', 'université', 'expression', { note: "Mot à mot « la grande école ». Kumaliza cuo kikuu : finir l'université." }),
+        nom('alama', 'note', 'alama', '9/10 (n-)', { autres: ['point', 'marque'], note: "Alama nyingi : de bonnes notes, beaucoup de points." }),
+        verbe('kubariki', 'bénir', { note: "Mungu akubariki ! : que Dieu te bénisse ! C'est un souhait, au subjonctif." }),
+      ],
+      phrases: [],
+      dialogue: {
+        contexte: "Samedi midi, devant l'université de Lubumbashi. Kabibi retrouve son cousin Tambwe, qui sort de la remise des diplômes avec une couronne de fleurs sur la tête.",
+        personnes: { A: 'Kabibi', B: 'Tambwe' },
+        repliques: [
+          r('A', 'Tambwe! Hongera sana!', 'Tambwe ! Toutes mes félicitations !'),
+          r('B', 'Asante, Kabibi. Nimemaliza cuo kikuu!', "Merci, Kabibi. J'ai fini l'université !"),
+          r('A', 'Umepata ceti cako?', 'Tu as reçu ton diplôme ?'),
+          r('B', 'Ndiyo, hiki hapa. Na alama nyingi!', 'Oui, le voici. Et avec de bonnes notes !'),
+          r('A', 'Ulisoma sana, mcana na usiku.', 'Tu as beaucoup étudié, jour et nuit.'),
+          r('B', 'Ni kweli. Sasa nitatafuta kazi.', "C'est vrai. Maintenant, je vais chercher du travail."),
+          r('A', 'Mungu akubariki! Nimekuletea zawadi.', "Que Dieu te bénisse ! Je t'ai apporté un cadeau."),
+          r('B', 'Kalamu mpya! Asante sana.', 'Un stylo neuf ! Merci beaucoup.'),
+          r('A', 'Jioni kuna karamu nyumbani.', 'Ce soir, il y a une fête à la maison.'),
+          r('B', 'Basi tutaceza hadi asubuhi!', "Alors on dansera jusqu'au matin !"),
+        ],
+      },
+      exercices: [
+        c("Qu'est-ce que Tambwe a terminé ?", ["L'université", "L'école primaire", 'Son travail'], "« Nimemaliza cuo kikuu » : j'ai fini l'université."),
+        c('Comment sont ses notes ?', ['Bonnes', 'Mauvaises', 'Il ne les connaît pas'], "« Na alama nyingi » : avec beaucoup de points, de bonnes notes."),
+        c('Quel cadeau Kabibi lui apporte-t-elle ?', ['Un stylo', 'Un livre', 'Une chemise'], "« Kalamu mpya ! » : un stylo neuf !"),
+        c('Que se passe-t-il ce soir ?', ['Une fête à la maison', 'Un match de football', 'Un voyage'], "« Jioni kuna karamu nyumbani » : ce soir, il y a une fête à la maison."),
+      ],
+    },
+  ],
+};

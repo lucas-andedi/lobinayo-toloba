@@ -18,7 +18,8 @@ const moyenne = (xs) => (xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / 
 
 /**
  * etat    : la progression (lire()).
- * langues : [{ cle, nom, couleur, lecons: [{ id, titre, unite, uniteTitre }] }]
+ * langues : [{ cle, nom, couleur, lecons: [{ id, titre, unite, uniteTitre }],
+ *             lire: [{ id, titre }] (facultatif : les etapes de « Lire et ecrire ») }]
  * jour    : AAAA-MM-JJ (aujourd'hui par defaut).
  */
 export function chiffresTableau(etat, langues, jour = aujourdhui()) {
@@ -32,6 +33,10 @@ export function chiffresTableau(etat, langues, jour = aujourdhui()) {
     const derniereFaite = faitesListe[faitesListe.length - 1] ?? null;
     const b = bilanMots(e, l.cle);
     const precisions = Object.entries(e.lecons).filter(([k]) => k.startsWith(`${l.cle}/`)).map(([, v]) => pourcent(v.meilleure));
+    // Lire et ecrire : ses etapes sont gardees comme des lecons (« lire-e01 »).
+    const etapes = l.lire ?? [];
+    const lireFaites = etapes.filter((x) => e.lecons[cleLecon(l.cle, `lire-${x.id}`)]).length;
+    const lireProchaine = etapes.find((x) => !e.lecons[cleLecon(l.cle, `lire-${x.id}`)]) ?? null;
     const commencee = faitesListe.length > 0 || b.appris > 0;
     return {
       cle: l.cle,
@@ -48,10 +53,14 @@ export function chiffresTableau(etat, langues, jour = aujourdhui()) {
       dues: motsDuJour(e, l.cle, jour).length,
       precision: moyenne(precisions),
       commencee,
+      lire: etapes.length ? { faites: lireFaites, total: etapes.length, prochaine: lireProchaine } : null,
     };
   });
 
-  const titres = new Map(langues.flatMap((l) => l.lecons.map((x) => [cleLecon(l.cle, x.id), { titre: x.titre, uniteTitre: x.uniteTitre, langue: l.cle }])));
+  const titres = new Map(langues.flatMap((l) => [
+    ...l.lecons.map((x) => [cleLecon(l.cle, x.id), { titre: x.titre, uniteTitre: x.uniteTitre, langue: l.cle, lien: `/${l.cle}/lecon/${x.id}` }]),
+    ...(l.lire ?? []).map((x) => [cleLecon(l.cle, `lire-${x.id}`), { titre: x.titre, uniteTitre: 'Lire et écrire', langue: l.cle, lien: `/${l.cle}/lire/${x.id}` }]),
+  ]));
   const dernieres = Object.entries(e.lecons)
     .filter(([k]) => titres.has(k))
     .map(([k, v]) => ({ cle: k, ...titres.get(k), id: k.slice(k.indexOf('/') + 1), date: v.date ?? null, meilleure: pourcent(v.meilleure), fois: v.fois ?? 1 }))

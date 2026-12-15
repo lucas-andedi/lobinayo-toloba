@@ -5,7 +5,7 @@
 import { P, E, S, L, p } from './h.mjs';
 
 export const images = {
-  mbwa: 'chien', paka: 'chat', kuku: 'poule', mbuzi: 'chevre', nguruwe: 'cochon', ngombe: 'vache',
+  imbwa: 'chien', paka: 'chat', kuku: 'poule', mbuzi: 'chevre', nguruwe: 'cochon', ngombe: 'vache',
   tumbili: 'singe', nyoka: 'serpent', mamba: 'crocodile', ndege: 'oiseau', mbu: 'moustique',
 };
 
@@ -27,13 +27,13 @@ export default [
       echange: [
         E('Babu Paluku', 'Karibu, Kambale! Hawa ni wanyama wangu.', 'Bienvenue, Kambale ! Voici mes animaux.'),
         E('Kambale', 'Babu, una mbuzi wangapi?', 'Grand-père, tu as combien de chèvres ?'),
-        E('Babu Paluku', "Mbuzi kumi, ng'ombe sita, na kuku ishirini.", 'Dix chèvres, six vaches, et vingt poules.'),
+        E('Babu Paluku', "Mbuzi kumi, ngombe sita, na kuku makumi mbili.", 'Dix chèvres, six vaches, et vingt poules.'),
       ],
     },
     situations: [
-      S("Un voisin te demande combien de chèvres a ton grand-père. Il en a deux.", ['Babu ana mbuzi wawili.', 'Babu ana mbuzi kumi.', "Babu ana ng'ombe wawili."], "Mbuzi : les chèvres ; wawili : deux. Ng'ombe, ce sont les vaches."),
-      S("Le coq chante, mais tu ne le vois pas. Tu demandes où il est.", ['Jogoo yuko wapi?', 'Mbwa yuko wapi?', 'Jogoo ni mweupe.'], "Jogoo : le coq. Pour un animal, on demande « yuko wapi ? », comme pour une personne."),
-      S("Ta petite sœur demande ce que mange le chat.", ['Paka anakula samaki.', 'Paka anakunywa maji.', 'Mbwa anakula samaki.'], "Paka : le chat ; anakula samaki : il mange du poisson."),
+      S("Un voisin te demande combien de chèvres a ton grand-père. Il en a deux.", ['Babu ana mbuzi wawili.', 'Babu ana mbuzi kumi.', "Babu ana ngombe wawili."], "Mbuzi : les chèvres ; wawili : deux. Ngombe, ce sont les vaches."),
+      S("Le coq chante, mais tu ne le vois pas. Tu demandes où il est.", ['Jogoo iko wapi?', 'Imbwa iko wapi?', 'Jogoo ni mweupe.'], "Jogoo : le coq. Pour un animal, on demande « iko wapi ? », comme pour une personne."),
+      S("Ta petite sœur demande ce que mange le chat.", ['Paka anakula samaki.', 'Paka anakunywa maji.', 'Imbwa anakula samaki.'], "Paka : le chat ; anakula samaki : il mange du poisson."),
     ],
     phrases: [
       p('Wanyama wako wapi?', 'Où sont les animaux ?'),
@@ -52,20 +52,20 @@ export default [
     scene: {
       decor: 'champ', moment: 'midi', paysage: 'volcan',
       personnages: [
-        masika('montre', 'droite', 'Hatari! Nyoka yuko pale!'),
+        masika('montre', 'droite', 'Hatari! Nyoka iko pale!'),
         kambale('ecoute', 'gauche', 'Ninaogopa nyoka!'),
       ],
       objets: ['serpent', 'oiseau', 'arbre'],
       recit: "Midi. Sa cousine Masika emmène Kambale au champ, au pied du volcan. Sur le sentier, quelque chose glisse dans l'herbe.",
       echange: [
-        E('Masika', 'Hatari! Nyoka yuko pale!', 'Attention ! Il y a un serpent là-bas !'),
+        E('Masika', 'Hatari! Nyoka iko pale!', 'Attention ! Il y a un serpent là-bas !'),
         E('Kambale', 'Wapi? Ninaogopa nyoka!', "Où ? J'ai peur des serpents !"),
         E('Masika', 'Usiogope, amekimbia.', "N'aie pas peur, il s'est sauvé."),
       ],
     },
     situations: [
-      S("Sur le sentier, tu vois un serpent juste devant ton ami.", ['Hatari! Nyoka yuko pale!', 'Ninaona ndege watatu.', 'Tumbili anaiba chakula.'], "Hatari : danger ! Nyoka : le serpent."),
-      S("Tu te grattes le bras au réveil. Ta mère demande ce qui t'arrive.", ['Mbu ameniuma.', 'Mdudu mdogo yuko kitandani.', 'Nyoka ameniuma.'], "Mbu, le moustique, pique la nuit : mbu ameniuma, un moustique m'a piqué."),
+      S("Sur le sentier, tu vois un serpent juste devant ton ami.", ['Hatari! Nyoka iko pale!', 'Ninaona ndege watatu.', 'Tumbili anaiba cakula.'], "Hatari : danger ! Nyoka : le serpent."),
+      S("Tu te grattes le bras au réveil. Ta mère demande ce qui t'arrive.", ['Mbu ameniuma.', 'Mdudu mdogo iko kitandani.', 'Nyoka ameniuma.'], "Mbu, le moustique, pique la nuit : mbu ameniuma, un moustique m'a piqué."),
       S("Au bord de la rivière, un petit veut se baigner là où vivent les crocodiles.", ['Hatari! Mamba wanakaa hapa.', 'Tembo wanakunywa maji ziwani.', 'Simba ni mnyama mkubwa.'], "Mamba : les crocodiles. Wanakaa hapa : ils vivent ici."),
     ],
     phrases: [
@@ -73,13 +73,13 @@ export default [
       p('Simba anakula nyama.', 'Le lion mange de la viande.'),
     ],
     plusLoin: [
-      L('chui', 'léopard'),
+      L('cui', 'léopard'),
       L('nyati', 'buffle'),
       L('twiga', 'girafe'),
       L('fisi', 'hyène'),
       L('sokwe', 'chimpanzé'),
       L('inzi', 'mouche'),
-      L('mchwa', 'termites'),
+      L('mcwa', 'termites'),
       L('buibui', 'araignée'),
     ],
   },
@@ -95,18 +95,18 @@ export default [
       recit: "Le soir, derrière la maison, Babu Paluku montre à Kambale les cages de ses lapins. Le chat passe devant eux, une souris dans la gueule.",
       echange: [
         E('Kambale', 'Babu, unafuga sungura pia?', 'Grand-père, tu élèves aussi des lapins ?'),
-        E('Babu Paluku', 'Ndiyo, sungura wanne.', 'Oui, quatre lapins.'),
+        E('Babu Paluku', 'Ndiyo, sungura ine.', 'Oui, quatre lapins.'),
         E('Kambale', 'Angalia! Paka amekamata panya!', 'Regarde ! Le chat a attrapé une souris !'),
         E('Babu Paluku', 'Vizuri! Paka ni rafiki yangu.', 'Très bien ! Le chat est mon ami.'),
       ],
     },
     situations: [
-      S("Ton ami de Kinshasa demande ce que fait ton grand-père. Il élève des chèvres.", ['Babu anafuga mbuzi.', 'Babu anakula mbuzi.', 'Babu anauza mbuzi.'], "Kufuga : élever des animaux."),
+      S("Ton ami de Kinshasa demande ce que fait ton grand-père. Il élève des chèvres.", ['Babu anafuga mbuzi.', 'Babu anakula mbuzi.', 'Babu anauzisha mbuzi.'], "Kufuga : élever des animaux."),
       S("Tu montres deux papillons à ta petite sœur.", ['Angalia vipepeo wawili!', 'Angalia kipepeo mmoja!', 'Angalia ndege wawili!'], "Vipepeo, pluriel de kipepeo, avec l'accord des personnes : wawili."),
-      S("Il y a des rats dans la cuisine. Tu préviens ta mère.", ['Mama, panya wako jikoni!', 'Mama, paka yuko jikoni!', 'Mama, panya amekimbia.'], "Panya wako jikoni : il y a des rats à la cuisine. Wako : l'accord des personnes, au pluriel."),
+      S("Il y a des rats dans la cuisine. Tu préviens ta mère.", ['Mama, panya wako jikoni!', 'Mama, paka iko jikoni!', 'Mama, panya amekimbia.'], "Panya wako jikoni : il y a des rats à la cuisine. Wako : l'accord des personnes, au pluriel."),
     ],
     phrases: [
-      p('Sungura wanne wako hapa.', 'Il y a quatre lapins ici.'),
+      p('Sungura ine wako hapa.', 'Il y a quatre lapins ici.'),
     ],
   },
   // l4 : Garder les chèvres (dialogue)
@@ -114,14 +114,14 @@ export default [
     scene: {
       decor: 'champ', moment: 'matin', paysage: 'volcan',
       personnages: [
-        babu('parle', 'droite', 'Leo utawachunga wewe.'),
+        babu('parle', 'droite', 'Leo utawacunga wewe.'),
         kambale('ecoute', 'gauche', 'Mbuzi wangapi wako nje?'),
       ],
       objets: ['chevre', 'arbre', 'riviere'],
       recit: "Le lendemain, au lever du jour. Les dix chèvres bêlent devant l'enclos, et Babu Paluku a décidé que Kambale était assez grand pour les garder seul.",
     },
     situations: [
-      S("Ton grand-père te demande d'aller garder les chèvres. Tu acceptes.", ['Haya, ninakwenda kuchunga mbuzi.', 'Sitaki kuchunga mbuzi.', 'Mbuzi wako nje.'], "Haya : d'accord. Kuchunga mbuzi : garder les chèvres."),
+      S("Ton grand-père te demande d'aller garder les chèvres. Tu acceptes.", ['Haya, ninaenda kucunga mbuzi.', 'Sitaki kucunga mbuzi.', 'Mbuzi wako nje.'], "Haya : d'accord. Kucunga mbuzi : garder les chèvres."),
       S("Ton cousin veut toucher une ruche. Tu le préviens.", ['Hatari! Kuna nyuki.', 'Ninapenda asali sana.', 'Nyuki wanafanya asali.'], "Hatari : attention ! Kuna nyuki : il y a des abeilles."),
       S("Ta grand-mère te propose du pain avec du miel. Tu acceptes avec plaisir.", ['Asante, ninapenda asali!', 'Hapana, ninaogopa nyuki.', 'Nyuki ni wadogo.'], "Ninapenda asali : j'aime le miel."),
     ],

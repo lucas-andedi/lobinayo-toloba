@@ -41,12 +41,14 @@ export default function PageLettre({ params }) {
               {e.nature && <span className="ml-2 text-xs text-ardoise">{e.nature}</span>}
               {e.pluriel && e.pluriel !== e.mot && <span className="ml-2 text-sm text-ardoise">pl. {e.pluriel}</span>}
               {e.variete && <Variete v={e.variete} />}
+              {e.standard && e.standard !== e.mot && <span className="ml-2 text-sm text-ardoise">ailleurs en Afrique de l’Est : {e.standard}</span>}
             </dt>
             <dd className="text-nuit-800">{e.sens.join(' ; ')}</dd>
             {e.exemple && <dd className="mt-1 text-sm"><em className="text-nuit-900">{e.exemple.texte}</em> <span className="text-ardoise">{e.exemple.fr}</span></dd>}
             <dd className="mt-1 text-xs text-ardoise">
               {e.source === 'cours' && e.lecon ? <Link href={`/${c.langue}/lecon/${e.lecon}`} className="font-semibold text-teal-700">Dans le cours</Link> : null}
               {e.lien && <a href={e.lien} rel="noopener noreferrer" className="underline">{e.source === 'wiktionnaire' ? 'Wiktionnaire' : e.source === 'wiktionary' ? 'Wiktionary' : 'Source'}</a>}
+              {e.source === 'programme-national' && <span>Manuels du programme national{e.aVerifier ? ' · sens à confirmer' : ''}</span>}
               {e.traduitDe && <span> · sens traduit de l’anglais</span>}
             </dd>
           </div>

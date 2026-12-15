@@ -1,10 +1,15 @@
 // Aides pour écrire le cours de kiswahili sans répéter la forme JSON.
+import { STANDARD, VARIANTES } from './formes.mjs';
+
 export const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Mot du lexique. o : { id, autres, pl, cl, ex:[texte, fr], note, v (aVerifier), f (formes acceptées dans les phrases) }
 export function m(mot, fr, nature, o = {}) {
-  const r = { id: o.id ?? slug(mot), mot, fr };
+  const r = { id: o.id ?? slug(mot), mot };
+  if (STANDARD[mot]) r.standard = STANDARD[mot];
+  if (VARIANTES[mot]) r.variantes = VARIANTES[mot];
+  r.fr = fr;
   if (o.autres) r.autresFr = o.autres;
   r.nature = nature;
   r.pluriel = o.pl ?? null;

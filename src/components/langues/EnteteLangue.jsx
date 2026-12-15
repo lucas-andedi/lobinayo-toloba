@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 
 export const ONGLETS = [
   { cle: 'chemin', libelle: 'Le chemin', chemin: '' },
+  { cle: 'lire', libelle: 'Lire et écrire', chemin: '/lire' },
   { cle: 'conversations', libelle: 'Conversations', chemin: '/conversations' },
   { cle: 'chansons', libelle: 'Chansons', chemin: '/chansons' },
   { cle: 'grammaire', libelle: 'Grammaire', chemin: '/grammaire' },
@@ -42,7 +43,7 @@ export function EnteteLangue({ cours, actif = 'chemin', titre, intro, etapes = [
       </div>
       <nav aria-label={`Rubriques du ${l.nom}`} className="bg-black/15">
         <ul className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-2 sm:px-4">
-          {ONGLETS.filter((o) => (o.cle !== 'proverbes' || cours.proverbes.length > 0) && (o.cle !== 'dictionnaire' || cours.aDictionnaire) && (o.cle !== 'conversations' || cours.aConversations) && (o.cle !== 'chansons' || cours.aChansons)).map((o) => (
+          {ONGLETS.filter((o) => (o.cle !== 'proverbes' || cours.proverbes.length > 0) && (o.cle !== 'dictionnaire' || cours.aDictionnaire) && (o.cle !== 'conversations' || cours.aConversations) && (o.cle !== 'chansons' || cours.aChansons) && (o.cle !== 'lire' || cours.aLecture)).map((o) => (
             <li key={o.cle} className="shrink-0">
               <Link
                 href={`/${l.cle}${o.chemin}`}

@@ -42,8 +42,8 @@ export default [
       L('kijivu', 'gris'),
       L('rangi ya waridi', 'rose'),
       L('zambarau', 'violet'),
-      L('rangi ya machungwa', 'orange (la couleur)'),
-      L('dhahabu', 'or ; doré'),
+      L('rangi ya macungwa', 'orange (la couleur)'),
+      L('zahabu', 'or ; doré'),
     ],
   },
   // l2 : Les habits
@@ -66,10 +66,10 @@ export default [
       S("Ta mère te demande ce que tu mets pour aller à l'église. Une chemise blanche.", ['Ninavaa shati jeupe.', 'Ninavaa shati jeusi.', 'Ninataka viatu vyeusi.'], "Jeupe : blanc. Jeusi : noir."),
       S("Ce matin, il fait frais, et ton petit frère sort en tee-shirt.", ['Vaa koti lako.', 'Vaa kofia nyekundu.', 'Koti lako ni la rangi gani?'], "Vaa koti : mets ta veste. Un chapeau ne le protégera pas du froid."),
       S("Tu trouves un chapeau rouge oublié sur une chaise. Tu demandes à qui il est.", ['Kofia nyekundu ni ya nani?', 'Kofia yangu ni nyekundu.', 'Ninataka kofia nyekundu.'], "« Ni ya nani ? » : c'est à qui ?"),
-      S("Ta tante porte un pagne neuf, très beau. Tu le lui dis.", ['Kitenge chako ni kizuri sana.', 'Kitenge changu ni kipya.', 'Mama amevaa kitenge kipya.'], "Chako : ton (pagne). Kizuri : beau."),
+      S("Ta tante porte un pagne neuf, très beau. Tu le lui dis.", ['Kitenge cako ni kizuri sana.', 'Kitenge cangu ni kipya.', 'Mama amevaa kitenge kipya.'], "Cako : ton (pagne). Kizuri : beau."),
     ],
     phrases: [
-      p('Kitenge chako ni kizuri sana.', 'Ton pagne est très beau.'),
+      p('Kitenge cako ni kizuri sana.', 'Ton pagne est très beau.'),
       p('Baba amevaa suruali ya kahawia.', 'Papa porte un pantalon marron.'),
     ],
     plusLoin: [
@@ -112,14 +112,14 @@ export default [
     scene: {
       decor: 'marche', moment: 'midi', paysage: 'terre-rouge',
       personnages: [
-        P('Mama Kabedi', 'adulte', 'f', 'pagne', 'ebene', 'foulard', 'montre', 'droite', 'pagne', 'Kuna hiki, chekundu na cheusi.'),
+        P('Mama Kabedi', 'adulte', 'f', 'pagne', 'ebene', 'foulard', 'montre', 'droite', 'pagne', 'Kuna hiki, cekundu na ceusi.'),
         kapinga('rit', 'gauche', 'Hiki ni kizuri sana!'),
       ],
       objets: ['pagne', 'argent'],
       recit: "Plus loin dans le marché, l'étal de Mama Kabedi croule sous les piles de pagnes pliés. Kapinga cherche le tissu de la noce.",
     },
     situations: [
-      S("Ton amie sort de chez le couturier dans son nouvel ensemble. Tu lui fais un compliment.", ['Umependeza sana!', 'Umeumia sana!', 'Ni ghali mno!'], "Umependeza : tu es élégante. C'est le compliment qu'on fait à quelqu'un de bien habillé."),
+      S("Ton amie sort de chez le couturier dans son nouvel ensemble. Tu lui fais un compliment.", ['Umependeza sana!', 'Umeumia sana!', 'Ni gali mno!'], "Umependeza : tu es élégante. C'est le compliment qu'on fait à quelqu'un de bien habillé."),
       S("La vendeuse te montre un pagne bleu, mais tu n'aimes pas le bleu.", ['Kuna rangi nyingine?', 'Ninapenda bluu sana.', 'Bei gani?'], "Rangi nyingine : une autre couleur."),
       S("Tu veux te voir avec le pagne sur l'épaule. Tu cherches un miroir.", ['Kioo kiko wapi?', 'Kitenge kiko wapi?', 'Kioo ni kizuri.'], "Kioo : le miroir. Kiko wapi ? : où est-il ?"),
     ],

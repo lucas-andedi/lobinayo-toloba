@@ -13,6 +13,7 @@
 // --sans-gemini, seul le cache sert ; ce qui n'y est pas est laisse de cote.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demanderJSON, cleGemini } from './gemini.mjs';
@@ -661,12 +662,26 @@ for (const L of LANGUES) {
     brutes.push(...b);
   }
   if (L.varietes) entrees = fusionnerVarietes(entrees);
+  // LES MOTS DU PROGRAMME NATIONAL (CONTRAT-LANGUES.md, §11) ne viennent pas des
+  // sources ci-dessus : ils ont ete ajoutes a la main depuis les manuels du
+  // ministere. Une reconstruction les garde, avec leur credit, sauf si le
+  // Wiktionary fournit desormais le meme mot.
+  const fichierActuel = join(RACINE, 'src', 'lib', 'langues', L.cle, 'dictionnaire.json');
+  let gardes = [];
+  let creditsGardes = [];
+  if (existsSync(fichierActuel)) {
+    const actuel = JSON.parse(readFileSync(fichierActuel, 'utf8'));
+    const dejaLa = new Set(entrees.map((e) => sansTons(e.mot)));
+    gardes = (actuel.entrees || []).filter((e) => e.source === 'programme-national' && !dejaLa.has(sansTons(e.mot)));
+    creditsGardes = (actuel.credits || []).filter((c) => /minist|programme national/i.test(`${c.source || ''} ${c.texte || ''}`));
+  }
+  entrees.push(...gardes);
   entrees.sort(triMot);
   const lang = L;
   // Credits : les sources qui ont fourni au moins un sens, un exemple ou un lien.
   const utilisees = new Set(entrees.map((e) => e.source));
   for (const e of brutes) for (const u of e.utilise || []) utilisees.add(u);
-  const credits = ['wiktionnaire', 'wiktionary', 'wold'].filter((s) => utilisees.has(s)).map((s) => CREDITS[s]);
+  const credits = [...['wiktionnaire', 'wiktionary', 'wold'].filter((s) => utilisees.has(s)).map((s) => CREDITS[s]), ...creditsGardes];
   const dossier = join(RACINE, 'src', 'lib', 'langues', lang.cle);
   mkdirSync(dossier, { recursive: true });
   const fichier = join(dossier, 'dictionnaire.json');
@@ -678,6 +693,9 @@ for (const L of LANGUES) {
   for (const e of entrees) parSource[e.source] = (parSource[e.source] || 0) + 1;
   const traduites = entrees.filter((e) => e.traduitDe).length;
   verifierDico(fichier);
+  // Le kiswahili de Toloba suit le programme national (kiswahili/ORTHOGRAPHE.md) :
+  // le Wiktionary donne la forme est-africaine, on la convertit aussitot.
+  if (lang.cle === 'kiswahili') execFileSync(process.execPath, [join(RACINE, 'contenu', 'kiswahili', 'convertir-dictionnaire.mjs')], { stdio: 'inherit' });
   const parVariete = {};
   for (const e of entrees) if (e.variete) parVariete[e.variete] = (parVariete[e.variete] || 0) + 1;
   console.log(`${lang.cle} : ${entrees.length} entrées ${JSON.stringify(parSource)}${L.varietes ? ' ' + JSON.stringify(parVariete) : ''}, ${traduites} avec sens traduits de l'anglais, ${entrees.filter((e) => e.exemple).length} exemples`);

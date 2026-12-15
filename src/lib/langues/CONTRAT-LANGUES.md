@@ -203,8 +203,12 @@ Une faute leur saute aux yeux et ruine la confiance.
 - Orthographe : l'orthographe usuelle d'aujourd'hui en RD Congo (presse,
   écoles, Bible récente). Tshiluba : ciluba standard (c, sh, ny, w ; « tsh »
   seulement dans le nom de la langue). Kikongo ya leta : orthographe
-  usuelle (kele, mono, nge…). Kiswahili : le kiswahili standard, avec en
-  note les formes du Congo (Lubumbashi, Bukavu) quand elles diffèrent.
+  usuelle (kele, mono, nge…). Kiswahili : **le kiswahili du programme
+  national de la RD Congo** (décision du propriétaire, 15 décembre 2026),
+  celui des manuels de lecture-écriture du ministère : « c » et non « ch »
+  (kuceza, kicwa), formes congolaises (kiisha, muti…). Les règles exactes
+  sont dans `kiswahili/ORTHOGRAPHE.md` ; la forme est-africaine peut être
+  donnée en note, jamais comme forme principale.
 - Les tons : ne les noter que si l'orthographe courante les note.
 - Le vérificateur ne juge pas la langue : il ne contrôle que la forme.
 
@@ -357,3 +361,46 @@ chacun, le nombre de syllabes de chaque vers (`syllabes`) :
   répète ses vers, la chanson peut donc répéter ses paroles.
 - Les paroles doivent sonner naturelles dans la langue, comme une comptine
   qu'un enfant congolais chanterait ; pas une traduction mot à mot.
+
+
+## 10. Le niveau 3 : les thèmes du programme national (u21 à u27)
+
+Les manuels de lecture-écriture du ministère (1re à 3e primaire, édition 2017,
+Toloba est partenaire du ministère) suivent trois séquences : vivre dans son
+milieu, sauvegarder son environnement, développer sa province. Le niveau 3
+reprend les thèmes que Toloba n'avait pas encore. Les textes restent les
+nôtres ; le vocabulaire des manuels (voir §11) y entre en priorité, pour qu'un
+enfant retrouve sur Toloba les mots de sa classe.
+
+| id   | titre (à garder)          | ce qu'on y apprend                                                              |
+|------|---------------------------|---------------------------------------------------------------------------------|
+| `u21`| Les fêtes                 | le mariage (la dot, les familles), l'anniversaire, la remise des diplômes, féliciter, souhaiter |
+| `u22`| Le village et le quartier | le village, le chef, la parcelle, le quartier, la ville, se situer, décrire son lieu de vie |
+| `u23`| Protéger la nature        | la végétation, la cueillette, l'eau propre, les ordures, planter un arbre, il faut / il ne faut pas |
+| `u24`| Les artisans              | le forgeron, le potier, la vannière, le menuisier, le tailleur, fabriquer, les outils |
+| `u25`| Routes, pistes et fleuve  | la route, la piste, le pont, le fleuve, le port, la pirogue et la baleinière, l'état des routes |
+| `u26`| Jeux et sports            | les jeux traditionnels (nzango, ligenda…), le football, gagner, perdre, l'équipe, encourager |
+| `u27`| Au centre de santé        | les maladies fréquentes (paludisme, toux, diarrhée), l'infirmier, le centre de santé, les soins, se faire vacciner |
+
+Même modèle que les niveaux 1 et 2 : 4 leçons par unité (vocabulaire,
+vocabulaire, grammaire, dialogue), avec tout le §7. Les unités présentes
+doivent se suivre à partir de `u21`.
+
+## 11. Les mots du programme national dans le dictionnaire
+
+Chaque `dictionnaire.json` s'enrichit des mots des manuels, cahiers et guides
+du ministère (lecture-écriture 1re à 3e primaire, alphabétisation CRS-N1 et
+CRS-N2). Une entrée qui en vient porte `"source": "programme-national"` et
+`"lien": null`, avec, si possible, `"exemple"` (une phrase courte de la
+langue, et sa traduction dans `"exempleFr"`). Ces entrées donnent le MOT DE
+DICTIONNAIRE (infinitif ko-/ku-/ku- pour un verbe, singulier pour un nom,
+pluriel à part), jamais une forme conjuguée ou une faute de lecture du PDF.
+Un sens dont on n'est pas sûr porte `"aVerifier": true`. Le crédit
+correspondant s'ajoute à `credits` (« Ministère de l'Éducation nationale,
+manuels de lecture-écriture, partenariat Toloba »).
+
+## 12. Lire et écrire
+
+Le parcours d'apprentissage de la lecture (lettres et sons, syllabes, mots,
+phrases), dans l'ordre du programme national, a son propre contrat :
+`LECTURE.md` (même dossier).

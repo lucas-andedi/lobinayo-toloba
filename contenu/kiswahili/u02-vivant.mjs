@@ -69,7 +69,7 @@ export default [
       S("Un passant te demande d'où tu viens. Tu es de Bukavu.", ['Ninatoka Bukavu.', 'Unatoka wapi?', 'Yeye anakaa Bukavu.'], "Tu réponds pour toi : ni-na-toka, je viens de."),
       S("Tu veux savoir dans quel quartier habite ta nouvelle amie.", ['Unakaa wapi?', 'Unatoka wapi?', 'Unaitwa nani?'], "« Unakaa wapi ? » : où habites-tu ? « Unatoka wapi ? » demande d'où elle vient, sa ville ou celle de sa famille."),
       S("Ton camarade dit : « Mimi ni mwanafunzi. » Toi aussi, tu es élève.", ['Mimi ni mwanafunzi pia.', 'Yeye ni mwanafunzi.', 'Hapana, mimi ni Amani.'], "« Pia », aussi, se met en fin de phrase : mimi ni mwanafunzi pia."),
-      S("Un visiteur croit que Goma est un pays. Tu le corriges.", ['Hapana, Goma ni mji.', 'Ninatoka Goma.', 'Unakaa wapi?'], "Goma est une ville, « mji ». Le pays, « nchi », c'est le Congo."),
+      S("Un visiteur croit que Goma est un pays. Tu le corriges.", ['Hapana, Goma ni mji.', 'Ninatoka Goma.', 'Unakaa wapi?'], "Goma est une ville, « mji ». Le pays, « inci », c'est le Congo."),
     ],
     phrases: [
       p('Ninatoka Kalemie, ninakaa Goma.', "Je viens de Kalemie, j'habite à Goma."),
@@ -90,14 +90,14 @@ export default [
     scene: {
       decor: 'salle-de-classe', moment: 'matin', paysage: 'volcan',
       personnages: [
-        P('Maman Masika', 'adulte', 'f', 'robe', 'brun', 'chignon', 'parle', 'droite', 'craie', 'Mnasema lugha gani?'),
+        P('Maman Masika', 'adulte', 'f', 'robe', 'brun', 'chignon', 'parle', 'droite', 'craie', 'Munasema luga gani?'),
         furaha('assis', 'gauche', 'Tunasema Kiswahili.'),
         amani('assis', 'gauche', 'Mimi ninasema Kifaransa.'),
       ],
       objets: ['tableau-noir', 'livre'],
       recit: "Huit heures. Maman Masika, la professeure, veut savoir quelles langues parlent ses élèves. Furaha répond pour toute la classe ; Amani lève la main.",
       echange: [
-        E('Maman Masika', 'Mnasema lugha gani?', 'Quelles langues parlez-vous ?'),
+        E('Maman Masika', 'Munasema luga gani?', 'Quelles langues parlez-vous ?'),
         E('Furaha', 'Tunasema Kiswahili.', 'Nous parlons swahili.'),
         E('Amani', 'Mimi ninasema Kifaransa.', 'Moi, je parle français.'),
       ],
@@ -105,13 +105,13 @@ export default [
     situations: [
       S("Ton camarade murmure quelque chose et tu n'as pas compris.", ['Unasema nini?', 'Unaitwa nani?', 'Ninasema Kifaransa.'], "« Unasema nini ? » : qu'est-ce que tu dis ?"),
       S("On te demande quelles langues tu parles. Tu parles swahili et français.", ['Ninasema Kiswahili na Kifaransa.', 'Wanasema Kiswahili na Kifaransa.', 'Unasema Kiswahili?'], "Ni- pour « je » : ninasema. Wa- parlerait d'« eux »."),
-      S("Deux visiteurs entrent dans la cour de l'école. Tu leur demandes d'où ils viennent.", ['Ninyi mnatoka wapi?', 'Wao wanatoka wapi?', 'Wewe unatoka wapi?'], "Tu t'adresses à eux deux : ninyi, m-na-toka. « Wao wanatoka » parle d'eux à quelqu'un d'autre, « wewe » ne vise qu'une personne."),
-      S("Un journaliste demande à toi et à ta sœur d'où vous venez. Vous venez de Kalemie.", ['Sisi tunatoka Kalemie.', 'Wao wanatoka Kalemie.', 'Ninyi mnatoka Kalemie.'], "Tu réponds pour vous deux : sisi, tu-na-toka, nous venons."),
+      S("Deux visiteurs entrent dans la cour de l'école. Tu leur demandes d'où ils viennent.", ['Nyinyi munatoka wapi?', 'Wao wanatoka wapi?', 'Wewe unatoka wapi?'], "Tu t'adresses à eux deux : nyinyi, mu-na-toka. « Wao wanatoka » parle d'eux à quelqu'un d'autre, « wewe » ne vise qu'une personne."),
+      S("Un journaliste demande à toi et à ta sœur d'où vous venez. Vous venez de Kalemie.", ['Sisi tunatoka Kalemie.', 'Wao wanatoka Kalemie.', 'Nyinyi munatoka Kalemie.'], "Tu réponds pour vous deux : sisi, tu-na-toka, nous venons."),
     ],
     phrases: [
       p('Sisi tunasema Kiswahili.', 'Nous parlons swahili.'),
       p('Wao wanasema Kifaransa.', 'Ils parlent français.', { vfr: ['Elles parlent français.'] }),
-      p('Ninyi mnasema lugha gani?', 'Quelles langues parlez-vous ?', { vfr: ['Quelle langue parlez-vous ?'] }),
+      p('Nyinyi munasema luga gani?', 'Quelles langues parlez-vous ?', { vfr: ['Quelle langue parlez-vous ?'] }),
     ],
   },
   // l4 : Premier jour à Goma (dialogue)

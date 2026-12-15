@@ -58,12 +58,12 @@
           "fr": "Un, deux et trois"
         },
         {
-          "paroles": "N·ne, ta·no na si·ta",
+          "paroles": "I·ne, ta·no na si·ta",
           "fr": "Quatre, cinq et six"
         },
         {
-          "paroles": "Sa·ba, na·ne na ti·sa",
-          "fr": "Sept, huit et neuf"
+          "paroles": "Sa·ba, mu·na·ne, ti·sa",
+          "fr": "Sept, huit, neuf"
         },
         {
           "paroles": "Ku·mi! Vi·do·le ku·mi",
@@ -74,7 +74,7 @@
           "fr": "Cinq et cinq, ça fait dix"
         }
       ],
-      "note": "Les nombres de un à dix. Lève un doigt à chaque nombre ; « nne » se chante sur deux notes, n-ne."
+      "note": "Les nombres de un à dix, comme on les dit à l'école au Congo : « ine » pour quatre, « munane » pour huit. Lève un doigt à chaque nombre."
     },
     {
       "cle": "familia-yangu",
@@ -120,17 +120,17 @@
     },
     {
       "cle": "gusa-kichwa",
-      "titre": "Gusa kichwa chako",
+      "titre": "Gusa kicwa cako",
       "genre": "apprendre",
       "melodie": "sur-le-pont-d-avignon",
       "unite": "u07",
       "vers": [
         {
-          "paroles": "Gu·sa ki·chwa cha·ko",
+          "paroles": "Gu·sa ki·cwa ca·ko",
           "fr": "Touche ta tête"
         },
         {
-          "paroles": "Ma·cho, ma·si·ki·o, pu·a",
+          "paroles": "Ma·co, ma·si·ki·o, pu·a",
           "fr": "Les yeux, les oreilles, le nez"
         },
         {
@@ -142,11 +142,11 @@
           "fr": "Les mains et les pieds"
         }
       ],
-      "note": "Les parties du corps, à chanter en touchant chacune. Écoute les possessifs : kichwa chako, mais tumbo lako, parce que chaque famille de noms a son accord."
+      "note": "Les parties du corps, à chanter en touchant chacune. Écoute les possessifs : kicwa cako, mais tumbo lako, parce que chaque famille de noms a son accord."
     },
     {
       "cle": "siku-za-wiki",
-      "titre": "Siku za wiki",
+      "titre": "Siku za juma",
       "genre": "apprendre",
       "melodie": "au-clair-de-la-lune",
       "unite": "u09",
@@ -203,7 +203,7 @@
           "fr": "C'est combien ?"
         },
         {
-          "paroles": "Ni gha·li!",
+          "paroles": "Ni ga·li!",
           "fr": "C'est cher !"
         },
         {

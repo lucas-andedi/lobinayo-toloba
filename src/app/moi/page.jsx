@@ -1,4 +1,4 @@
-import { languesOuvertes, leconsAPlat } from '@/lib/langues';
+import { languesOuvertes, leconsAPlat, lireLecture } from '@/lib/langues';
 import { metadonnees } from '@/lib/seo';
 import { MonParcours } from '@/components/langues/MonParcours';
 
@@ -22,6 +22,7 @@ export default function PageMoi() {
     couleur: c.meta.couleur,
     autonyme: c.autonyme,
     lecons: leconsAPlat(c).map((l) => ({ id: l.id, titre: l.titre, unite: l.unite, uniteTitre: c.unites[l.iu]?.titre ?? '' })),
+    lire: (lireLecture(c.langue)?.etapes ?? []).map((e) => ({ id: e.id, titre: e.titre })),
   }));
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6">

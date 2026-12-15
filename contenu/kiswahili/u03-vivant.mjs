@@ -4,7 +4,7 @@
 import { P, E, S, L, p } from './h.mjs';
 
 export const images = {
-  mtoto: 'enfant', babu: 'grand-pere', bibi: 'grand-mere', msichana: 'fille', mvulana: 'garcon',
+  mtoto: 'enfant', babu: 'grand-pere', bibi: 'grand-mere', msicana: 'fille', mvulana: 'garcon',
 };
 
 const zawadi = (pose, regard, bulle, tenue = 'robe', tient = null) => P('Zawadi', 'ado', 'f', tenue, 'brun', 'tresses', pose, regard, tient, bulle);
@@ -46,7 +46,7 @@ export default [
     ],
     plusLoin: [
       L('binti', 'fille ; jeune fille'),
-      L('pacha', 'jumeau, jumelle'),
+      L('paca', 'jumeau, jumelle'),
       L('kifungua mimba', 'premier-né'),
       L('kitinda mimba', 'dernier-né'),
       L('ndoa', 'mariage'),
@@ -74,7 +74,7 @@ export default [
     situations: [
       S("Tu présentes à ton ami le frère de ta mère.", ['Huyu ni mjomba wangu.', 'Huyu ni shangazi yangu.', 'Huyu ni babu yangu.'], "Le frère de ta mère, c'est « mjomba ». « Shangazi » est la sœur de ton père, « babu » le grand-père."),
       S("Tu présentes à ta professeure la sœur de ton père.", ['Huyu ni shangazi yangu.', 'Huyu ni mjomba wangu.', 'Huyu ni bibi yangu.'], "La sœur du père, c'est « shangazi ». Et attention : au Congo, « bibi yangu » se comprend d'abord « ma femme »."),
-      S("Tu montres un garçon à ton ami et tu dis que c'est le frère de Zawadi.", ['Mvulana huyu ni ndugu yake.', 'Msichana huyu ni ndugu yake.', 'Mvulana huyu ni ndugu yangu.'], "Un garçon, c'est « mvulana » ; le frère de Zawadi, c'est « ndugu yake », son frère."),
+      S("Tu montres un garçon à ton ami et tu dis que c'est le frère de Zawadi.", ['Mvulana huyu ni ndugu yake.', 'Msicana huyu ni ndugu yake.', 'Mvulana huyu ni ndugu yangu.'], "Un garçon, c'est « mvulana » ; le frère de Zawadi, c'est « ndugu yake », son frère."),
       S("Tu es la grand-mère. Tu présentes ta petite-fille à une voisine.", ['Huyu ni mjukuu wangu.', 'Huyu ni mjomba wangu.', 'Huyu ni dada yangu.'], "Pour une grand-mère, l'enfant de son enfant est « mjukuu »."),
     ],
     phrases: [

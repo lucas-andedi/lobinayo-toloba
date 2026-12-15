@@ -36,15 +36,16 @@ for (let i = 1; i <= 10; i++) {
   }));
 }
 
-// ---- Niveau 2 (contrat §8) : u11 à u20, un fichier par unité (uNN.mjs) ----
+// ---- Niveaux 2 et 3 (contrat §8 et §10) : u11 à u27, un fichier par unité (uNN.mjs) ----
 // Chaque fichier exporte `unite` (les leçons portent tout : mots, phrases,
 // fiche, dialogue, exercices, scène, situations, plusLoin), `images` et
 // `fiches` (la fiche de grammaire nouvelle de l'unité). Les unités doivent se
-// suivre depuis u11 : on s'arrête au premier fichier absent.
-// Toutes les phrases du niveau 2 passent par le contrôle « mots déjà vus ».
+// suivre depuis u11 : on s'arrête au premier fichier absent. Le niveau 3
+// (u21 à u27, les thèmes du programme national) suit le même modèle.
+// Toutes les phrases des niveaux 2 et 3 passent par le contrôle « mots déjà vus ».
 const fichesN2 = [];
 const NIVEAU2 = new Set();
-for (let i = 11; i <= 20; i++) {
+for (let i = 11; i <= 27; i++) {
   const m = await import(`./u${i}.mjs`).catch((err) => {
     if (err.code !== 'ERR_MODULE_NOT_FOUND') throw err;
     return null;
@@ -64,7 +65,8 @@ const NOMS = new Set(`kabeya mbuyi ngalula kalala tshibola kanku kalonji kapinga
   mbujimayi mbuji-mayi kananga tshikapa mwene-ditu kinshasa kasai kabinda ciluba mfualanse mukendi mujinga ngoyi
   kabedi mbelu kasonga mulumba kabasele kazadi mbombo tshilanda tshimanga ngandu kayembe tshibangu bitota lukusa kalombo tshianda
   mutanda kalanga mbaya beya kapuku tshiela muamba kanyinda mpoyi tshiamala musau nkongolo bakwanga dibindi lubilanji luiza bipemba
-  kabinda dimbelenge katanda lusambo kalamba tshibuabua kamuina luebo lupatapata mampasu`.split(/\s+/).filter(Boolean));
+  kabinda dimbelenge katanda lusambo kalamba tshibuabua kamuina luebo lupatapata mampasu
+  kalubi lusamba katoka mikalayi ndesha ilebo milolo mulanga diulu katanga nganza kanshi mpasu lulua`.split(/\s+/).filter(Boolean));
 const norm = (w) => w.toLowerCase().replace(/[.,!?;:«»"“”…()]/g, '');
 const vus = new Set(OUTILS);
 const voir = (t) => { for (const w of String(t ?? '').split(/\s+/)) { const n = norm(w); if (n) vus.add(n); } };
@@ -101,7 +103,7 @@ const unites = sources.map((u, iu) => {
         lexique.push(m);
         voir(m.mot); voir(m.pluriel); voir(m.exemple?.texte);
       }
-      // Niveau 2 : les répliques du dialogue qui emploient une forme encore jamais montrée.
+      // Niveaux 2 et 3 : les répliques du dialogue qui emploient une forme encore jamais montrée.
       if (NIVEAU2.has(u.id)) for (const r of reste.dialogue?.repliques ?? []) { noter(dialogues, reste.id, inconnusDe(r.texte)); voir(r.texte); }
       // Ce que la version 1 montre déjà à l'élève dans cette leçon.
       for (const p of reste.phrases ?? []) voir(p.texte);
@@ -140,5 +142,5 @@ console.log(Object.keys(inconnus).length ? 'PHRASES AJOUTÉES : mots pas encore 
 for (const [k, s] of Object.entries(inconnus)) console.log('  ', k, [...s].join(', '));
 if (Object.keys(signales).length) console.log('Échanges et situations, mots pas encore vus (pour information) :');
 for (const [k, s] of Object.entries(signales)) console.log('  ', k, [...s].join(', '));
-if (Object.keys(dialogues).length) console.log('Dialogues du niveau 2, formes nouvelles (pour information) :');
+if (Object.keys(dialogues).length) console.log('Dialogues des niveaux 2 et 3, formes nouvelles (pour information) :');
 for (const [k, s] of Object.entries(dialogues)) console.log('  ', k, [...s].join(', '));

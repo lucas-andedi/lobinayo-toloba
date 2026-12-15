@@ -54,7 +54,7 @@ export default [
       objets: ['cahier', 'lampe', 'stylo'],
       recit: "Le soir, sous la lampe du salon, Ngoie aide son petit frère Mutombo à faire ses devoirs de calcul.",
       echange: [
-        E('Mutombo', 'Kumi toa nne ni ngapi?', 'Dix moins quatre, ça fait combien ?'),
+        E('Mutombo', 'Kumi toa ine ni ngapi?', 'Dix moins quatre, ça fait combien ?'),
         E('Ngoie', 'Hesabu kwa vidole.', 'Compte sur tes doigts.'),
         E('Mutombo', 'Ni sita!', 'Six !'),
         E('Ngoie', 'Jibu lako ni sahihi!', 'Ta réponse est juste !'),
@@ -62,16 +62,16 @@ export default [
     },
     situations: [
       S("Ton camarade a trouvé la bonne réponse. Tu le lui dis.", ['Jibu lako ni sahihi.', 'Una makosa mawili.', 'Swali hili ni gumu.'], "Sahihi : juste."),
-      S("Tu ne comprends pas un exercice. Tu dis au maître qu'il est difficile.", ['Mwalimu, swali hili ni gumu.', 'Mwalimu, jibu langu ni sahihi.', 'Mwalimu, kumi toa nne ni sita.'], "Swali hili ni gumu : cette question est difficile."),
-      S("Ton petit frère demande combien font dix moins quatre.", ['Kumi toa nne ni sita.', 'Kumi jumlisha nne ni kumi na nne.', 'Kumi gawanya kwa mbili ni tano.'], "Moins : toa. Jumlisha, c'est plus."),
+      S("Tu ne comprends pas un exercice. Tu dis au maître qu'il est difficile.", ['Mwalimu, swali hili ni gumu.', 'Mwalimu, jibu langu ni sahihi.', 'Mwalimu, kumi toa ine ni sita.'], "Swali hili ni gumu : cette question est difficile."),
+      S("Ton petit frère demande combien font dix moins quatre.", ['Kumi toa ine ni sita.', 'Kumi jumlisha ine ni kumi na ine.', 'Kumi gawanya kwa mbili ni tano.'], "Moins : toa. Jumlisha, c'est plus."),
     ],
     phrases: [
-      p('Jibu ni sabini na mbili.', 'La réponse est soixante-douze.'),
+      p('Jibu ni makumi saba na mbili.', 'La réponse est soixante-douze.'),
       p('Maswali yote ni magumu.', 'Toutes les questions sont difficiles.'),
     ],
     plusLoin: [
       L('jedwali', 'tableau ; table de multiplication'),
-      L('mazoezi', 'exercices, entraînement'),
+      L('mazoezo', 'exercices, entraînement'),
       L('kuomba', 'demander (une faveur), prier'),
       L('alama', 'note, point'),
     ],
@@ -81,24 +81,24 @@ export default [
     scene: {
       decor: 'rue', moment: 'midi', paysage: 'terre-rouge',
       personnages: [
-        P('Mama Mwamini', 'adulte', 'f', 'pagne', 'cacao', 'foulard', 'parle', 'droite', null, 'Chenji ni ngapi?'),
+        P('Mama Mwamini', 'adulte', 'f', 'pagne', 'cacao', 'foulard', 'parle', 'droite', null, 'Cenji ni ngapi?'),
         ngoie('parle', 'gauche', 'Zimebaki elfu mbili.', 'tshirt', 'argent'),
       ],
       objets: ['boutique', 'sucre', 'argent'],
       recit: "Samedi midi. Ngoie aide sa mère, Mama Mwamini, dans leur petite boutique au coin de la rue. Une cliente achète du sucre et tend un billet de cinq mille.",
       echange: [
         E('Mama Mwamini', 'Bei ni elfu tatu, amenipa elfu tano.', "Le prix est de trois mille, elle m'a donné cinq mille."),
-        E('Mama Mwamini', 'Chenji ni ngapi?', 'Combien de monnaie ?'),
+        E('Mama Mwamini', 'Cenji ni ngapi?', 'Combien de monnaie ?'),
         E('Ngoie', 'Zimebaki elfu mbili.', 'Il reste deux mille.'),
       ],
     },
     situations: [
-      S("Le vendeur oublie de te rendre ta monnaie.", ['Nipe chenji yangu, tafadhali.', 'Chenji ni elfu mbili.', 'Ninataka elfu moja zaidi.'], "Nipe chenji yangu : donne-moi ma monnaie."),
-      S("Après tes achats, ta mère demande combien il te reste. Il te reste trois mille.", ['Zimebaki elfu tatu.', 'Ninataka elfu tatu zaidi.', 'Nipe chenji yangu.'], "Zimebaki : il reste."),
+      S("Le vendeur oublie de te rendre ta monnaie.", ['Nipe cenji yangu, tafazali.', 'Cenji ni elfu mbili.', 'Ninataka elfu moja zaidi.'], "Nipe cenji yangu : donne-moi ma monnaie."),
+      S("Après tes achats, ta mère demande combien il te reste. Il te reste trois mille.", ['Zimebaki elfu tatu.', 'Ninataka elfu tatu zaidi.', 'Nipe cenji yangu.'], "Zimebaki : il reste."),
       S("En classe, tu veux poser une question au maître.", ['Mwalimu, nina swali.', 'Mwalimu, nina jibu.', 'Mwalimu, nina makosa.'], "Nina swali : j'ai une question."),
     ],
     phrases: [
-      p('Rudisha chenji yake.', 'Rends-lui sa monnaie.'),
+      p('Rudisha cenji yake.', 'Rends-lui sa monnaie.'),
     ],
   },
   // l4 : À la boutique (dialogue)
@@ -113,7 +113,7 @@ export default [
       recit: "Un peu plus tard. Mzee Mwamba, le voisin, entre dans la boutique en saluant, comme chaque samedi, et pose son panier sur le comptoir.",
     },
     situations: [
-      S("À la boutique, tu veux savoir combien tu dois en tout.", ['Jumla ni ngapi?', 'Chenji ni ngapi?', 'Deni ni ngapi?'], "Jumla : le total."),
+      S("À la boutique, tu veux savoir combien tu dois en tout.", ['Jumla ni ngapi?', 'Cenji ni ngapi?', 'Deni ni ngapi?'], "Jumla : le total."),
       S("Tu n'as pas assez d'argent aujourd'hui. Tu promets de payer demain.", ['Nitalipa kesho.', 'Utalipa kesho.', 'Nimelipa jana.'], "Nitalipa : je paierai. « Utalipa », ce serait l'autre qui paie."),
       S("Ton ami a payé tout ce qu'il te devait. Il demande s'il reste quelque chose. Il ne reste rien.", ['Hakuna deni.', 'Una deni kubwa.', 'Jumla ni elfu kumi.'], "Hakuna deni : il n'y a pas de dette."),
     ],

@@ -32,19 +32,19 @@ export default [
     },
     situations: [
       S("Ta mère veut couper la viande et cherche l'outil. Tu sais qu'il est à la cuisine.", ['Kisu kiko jikoni.', 'Kijiko kiko jikoni.', 'Kisu hiki ni kikali.'], "Kisu : le couteau. Kijiko, c'est la cuillère."),
-      S("Le brasero est froid : il n'y a plus de charbon à la maison.", ['Hakuna mkaa leo.', 'Mbabula ina moto.', 'Mkaa ni ghali sana.'], "Hakuna mkaa : il n'y a pas de charbon. « Mbabula ina moto », ce serait le contraire."),
+      S("Le brasero est froid : il n'y a plus de charbon à la maison.", ['Hakuna mkaa leo.', 'Mbabula ina moto.', 'Mkaa ni gali sana.'], "Hakuna mkaa : il n'y a pas de charbon. « Mbabula ina moto », ce serait le contraire."),
       S("Ta tante demande si le seau est vide. Il est plein d'eau.", ['Hapana, ndoo ina maji.', 'Ndiyo, hakuna maji.', 'Sufuria ni kubwa sana.'], "Ndoo ina maji : il y a de l'eau dans le seau."),
     ],
     phrases: [
-      p('Mkaa ni ghali sana.', 'Le charbon est très cher.'),
+      p('Mkaa ni gali sana.', 'Le charbon est très cher.'),
       p('Vijiko vyote viko wapi?', 'Où sont toutes les cuillères ?'),
     ],
     plusLoin: [
       L('mwiko', 'spatule en bois (pour tourner)'),
-      L('chungu', 'marmite en terre cuite'),
+      L('cungu', 'marmite en terre cuite'),
       L('kikaango', 'poêle'),
       L('birika', 'bouilloire'),
-      L('chujio', 'passoire'),
+      L('cujio', 'passoire'),
       L('sinia', 'plateau'),
     ],
   },
@@ -68,8 +68,8 @@ export default [
     },
     situations: [
       S("Ton petit frère s'apprête à vider tout le paquet de piment dans la sauce.", ['Usiweke pilipili nyingi!', 'Weka pilipili nyingi!', 'Pilipili ni tamu!'], "Usiweke : ne mets pas. Nyingi : beaucoup."),
-      S("Ta mère te demande ce que tu fais au mortier.", ['Ninatwanga kisamvu.', 'Ninakata vitunguu.', 'Ninachemsha maji.'], "Kutwanga : piler, au mortier."),
-      S("Tu veux préparer le thé. Ta petite sœur demande par quoi commencer.", ['Chemsha maji kwanza.', 'Kaanga samaki kwanza.', 'Kata vitunguu kwanza.'], "Pour le thé, on fait d'abord bouillir l'eau : chemsha maji."),
+      S("Ta mère te demande ce que tu fais au mortier.", ['Ninatwanga kisamvu.', 'Ninakata vitunguu.', 'Ninacemsha maji.'], "Kutwanga : piler, au mortier."),
+      S("Tu veux préparer le thé. Ta petite sœur demande par quoi commencer.", ['Cemsha maji kwanza.', 'Kaanga samaki kwanza.', 'Kata vitunguu kwanza.'], "Pour le thé, on fait d'abord bouillir l'eau : cemsha maji."),
     ],
     phrases: [
       p('Kata nyama kidogo.', 'Coupe un peu de viande.'),
@@ -88,26 +88,26 @@ export default [
     scene: {
       decor: 'cuisine-cour', moment: 'soir', paysage: 'terre-rouge',
       personnages: [
-        mwenze('parle', 'droite', 'Mama, nionje mchuzi?', 'cuillere'),
-        kyungu('rit', 'gauche', 'Usiweke chumvi nyingi.'),
+        mwenze('parle', 'droite', 'Mama, nionje mcuzi?', 'cuillere'),
+        kyungu('rit', 'gauche', 'Usiweke cumvi nyingi.'),
       ],
       objets: ['marmite', 'mbabula'],
       recit: "La sauce mijote sur le brasero et sent bon jusque dans la rue. Mwenze tient déjà la cuillère.",
       echange: [
-        E('Mwenze', 'Mama, nionje mchuzi?', 'Maman, je goûte la sauce ?'),
+        E('Mwenze', 'Mama, nionje mcuzi?', 'Maman, je goûte la sauce ?'),
         E('Mama Kyungu', 'Ndiyo, onja.', 'Oui, goûte.'),
-        E('Mwenze', 'Ni mtamu! Niweke chumvi?', 'Elle est bonne ! Je mets du sel ?'),
-        E('Mama Kyungu', 'Kidogo. Usiweke chumvi nyingi.', 'Un peu. Ne mets pas trop de sel.'),
+        E('Mwenze', 'Ni mtamu! Niweke cumvi?', 'Elle est bonne ! Je mets du sel ?'),
+        E('Mama Kyungu', 'Kidogo. Usiweke cumvi nyingi.', 'Un peu. Ne mets pas trop de sel.'),
       ],
     },
     situations: [
       S("Tu veux aider ta mère et tu lui proposes de couper les oignons.", ['Nikate vitunguu?', 'Kata vitunguu!', 'Mama anakata vitunguu.'], "Nikate ? : je coupe ? C'est une proposition. « Kata ! » serait un ordre."),
-      S("Ton petit frère veut manger avec les mains sales.", ['Lazima uoshe mikono kwanza.', 'Lazima nioshe mikono kwanza.', 'Tuandae chakula cha jioni.'], "Uoshe : que TU laves. « Nioshe », ce serait toi qui dois te laver."),
-      S("Tu as besoin du couteau que tient ton frère.", ['Nipe kisu, tafadhali.', 'Nikupe kisu?', 'Mpe kisu.'], "Nipe : donne-moi. « Nikupe ? », c'est toi qui lui proposerais le couteau."),
-      S("Il est six heures du soir. Tu proposes à ta sœur de préparer le repas ensemble.", ['Tuandae chakula cha jioni.', 'Mama anataka nikoroge ugali.', 'Onja mchuzi kwanza.'], "Tuandae : préparons. Le subjonctif en tu- sert à proposer."),
+      S("Ton petit frère veut manger avec les mains sales.", ['Lazima uoshe mikono kwanza.', 'Lazima nioshe mikono kwanza.', 'Tuandae cakula ca jioni.'], "Uoshe : que TU laves. « Nioshe », ce serait toi qui dois te laver."),
+      S("Tu as besoin du couteau que tient ton frère.", ['Nipe kisu, tafazali.', 'Nikupe kisu?', 'Mpe kisu.'], "Nipe : donne-moi. « Nikupe ? », c'est toi qui lui proposerais le couteau."),
+      S("Il est six heures du soir. Tu proposes à ta sœur de préparer le repas ensemble.", ['Tuandae cakula ca jioni.', 'Mama anataka nikoroge ugali.', 'Onja mcuzi kwanza.'], "Tuandae : préparons. Le subjonctif en tu- sert à proposer."),
     ],
     phrases: [
-      p('Nichemshe maji?', "Je fais bouillir l'eau ?"),
+      p('Nicemshe maji?', "Je fais bouillir l'eau ?"),
     ],
   },
   // l4 : Le bukari du soir (dialogue)
@@ -123,8 +123,8 @@ export default [
     },
     situations: [
       S("Le brasero s'est éteint et l'eau ne bout plus.", ['Washa mbabula tena.', 'Zima mbabula.', 'Mbabula ina moto.'], "Kuwasha : allumer. Tena : encore, de nouveau."),
-      S("Ton frère veut croquer une mangue encore verte.", ['Usile, ni bichi!', 'Kula, ni bivu!', 'Ni tamu sana!'], "Bichi : pas mûre. Usile : ne la mange pas."),
-      S("Le bukari est prêt. Tu appelles toute la famille.", ['Njooni tule!', 'Njoo ule!', 'Tule kesho!'], "Njooni : venez, à plusieurs. « Njoo ule » ne s'adresse qu'à une personne."),
+      S("Ton frère veut croquer une mangue encore verte.", ['Usile, ni bici!', 'Kula, ni bivu!', 'Ni tamu sana!'], "Bici : pas mûre. Usile : ne la mange pas."),
+      S("L'ugali est prêt. Tu appelles toute la famille.", ['Njooni tule!', 'Njoo ule!', 'Tule kesho!'], "Njooni : venez, à plusieurs. « Njoo ule » ne s'adresse qu'à une personne."),
     ],
   },
 ];

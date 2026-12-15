@@ -1,0 +1,1946 @@
+{
+ "langue": "lingala",
+ "titre": "Kotanga mpe kokoma",
+ "source": "le manuel de lecture-écriture de 1re année primaire en lingala (ministère de l’Éducation, 2017) : l’alphabet par deux lettres, puis le déchiffrage lettre par lettre (i et l, o et m, a et f…) et les lettres combinées (kw, gb, bw, ny, nz, ns, nt, nd, mp, ng, mb, mw, nk)",
+ "alphabet": [
+  "a",
+  "b",
+  "d",
+  "e",
+  "f",
+  "g",
+  "i",
+  "k",
+  "l",
+  "m",
+  "n",
+  "o",
+  "p",
+  "s",
+  "t",
+  "u",
+  "v",
+  "w",
+  "y",
+  "z"
+ ],
+ "etapes": [
+  {
+   "id": "e01",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "a et b",
+   "lettres": [
+    {
+     "graphie": "a",
+     "comme": "a, comme dans « papa »",
+     "repere": {
+      "mot": "ananasi",
+      "fr": "ananas",
+      "image": "ananas"
+     }
+    },
+    {
+     "graphie": "b",
+     "comme": "b, comme dans « bébé »",
+     "repere": {
+      "mot": "buku",
+      "fr": "livre",
+      "image": "livre"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "bana",
+     "fr": "enfants",
+     "image": "enfant"
+    },
+    {
+     "mot": "bwato",
+     "fr": "pirogue",
+     "image": "pirogue"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e02",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "d et e",
+   "lettres": [
+    {
+     "graphie": "d",
+     "comme": "d, comme dans « dodo »",
+     "repere": {
+      "mot": "dokotolo",
+      "fr": "médecin",
+      "image": "medecin"
+     }
+    },
+    {
+     "graphie": "e",
+     "comme": "é ou è, comme dans « été » ou « mère »",
+     "repere": {
+      "mot": "etabe",
+      "fr": "banane",
+      "image": "banane"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "ebale",
+     "fr": "fleuve, rivière",
+     "image": "riviere"
+    },
+    {
+     "mot": "ekuke",
+     "fr": "porte",
+     "image": "porte"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e03",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "f et g",
+   "lettres": [
+    {
+     "graphie": "f",
+     "comme": "f, comme dans « fête »",
+     "repere": {
+      "mot": "fololo",
+      "fr": "fleur",
+      "image": "fleur"
+     }
+    },
+    {
+     "graphie": "g",
+     "comme": "g dur, comme dans « gâteau »",
+     "repere": {
+      "mot": "gita",
+      "fr": "guitare"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "falanga",
+     "fr": "argent",
+     "image": "argent"
+    },
+    {
+     "mot": "fufu",
+     "fr": "fufu",
+     "image": "fufu"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e04",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "i et k",
+   "lettres": [
+    {
+     "graphie": "i",
+     "comme": "i, comme dans « ami »",
+     "repere": {
+      "mot": "liki",
+      "fr": "œuf",
+      "image": "oeuf"
+     }
+    },
+    {
+     "graphie": "k",
+     "comme": "k, comme dans « kilo »",
+     "repere": {
+      "mot": "kiti",
+      "fr": "chaise",
+      "image": "chaise"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "kopo",
+     "fr": "gobelet, verre",
+     "image": "verre"
+    },
+    {
+     "mot": "kaye",
+     "fr": "cahier",
+     "image": "cahier"
+    },
+    {
+     "mot": "kelasi",
+     "fr": "école",
+     "image": "ecole"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e05",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "l et m",
+   "lettres": [
+    {
+     "graphie": "l",
+     "comme": "l, comme dans « lit »",
+     "repere": {
+      "mot": "lilala",
+      "fr": "orange",
+      "image": "orange"
+     }
+    },
+    {
+     "graphie": "m",
+     "comme": "m, comme dans « maman »",
+     "repere": {
+      "mot": "mama",
+      "fr": "maman",
+      "image": "mere"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "lipa",
+     "fr": "pain",
+     "image": "pain"
+    },
+    {
+     "mot": "loboko",
+     "fr": "main, bras",
+     "image": "main"
+    },
+    {
+     "mot": "manga",
+     "fr": "mangue",
+     "image": "mangue"
+    },
+    {
+     "mot": "mesa",
+     "fr": "table",
+     "image": "table"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e06",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "n et o",
+   "lettres": [
+    {
+     "graphie": "n",
+     "comme": "n, comme dans « nez »",
+     "repere": {
+      "mot": "lino",
+      "fr": "dent",
+      "image": "dent"
+     }
+    },
+    {
+     "graphie": "o",
+     "comme": "o, comme dans « moto » ou « porte »",
+     "repere": {
+      "mot": "moto",
+      "fr": "tête",
+      "image": "tete"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "monoko",
+     "fr": "bouche",
+     "image": "bouche"
+    },
+    {
+     "mot": "lokolo",
+     "fr": "pied, jambe",
+     "image": "pied"
+    },
+    {
+     "mot": "nini",
+     "fr": "quoi ?"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e07",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "p et s",
+   "lettres": [
+    {
+     "graphie": "p",
+     "comme": "p, comme dans « papa »",
+     "repere": {
+      "mot": "pondu",
+      "fr": "feuilles de manioc (pondu)",
+      "image": "pondu"
+     }
+    },
+    {
+     "graphie": "s",
+     "comme": "s, comme dans « sac » (jamais z)",
+     "repere": {
+      "mot": "sabuni",
+      "fr": "savon",
+      "image": "savon"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "pilipili",
+     "fr": "piment",
+     "image": "piment"
+    },
+    {
+     "mot": "sani",
+     "fr": "assiette",
+     "image": "assiette"
+    },
+    {
+     "mot": "sapato",
+     "fr": "chaussures",
+     "image": "chaussures"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e08",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "t et u",
+   "lettres": [
+    {
+     "graphie": "t",
+     "comme": "t, comme dans « tata »",
+     "repere": {
+      "mot": "tata",
+      "fr": "papa",
+      "image": "pere"
+     }
+    },
+    {
+     "graphie": "u",
+     "comme": "ou, comme dans « tout »",
+     "repere": {
+      "mot": "lutu",
+      "fr": "cuillère",
+      "image": "cuillere"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "tomati",
+     "fr": "tomate",
+     "image": "tomate"
+    },
+    {
+     "mot": "suki",
+     "fr": "cheveux",
+     "image": "cheveux"
+    },
+    {
+     "mot": "libumu",
+     "fr": "ventre",
+     "image": "ventre"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e09",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "v et w",
+   "lettres": [
+    {
+     "graphie": "v",
+     "comme": "v, comme dans « vélo »",
+     "repere": {
+      "mot": "velo",
+      "fr": "vélo",
+      "image": "velo"
+     }
+    },
+    {
+     "graphie": "w",
+     "comme": "w, comme dans « oui »",
+     "repere": {
+      "mot": "wenze",
+      "fr": "petit marché",
+      "image": "marche"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "valizi",
+     "fr": "valise"
+    },
+    {
+     "mot": "wewa",
+     "fr": "moto-taxi",
+     "image": "moto"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e10",
+   "niveau": "lettres",
+   "origine": "programme",
+   "titre": "y et z",
+   "lettres": [
+    {
+     "graphie": "y",
+     "comme": "y, comme dans « yaourt »",
+     "repere": {
+      "mot": "yaya",
+      "fr": "grand frère, grande sœur"
+     }
+    },
+    {
+     "graphie": "z",
+     "comme": "z, comme dans « zoo »",
+     "repere": {
+      "mot": "zolo",
+      "fr": "nez",
+      "image": "nez"
+     }
+    }
+   ],
+   "mots": [
+    {
+     "mot": "zando",
+     "fr": "marché",
+     "image": "marche"
+    },
+    {
+     "mot": "zamba",
+     "fr": "forêt"
+    }
+   ],
+   "phrases": []
+  },
+  {
+   "id": "e11",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "i et l",
+   "lettres": [
+    {
+     "graphie": "i",
+     "comme": "i, comme dans « ami »",
+     "repere": {
+      "mot": "Lili",
+      "fr": "Lili (un prénom)"
+     }
+    },
+    {
+     "graphie": "l",
+     "comme": "l, comme dans « lit »",
+     "repere": {
+      "mot": "lilala",
+      "fr": "orange",
+      "image": "orange"
+     }
+    }
+   ],
+   "syllabes": [
+    "li"
+   ],
+   "mots": [
+    {
+     "mot": "liki",
+     "fr": "œuf",
+     "image": "oeuf"
+    },
+    {
+     "mot": "lino",
+     "fr": "dent",
+     "image": "dent"
+    },
+    {
+     "mot": "lipa",
+     "fr": "pain",
+     "image": "pain"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Lili alei liki.",
+     "fr": "Lili mange un œuf.",
+     "image": "oeuf",
+     "intrus": [
+      "pain",
+      "poisson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e12",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "o et m",
+   "lettres": [
+    {
+     "graphie": "o",
+     "comme": "o, comme dans « moto » ou « porte »",
+     "repere": {
+      "mot": "Lolo",
+      "fr": "Lolo (un prénom)"
+     }
+    },
+    {
+     "graphie": "m",
+     "comme": "m, comme dans « maman »",
+     "repere": {
+      "mot": "mama",
+      "fr": "maman",
+      "image": "mere"
+     }
+    }
+   ],
+   "syllabes": [
+    "mo",
+    "mi",
+    "lo"
+   ],
+   "mots": [
+    {
+     "mot": "moto",
+     "fr": "tête",
+     "image": "tete"
+    },
+    {
+     "mot": "monoko",
+     "fr": "bouche",
+     "image": "bouche"
+    },
+    {
+     "mot": "lokolo",
+     "fr": "pied, jambe",
+     "image": "pied"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Mama alei lipa.",
+     "fr": "Maman mange du pain.",
+     "image": "pain",
+     "intrus": [
+      "oeuf",
+      "riz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e13",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "a et f",
+   "lettres": [
+    {
+     "graphie": "a",
+     "comme": "a, comme dans « papa »",
+     "repere": {
+      "mot": "mafuta",
+      "fr": "huile",
+      "image": "huile"
+     }
+    },
+    {
+     "graphie": "f",
+     "comme": "f, comme dans « fête »",
+     "repere": {
+      "mot": "fololo",
+      "fr": "fleur",
+      "image": "fleur"
+     }
+    }
+   ],
+   "syllabes": [
+    "fa",
+    "fi",
+    "fo",
+    "la",
+    "ma"
+   ],
+   "mots": [
+    {
+     "mot": "falanga",
+     "fr": "argent",
+     "image": "argent"
+    },
+    {
+     "mot": "fufu",
+     "fr": "fufu",
+     "image": "fufu"
+    },
+    {
+     "mot": "mama",
+     "fr": "maman",
+     "image": "mere"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Mama asombi fololo.",
+     "fr": "Maman a acheté une fleur.",
+     "image": "fleur",
+     "intrus": [
+      "chaise",
+      "poisson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e14",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "e et b",
+   "lettres": [
+    {
+     "graphie": "e",
+     "comme": "é ou è, comme dans « été » ou « mère »",
+     "repere": {
+      "mot": "etabe",
+      "fr": "banane",
+      "image": "banane"
+     }
+    },
+    {
+     "graphie": "b",
+     "comme": "b, comme dans « bébé »",
+     "repere": {
+      "mot": "buku",
+      "fr": "livre",
+      "image": "livre"
+     }
+    }
+   ],
+   "syllabes": [
+    "be",
+    "bi",
+    "bo",
+    "ba",
+    "le",
+    "me",
+    "fe"
+   ],
+   "mots": [
+    {
+     "mot": "ebale",
+     "fr": "fleuve, rivière",
+     "image": "riviere"
+    },
+    {
+     "mot": "libumu",
+     "fr": "ventre",
+     "image": "ventre"
+    },
+    {
+     "mot": "bana",
+     "fr": "enfants",
+     "image": "enfant"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Bana balei etabe.",
+     "fr": "Les enfants mangent des bananes.",
+     "image": "banane",
+     "intrus": [
+      "pain",
+      "poisson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e15",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "u et k",
+   "lettres": [
+    {
+     "graphie": "u",
+     "comme": "ou, comme dans « tout »",
+     "repere": {
+      "mot": "fufu",
+      "fr": "fufu",
+      "image": "fufu"
+     }
+    },
+    {
+     "graphie": "k",
+     "comme": "k, comme dans « kilo »",
+     "repere": {
+      "mot": "kiti",
+      "fr": "chaise",
+      "image": "chaise"
+     }
+    }
+   ],
+   "syllabes": [
+    "ku",
+    "ki",
+    "ko",
+    "ka",
+    "ke",
+    "lu",
+    "mu",
+    "fu",
+    "bu"
+   ],
+   "mots": [
+    {
+     "mot": "kopo",
+     "fr": "gobelet, verre",
+     "image": "verre"
+    },
+    {
+     "mot": "kaye",
+     "fr": "cahier",
+     "image": "cahier"
+    },
+    {
+     "mot": "lutu",
+     "fr": "cuillère",
+     "image": "cuillere"
+    },
+    {
+     "mot": "kuku",
+     "fr": "cuisine"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Lili akomi na kaye.",
+     "fr": "Lili écrit dans le cahier.",
+     "image": "cahier",
+     "intrus": [
+      "chaise",
+      "poisson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e16",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "n et d",
+   "lettres": [
+    {
+     "graphie": "n",
+     "comme": "n, comme dans « nez »",
+     "repere": {
+      "mot": "lino",
+      "fr": "dent",
+      "image": "dent"
+     }
+    },
+    {
+     "graphie": "d",
+     "comme": "d, comme dans « dodo »",
+     "repere": {
+      "mot": "Dido",
+      "fr": "Dido (un prénom)"
+     }
+    }
+   ],
+   "syllabes": [
+    "ni",
+    "no",
+    "na",
+    "ne",
+    "nu",
+    "di",
+    "do",
+    "da",
+    "de",
+    "du"
+   ],
+   "mots": [
+    {
+     "mot": "monoko",
+     "fr": "bouche",
+     "image": "bouche"
+    },
+    {
+     "mot": "dokotolo",
+     "fr": "médecin",
+     "image": "medecin"
+    },
+    {
+     "mot": "nini",
+     "fr": "quoi ?"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Dido abeli mino.",
+     "fr": "Dido a mal aux dents.",
+     "image": "dent",
+     "intrus": [
+      "main",
+      "pied"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e17",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "s et t",
+   "lettres": [
+    {
+     "graphie": "s",
+     "comme": "s, comme dans « sac » (jamais z)",
+     "repere": {
+      "mot": "sabuni",
+      "fr": "savon",
+      "image": "savon"
+     }
+    },
+    {
+     "graphie": "t",
+     "comme": "t, comme dans « tata »",
+     "repere": {
+      "mot": "tata",
+      "fr": "papa",
+      "image": "pere"
+     }
+    }
+   ],
+   "syllabes": [
+    "si",
+    "so",
+    "sa",
+    "se",
+    "su",
+    "ti",
+    "to",
+    "ta",
+    "te",
+    "tu"
+   ],
+   "mots": [
+    {
+     "mot": "sani",
+     "fr": "assiette",
+     "image": "assiette"
+    },
+    {
+     "mot": "tomati",
+     "fr": "tomate",
+     "image": "tomate"
+    },
+    {
+     "mot": "miso",
+     "fr": "yeux",
+     "image": "oeil"
+    },
+    {
+     "mot": "moto",
+     "fr": "tête",
+     "image": "tete"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Tata asukoli maboko na sabuni.",
+     "fr": "Papa se lave les mains avec du savon.",
+     "image": "savon",
+     "intrus": [
+      "tomate",
+      "assiette"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e18",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "y et p",
+   "lettres": [
+    {
+     "graphie": "y",
+     "comme": "y, comme dans « yaourt »",
+     "repere": {
+      "mot": "yaya",
+      "fr": "grand frère, grande sœur"
+     }
+    },
+    {
+     "graphie": "p",
+     "comme": "p, comme dans « papa »",
+     "repere": {
+      "mot": "pondu",
+      "fr": "feuilles de manioc (pondu)",
+      "image": "pondu"
+     }
+    }
+   ],
+   "syllabes": [
+    "yi",
+    "yo",
+    "ya",
+    "ye",
+    "yu",
+    "pi",
+    "po",
+    "pa",
+    "pe",
+    "pu"
+   ],
+   "mots": [
+    {
+     "mot": "pilipili",
+     "fr": "piment",
+     "image": "piment"
+    },
+    {
+     "mot": "lipa",
+     "fr": "pain",
+     "image": "pain"
+    },
+    {
+     "mot": "sapato",
+     "fr": "chaussures",
+     "image": "chaussures"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Yaya alei pondu.",
+     "fr": "Le grand frère mange du pondu.",
+     "image": "pondu",
+     "intrus": [
+      "pain",
+      "banane"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e19",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "z et w",
+   "lettres": [
+    {
+     "graphie": "z",
+     "comme": "z, comme dans « zoo »",
+     "repere": {
+      "mot": "zolo",
+      "fr": "nez",
+      "image": "nez"
+     }
+    },
+    {
+     "graphie": "w",
+     "comme": "w, comme dans « oui »",
+     "repere": {
+      "mot": "wenze",
+      "fr": "petit marché",
+      "image": "marche"
+     }
+    }
+   ],
+   "syllabes": [
+    "zi",
+    "zo",
+    "za",
+    "ze",
+    "zu",
+    "wi",
+    "wo",
+    "wa",
+    "we",
+    "wu"
+   ],
+   "mots": [
+    {
+     "mot": "zando",
+     "fr": "marché",
+     "image": "marche"
+    },
+    {
+     "mot": "wewa",
+     "fr": "moto-taxi",
+     "image": "moto"
+    },
+    {
+     "mot": "zamba",
+     "fr": "forêt"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Mama akei o zando.",
+     "fr": "Maman va au marché.",
+     "image": "marche",
+     "intrus": [
+      "ecole",
+      "eglise"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e20",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "g et v",
+   "lettres": [
+    {
+     "graphie": "g",
+     "comme": "g dur, comme dans « gâteau »",
+     "repere": {
+      "mot": "gita",
+      "fr": "guitare"
+     }
+    },
+    {
+     "graphie": "v",
+     "comme": "v, comme dans « vélo »",
+     "repere": {
+      "mot": "velo",
+      "fr": "vélo",
+      "image": "velo"
+     }
+    }
+   ],
+   "syllabes": [
+    "gi",
+    "go",
+    "ga",
+    "ge",
+    "gu",
+    "vi",
+    "vo",
+    "va",
+    "ve",
+    "vu"
+   ],
+   "mots": [
+    {
+     "mot": "valizi",
+     "fr": "valise"
+    },
+    {
+     "mot": "avoka",
+     "fr": "avocat",
+     "image": "avocat"
+    },
+    {
+     "mot": "Gemena",
+     "fr": "Gemena (une ville)"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Dido alei avoka.",
+     "fr": "Dido mange un avocat.",
+     "image": "avocat",
+     "intrus": [
+      "mangue",
+      "ananas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e21",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "kw et gb",
+   "lettres": [
+    {
+     "graphie": "kw",
+     "comme": "kou rapide, comme dans « quoi »",
+     "repere": {
+      "mot": "kwanga",
+      "fr": "chikwangue",
+      "image": "chikwangue"
+     }
+    },
+    {
+     "graphie": "gb",
+     "comme": "g et b prononcés ensemble, d’un seul coup",
+     "repere": {
+      "mot": "gbagba",
+      "fr": "pont",
+      "image": "pont",
+      "aVerifier": true
+     }
+    }
+   ],
+   "syllabes": [
+    "kwa",
+    "kwe",
+    "kwi",
+    "kwo",
+    "gba",
+    "gbe",
+    "gbi",
+    "gbo",
+    "gbu"
+   ],
+   "mots": [
+    {
+     "mot": "mpokwa",
+     "fr": "le soir"
+    },
+    {
+     "mot": "Gbadolite",
+     "fr": "Gbadolite (une ville)"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Mama asombi kwanga.",
+     "fr": "Maman a acheté de la chikwangue.",
+     "image": "chikwangue",
+     "intrus": [
+      "poisson",
+      "riz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e22",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "bw et ny",
+   "lettres": [
+    {
+     "graphie": "bw",
+     "comme": "bou rapide, comme dans « boire »",
+     "repere": {
+      "mot": "bwato",
+      "fr": "pirogue",
+      "image": "pirogue"
+     }
+    },
+    {
+     "graphie": "ny",
+     "comme": "gn, comme dans « agneau »",
+     "repere": {
+      "mot": "nyama",
+      "fr": "viande, animal",
+      "image": "viande"
+     }
+    }
+   ],
+   "syllabes": [
+    "bwa",
+    "bwe",
+    "bwi",
+    "bwo",
+    "nya",
+    "nye",
+    "nyi",
+    "nyo",
+    "nyu"
+   ],
+   "mots": [
+    {
+     "mot": "nyau",
+     "fr": "chat",
+     "image": "chat"
+    },
+    {
+     "mot": "nyoka",
+     "fr": "serpent",
+     "image": "serpent"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Nyau alei nyama.",
+     "fr": "Le chat mange de la viande.",
+     "image": "viande",
+     "intrus": [
+      "pain",
+      "banane"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e23",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "nz et ns",
+   "lettres": [
+    {
+     "graphie": "nz",
+     "comme": "n et z d’un seul souffle",
+     "repere": {
+      "mot": "nzete",
+      "fr": "arbre",
+      "image": "arbre"
+     }
+    },
+    {
+     "graphie": "ns",
+     "comme": "n et s d’un seul souffle",
+     "repere": {
+      "mot": "nsoso",
+      "fr": "poule",
+      "image": "poule"
+     }
+    }
+   ],
+   "syllabes": [
+    "nza",
+    "nze",
+    "nzi",
+    "nzo",
+    "nzu",
+    "nsa",
+    "nse",
+    "nsi",
+    "nso",
+    "nsu"
+   ],
+   "mots": [
+    {
+     "mot": "nzela",
+     "fr": "chemin, route",
+     "image": "route"
+    },
+    {
+     "mot": "nzungu",
+     "fr": "marmite",
+     "image": "marmite"
+    },
+    {
+     "mot": "nsima",
+     "fr": "après"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Nsoso ezali o nse ya nzete.",
+     "fr": "La poule est sous l’arbre.",
+     "image": "poule",
+     "intrus": [
+      "chat",
+      "chien"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e24",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "nt, nd et mp",
+   "lettres": [
+    {
+     "graphie": "nt",
+     "comme": "n et t d’un seul souffle",
+     "repere": {
+      "mot": "ntaba",
+      "fr": "chèvre",
+      "image": "chevre"
+     }
+    },
+    {
+     "graphie": "nd",
+     "comme": "n et d d’un seul souffle",
+     "repere": {
+      "mot": "ndako",
+      "fr": "maison",
+      "image": "maison"
+     }
+    },
+    {
+     "graphie": "mp",
+     "comme": "m et p d’un seul souffle",
+     "repere": {
+      "mot": "mpepo",
+      "fr": "avion",
+      "image": "avion"
+     }
+    }
+   ],
+   "syllabes": [
+    "nta",
+    "nte",
+    "nti",
+    "nto",
+    "ntu",
+    "nda",
+    "nde",
+    "ndi",
+    "ndo",
+    "ndu",
+    "mpa",
+    "mpe",
+    "mpi",
+    "mpo",
+    "mpu"
+   ],
+   "mots": [
+    {
+     "mot": "ndeke",
+     "fr": "oiseau",
+     "image": "oiseau"
+    },
+    {
+     "mot": "mpunda",
+     "fr": "cheval"
+    },
+    {
+     "mot": "ntongo",
+     "fr": "le matin"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Ndeke ezali likolo ya ndako.",
+     "fr": "L’oiseau est sur la maison.",
+     "image": "oiseau",
+     "intrus": [
+      "chevre",
+      "chien"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e25",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "ng et mb",
+   "lettres": [
+    {
+     "graphie": "ng",
+     "comme": "n et g dur d’un seul souffle, sans « è » devant",
+     "repere": {
+      "mot": "ngombe",
+      "fr": "vache",
+      "image": "vache"
+     }
+    },
+    {
+     "graphie": "mb",
+     "comme": "m et b d’un seul souffle, sans « è » devant",
+     "repere": {
+      "mot": "mbisi",
+      "fr": "poisson",
+      "image": "poisson"
+     }
+    }
+   ],
+   "syllabes": [
+    "nga",
+    "nge",
+    "ngi",
+    "ngo",
+    "ngu",
+    "mba",
+    "mbe",
+    "mbi",
+    "mbo",
+    "mbu"
+   ],
+   "mots": [
+    {
+     "mot": "ngulu",
+     "fr": "cochon",
+     "image": "cochon"
+    },
+    {
+     "mot": "ngonga",
+     "fr": "horloge, heure",
+     "image": "horloge"
+    },
+    {
+     "mot": "mbwa",
+     "fr": "chien",
+     "image": "chien"
+    },
+    {
+     "mot": "mbula",
+     "fr": "pluie",
+     "image": "pluie"
+    },
+    {
+     "mot": "mbabula",
+     "fr": "brasero (mbabula)",
+     "image": "mbabula"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Tata asombi ngombe.",
+     "fr": "Papa a acheté une vache.",
+     "image": "vache",
+     "intrus": [
+      "chevre",
+      "cochon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e26",
+   "niveau": "syllabes",
+   "origine": "programme",
+   "titre": "mw et nk",
+   "lettres": [
+    {
+     "graphie": "mw",
+     "comme": "mou rapide, comme dans « moi »",
+     "repere": {
+      "mot": "mwana",
+      "fr": "enfant",
+      "image": "enfant"
+     }
+    },
+    {
+     "graphie": "nk",
+     "comme": "n et k d’un seul souffle",
+     "repere": {
+      "mot": "nkema",
+      "fr": "singe",
+      "image": "singe"
+     }
+    }
+   ],
+   "syllabes": [
+    "mwa",
+    "mwe",
+    "mwi",
+    "nka",
+    "nke",
+    "nki",
+    "nko",
+    "nku"
+   ],
+   "mots": [
+    {
+     "mot": "mwinda",
+     "fr": "lampe",
+     "image": "lampe"
+    },
+    {
+     "mot": "nkombo",
+     "fr": "nom"
+    },
+    {
+     "mot": "nkinga",
+     "fr": "vélo",
+     "image": "velo"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Mwana amoni nkema.",
+     "fr": "L’enfant a vu un singe.",
+     "image": "singe",
+     "intrus": [
+      "chat",
+      "chien"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e27",
+   "niveau": "mots",
+   "origine": "toloba",
+   "titre": "Les mots de la maison",
+   "mots": [
+    {
+     "mot": "ndako",
+     "fr": "maison",
+     "image": "maison"
+    },
+    {
+     "mot": "mbeto",
+     "fr": "lit",
+     "image": "lit"
+    },
+    {
+     "mot": "mesa",
+     "fr": "table",
+     "image": "table"
+    },
+    {
+     "mot": "kiti",
+     "fr": "chaise",
+     "image": "chaise"
+    },
+    {
+     "mot": "lininisa",
+     "fr": "fenêtre",
+     "image": "fenetre"
+    },
+    {
+     "mot": "ekuke",
+     "fr": "porte",
+     "image": "porte"
+    },
+    {
+     "mot": "mwinda",
+     "fr": "lampe",
+     "image": "lampe"
+    },
+    {
+     "mot": "nzungu",
+     "fr": "marmite",
+     "image": "marmite"
+    },
+    {
+     "mot": "sani",
+     "fr": "assiette",
+     "image": "assiette"
+    },
+    {
+     "mot": "lutu",
+     "fr": "cuillère",
+     "image": "cuillere"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Sani ezali likolo ya mesa.",
+     "fr": "L’assiette est sur la table.",
+     "image": "assiette",
+     "intrus": [
+      "lit",
+      "chaise"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e28",
+   "niveau": "mots",
+   "origine": "toloba",
+   "titre": "Les mots des animaux",
+   "mots": [
+    {
+     "mot": "mbwa",
+     "fr": "chien",
+     "image": "chien"
+    },
+    {
+     "mot": "nyau",
+     "fr": "chat",
+     "image": "chat"
+    },
+    {
+     "mot": "nsoso",
+     "fr": "poule",
+     "image": "poule"
+    },
+    {
+     "mot": "ntaba",
+     "fr": "chèvre",
+     "image": "chevre"
+    },
+    {
+     "mot": "ngulu",
+     "fr": "cochon",
+     "image": "cochon"
+    },
+    {
+     "mot": "ngombe",
+     "fr": "vache",
+     "image": "vache"
+    },
+    {
+     "mot": "nyoka",
+     "fr": "serpent",
+     "image": "serpent"
+    },
+    {
+     "mot": "ndeke",
+     "fr": "oiseau",
+     "image": "oiseau"
+    },
+    {
+     "mot": "nkema",
+     "fr": "singe",
+     "image": "singe"
+    },
+    {
+     "mot": "ngando",
+     "fr": "crocodile",
+     "image": "crocodile"
+    },
+    {
+     "mot": "ngungi",
+     "fr": "moustique",
+     "image": "moustique"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Nyoka ezali o nzela.",
+     "fr": "Le serpent est sur le chemin.",
+     "image": "serpent",
+     "intrus": [
+      "chien",
+      "chat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e29",
+   "niveau": "mots",
+   "origine": "toloba",
+   "titre": "Les mots du ciel et de la nature",
+   "mots": [
+    {
+     "mot": "moi",
+     "fr": "soleil",
+     "image": "soleil"
+    },
+    {
+     "mot": "mbula",
+     "fr": "pluie",
+     "image": "pluie"
+    },
+    {
+     "mot": "lipata",
+     "fr": "nuage",
+     "image": "nuage"
+    },
+    {
+     "mot": "nzete",
+     "fr": "arbre",
+     "image": "arbre"
+    },
+    {
+     "mot": "ebale",
+     "fr": "fleuve, rivière",
+     "image": "riviere"
+    },
+    {
+     "mot": "ngomba",
+     "fr": "montagne",
+     "image": "montagne"
+    },
+    {
+     "mot": "fololo",
+     "fr": "fleur",
+     "image": "fleur"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Moi ezali kongala.",
+     "fr": "Le soleil brille.",
+     "image": "soleil",
+     "intrus": [
+      "pluie",
+      "lune"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e30",
+   "niveau": "phrases",
+   "origine": "toloba",
+   "titre": "À la maison et au marché",
+   "mots": [
+    {
+     "mot": "koteka",
+     "fr": "vendre"
+    },
+    {
+     "mot": "kolia",
+     "fr": "manger"
+    },
+    {
+     "mot": "komela",
+     "fr": "boire"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Mama azali koteka mbisi o zando.",
+     "fr": "Maman vend du poisson au marché.",
+     "image": "poisson",
+     "intrus": [
+      "pain",
+      "riz"
+     ]
+    },
+    {
+     "texte": "Mwana alingi kolia lipa.",
+     "fr": "L’enfant veut manger du pain.",
+     "image": "pain",
+     "intrus": [
+      "riz",
+      "banane"
+     ]
+    },
+    {
+     "texte": "Lili azali komela mai.",
+     "fr": "Lili boit de l’eau.",
+     "image": "eau",
+     "intrus": [
+      "lait",
+      "jus"
+     ]
+    },
+    {
+     "texte": "Tata azali na motuka.",
+     "fr": "Papa a une voiture.",
+     "image": "voiture",
+     "intrus": [
+      "pirogue",
+      "velo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e31",
+   "niveau": "phrases",
+   "origine": "toloba",
+   "titre": "Dehors",
+   "mots": [
+    {
+     "mot": "ndembo",
+     "fr": "ballon",
+     "image": "ballon"
+    },
+    {
+     "mot": "kotanga",
+     "fr": "lire"
+    }
+   ],
+   "phrases": [
+    {
+     "texte": "Mbula ezali kobeta.",
+     "fr": "Il pleut.",
+     "image": "pluie",
+     "intrus": [
+      "soleil",
+      "lune"
+     ]
+    },
+    {
+     "texte": "Bana bazali kotanga buku.",
+     "fr": "Les enfants lisent un livre.",
+     "image": "livre",
+     "intrus": [
+      "ballon",
+      "radio"
+     ]
+    },
+    {
+     "texte": "Yaya azali kobeta ndembo.",
+     "fr": "Le grand frère joue au ballon.",
+     "image": "ballon",
+     "intrus": [
+      "velo",
+      "radio"
+     ]
+    },
+    {
+     "texte": "Dido azali na mbwa.",
+     "fr": "Dido a un chien.",
+     "image": "chien",
+     "intrus": [
+      "chat",
+      "vache"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e32",
+   "niveau": "textes",
+   "origine": "toloba",
+   "titre": "Dido na mbwa na ye",
+   "mots": [],
+   "phrases": [],
+   "texte": {
+    "titre": "Dido na mbwa na ye",
+    "fr": "Dido et son chien",
+    "phrases": [
+     {
+      "texte": "Dido azali na mbwa.",
+      "fr": "Dido a un chien."
+     },
+     {
+      "texte": "Nkombo ya mbwa ezali Bobo.",
+      "fr": "Le chien s’appelle Bobo."
+     },
+     {
+      "texte": "Bobo alingi kolia mbisi.",
+      "fr": "Bobo aime manger du poisson."
+     },
+     {
+      "texte": "Na mpokwa, Dido na Bobo bakei kotambola.",
+      "fr": "Le soir, Dido et Bobo vont se promener."
+     }
+    ],
+    "questions": [
+     {
+      "question": "Nkombo ya mbwa ezali nini?",
+      "fr": "Comment s’appelle le chien ?",
+      "options": [
+       "Bobo",
+       "Dido",
+       "Lili"
+      ],
+      "reponse": 0
+     },
+     {
+      "question": "Bobo alingi kolia nini?",
+      "fr": "Qu’est-ce que Bobo aime manger ?",
+      "options": [
+       "mbisi",
+       "lipa",
+       "fufu"
+      ],
+      "reponse": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "e33",
+   "niveau": "textes",
+   "origine": "toloba",
+   "titre": "O zando",
+   "mots": [],
+   "phrases": [],
+   "texte": {
+    "titre": "O zando",
+    "fr": "Au marché",
+    "phrases": [
+     {
+      "texte": "Lelo mama akei o zando.",
+      "fr": "Aujourd’hui, maman va au marché."
+     },
+     {
+      "texte": "Asombi tomati, mbisi mpe lipa.",
+      "fr": "Elle achète des tomates, du poisson et du pain."
+     },
+     {
+      "texte": "Lili amemi kitunga.",
+      "fr": "Lili porte le panier."
+     },
+     {
+      "texte": "Na ndako, mama alambi bilei.",
+      "fr": "À la maison, maman prépare le repas."
+     }
+    ],
+    "questions": [
+     {
+      "question": "Mama akei wapi?",
+      "fr": "Où va maman ?",
+      "options": [
+       "o zando",
+       "o kelasi",
+       "o lopitalo"
+      ],
+      "reponse": 0
+     },
+     {
+      "question": "Lili amemi nini?",
+      "fr": "Que porte Lili ?",
+      "options": [
+       "kitunga",
+       "buku",
+       "sani"
+      ],
+      "reponse": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "e34",
+   "niveau": "textes",
+   "origine": "toloba",
+   "titre": "Kelasi",
+   "mots": [],
+   "phrases": [],
+   "texte": {
+    "titre": "Kelasi",
+    "fr": "L’école",
+    "phrases": [
+     {
+      "texte": "Na ntongo, Dido akei kelasi.",
+      "fr": "Le matin, Dido va à l’école."
+     },
+     {
+      "texte": "Molakisi akomi maloba na etanda.",
+      "fr": "Le maître écrit des mots au tableau."
+     },
+     {
+      "texte": "Bana batangi maloba yango.",
+      "fr": "Les enfants lisent ces mots."
+     },
+     {
+      "texte": "Dido ayebi kotanga malamu.",
+      "fr": "Dido sait bien lire."
+     }
+    ],
+    "questions": [
+     {
+      "question": "Dido akei wapi?",
+      "fr": "Où va Dido ?",
+      "options": [
+       "kelasi",
+       "zando",
+       "ebale"
+      ],
+      "reponse": 0
+     },
+     {
+      "question": "Nani akomi na etanda?",
+      "fr": "Qui écrit au tableau ?",
+      "options": [
+       "molakisi",
+       "Dido",
+       "mama"
+      ],
+      "reponse": 0
+     }
+    ]
+   }
+  }
+ ]
+}

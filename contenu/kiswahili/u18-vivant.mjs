@@ -27,7 +27,7 @@ export default [
         E('Bahati', 'Tiketi ya meli ni bei gani?', 'Combien coûte le billet de bateau ?'),
         E('Muuzaji wa tiketi', 'Dola kumi na tano.', 'Quinze dollars.'),
         E('Byamungu', 'Na boti?', 'Et la vedette ?'),
-        E('Muuzaji wa tiketi', 'Boti ni ghali sana.', 'La vedette est très chère.'),
+        E('Muuzaji wa tiketi', 'Boti ni gali sana.', 'La vedette est très chère.'),
       ],
     },
     situations: [
@@ -44,7 +44,7 @@ export default [
       L('lori', 'camion'),
       L('treni', 'train'),
       L('kivuko', 'bac, ferry'),
-      L('kituo cha basi', 'arrêt de bus'),
+      L('kituo ca basi', 'arrêt de bus'),
     ],
   },
   // l2 : Nord, sud, devant
@@ -65,18 +65,18 @@ export default [
       ],
     },
     situations: [
-      S("Tu ne sais pas où mène un chemin. Tu demandes à une passante.", ['Njia hii inakwenda wapi?', 'Njia hii ni nzuri.', 'Angalia ramani.'], "Njia hii inakwenda wapi ? : où va ce chemin ?"),
-      S("Ton ami veut partir, mais tu n'as pas fini de te préparer.", ['Subiri kidogo, tafadhali.', 'Kimbia haraka!', 'Nenda mbele.'], "Subiri kidogo : attends un peu."),
+      S("Tu ne sais pas où mène un chemin. Tu demandes à une passante.", ['Njia hii inaenda wapi?', 'Njia hii ni nzuri.', 'Angalia ramani.'], "Njia hii inaenda wapi ? : où va ce chemin ?"),
+      S("Ton ami veut partir, mais tu n'as pas fini de te préparer.", ['Subiri kidogo, tafazali.', 'Kimbia haraka!', 'Nenda mbele.'], "Subiri kidogo : attends un peu."),
       S("Ton cousin demande dans quelle direction se trouve Lubumbashi quand on est à Bukavu.", ['Lubumbashi iko kusini.', 'Lubumbashi iko kaskazini.', 'Lubumbashi iko mashariki.'], "Kusini : le sud. Lubumbashi est loin au sud de Bukavu."),
     ],
     phrases: [
       p('Kituo kiko mbele.', "L'arrêt est plus loin devant."),
-      p('Nenda mbele, kisha kushoto.', 'Va tout droit, puis à gauche.'),
+      p('Nenda mbele, kiisha kushoto.', 'Va tout droit, puis à gauche.'),
     ],
     plusLoin: [
       L('dira', 'boussole'),
       L('umbali', 'distance'),
-      L("ng'ambo", "l'autre rive, l'autre côté"),
+      L("ngambo", "l'autre rive, l'autre côté"),
       L('mwelekeo', 'direction'),
       L('pembeni', 'sur le côté'),
       L('Afrika Mashariki', "l'Afrique de l'Est"),
@@ -87,21 +87,21 @@ export default [
     scene: {
       decor: 'fleuve', moment: 'matin', paysage: 'collines-lac',
       personnages: [
-        byamungu('parle', 'droite', 'Inachukua muda gani?'),
-        bahati('parle', 'gauche', 'Dakika arobaini.'),
+        byamungu('parle', 'droite', 'Inacukua muda gani?'),
+        bahati('parle', 'gauche', 'Dakika makumi ine.'),
       ],
       objets: ['bateau', 'avion'],
       recit: "Le lendemain matin, au port. En attendant l'embarquement, Byamungu, qui n'a jamais quitté Bukavu, regarde un avion passer au-dessus du lac.",
       echange: [
         E('Byamungu', 'Kwa nini husafiri kwa ndege?', "Pourquoi tu ne voyages pas en avion ?"),
-        E('Bahati', 'Ndege ni ghali sana!', "L'avion, c'est très cher !"),
-        E('Byamungu', 'Inachukua muda gani?', 'Ça prend combien de temps ?'),
-        E('Bahati', 'Dakika arobaini.', 'Quarante minutes.'),
+        E('Bahati', 'Ndege ni gali sana!', "L'avion, c'est très cher !"),
+        E('Byamungu', 'Inacukua muda gani?', 'Ça prend combien de temps ?'),
+        E('Bahati', 'Dakika makumi ine.', 'Quarante minutes.'),
       ],
     },
     situations: [
       S("Le contrôleur te demande jusqu'où tu vas. Tu vas jusqu'à Goma.", ['Mpaka Goma.', 'Kutoka Goma.', 'Kwa meli.'], "Mpaka : jusqu'à. Kutoka, ce serait « depuis Goma »."),
-      S("Tu veux savoir combien de temps dure le trajet.", ['Inachukua muda gani?', 'Ni bei gani?', 'Njia hii inakwenda wapi?'], "Muda gani ? : combien de temps ?"),
+      S("Tu veux savoir combien de temps dure le trajet.", ['Inacukua muda gani?', 'Ni bei gani?', 'Njia hii inaenda wapi?'], "Muda gani ? : combien de temps ?"),
       S("Un camarade te demande comment tu viens à l'école. Tu viens à pied.", ['Ninakuja kwa miguu.', 'Ninakuja kwa basi.', 'Ninakuja kwa baiskeli.'], "Kwa miguu : à pied."),
     ],
     phrases: [
@@ -114,15 +114,15 @@ export default [
       decor: 'fleuve', moment: 'matin', paysage: 'collines-lac',
       personnages: [
         bahati('court', 'droite', 'Meli ya Goma ni hii?', 'telephone'),
-        P('Nahodha', 'adulte', 'm', 'chemise', 'brun', 'casquette', 'montre', 'gauche', null, 'Panda haraka, tumechelewa.'),
+        P('Nahoza', 'adulte', 'm', 'chemise', 'brun', 'casquette', 'montre', 'gauche', null, 'Panda haraka, tumecelewa.'),
       ],
       objets: ['bateau'],
       recit: "Sept heures. La sirène du bateau a déjà sonné une fois, les passagers se pressent sur la passerelle, et Bahati traverse le quai en courant.",
     },
     situations: [
-      S("Tu arrives au port en courant, le bateau va partir. Tu t'excuses de ton retard.", ['Samahani, nimechelewa!', 'Karibu, nahodha!', 'Meli imeondoka.'], "Nimechelewa : je suis en retard. Samahani : pardon."),
-      S("Tu arrives au quai et tu veux savoir si le bateau est déjà parti.", ['Meli imeondoka?', 'Meli inakwenda wapi?', 'Meli ni kubwa?'], "Imeondoka : il est parti. La forme en -me- dit ce qui est déjà fait."),
-      S("Au port de Goma, ta tante te demande comment s'est passé le voyage.", ['Nimefika salama, asante.', 'Nimechelewa sana.', 'Ninashuka hapa.'], "Nimefika salama : je suis bien arrivée."),
+      S("Tu arrives au port en courant, le bateau va partir. Tu t'excuses de ton retard.", ['Samahani, nimecelewa!', 'Karibu, nahoza!', 'Meli imeondoka.'], "Nimecelewa : je suis en retard. Samahani : pardon."),
+      S("Tu arrives au quai et tu veux savoir si le bateau est déjà parti.", ['Meli imeondoka?', 'Meli inaenda wapi?', 'Meli ni kubwa?'], "Imeondoka : il est parti. La forme en -me- dit ce qui est déjà fait."),
+      S("Au port de Goma, ta tante te demande comment s'est passé le voyage.", ['Nimefika salama, asante.', 'Nimecelewa sana.', 'Ninashuka hapa.'], "Nimefika salama : je suis bien arrivée."),
     ],
   },
 ];

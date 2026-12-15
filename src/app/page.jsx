@@ -146,6 +146,30 @@ export default function Accueil() {
         </ul>
       </section>
 
+      {/* ------------------------------------------------ Lire et ecrire */}
+      {langues.some((l) => l.cours.aLecture) && (
+        <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6" aria-labelledby="titre-lire">
+          <div className="flex flex-col gap-5 rounded-[1.75rem] bg-paper p-6 shadow-card ring-1 ring-nuit-900/5 sm:p-8 lg:flex-row lg:items-center">
+            <div className="flex shrink-0 items-end gap-3 font-display text-6xl font-bold leading-none text-nuit-900" aria-hidden>
+              <span className="text-brique-500">A</span><span>a</span><span className="text-teal-600">ba</span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 id="titre-lire" className="text-2xl sm:text-3xl">Apprendre à lire dans sa langue</h2>
+              <p className="mt-2 max-w-2xl text-nuit-700">Les lettres et leurs sons, les syllabes, puis les mots et les petites phrases, dans l’ordre de l’école primaire. Pour un enfant avec ses parents, ou pour un adulte qui n’a pas appris.</p>
+            </div>
+            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-xs">
+              {langues.filter((l) => l.cours.aLecture).map((l) => (
+                <li key={l.cle}>
+                  <Link href={`/${l.cle}/lire`} className="inline-flex min-h-[48px] w-full items-center justify-center gap-1 rounded-2xl px-4 text-sm font-bold text-creme hover:opacity-90" style={{ background: l.couleur }}>
+                    {l.nom} <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* ------------------------------------------------ Le jeu */}
       {jeu.length ? (
         <EnVue as="section" id="jouer" className="scroll-mt-20 bg-sable/50 py-14" aria-labelledby="titre-jeu">

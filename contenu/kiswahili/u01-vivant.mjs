@@ -39,7 +39,7 @@ export default [
     ],
     plusLoin: [
       L('salama', 'paix ; ça va bien', {}),
-      L('habari za mchana', "bon après-midi ; ça va cet après-midi ?"),
+      L('habari za mcana', "bon après-midi ; ça va cet après-midi ?"),
       L('habari za jioni', 'bonsoir ; ça va ce soir ?'),
       L('bwana', 'monsieur'),
     ],
@@ -63,7 +63,7 @@ export default [
     situations: [
       S("Ta grande sœur te tend une assiette de nourriture. Tu la remercies.", ['Asante sana, dada.', 'Karibu, dada.', 'Pole, dada.'], "Pour remercier, c'est « asante ». « Karibu » accueille ou répond à un merci, « pole » encourage quelqu'un qui peine."),
       S("Le grand frère de ton ami frappe à la porte. Tu le fais entrer.", ['Karibu, kaka!', 'Kwaheri, kaka!', 'Asante, kaka.'], "« Karibu » : entre, sois le bienvenu. « Kwaheri », c'est pour celui qui s'en va."),
-      S("Tu quittes la maison de ta tante après une visite.", ['Kwaheri, mama!', 'Karibu, mama!', 'Tafadhali, mama.'], "En partant, on dit « kwaheri ». « Karibu », c'est elle qui te le disait quand tu es arrivé."),
+      S("Tu quittes la maison de ta tante après une visite.", ['Kwaheri, mama!', 'Karibu, mama!', 'Tafazali, mama.'], "En partant, on dit « kwaheri ». « Karibu », c'est elle qui te le disait quand tu es arrivé."),
       S("Ta mère rentre du marché avec une lourde bassine sur la tête.", ['Pole, mama!', 'Asante, mama!', 'Kwaheri, mama!'], "Devant quelqu'un qui porte, qui travaille dur ou qui souffre, on dit « pole » : courage, je vois ta peine."),
     ],
     phrases: [

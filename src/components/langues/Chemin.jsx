@@ -33,9 +33,9 @@ export function Chemin({ langue, unites, vignettes = {} }) {
           const faites = etat ? u.lecons.filter((l) => leconFaite(etat, langue.cle, l.id)).length : 0;
           return (
             <li key={u.id}>
-              {(iu === 0 || iu === 10) && (
+              {(iu === 0 || iu === 10 || iu === 20) && (
                 <p className="mb-4 text-sm font-bold uppercase tracking-wider text-ardoise">
-                  {iu === 0 ? 'Niveau 1 · Découverte' : 'Niveau 2 · Le monde autour de toi'}
+                  {iu === 0 ? 'Niveau 1 · Découverte' : iu === 10 ? 'Niveau 2 · Le monde autour de toi' : 'Niveau 3 · Les thèmes de l’école'}
                 </p>
               )}
               <div className="flex flex-wrap items-center gap-3 overflow-hidden rounded-3xl p-5 text-creme shadow-card sm:flex-nowrap" style={{ background: langue.couleur }}>

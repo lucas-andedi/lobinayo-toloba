@@ -147,6 +147,12 @@ function CarteLangue({ l }) {
           </p>
         )}
         {!l.prochaine && <p className="text-sm font-semibold text-teal-700">Toutes les leçons sont faites. Bravo !</p>}
+        {l.lire && (
+          <Link href={l.lire.prochaine ? `/${l.cle}/lire/${l.lire.prochaine.id}` : `/${l.cle}/lire`} className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl bg-sable/50 px-3 text-sm text-nuit-800 hover:bg-sable">
+            <span><strong className="text-nuit-900">Lire et écrire</strong> · {l.lire.faites} étape{l.lire.faites > 1 ? 's' : ''} sur {l.lire.total}</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+          </Link>
+        )}
         <div className="mt-auto flex flex-wrap gap-2">
           <Link href={lien} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-2xl px-4 text-sm font-bold text-white hover:opacity-90" style={{ background: l.couleur }}>
             {l.prochaine ? (l.commencee ? 'Continuer' : 'Commencer') : 'Revoir le chemin'} <ArrowRight className="h-4 w-4" aria-hidden />
@@ -206,7 +212,7 @@ function Dernieres({ dernieres, langues }) {
       <ul className="mt-3 divide-y divide-nuit-900/5">
         {dernieres.map((d) => (
           <li key={d.cle}>
-            <Link href={`/${d.langue}/lecon/${d.id}`} className="flex min-h-[52px] items-center gap-3 py-2 hover:bg-sable/30">
+            <Link href={d.lien ?? `/${d.langue}/lecon/${d.id}`} className="flex min-h-[52px] items-center gap-3 py-2 hover:bg-sable/30">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: nom[d.langue]?.couleur }} aria-hidden />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-nuit-900">{d.titre}</span>

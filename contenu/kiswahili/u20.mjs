@@ -36,7 +36,7 @@ export default {
         ["ne pas être d'accord", 'Sikubali. / Si kweli.', "Je ne suis pas d'accord. / Ce n'est pas vrai."],
       ]),
       ex(['Ninafikiri kwamba uko sahihi.', 'Je pense que tu as raison.'], ['Kwa maoni yangu, urafiki ni muhimu.', "À mon avis, l'amitié est importante."], ['Urafiki wetu ni mkubwa.', 'Notre amitié est grande.'], ['Nina furaha sana leo.', "Je suis très content aujourd'hui."]),
-      ast("Pour dire « je pense », tu entendras aussi très souvent « nadhani », venu de l'arabe : « Nadhani atakuja », je pense qu'il viendra. Et pour contredire un aîné sans le froisser, commence par « Samahani » : « Samahani, mimi ninafikiri kwamba… », pardon, moi je pense que…"),
+      ast("Pour dire « je pense », tu entendras aussi très souvent « nazani », venu de l'arabe : « Nazani atakuja », je pense qu'il viendra. Et pour contredire un aîné sans le froisser, commence par « Samahani » : « Samahani, mimi ninafikiri kwamba… », pardon, moi je pense que…"),
     ],
   },
   lecons: [
@@ -75,7 +75,7 @@ export default {
         nom('tumaini', 'espoir', 'matumaini', '5/6 (ji-/ma-)', { note: "Souvent au pluriel : tuna matumaini, nous avons de l'espoir. C'est aussi un prénom." }),
         verbe('kufurahi', 'se réjouir', { autres: ['être content'], note: "Nimefurahi kukuona : je suis content de te voir." }),
         verbe('kusikitika', 'être triste', { autres: ['regretter', 'être désolé'], note: "Ninasikitika : je suis désolé." }),
-        verbe('kucheka', 'rire'),
+        verbe('kuceka', 'rire'),
       ],
       phrases: [
         p('Nina furaha sana leo.', "Je suis très content aujourd'hui."),
@@ -85,7 +85,7 @@ export default {
         p('Tuna matumaini.', "Nous avons de l'espoir."),
         p('Nimefurahi kukuona!', 'Je suis content de te voir !'),
         p('Ninasikitika sana.', 'Je suis vraiment désolé.'),
-        p('Watoto wanacheka.', 'Les enfants rient.'),
+        p('Watoto wanaceka.', 'Les enfants rient.'),
       ],
     },
     {
@@ -93,7 +93,7 @@ export default {
       type: 'grammaire',
       fiche: 'g-maoni',
       mots: [
-        verbe('kufikiri', 'penser', { autres: ['réfléchir'], note: "Ninafikiri kwamba… : je pense que… On dit aussi kufikiria, et très souvent « nadhani », je pense." }),
+        verbe('kufikiri', 'penser', { autres: ['réfléchir'], note: "Ninafikiri kwamba… : je pense que… On dit aussi kufikiria, et très souvent « nazani », je pense." }),
         m('kwamba', 'que', 'mot-outil', { note: "Après les verbes de pensée et de parole : anasema kwamba atakuja, il dit qu'il viendra. On peut aussi le laisser tomber." }),
         nom('maoni', 'avis', null, '6 (ma-)', { autres: ['opinion'], note: "Kwa maoni yangu : à mon avis." }),
         verbe('kukubali', "être d'accord", { autres: ['accepter'], note: "Ninakubali : je suis d'accord. Sikubali : je ne suis pas d'accord." }),
@@ -135,7 +135,7 @@ export default {
         contexte: "À Goma, après les cours. Amani a perdu le livre que Furaha lui avait prêté, et il lui a d'abord menti. Il vient lui dire la vérité.",
         personnes: { A: 'Amani', B: 'Furaha' },
         repliques: [
-          r('A', 'Furaha, samahani. Kitabu chako kimepotea.', 'Furaha, pardon. Ton livre est perdu.'),
+          r('A', 'Furaha, samahani. Kitabu cako kimepotea.', 'Furaha, pardon. Ton livre est perdu.'),
           r('B', 'Ulisema uongo, Amani! Nilikuwa na hasira.', "Tu as menti, Amani ! J'étais en colère."),
           r('A', 'Ni kweli, ni kosa langu. Nitanunua kingine.', "C'est vrai, c'est ma faute. J'en achèterai un autre."),
           r('B', 'Rafiki wa kweli anasema ukweli.', 'Un vrai ami dit la vérité.'),

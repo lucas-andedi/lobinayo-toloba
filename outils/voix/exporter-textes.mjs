@@ -42,7 +42,7 @@ for (const [langue, nom] of Object.entries(LANGUES)) {
   mkdirSync(dossier, { recursive: true });
   // Ce qui est deja enregistre (manifeste du site) : marque « oui ».
   const deja = new Set(Object.keys(lire(langue, 'audios.json') ?? {}).map((t) => idTexte(langue, t)));
-  const liste = textesAEnregistrer(langue, lire(langue, 'cours.json'), lire(langue, 'conversations.json')).map((x, i) => ({ ...x, seance: Math.floor(i / PAR_SEANCE) + 1, deja: deja.has(x.id) ? 'oui' : '' }));
+  const liste = textesAEnregistrer(langue, lire(langue, 'cours.json'), lire(langue, 'conversations.json'), lire(langue, 'lecture.json'), lire(langue, 'dictionnaire.json')).map((x, i) => ({ ...x, seance: Math.floor(i / PAR_SEANCE) + 1, deja: deja.has(x.id) ? 'oui' : '' }));
 
   const lignes = [['id', 'seance', 'priorite', 'genre', 'texte', 'traduction', 'ton', 'ou', 'deja'].join(';')];
   for (const x of liste) lignes.push([x.id, x.seance, x.priorite, x.genre, x.texte, x.traduction, x.ton, x.ou, x.deja].map(csv).join(';'));

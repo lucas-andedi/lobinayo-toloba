@@ -46,7 +46,7 @@ export default [
       L('kelele', 'bruit, cris'),
       L('jambazi', 'bandit'),
       L('mlinzi', 'gardien'),
-      L('kituo cha polisi', 'poste de police'),
+      L('kituo ca polisi', 'poste de police'),
       L('kufukuza', 'poursuivre, chasser'),
       L('mfuko', 'sac ; poche'),
       L('kuokoa', 'sauver'),
@@ -85,7 +85,7 @@ export default [
       L('zimamoto', 'pompiers'),
       L('majivu', 'cendres'),
       L('kiberiti', 'allumette'),
-      L('kuchoma', 'brûler, griller'),
+      L('kucoma', 'brûler, griller'),
       L('gari la wagonjwa', 'ambulance'),
     ],
   },
@@ -108,7 +108,7 @@ export default [
       ],
     },
     situations: [
-      S("Tu es tombé de vélo et ta jambe saigne. Tu demandes de l'aide à un passant.", ['Nisaidie, tafadhali!', 'Nitakusaidia.', 'Usiogope!'], "Nisaidie : aide-moi. « Nitakusaidia », c'est toi qui proposerais ton aide."),
+      S("Tu es tombé de vélo et ta jambe saigne. Tu demandes de l'aide à un passant.", ['Nisaidie, tafazali!', 'Nitakusaidia.', 'Usiogope!'], "Nisaidie : aide-moi. « Nitakusaidia », c'est toi qui proposerais ton aide."),
       S("Ta petite sœur tremble encore après le feu dans la cuisine. Tu la rassures.", ['Usiogope!', 'Hatari!', 'Moto! Moto!'], "Usiogope : n'aie pas peur. Crier « Hatari ! » la ferait trembler encore plus."),
       S("Au téléphone, la voix de ta tante coupe sans arrêt. Tu vérifies qu'elle t'entend.", ['Unanisikia?', 'Ninakusikia.', 'Mama anakuita.'], "Unanisikia ? : tu m'entends ? « Ninakusikia », c'est la réponse : je t'entends."),
       S("Le policier te demande ce que le voleur t'a fait. Il t'a frappé.", ['Mwizi alinipiga.', 'Nilimpiga mwizi.', 'Mwizi alimpiga.'], "A-li-ni-piga : il m'a frappé. « Nilimpiga mwizi », c'est toi qui l'aurais frappé."),
@@ -123,7 +123,7 @@ export default [
     scene: {
       decor: 'marche', moment: 'soir', paysage: 'collines-lac',
       personnages: [
-        riziki('parle', 'droite', 'Afande, nisaidie tafadhali!'),
+        riziki('parle', 'droite', 'Afande, nisaidie tafazali!'),
         afande('ecoute', 'gauche', 'Unatafuta nani?'),
       ],
       objets: ['bassine'],

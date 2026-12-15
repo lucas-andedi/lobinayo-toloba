@@ -5,7 +5,7 @@
 import { P, E, S, L, p } from './h.mjs';
 
 export const images = {
-  embe: 'mangue', parachichi: 'avocat', chungwa: 'orange', ndizi: 'banane', nanasi: 'ananas',
+  embe: 'mangue', paracici: 'avocat', cungwa: 'orange', ndizi: 'banane', nanasi: 'ananas',
   mahindi: 'mais', muhogo: 'manioc', karanga: 'arachide',
 };
 
@@ -26,7 +26,7 @@ export default [
       echange: [
         E('Mama Neema', 'Embe hili ni bivu?', 'Cette mangue est mûre ?'),
         E('Kahambu', 'Ndiyo, mama, ni bivu sana.', 'Oui, madame, elle est bien mûre.'),
-        E('Mama Neema', 'Na parachichi ni bei gani?', "Et l'avocat, c'est combien ?"),
+        E('Mama Neema', 'Na paracici ni bei gani?', "Et l'avocat, c'est combien ?"),
         E('Kahambu', 'Faranga mia tano.', 'Cinq cents francs.'),
       ],
     },
@@ -68,7 +68,7 @@ export default [
     situations: [
       S("Ton ami de Kinshasa te demande ce que fait ta mère au champ en septembre. Elle sème le maïs.", ['Mama anapanda mahindi.', 'Mama anavuna mahindi.', 'Mama ananunua mahindi.'], "Kupanda : semer, planter. Kuvuna : récolter."),
       S("On te demande où se trouve le champ de ta famille. Il est sur la colline.", ['Shamba letu liko mlimani.', 'Shamba letu ni kubwa.', 'Tunalima shamba.'], "Liko mlimani : il est sur la colline. Liko, parce que shamba est de la famille ji-/ma-."),
-      S("Le voisin demande ce que vous faites cette semaine au champ. Vous récoltez les pommes de terre.", ['Tunavuna viazi.', 'Tunapanda viazi.', 'Tunauza karanga.'], "Kuvuna : récolter. Kupanda, ce serait semer."),
+      S("Le voisin demande ce que vous faites cette semaine au champ. Vous récoltez les pommes de terre.", ['Tunavuna viazi.', 'Tunapanda viazi.', 'Tunauzisha karanga.'], "Kuvuna : récolter. Kupanda, ce serait semer."),
     ],
     phrases: [
       p('Mashamba mengi yako mlimani.', 'Beaucoup de champs sont sur les collines.'),
@@ -80,7 +80,7 @@ export default [
       L('mbolea', 'engrais, fumier'),
       L('mtama', 'sorgho'),
       L('mpunga', 'riz (en herbe, non décortiqué)'),
-      L('kabichi', 'chou'),
+      L('kabici', 'chou'),
     ],
   },
   // l3 : Beaucoup, peu, tout
@@ -89,21 +89,21 @@ export default [
       decor: 'champ', moment: 'midi', paysage: 'aucun',
       personnages: [
         kahambu('rit', 'droite', 'Tumevuna viazi vingi!'),
-        kavira('parle', 'gauche', 'Hapana, tutakula vichache.'),
+        kavira('parle', 'gauche', 'Hapana, tutakula vicace.'),
       ],
       objets: ['bassine', 'seau'],
       recit: "Décembre, la récolte des pommes de terre. Depuis le matin, Kahambu et sa mère remplissent les sacs de jute alignés au bout du champ.",
       echange: [
         E('Kahambu', 'Mama, tumevuna viazi vingi!', 'Maman, nous avons récolté beaucoup de pommes de terre !'),
         E('Mama Kavira', 'Ndiyo, magunia kumi!', 'Oui, dix sacs !'),
-        E('Kahambu', 'Tutauza viazi vyote?', 'Nous allons vendre toutes les pommes de terre ?'),
-        E('Mama Kavira', 'Hapana, tutakula vichache.', 'Non, nous en mangerons quelques-unes.'),
+        E('Kahambu', 'Tutauzisha viazi vyote?', 'Nous allons vendre toutes les pommes de terre ?'),
+        E('Mama Kavira', 'Hapana, tutakula vicace.', 'Non, nous en mangerons quelques-unes.'),
       ],
     },
     situations: [
-      S("Ta tante demande s'il reste beaucoup d'arachides. Il en reste peu.", ['Karanga ni chache.', 'Karanga ni nyingi.', 'Karanga zote ni zako.'], "Chache : peu nombreuses. Nyingi, ce serait beaucoup."),
-      S("Ton père demande où sont les ouvriers. Ils sont tous au champ.", ['Wote wako shambani.', 'Wachache wako shambani.', 'Mmoja yuko shambani.'], "Wote : tous. Wachache : quelques-uns seulement."),
-      S("Tu offres à ta grand-mère un panier de mangues : il est tout entier pour elle.", ['Kikapu chote ni chako, bibi.', 'Kikapu changu ni kidogo, bibi.', 'Vikapu vyote ni vyangu, bibi.'], "Chote : tout entier. Chako : à toi."),
+      S("Ta tante demande s'il reste beaucoup d'arachides. Il en reste peu.", ['Karanga ni cace.', 'Karanga ni nyingi.', 'Karanga zote ni zako.'], "Cace : peu nombreuses. Nyingi, ce serait beaucoup."),
+      S("Ton père demande où sont les ouvriers. Ils sont tous au champ.", ['Wote wako shambani.', 'Wacace wako shambani.', 'Mmoja iko shambani.'], "Wote : tous. Wacace : quelques-uns seulement."),
+      S("Tu offres à ta grand-mère un panier de mangues : il est tout entier pour elle.", ['Kikapu cote ni cako, bibi.', 'Kikapu cangu ni kidogo, bibi.', 'Vikapu vyote ni vyangu, bibi.'], "Cote : tout entier. Cako : à toi."),
     ],
     phrases: [
       p('Vikapu vyote viko hapa.', 'Tous les paniers sont ici.'),
@@ -115,7 +115,7 @@ export default [
       decor: 'marche', moment: 'midi', paysage: 'aucun',
       personnages: [
         kavira('parle', 'droite', 'Pima gunia hili kwanza.'),
-        P('Bwana Kasereka', 'adulte', 'm', 'chemise', 'brun', 'casquette', 'ecoute', 'gauche', 'argent', 'Ni ghali mno!'),
+        P('Bwana Kasereka', 'adulte', 'm', 'chemise', 'brun', 'casquette', 'ecoute', 'gauche', 'argent', 'Ni gali mno!'),
       ],
       objets: ['argent'],
       recit: "Le lendemain, au marché de Butembo. Les dix sacs de Mama Kavira sont alignés contre un mur, et un acheteur venu de Goma fait le tour en les tâtant.",
