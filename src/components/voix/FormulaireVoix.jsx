@@ -183,7 +183,7 @@ export function FormulaireVoix() {
       </div>
 
       <p className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800 ring-1 ring-or-200">
-        Tes coordonnées ne servent qu’à te recontacter pour ce projet. Elles ne sont ni publiées ni transmises. Si tu enregistres, ta voix est cédée à Lobinayo selon des conditions écrites que tu liras avant de commencer.
+        Tes coordonnées ne servent qu’à te recontacter pour ce projet. Elles ne sont ni publiées ni transmises. Si tu enregistres, tu signes d’abord en ligne un contrat qui dit tout en clair (forfait, droits sur ta voix), et tu en reçois une copie.
       </p>
 
       {etat && etat !== 'envoi' && <p className="text-sm font-semibold text-brique-600" role="alert">{etat}</p>}

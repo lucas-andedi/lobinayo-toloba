@@ -148,3 +148,46 @@ export function bilanMots(e, langue) {
   const mots = Object.entries(e.mots).filter(([k]) => k.startsWith(`${langue}/`));
   return { appris: mots.length, ancres: mots.filter(([, m]) => m.b >= 4).length };
 }
+
+/**
+ * Fusionne deux progressions sans rien perdre ni compter deux fois. La meme
+ * regle que le serveur (lobinayo-backend/src/services/toloba.js,
+ * fusionnerProgression) : la synchronisation fusionne aussi cote appareil,
+ * pour ne pas effacer une lecon finie pendant l'aller-retour avec le serveur.
+ *   - jours : le plus grand nombre de points de chaque jour ;
+ *   - lecons : le plus de passages, la meilleure precision, la date la plus recente ;
+ *   - mots : la fiche la plus vue (a egalite, la revision la plus lointaine) ;
+ *   - objectif : celui de `b` (l'appareil).
+ */
+export function fusionner(a, b) {
+  const x = a && typeof a === 'object' ? a : {};
+  const y = b && typeof b === 'object' ? b : {};
+  const jours = { ...(x.jours || {}) };
+  for (const [j, p] of Object.entries(y.jours || {})) jours[j] = Math.max(jours[j] || 0, Number(p) || 0);
+  const lecons = { ...(x.lecons || {}) };
+  for (const [k, l] of Object.entries(y.lecons || {})) {
+    const z = lecons[k];
+    lecons[k] = z
+      ? { fois: Math.max(z.fois || 0, l.fois || 0), meilleure: Math.max(z.meilleure || 0, l.meilleure || 0), date: (z.date || '') > (l.date || '') ? z.date : l.date }
+      : l;
+  }
+  const mots = { ...(x.mots || {}) };
+  for (const [k, m] of Object.entries(y.mots || {})) {
+    const z = mots[k];
+    if (!z || (m.vu || 0) > (z.vu || 0) || ((m.vu || 0) === (z.vu || 0) && (m.p || '') > (z.p || ''))) mots[k] = m;
+  }
+  return { v: VERSION, objectif: y.objectif ?? x.objectif ?? 30, jours, lecons, mots };
+}
+
+/** Rien de fait sur cet appareil (ni points, ni lecon, ni mot). */
+export const estVide = (e) => !e || (!Object.keys(e.jours || {}).length && !Object.keys(e.lecons || {}).length && !Object.keys(e.mots || {}).length);
+
+/** Oublie la progression de l'appareil (a la deconnexion, une fois synchronisee). */
+export function effacer() {
+  try {
+    window.localStorage.removeItem(CLE);
+    window.dispatchEvent(new Event('langues-progres'));
+  } catch {
+    // rien a faire
+  }
+}

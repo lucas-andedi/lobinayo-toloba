@@ -5,6 +5,7 @@ import { AuthProvider } from '@/lib/auth-context';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Suivi } from '@/components/suivi/Suivi';
+import { SynchroProgression } from '@/components/langues/SynchroProgression';
 import { languesOuvertes } from '@/lib/langues';
 import { OG_IMAGE, SITE_NOM, SITE_SIGNATURE, SITE_URL } from '@/lib/seo';
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-screen flex-col bg-creme font-sans text-nuit-900 antialiased">
         <AuthProvider>
           <Suivi />
+          <SynchroProgression />
           <Navbar ouvertes={ouvertes} />
           <div className="flex-1">{children}</div>
           <Footer ouvertes={ouvertes} />

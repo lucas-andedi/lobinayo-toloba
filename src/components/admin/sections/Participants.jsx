@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Headphones, Trash2, UserPlus } from 'lucide-react';
 
 import { AjoutStudio } from '../AjoutStudio';
+import { dateKinshasa, telechargerContrat } from '@/lib/contrat-pdf';
 import {
   Badge, Bouton, Carte, Champ, Chargement, Chiffre, Choix, Erreur, Fenetre, Tableau, classeChamp, date, dollars, duree, heures,
   NOM_LANGUE, NOM_VOIX, OPTIONS_LANGUES, nombre, useAdmin, useCharger,
@@ -37,7 +38,7 @@ export default function Participants({ aller }) {
     { titre: 'Langue', rendu: (l) => NOM_LANGUE[l.langue] || l.langue },
     { titre: 'Rôle', rendu: (l) => (l.role === 'relecteur' ? <Badge ton="nuit">Relecteur</Badge> : <Badge>Locuteur</Badge>) },
     { titre: 'Voix', rendu: (l) => (l.voix === 'a-preciser' ? <Badge ton="or">À préciser</Badge> : NOM_VOIX[l.voix]) },
-    { titre: 'État', rendu: (l) => <div className="flex flex-col items-start gap-1">{l.actif ? <Badge ton="vert">Actif</Badge> : <Badge ton="rouge">Arrêté</Badge>}{!l.conditionsAJour && <Badge ton="or">Conditions à accepter</Badge>}</div> },
+    { titre: 'État', rendu: (l) => <div className="flex flex-col items-start gap-1">{l.actif ? <Badge ton="vert">Actif</Badge> : <Badge ton="rouge">Arrêté</Badge>}{!l.conditionsAJour && <Badge ton="or">Contrat à signer</Badge>}</div> },
     { titre: 'Validés', droite: true, rendu: (l) => nombre(l.valides) },
     { titre: 'À relire', droite: true, rendu: (l) => nombre(l.nouveaux) },
     { titre: 'Refusés', droite: true, rendu: (l) => nombre(l.rejetes) },
@@ -198,6 +199,8 @@ function FicheParticipant({ id, fermer, aller, onChange }) {
             </div>
           </section>
 
+          <ContratsDuParticipant id={id} />
+
           <section className="rounded-2xl bg-paper p-4 ring-1 ring-nuit-900/5">
             <h3 className="mb-3 font-display font-bold text-nuit-900">Paiements</h3>
             {p.paiements?.length ? (
@@ -249,5 +252,31 @@ function FicheParticipant({ id, fermer, aller, onChange }) {
         </div>
       )}
     </Fenetre>
+  );
+}
+
+/** Les contrats signes par un participant : reference, date, preuve, copie PDF. */
+function ContratsDuParticipant({ id }) {
+  const { donnees } = useCharger(id ? `/participants/${id}/contrats` : null);
+  const liste = donnees?.data;
+  return (
+    <section className="rounded-2xl bg-paper p-4 ring-1 ring-nuit-900/5">
+      <h3 className="mb-3 font-display font-bold text-nuit-900">Contrat</h3>
+      {!liste ? null : !liste.length ? (
+        <p className="text-sm font-semibold text-brique-600">Pas encore signé. Le studio lui présentera le contrat à sa prochaine visite ; il ne peut rien enregistrer avant.</p>
+      ) : (
+        <ul className="divide-y divide-nuit-900/10 text-sm">
+          {liste.map((c) => (
+            <li key={c.reference} className="flex flex-wrap items-center justify-between gap-3 py-2">
+              <div>
+                <p className="font-semibold text-nuit-900">{c.reference} · version {c.version}</p>
+                <p className="text-ardoise">Signé « {c.nomSaisi} » le {dateKinshasa(c.accepteLe)}{c.ip ? ` · IP ${c.ip}` : ''}</p>
+              </div>
+              <Bouton variante="doux" onClick={() => telechargerContrat(c)}>Copie PDF</Bouton>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

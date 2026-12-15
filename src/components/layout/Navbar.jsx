@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, Menu, Mic, ShieldCheck, UserRound, X } from 'lucide-react';
+import { ChevronDown, Flame, LayoutDashboard, LogIn, LogOut, Menu, Mic, ShieldCheck, UserRound, X } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
@@ -42,27 +42,140 @@ function Serie() {
   );
 }
 
+/** Les entrees du compte : les memes dans le menu deroulant et le menu mobile. */
+function entreesCompte(user) {
+  const e = [{ href: '/moi', libelle: 'Mon parcours', detail: 'ta progression et tes chiffres', icone: LayoutDashboard }];
+  if (user) e.push({ href: '/studio', libelle: 'Studio des voix', detail: 'enregistrer, relire, ton tableau', icone: Mic });
+  if (user?.role === 'ADMIN') e.push({ href: '/admin', libelle: 'Administration', detail: 'gérer Toloba', icone: ShieldCheck });
+  return e;
+}
+
+/**
+ * LE COMPTE, en haut a droite. Connecte : un menu (Mon parcours, Studio,
+ * Administration, Se deconnecter), qui se ferme par Echap, par un clic
+ * ailleurs ou en changeant de page. Visiteur : « Mon parcours » (la
+ * progression de l'appareil) et « Se connecter ».
+ */
 function Compte() {
-  const { user, loading, lienConnexion } = useAuth();
-  if (loading) return <span className="h-10 w-24" aria-hidden />;
-  if (user) {
+  const { user, loading, lienConnexion, deconnecter } = useAuth();
+  const [ouvert, setOuvert] = useState(false);
+  const [sortie, setSortie] = useState(false);
+  const boite = useRef(null);
+  const bouton = useRef(null);
+  const chemin = usePathname();
+  useEffect(() => setOuvert(false), [chemin]);
+  useEffect(() => {
+    if (!ouvert) return undefined;
+    const clic = (ev) => {
+      if (boite.current && !boite.current.contains(ev.target)) setOuvert(false);
+    };
+    const touche = (ev) => {
+      if (ev.key === 'Escape') {
+        setOuvert(false);
+        bouton.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', clic);
+    document.addEventListener('touchstart', clic);
+    document.addEventListener('keydown', touche);
+    return () => {
+      document.removeEventListener('mousedown', clic);
+      document.removeEventListener('touchstart', clic);
+      document.removeEventListener('keydown', touche);
+    };
+  }, [ouvert]);
+
+  if (loading) return <span className="inline-block h-10 w-24" aria-hidden />;
+  if (!user) {
     return (
       <span className="inline-flex items-center gap-2">
-        {user.role === 'ADMIN' && (
-          <Link href="/admin" className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-nuit-900 px-3 text-sm font-bold text-creme hover:bg-nuit-800">
-            <ShieldCheck className="h-4 w-4" aria-hidden /> Administration
-          </Link>
-        )}
-        <span className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper px-3 text-sm font-semibold text-nuit-800 ring-1 ring-nuit-900/10">
-          <UserRound className="h-4 w-4" aria-hidden /> {String(user.prenom || 'Mon compte').split(/\s+/)[0]}
-        </span>
+        <Link href="/moi" className="hidden min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-nuit-800 hover:bg-sable/60 lg:inline-flex">
+          <LayoutDashboard className="h-4 w-4" aria-hidden /> Mon parcours
+        </Link>
+        <a href={lienConnexion()} className="inline-flex min-h-[40px] items-center rounded-full bg-nuit-900 px-4 text-sm font-bold text-creme hover:bg-nuit-800">
+          Se connecter
+        </a>
       </span>
     );
   }
+  const prenom = String(user.prenom || 'Mon compte').split(/\s+/)[0];
+  const sortir = async () => {
+    setSortie(true);
+    await deconnecter();
+  };
   return (
-    <a href={lienConnexion()} className="inline-flex min-h-[40px] items-center rounded-full bg-nuit-900 px-4 text-sm font-bold text-creme hover:bg-nuit-800">
-      Se connecter
-    </a>
+    <div ref={boite} className="relative">
+      <button
+        ref={bouton}
+        type="button"
+        onClick={() => setOuvert((o) => !o)}
+        aria-expanded={ouvert}
+        aria-haspopup="menu"
+        aria-controls="menu-compte"
+        className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper px-3 text-sm font-semibold text-nuit-800 ring-1 ring-nuit-900/10 hover:bg-sable/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200"
+      >
+        <UserRound className="h-4 w-4" aria-hidden /> {prenom}
+        <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${ouvert ? 'rotate-180' : ''}`} aria-hidden />
+        <span className="sr-only">, menu du compte</span>
+      </button>
+      {ouvert && (
+        <div id="menu-compte" role="menu" aria-label="Mon compte" className="absolute right-0 top-[calc(100%+8px)] z-50 w-72 overflow-hidden rounded-2xl bg-paper shadow-lift ring-1 ring-nuit-900/10">
+          <div className="border-b border-nuit-900/10 px-4 py-3">
+            <p className="font-semibold text-nuit-900">{[user.prenom, user.nom].filter(Boolean).join(' ')}</p>
+            {user.email && <p className="truncate text-xs text-ardoise">{user.email}</p>}
+          </div>
+          <ul className="p-1.5">
+            {entreesCompte(user).map((x) => (
+              <li key={x.href}>
+                <Link role="menuitem" href={x.href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-nuit-900 hover:bg-sable/60 focus-visible:bg-sable/60 focus-visible:outline-none">
+                  <x.icone className="h-4 w-4 text-teal-700" aria-hidden />
+                  <span className="flex-1">{x.libelle}<span className="block text-xs font-normal text-ardoise">{x.detail}</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-nuit-900/10 p-1.5">
+            <button role="menuitem" type="button" onClick={sortir} disabled={sortie} className="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-brique-600 hover:bg-brique-50 focus-visible:bg-brique-50 focus-visible:outline-none disabled:opacity-50">
+              <LogOut className="h-4 w-4" aria-hidden /> {sortie ? 'Déconnexion…' : 'Se déconnecter'}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Le compte dans le menu mobile : les memes entrees, en liste. */
+function CompteMobile() {
+  const { user, loading, lienConnexion, deconnecter } = useAuth();
+  const [sortie, setSortie] = useState(false);
+  if (loading) return null;
+  return (
+    <div className="mt-3 border-t border-nuit-900/10 pt-3">
+      {user && <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-ardoise">{String(user.prenom || 'Mon compte').split(/\s+/)[0]}</p>}
+      <ul className="grid gap-1">
+        {entreesCompte(user).map((x) => (
+          <li key={x.href}>
+            <Link href={x.href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+              <x.icone className="h-4 w-4 text-teal-700" aria-hidden />
+              <span className="flex-1">{x.libelle}</span>
+              <span className="text-xs font-normal text-ardoise">{x.detail}</span>
+            </Link>
+          </li>
+        ))}
+        <li>
+          {user ? (
+            <button type="button" disabled={sortie} onClick={async () => { setSortie(true); await deconnecter(); }} className="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left font-semibold text-brique-600 hover:bg-brique-50 disabled:opacity-50">
+              <LogOut className="h-4 w-4" aria-hidden /> {sortie ? 'Déconnexion…' : 'Se déconnecter'}
+            </button>
+          ) : (
+            <a href={lienConnexion()} className="flex min-h-[48px] items-center gap-3 rounded-xl bg-nuit-900 px-3 font-bold text-creme hover:bg-nuit-800">
+              <LogIn className="h-4 w-4" aria-hidden /> Se connecter
+            </a>
+          )}
+        </li>
+      </ul>
+    </div>
   );
 }
 
@@ -128,7 +241,7 @@ export function Navbar({ ouvertes = [] }) {
               </Link>
             </li>
           </ul>
-          <div className="mt-3 sm:hidden"><Compte /></div>
+          <CompteMobile />
         </nav>
       )}
     </header>

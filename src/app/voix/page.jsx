@@ -22,7 +22,7 @@ const VOIX = [
 const ETAPES = [
   ['Tu remplis le formulaire', 'Deux minutes. Pas besoin de compte.'],
   ['On t’appelle', 'Sur WhatsApp, pour t’entendre parler ta langue et répondre à tes questions.'],
-  ['Tu reçois ton code', 'Un code personnel d’entrée au studio, avec les conditions écrites.'],
+  ['Tu reçois ton code', 'Un code personnel d’entrée au studio. Tu y lis ton contrat, tu le signes en ligne et tu en gardes une copie.'],
   ['Tu enregistres', 'Au studio de Toloba, depuis ton téléphone, quand tu veux.'],
 ];
 
@@ -66,9 +66,9 @@ export default function PageVoix() {
       <section className="mx-auto mt-10 grid w-full max-w-6xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         {[
           [Phone, 'Ce que ça demande', 'Lire à voix haute des mots et des phrases courtes qui s’affichent sur ton téléphone, dans une pièce calme. Une séance dure environ une heure, au rythme que tu choisis.'],
-          [Wallet, 'La paie', 'Un forfait de 60 $ pour la prestation, versé par mobile money (M-Pesa, Airtel Money, Orange Money). Le montant et les modalités sont écrits, et tu les lis avant de commencer.'],
+          [Wallet, 'La paie', 'Un forfait de 60 $ pour la prestation, versé par mobile money (M-Pesa, Airtel Money, Orange Money). Le montant et les délais de versement sont écrits dans ton contrat.'],
           [Clock, 'Le temps', 'Une voix complète demande entre 5 et 10 heures d’enregistrements validés, réparties sur plusieurs semaines. Tu peux arrêter quand tu veux.'],
-          [ShieldCheck, 'Ta voix', 'Tu cèdes à Lobinayo le droit d’utiliser tes enregistrements, y compris pour une voix de synthèse. Les conditions sont écrites et tu les lis avant de commencer.'],
+          [ShieldCheck, 'Ta voix', 'Tu cèdes à Lobinayo le droit d’utiliser tes enregistrements, y compris pour une voix de synthèse. Tout est écrit en clair dans un contrat que tu lis et signes avant de commencer, signé aussi par Idolo Technologies. Ta voix ne servira jamais à te faire dire ce que tu n’as pas choisi.'],
         ].map(([Icone, titre, texte]) => (
           <article key={titre} className="rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5">
             <Icone className="h-6 w-6 text-teal-600" aria-hidden />

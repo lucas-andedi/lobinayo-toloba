@@ -8,6 +8,8 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
 import { suivre } from '@/lib/suivi';
+import { TableauStudio } from '@/components/studio/TableauStudio';
+import { MesContrats, SignerContrat } from '@/components/studio/Contrat';
 
 /**
  * LE STUDIO DES VOIX. Un locuteur se connecte (compte Lobinayo), entre son
@@ -20,12 +22,15 @@ import { suivre } from '@/lib/suivi';
  * un verdict. Un participant ajoute par l'administrateur accepte d'abord les
  * conditions. Le bilan de la collecte est dans l'administration (/admin).
  *
+ * A l'arrivee, chaque participant voit d'abord SON tableau de bord
+ * (components/studio/TableauStudio.jsx) : sa prestation, ses chiffres, sa
+ * remuneration. Les taches (enregistrer, relire) s'ouvrent de la.
+ *
  * Le son est pris tel quel (sans reduction de bruit ni correction de volume
  * du navigateur) : c'est ce qu'il faut pour entrainer plus tard une voix de
  * synthese. D'ou l'importance d'une piece calme.
  */
 
-const CONDITIONS = 'v1-2026-12';
 const DUREE_MAX = 20; // secondes
 const MOTIFS_DEFAUT = ['Bruit ou écho', 'Faute de prononciation', 'Mauvais ton', 'Hésitation', 'Coupé au début ou à la fin', 'Pas le bon texte'];
 const bouton = 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-5 font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 disabled:opacity-40 motion-reduce:transition-none';
@@ -41,7 +46,8 @@ export function Studio() {
       const r = await api('/langues/studio/moi', { token });
       setProfil(r.data);
       const actifs = r.data.locuteurs.filter((l) => l.actif);
-      if (actifs.length === 1) setChoix({ langue: actifs[0].langue, mode: actifs[0].role === 'relecteur' ? 'relire' : 'enregistrer' });
+      // Le tableau de bord d'abord ; on ne l'impose pas a qui a deja choisi une tache.
+      if (actifs.length) setChoix((c) => c ?? { mode: 'tableau' });
     } catch (e) {
       setErreur(e.message);
     }
@@ -64,8 +70,21 @@ export function Studio() {
   if (!profil) return <Chargement />;
 
   const actifs = profil.locuteurs.filter((l) => l.actif);
-  // Ajoute par l'administrateur : les conditions ne sont pas encore acceptees.
-  const aAccepter = (langue) => actifs.some((l) => l.langue === langue && l.conditionsAJour === false);
+  // LE CONTRAT D'ABORD. Tant qu'une langue a un contrat a signer (premiere
+  // entree, ajout par l'administrateur, nouvelle version), le studio ne montre
+  // que lui : l'API refuse de toute facon les envois sans contrat signe.
+  const aSigner = actifs.find((l) => l.conditionsAJour === false);
+  if (aSigner) {
+    return (
+      <div className="space-y-6">
+        <header>
+          <p className="text-sm font-bold uppercase tracking-wider text-teal-700">Le studio des voix</p>
+          <h1 className="mt-1 font-display text-3xl font-bold text-nuit-900">Bienvenue, {String(user.prenom || '').split(/\s+/)[0]}</h1>
+        </header>
+        <SignerContrat key={aSigner.langue} langue={aSigner.langue} token={token} onSigne={charger} />
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
       <header>
@@ -74,6 +93,11 @@ export function Studio() {
       </header>
       {(actifs.length > 0 || profil.admin) && (
         <nav className="flex flex-wrap gap-2" aria-label="Langue et tâche">
+          {actifs.length > 0 && (
+            <button type="button" onClick={() => setChoix({ mode: 'tableau' })} aria-pressed={choix?.mode === 'tableau'} className={`min-h-[44px] rounded-full px-4 text-sm font-bold ${choix?.mode === 'tableau' ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-800 ring-1 ring-nuit-900/15'}`}>
+              Mon tableau de bord
+            </button>
+          )}
           {actifs.map((l) => {
             const nom = LANGUES.find((x) => x.cle === l.langue)?.nom ?? l.langue;
             const modes = l.role === 'relecteur' ? [['enregistrer', 'Enregistrer'], ['relire', 'Relire'], ['tous', 'Tous les enregistrements']] : [['enregistrer', 'Enregistrer']];
@@ -91,12 +115,14 @@ export function Studio() {
         </nav>
       )}
       <Inscription token={token} onFait={charger} deja={actifs.length > 0} />
-      {choix?.mode === 'enregistrer' && (
-        aAccepter(choix.langue)
-          ? <Conditions key={`c-${choix.langue}`} langue={choix.langue} token={token} onFait={charger} />
-          : <Enregistrer key={choix.langue} langue={choix.langue} token={token} />
+      {choix?.mode === 'tableau' && (
+        <>
+          <TableauStudio token={token} onAller={(langue, mode) => setChoix({ langue, mode })} />
+          <MesContrats token={token} />
+        </>
       )}
-      {choix?.mode === 'relire' && (aAccepter(choix.langue) ? <Conditions key={`c-${choix.langue}`} langue={choix.langue} token={token} onFait={charger} /> : <Relire key={`r-${choix.langue}`} langue={choix.langue} token={token} motifs={profil.motifs} />)}
+      {choix?.mode === 'enregistrer' && <Enregistrer key={choix.langue} langue={choix.langue} token={token} />}
+      {choix?.mode === 'relire' && <Relire key={`r-${choix.langue}`} langue={choix.langue} token={token} motifs={profil.motifs} />}
       {choix?.mode === 'tous' && <TousLesEnregistrements key={`t-${choix.langue}`} langue={choix.langue} token={token} motifs={profil.motifs} />}
     </div>
   );
@@ -115,52 +141,10 @@ function Carte({ titre, children }) {
   );
 }
 
-// ---------------------------------------------------------------- conditions
-function TexteConditions() {
-  return (
-    <div className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800 ring-1 ring-or-200">
-      <p className="font-bold">Les conditions (version {CONDITIONS})</p>
-      <ul className="mt-2 list-disc space-y-1 pl-5">
-        <li>Tu enregistres ta propre voix, en lisant les textes que le studio te propose.</li>
-        <li>Tu cèdes à Lobinayo (Idolo Technologies) le droit d’utiliser ces enregistrements, dans le monde entier et sans limite de durée : sur Toloba et ses applications, pour les faire connaître, et pour entraîner une voix de synthèse de ta langue.</li>
-        <li>Ta rémunération et ton éventuel crédit sont ceux convenus avec l’équipe Lobinayo, par écrit.</li>
-        <li>Tu peux arrêter quand tu veux ; ce qui a déjà été enregistré et payé reste acquis.</li>
-      </ul>
-    </div>
-  );
-}
-
-/** Un participant ajoute par l'administrateur lit et accepte les conditions avant de commencer. */
-function Conditions({ langue, token, onFait }) {
-  const [ok, setOk] = useState(false);
-  const [etat, setEtat] = useState(null);
-  const nom = LANGUES.find((x) => x.cle === langue)?.nom ?? langue;
-  const accepter = async (e) => {
-    e.preventDefault();
-    setEtat('envoi');
-    try {
-      await api('/langues/studio/conditions', { method: 'POST', token, body: { langue, conditions: CONDITIONS } });
-      onFait();
-    } catch (err) {
-      setEtat(err.message);
-    }
-  };
-  return (
-    <form onSubmit={accepter} className="space-y-4 rounded-3xl bg-paper p-6 shadow-soft ring-1 ring-nuit-900/5">
-      <h2 className="font-display text-xl font-bold text-nuit-900">Avant de commencer en {nom}</h2>
-      <p className="text-nuit-800">L’équipe t’a ajouté(e) au studio. Lis les conditions ; elles s’appliquent à tout ce que tu enregistreras ou reliras.</p>
-      <TexteConditions />
-      <label className="flex items-start gap-3 text-sm"><input type="checkbox" required checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-1 h-5 w-5" /><span>J’ai lu et j’accepte ces conditions.</span></label>
-      {etat && etat !== 'envoi' && <p className="text-sm font-semibold text-brique-600">{etat}</p>}
-      <button type="submit" disabled={!ok || etat === 'envoi'} className={`${bouton} w-full bg-teal-500 text-white`}>{etat === 'envoi' && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}J’accepte et je commence</button>
-    </form>
-  );
-}
-
 // ---------------------------------------------------------------- inscription
 function Inscription({ token, onFait, deja }) {
   const [ouvert, setOuvert] = useState(!deja);
-  const [f, setF] = useState({ code: '', nom: '', genre: '', anneeNaissance: '', telephone: '', region: '', ok: false });
+  const [f, setF] = useState({ code: '', nom: '', genre: '', anneeNaissance: '', telephone: '', region: '' });
   const [etat, setEtat] = useState(null);
   if (!ouvert) {
     return <button type="button" onClick={() => setOuvert(true)} className="text-sm font-semibold text-teal-700 underline">J’ai un autre code (autre langue, relecture)</button>;
@@ -169,7 +153,7 @@ function Inscription({ token, onFait, deja }) {
     e.preventDefault();
     setEtat('envoi');
     try {
-      await api('/langues/studio/inscription', { method: 'POST', token, body: { code: f.code.trim(), nom: f.nom, genre: f.genre, anneeNaissance: Number(f.anneeNaissance) || undefined, telephone: f.telephone.trim() || undefined, region: f.region || undefined, conditions: CONDITIONS } });
+      await api('/langues/studio/inscription', { method: 'POST', token, body: { code: f.code.trim(), nom: f.nom, genre: f.genre, anneeNaissance: Number(f.anneeNaissance) || undefined, telephone: f.telephone.trim() || undefined, region: f.region || undefined } });
       setEtat(null);
       setOuvert(false);
       onFait();
@@ -198,8 +182,7 @@ function Inscription({ token, onFait, deja }) {
         <label className="block"><span className="mb-1 block text-sm font-semibold">Ton numéro (WhatsApp, pour le paiement)</span><input id="studio-tel" type="tel" inputMode="tel" value={f.telephone} onChange={(e) => setF({ ...f, telephone: e.target.value })} className={champ} placeholder="+243 81 234 5678" /></label>
       </div>
       <label className="block"><span className="mb-1 block text-sm font-semibold">Où as-tu grandi ? (ville, province)</span><input id="studio-region" value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={champ} /></label>
-      <TexteConditions />
-      <label className="flex items-start gap-3 text-sm"><input type="checkbox" required checked={f.ok} onChange={(e) => setF({ ...f, ok: e.target.checked })} className="mt-1 h-5 w-5" /><span>J’ai lu et j’accepte ces conditions.</span></label>
+      <p className="rounded-2xl bg-sable/40 p-4 text-sm leading-relaxed text-nuit-800">Juste après, tu liras ton contrat de prestation, rempli à ton nom : ce que tu fais, ton forfait, les droits sur tes enregistrements. Tu le signes en ligne et tu en reçois une copie.</p>
       {etat && etat !== 'envoi' && <p className="text-sm font-semibold text-brique-600">{etat}</p>}
       <button type="submit" disabled={etat === 'envoi'} className={`${bouton} w-full bg-teal-500 text-white`}>{etat === 'envoi' ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}Entrer au studio</button>
     </form>

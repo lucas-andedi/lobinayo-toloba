@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { api } from './api';
+import { effacer as effacerProgression } from './langues/progression';
+import { noterSynchro, viderAvantDeconnexion } from './langues/synchro';
 import { LOBINAYO_URL } from './seo';
 
 /**
@@ -191,12 +193,45 @@ export function AuthProvider({ children }) {
     return renouvellement.current;
   }, []);
 
+  /*
+   * SE DECONNECTER. Dans l'ordre :
+   *   1. la progression pas encore envoyee part sur le compte (4 s au plus) ;
+   *   2. le serveur oublie la session (POST /auth/logout efface le cookie de
+   *      session, pose sur « .lobinayo.com » : il faut l'appel direct, avec
+   *      les cookies) ;
+   *   3. la progression du compte quitte l'appareil : sur un telephone
+   *      partage, la personne suivante ne doit ni la voir ni la melanger a la
+   *      sienne. Elle revient a la prochaine connexion ;
+   *   4. retour a l'accueil, page rechargee (plus rien de l'ancien compte en
+   *      memoire).
+   */
+  const deconnecter = useCallback(async () => {
+    const avaitCompte = Boolean(jetonCourant.current);
+    if (avaitCompte) await viderAvantDeconnexion();
+    try {
+      await api('/auth/logout', { method: 'POST' });
+    } catch {
+      // deja deconnecte cote serveur, ou reseau coupe : on nettoie quand meme ici
+    }
+    jetonCourant.current = null;
+    setToken(null);
+    setUser(null);
+    if (avaitCompte) {
+      effacerProgression();
+      noterSynchro(null);
+    }
+    await chargerAcces(null);
+    if (typeof window !== 'undefined') window.location.assign('/');
+  }, [chargerAcces]);
+
   const valeur = useMemo(
     () => ({
       user,
       token,
       loading,
       rafraichir: reconnaitre,
+      /** Ferme la session (voir plus haut) et revient a l'accueil. */
+      deconnecter,
       /** Un jeton d'acces valable (renouvele au besoin), ou null sans compte. */
       jetonFrais,
       acces,
@@ -243,7 +278,7 @@ export function AuthProvider({ children }) {
         return `${LOBINAYO_URL}/inscription?redirect=${encodeURIComponent(cible)}`;
       },
     }),
-    [user, token, loading, reconnaitre, jetonFrais, acces, chargerAcces],
+    [user, token, loading, reconnaitre, jetonFrais, acces, chargerAcces, deconnecter],
   );
 
   return <AuthContext.Provider value={valeur}>{children}</AuthContext.Provider>;
