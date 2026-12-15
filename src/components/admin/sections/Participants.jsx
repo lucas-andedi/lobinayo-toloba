@@ -1,7 +1,8 @@
 'use client';
 
-// LOCUTEURS ET RELECTEURS : qui enregistre quoi, combien de temps de travail,
-// ce qui a ete paye et ce qui reste du.
+// LOCUTEURS ET RELECTEURS : qui enregistre quoi, ce qui a ete paye et ce qui
+// reste du. La paie est un forfait par prestation (60 $ par defaut, decision du
+// 15 decembre 2026) ; le temps passe n'est donne que pour information.
 
 import { useEffect, useMemo, useState } from 'react';
 import { Headphones, Trash2, UserPlus } from 'lucide-react';
@@ -42,10 +43,11 @@ export default function Participants({ aller }) {
     { titre: 'Refusés', droite: true, rendu: (l) => nombre(l.rejetes) },
     { titre: 'Min. validées', droite: true, rendu: (l) => duree(l.minutesValidees) },
     { titre: 'Verdicts', droite: true, rendu: (l) => (l.role === 'relecteur' ? nombre(l.verdicts) : '—') },
-    { titre: 'Travail', droite: true, rendu: (l) => heures(l.travail?.heures) },
-    { titre: 'Gagné', droite: true, rendu: (l) => dollars(l.travail?.gagne) },
+    { titre: 'Prestation', droite: true, rendu: (l) => (l.role === 'relecteur' ? `${nombre(l.verdicts)} relus` : `${Math.min(100, Math.round(((l.minutesValidees || 0) / (donnees?.objectifMinutes || 300)) * 100))} %`) },
+    { titre: 'Temps passé', droite: true, rendu: (l) => heures(l.travail?.heures) },
+    { titre: 'Forfait', droite: true, rendu: (l) => dollars(l.travail?.forfait) },
     { titre: 'Payé', droite: true, rendu: (l) => dollars(l.travail?.paye) },
-    { titre: 'Dû', droite: true, rendu: (l) => <span className={l.travail?.du > 0 ? 'font-bold text-brique-600' : ''}>{dollars(l.travail?.du)}</span> },
+    { titre: 'Reste', droite: true, rendu: (l) => <span className={l.travail?.du > 0 ? 'font-bold text-brique-600' : ''}>{dollars(l.travail?.du)}</span> },
   ];
 
   return (
@@ -53,7 +55,7 @@ export default function Participants({ aller }) {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Chiffre libelle="Reste à payer" valeur={dollars(totaux.du)} accent={totaux.du > 0 ? 'text-brique-600' : 'text-nuit-900'} detail="à tous les participants affichés" />
         <Chiffre libelle="Déjà payé" valeur={dollars(totaux.paye)} />
-        <Chiffre libelle="Temps de travail" valeur={heures(totaux.heures)} detail={`au tarif de ${dollars(donnees?.tarifHoraire)} de l’heure`} />
+        <Chiffre libelle="Temps passé" valeur={heures(totaux.heures)} detail="pour information : la paie est un forfait" />
         <Chiffre libelle="Voix validée" valeur={duree(totaux.minutes)} detail={`${nombre(liste.length)} participant${liste.length > 1 ? 's' : ''}`} />
       </div>
 
@@ -70,10 +72,9 @@ export default function Participants({ aller }) {
           <Tableau colonnes={colonnes} lignes={liste} onLigne={(l) => setFiche(l.id)} vide="Personne au studio pour l’instant. Crée des invitations à partir des candidatures." />
         )}
         <p className="mt-4 text-xs leading-relaxed text-ardoise">
-          Le temps de travail se compte à partir des horodatages : chaque envoi d’enregistrement et chaque verdict de relecture.
-          Les actions séparées de moins de {r?.pauseSessionMinutes ?? 10} minutes forment une séance, comptée du premier au dernier geste,
-          plus {r?.margeSessionMinutes ?? 1} minute pour le dernier texte. Une pause plus longue ouvre une nouvelle séance : l’attente n’est pas payée.
-          Gagné = heures × {dollars(r?.tarifHoraire ?? donnees?.tarifHoraire)} ; dû = gagné − payé. Les valeurs se règlent dans Réglages.
+          La paie est un forfait par prestation : {dollars(donnees?.forfaitLocuteur)} pour un locuteur, {dollars(donnees?.forfaitRelecteur)} pour un relecteur, par langue (réglable dans Réglages).
+          Reste = forfait − ce qui a déjà été versé. « Prestation » donne l’avancée d’un locuteur : ses minutes validées sur l’objectif de {duree(donnees?.objectifMinutes)} par voix.
+          Le temps passé (séances tirées des envois et des verdicts, coupées après {r?.pauseSessionMinutes ?? 10} minutes sans activité) est donné pour information.
         </p>
       </Carte>
 
@@ -156,10 +157,10 @@ function FicheParticipant({ id, fermer, aller, onChange }) {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-4">
-            <Chiffre libelle="Travail" valeur={heures(p.travail?.heures)} detail={`${nombre(p.travail?.seances)} séance${p.travail?.seances > 1 ? 's' : ''}`} />
+            <Chiffre libelle="Temps passé" valeur={heures(p.travail?.heures)} detail={`${nombre(p.travail?.seances)} séance${p.travail?.seances > 1 ? 's' : ''}`} />
             <Chiffre libelle="Enregistrement" valeur={heures(p.travail?.heuresEnregistrement)} detail={`${nombre(p.travail?.envois)} envois`} />
             <Chiffre libelle="Relecture" valeur={heures(p.travail?.heuresRelecture)} detail={`${nombre(p.travail?.verdicts)} verdicts`} />
-            <Chiffre libelle="Reste dû" valeur={dollars(p.travail?.du)} accent={p.travail?.du > 0 ? 'text-brique-600' : 'text-nuit-900'} detail={`gagné ${dollars(p.travail?.gagne)}, payé ${dollars(p.travail?.paye)}`} />
+            <Chiffre libelle="Reste à verser" valeur={dollars(p.travail?.du)} accent={p.travail?.du > 0 ? 'text-brique-600' : 'text-nuit-900'} detail={`forfait ${dollars(p.travail?.forfait)}, versé ${dollars(p.travail?.paye)}`} />
           </div>
 
           <section className="rounded-2xl bg-paper p-4 ring-1 ring-nuit-900/5">

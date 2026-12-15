@@ -7,7 +7,7 @@ import { LANGUES } from '@/lib/langues/langues';
 export const metadata = {
   title: 'Prête ta voix à ta langue',
   description:
-    'Toloba cherche des locuteurs du lingala, du kiswahili, du kikongo ya leta et du tshiluba pour enregistrer le cours depuis leur téléphone. Payé 3 $ de l’heure.',
+    'Toloba cherche des locuteurs du lingala, du kiswahili, du kikongo ya leta et du tshiluba pour enregistrer le cours depuis leur téléphone. Rémunéré 60 $ la prestation.',
   alternates: { canonical: '/voix' },
 };
 
@@ -66,7 +66,7 @@ export default function PageVoix() {
       <section className="mx-auto mt-10 grid w-full max-w-6xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         {[
           [Phone, 'Ce que ça demande', 'Lire à voix haute des mots et des phrases courtes qui s’affichent sur ton téléphone, dans une pièce calme. Une séance dure environ une heure, au rythme que tu choisis.'],
-          [Wallet, 'La paie', '3 $ par heure de travail, versés chaque semaine par mobile money (M-Pesa, Airtel Money, Orange Money). Le temps est compté à partir de tes enregistrements, et tu le vois.'],
+          [Wallet, 'La paie', 'Un forfait de 60 $ pour la prestation, versé par mobile money (M-Pesa, Airtel Money, Orange Money). Le montant et les modalités sont écrits, et tu les lis avant de commencer.'],
           [Clock, 'Le temps', 'Une voix complète demande entre 5 et 10 heures d’enregistrements validés, réparties sur plusieurs semaines. Tu peux arrêter quand tu veux.'],
           [ShieldCheck, 'Ta voix', 'Tu cèdes à Lobinayo le droit d’utiliser tes enregistrements, y compris pour une voix de synthèse. Les conditions sont écrites et tu les lis avant de commencer.'],
         ].map(([Icone, titre, texte]) => (
