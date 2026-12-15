@@ -5,6 +5,7 @@
   "description": "Toloba, par Lobinayo : apprendre le lingala, le kiswahili, le kikongo ya leta et le tshiluba",
   "scripts": {
     "dev": "next dev -p 3200",
+    "prebuild": "node outils/tirer-corrections.mjs",
     "build": "next build",
     "start": "next start -p 3200",
     "verifier": "node outils/verifier-langues.mjs",

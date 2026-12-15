@@ -5,6 +5,7 @@ import { Flag, Loader2 } from 'lucide-react';
 
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
+import { suivre } from '@/lib/suivi';
 
 // Ce qu'on garde d'un exercice pour que le relecteur le retrouve : le texte
 // montre a l'eleve et la reponse attendue, pas tout l'objet.
@@ -54,6 +55,7 @@ export function Signaler({ langue, lecon, item }) {
     try {
       await api('/langues/signalements', { method: 'POST', token, body: { langue, lecon, motif, message: message.trim() || undefined, element: resume(item) } });
       setEtat('merci');
+      suivre('signalement', { l: langue, k: lecon });
     } catch {
       setEtat('echec');
     }

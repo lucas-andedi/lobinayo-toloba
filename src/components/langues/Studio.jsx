@@ -1,17 +1,24 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Flag, Loader2, Mic, Pause, Play, RotateCcw, SkipForward, Square, X } from 'lucide-react';
+import Link from 'next/link';
+import { Check, Flag, Loader2, Mic, Play, RotateCcw, Search, SkipForward, Square, X } from 'lucide-react';
 
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
+import { suivre } from '@/lib/suivi';
 
 /**
  * LE STUDIO DES VOIX. Un locuteur se connecte (compte Lobinayo), entre son
  * code d'invitation, accepte les conditions, puis enregistre les textes du
  * cours un par un, depuis son telephone. Chaque enregistrement part aussitot
  * au serveur, deja range. Un relecteur reecoute et valide.
+ *
+ * Un relecteur a aussi la liste de TOUS les enregistrements de sa langue
+ * (« Tous les enregistrements ») : il reecoute, compare les voix, revient sur
+ * un verdict. Un participant ajoute par l'administrateur accepte d'abord les
+ * conditions. Le bilan de la collecte est dans l'administration (/admin).
  *
  * Le son est pris tel quel (sans reduction de bruit ni correction de volume
  * du navigateur) : c'est ce qu'il faut pour entrainer plus tard une voix de
@@ -20,6 +27,7 @@ import { LANGUES } from '@/lib/langues/langues';
 
 const CONDITIONS = 'v1-2026-12';
 const DUREE_MAX = 20; // secondes
+const MOTIFS_DEFAUT = ['Bruit ou écho', 'Faute de prononciation', 'Mauvais ton', 'Hésitation', 'Coupé au début ou à la fin', 'Pas le bon texte'];
 const bouton = 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-5 font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 disabled:opacity-40 motion-reduce:transition-none';
 
 export function Studio() {
@@ -56,6 +64,8 @@ export function Studio() {
   if (!profil) return <Chargement />;
 
   const actifs = profil.locuteurs.filter((l) => l.actif);
+  // Ajoute par l'administrateur : les conditions ne sont pas encore acceptees.
+  const aAccepter = (langue) => actifs.some((l) => l.langue === langue && l.conditionsAJour === false);
   return (
     <div className="space-y-6">
       <header>
@@ -66,7 +76,7 @@ export function Studio() {
         <nav className="flex flex-wrap gap-2" aria-label="Langue et tâche">
           {actifs.map((l) => {
             const nom = LANGUES.find((x) => x.cle === l.langue)?.nom ?? l.langue;
-            const modes = l.role === 'relecteur' ? [['enregistrer', 'Enregistrer'], ['relire', 'Relire']] : [['enregistrer', 'Enregistrer']];
+            const modes = l.role === 'relecteur' ? [['enregistrer', 'Enregistrer'], ['relire', 'Relire'], ['tous', 'Tous les enregistrements']] : [['enregistrer', 'Enregistrer']];
             return modes.map(([m, lib]) => (
               <button key={`${l.langue}-${m}`} type="button" onClick={() => setChoix({ langue: l.langue, mode: m })} aria-pressed={choix?.langue === l.langue && choix?.mode === m} className={`min-h-[44px] rounded-full px-4 text-sm font-bold ${choix?.langue === l.langue && choix?.mode === m ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-800 ring-1 ring-nuit-900/15'}`}>
                 {nom} · {lib}
@@ -74,16 +84,20 @@ export function Studio() {
             ));
           })}
           {profil.admin && (
-            <button type="button" onClick={() => setChoix({ mode: 'bilan' })} aria-pressed={choix?.mode === 'bilan'} className={`min-h-[44px] rounded-full px-4 text-sm font-bold ${choix?.mode === 'bilan' ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-800 ring-1 ring-nuit-900/15'}`}>
+            <Link href="/admin?onglet=voix" className="inline-flex min-h-[44px] items-center rounded-full bg-paper px-4 text-sm font-bold text-nuit-800 ring-1 ring-nuit-900/15">
               Bilan de la collecte
-            </button>
+            </Link>
           )}
         </nav>
       )}
       <Inscription token={token} onFait={charger} deja={actifs.length > 0} />
-      {choix?.mode === 'enregistrer' && <Enregistrer key={choix.langue} langue={choix.langue} token={token} />}
-      {choix?.mode === 'relire' && <Relire key={`r-${choix.langue}`} langue={choix.langue} token={token} />}
-      {choix?.mode === 'bilan' && <Bilan token={token} />}
+      {choix?.mode === 'enregistrer' && (
+        aAccepter(choix.langue)
+          ? <Conditions key={`c-${choix.langue}`} langue={choix.langue} token={token} onFait={charger} />
+          : <Enregistrer key={choix.langue} langue={choix.langue} token={token} />
+      )}
+      {choix?.mode === 'relire' && (aAccepter(choix.langue) ? <Conditions key={`c-${choix.langue}`} langue={choix.langue} token={token} onFait={charger} /> : <Relire key={`r-${choix.langue}`} langue={choix.langue} token={token} motifs={profil.motifs} />)}
+      {choix?.mode === 'tous' && <TousLesEnregistrements key={`t-${choix.langue}`} langue={choix.langue} token={token} motifs={profil.motifs} />}
     </div>
   );
 }
@@ -101,10 +115,52 @@ function Carte({ titre, children }) {
   );
 }
 
+// ---------------------------------------------------------------- conditions
+function TexteConditions() {
+  return (
+    <div className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800 ring-1 ring-or-200">
+      <p className="font-bold">Les conditions (version {CONDITIONS})</p>
+      <ul className="mt-2 list-disc space-y-1 pl-5">
+        <li>Tu enregistres ta propre voix, en lisant les textes que le studio te propose.</li>
+        <li>Tu cèdes à Lobinayo (Idolo Technologies) le droit d’utiliser ces enregistrements, dans le monde entier et sans limite de durée : sur Toloba et ses applications, pour les faire connaître, et pour entraîner une voix de synthèse de ta langue.</li>
+        <li>Ta rémunération et ton éventuel crédit sont ceux convenus avec l’équipe Lobinayo, par écrit.</li>
+        <li>Tu peux arrêter quand tu veux ; ce qui a déjà été enregistré et payé reste acquis.</li>
+      </ul>
+    </div>
+  );
+}
+
+/** Un participant ajoute par l'administrateur lit et accepte les conditions avant de commencer. */
+function Conditions({ langue, token, onFait }) {
+  const [ok, setOk] = useState(false);
+  const [etat, setEtat] = useState(null);
+  const nom = LANGUES.find((x) => x.cle === langue)?.nom ?? langue;
+  const accepter = async (e) => {
+    e.preventDefault();
+    setEtat('envoi');
+    try {
+      await api('/langues/studio/conditions', { method: 'POST', token, body: { langue, conditions: CONDITIONS } });
+      onFait();
+    } catch (err) {
+      setEtat(err.message);
+    }
+  };
+  return (
+    <form onSubmit={accepter} className="space-y-4 rounded-3xl bg-paper p-6 shadow-soft ring-1 ring-nuit-900/5">
+      <h2 className="font-display text-xl font-bold text-nuit-900">Avant de commencer en {nom}</h2>
+      <p className="text-nuit-800">L’équipe t’a ajouté(e) au studio. Lis les conditions ; elles s’appliquent à tout ce que tu enregistreras ou reliras.</p>
+      <TexteConditions />
+      <label className="flex items-start gap-3 text-sm"><input type="checkbox" required checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-1 h-5 w-5" /><span>J’ai lu et j’accepte ces conditions.</span></label>
+      {etat && etat !== 'envoi' && <p className="text-sm font-semibold text-brique-600">{etat}</p>}
+      <button type="submit" disabled={!ok || etat === 'envoi'} className={`${bouton} w-full bg-teal-500 text-white`}>{etat === 'envoi' && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}J’accepte et je commence</button>
+    </form>
+  );
+}
+
 // ---------------------------------------------------------------- inscription
 function Inscription({ token, onFait, deja }) {
   const [ouvert, setOuvert] = useState(!deja);
-  const [f, setF] = useState({ code: '', nom: '', genre: '', region: '', ok: false });
+  const [f, setF] = useState({ code: '', nom: '', genre: '', anneeNaissance: '', telephone: '', region: '', ok: false });
   const [etat, setEtat] = useState(null);
   if (!ouvert) {
     return <button type="button" onClick={() => setOuvert(true)} className="text-sm font-semibold text-teal-700 underline">J’ai un autre code (autre langue, relecture)</button>;
@@ -113,7 +169,7 @@ function Inscription({ token, onFait, deja }) {
     e.preventDefault();
     setEtat('envoi');
     try {
-      await api('/langues/studio/inscription', { method: 'POST', token, body: { code: f.code.trim(), nom: f.nom, genre: f.genre, region: f.region || undefined, conditions: CONDITIONS } });
+      await api('/langues/studio/inscription', { method: 'POST', token, body: { code: f.code.trim(), nom: f.nom, genre: f.genre, anneeNaissance: Number(f.anneeNaissance) || undefined, telephone: f.telephone.trim() || undefined, region: f.region || undefined, conditions: CONDITIONS } });
       setEtat(null);
       setOuvert(false);
       onFait();
@@ -137,16 +193,12 @@ function Inscription({ token, onFait, deja }) {
           ))}
         </div>
       </fieldset>
-      <label className="block"><span className="mb-1 block text-sm font-semibold">Où as-tu grandi ? (ville, province)</span><input id="studio-region" value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={champ} /></label>
-      <div className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800 ring-1 ring-or-200">
-        <p className="font-bold">Les conditions (version {CONDITIONS})</p>
-        <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li>Tu enregistres ta propre voix, en lisant les textes que le studio te propose.</li>
-          <li>Tu cèdes à Lobinayo (Idolo Technologies) le droit d’utiliser ces enregistrements, dans le monde entier et sans limite de durée : sur Toloba et ses applications, pour les faire connaître, et pour entraîner une voix de synthèse de ta langue.</li>
-          <li>Ta rémunération et ton éventuel crédit sont ceux convenus avec l’équipe Lobinayo, par écrit.</li>
-          <li>Tu peux arrêter quand tu veux ; ce qui a déjà été enregistré et payé reste acquis.</li>
-        </ul>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block"><span className="mb-1 block text-sm font-semibold">Ton année de naissance</span><input id="studio-annee" type="number" inputMode="numeric" required min={1920} max={new Date().getFullYear() - 14} value={f.anneeNaissance} onChange={(e) => setF({ ...f, anneeNaissance: e.target.value })} className={champ} placeholder="1990" /><span className="mt-1 block text-xs text-ardoise">Elle range ta voix : jeune (18 à 35 ans) ou aînée (50 ans et plus).</span></label>
+        <label className="block"><span className="mb-1 block text-sm font-semibold">Ton numéro (WhatsApp, pour le paiement)</span><input id="studio-tel" type="tel" inputMode="tel" value={f.telephone} onChange={(e) => setF({ ...f, telephone: e.target.value })} className={champ} placeholder="+243 81 234 5678" /></label>
       </div>
+      <label className="block"><span className="mb-1 block text-sm font-semibold">Où as-tu grandi ? (ville, province)</span><input id="studio-region" value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={champ} /></label>
+      <TexteConditions />
       <label className="flex items-start gap-3 text-sm"><input type="checkbox" required checked={f.ok} onChange={(e) => setF({ ...f, ok: e.target.checked })} className="mt-1 h-5 w-5" /><span>J’ai lu et j’accepte ces conditions.</span></label>
       {etat && etat !== 'envoi' && <p className="text-sm font-semibold text-brique-600">{etat}</p>}
       <button type="submit" disabled={etat === 'envoi'} className={`${bouton} w-full bg-teal-500 text-white`}>{etat === 'envoi' ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}Entrer au studio</button>
@@ -300,6 +352,7 @@ function Micro({ langue, token, texte, rejet, onEnvoye, onPasser }) {
     try {
       const audio = await lireEnDataUrl(blob);
       await api('/langues/studio/enregistrements', { method: 'POST', token, body: { langue, texteId: id, texte: phrase, audio, duree: Math.round(duree * 10) / 10 } });
+      suivre('studio-envoi', { l: langue, n: Math.round(duree * 10) });
       onEnvoye(id);
     } catch (e) {
       setEtat('ecoute');
@@ -362,7 +415,7 @@ function Micro({ langue, token, texte, rejet, onEnvoye, onPasser }) {
 }
 
 // ---------------------------------------------------------------- relire
-function Relire({ langue, token }) {
+function Relire({ langue, token, motifs }) {
   const [liste, setListe] = useState(null);
   const [i, setI] = useState(0);
   const [audioUrl, setAudioUrl] = useState(null);
@@ -415,7 +468,7 @@ function Relire({ langue, token }) {
       <div className="mt-4">{audioUrl ? <audio src={audioUrl} controls autoPlay className="w-full" /> : <Loader2 className="h-6 w-6 animate-spin text-ardoise" aria-label="Chargement du son" />}</div>
       <p className="mt-4 text-sm font-semibold text-nuit-800">Si c’est à refaire, pourquoi ?</p>
       <div className="mt-2 flex flex-wrap gap-2">
-        {['Bruit ou écho', 'Faute de prononciation', 'Mauvais ton', 'Hésitation', 'Coupé au début ou à la fin', 'Pas le bon texte'].map((m) => (
+        {(motifs?.length ? motifs : MOTIFS_DEFAUT).map((m) => (
           <button key={m} type="button" onClick={() => setMotif(m)} aria-pressed={motif === m} className={`min-h-[40px] rounded-full px-3 text-sm font-semibold ${motif === m ? 'bg-brique-500 text-white' : 'bg-sable/60 text-nuit-800'}`}>{m}</button>
         ))}
       </div>
@@ -427,33 +480,158 @@ function Relire({ langue, token }) {
   );
 }
 
-// ---------------------------------------------------------------- bilan (admin)
-function Bilan({ token }) {
-  const [d, setD] = useState(null);
-  useEffect(() => {
-    api('/langues/studio/bilan', { token }).then((r) => setD(r.data)).catch(() => setD([]));
-  }, [token]);
-  if (!d) return <Chargement />;
-  if (!d.length) return <Carte titre="Aucun locuteur pour l’instant"><p>Donne les codes d’invitation aux premiers locuteurs.</p></Carte>;
+// ---------------------------------------------------------------- tous (relecteurs)
+const VOIX_NOMS = { 'jeune-f': 'Jeune femme', 'jeune-m': 'Jeune homme', 'aine-f': 'Femme aînée', 'aine-m': 'Homme aîné', 'a-preciser': 'Voix à préciser' };
+const STATUTS = { nouveau: ['À relire', 'bg-or-50 text-or-700 ring-or-200'], valide: ['Validé', 'bg-teal-50 text-teal-700 ring-teal-200'], rejete: ['À refaire', 'bg-brique-50 text-brique-600 ring-brique-200'] };
+
+/** Un enregistrement prive : demande avec le jeton, joue depuis la memoire. */
+function Ecoute({ id, token }) {
+  const [etat, setEtat] = useState('repos');
+  const audio = useRef(null);
+  const url = useRef(null);
+  useEffect(() => () => url.current && URL.revokeObjectURL(url.current), []);
+  const jouer = async () => {
+    if (etat === 'joue') {
+      audio.current?.pause();
+      return;
+    }
+    try {
+      if (!url.current) {
+        setEtat('charge');
+        const base = process.env.NEXT_PUBLIC_API_URL ?? '';
+        const r = await fetch(`${base}/api/langues/studio/audio/${id}`, { headers: { Authorization: `Bearer ${token}` }, credentials: 'include' });
+        if (!r.ok) throw new Error();
+        url.current = URL.createObjectURL(await r.blob());
+        audio.current.src = url.current;
+      }
+      await audio.current.play();
+    } catch {
+      setEtat('erreur');
+    }
+  };
   return (
-    <section className="overflow-x-auto rounded-3xl bg-paper shadow-soft ring-1 ring-nuit-900/5">
-      <table className="w-full min-w-[560px] text-left text-sm">
-        <thead className="bg-sable/60"><tr><th className="px-3 py-2">Langue</th><th className="px-3 py-2">Voix</th><th className="px-3 py-2">Rôle</th><th className="px-3 py-2 text-right">À relire</th><th className="px-3 py-2 text-right">Validés</th><th className="px-3 py-2 text-right">À refaire</th><th className="px-3 py-2 text-right">Minutes validées</th></tr></thead>
-        <tbody>
-          {d.map((l, k) => (
-            <tr key={k} className="border-t border-nuit-900/10">
-              <td className="px-3 py-2">{LANGUES.find((x) => x.cle === l.langue)?.nom ?? l.langue}</td>
-              <td className="px-3 py-2">{l.nom} ({l.genre === 'f' ? 'femme' : 'homme'}{l.region ? `, ${l.region}` : ''})</td>
-              <td className="px-3 py-2">{l.role}</td>
-              <td className="px-3 py-2 text-right tabular-nums">{l.nouveaux}</td>
-              <td className="px-3 py-2 text-right tabular-nums">{l.valides}</td>
-              <td className="px-3 py-2 text-right tabular-nums">{l.rejetes}</td>
-              <td className="px-3 py-2 text-right tabular-nums">{l.minutesValidees} / 300</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="px-3 py-2 text-xs text-ardoise">Une voix de synthèse demande 300 à 600 minutes validées par voix.</p>
+    <>
+      <audio ref={audio} onPlay={() => setEtat('joue')} onPause={() => setEtat('repos')} onEnded={() => setEtat('repos')} />
+      <button type="button" onClick={jouer} aria-label={etat === 'joue' ? 'Pause' : 'Écouter'} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-500 text-white">
+        {etat === 'charge' ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : etat === 'joue' ? <Square className="h-4 w-4" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />}
+      </button>
+      {etat === 'erreur' && <span className="text-xs text-brique-600">Son introuvable</span>}
+    </>
+  );
+}
+
+function TousLesEnregistrements({ langue, token, motifs }) {
+  const [filtre, setFiltre] = useState({ statut: '', voix: '', locuteur: '', q: '' });
+  const [q, setQ] = useState('');
+  const [page, setPage] = useState(1);
+  const [r, setR] = useState(null);
+  const [erreur, setErreur] = useState(null);
+  const [ouvert, setOuvert] = useState(null); // id dont on change le verdict
+  const [motif, setMotif] = useState('');
+  const [moiId, setMoiId] = useState(null);
+
+  useEffect(() => {
+    api('/langues/studio/moi', { token }).then((x) => setMoiId(x.data.locuteurs.find((l) => l.langue === langue)?.id ?? null)).catch(() => {});
+  }, [langue, token]);
+  // La recherche part quand on s'arrete de taper.
+  useEffect(() => {
+    const t = setTimeout(() => { setFiltre((f) => ({ ...f, q })); setPage(1); }, 400);
+    return () => clearTimeout(t);
+  }, [q]);
+  const charger = useCallback(() => {
+    const p = new URLSearchParams({ langue, page: String(page) });
+    for (const [k, v] of Object.entries(filtre)) if (v) p.set(k, v);
+    api(`/langues/studio/langue?${p}`, { token }).then(setR).catch((e) => setErreur(e.message));
+  }, [langue, token, filtre, page]);
+  useEffect(charger, [charger]);
+
+  const verdict = async (e, statut) => {
+    if (statut === 'rejete' && !motif) return;
+    try {
+      await api(`/langues/studio/enregistrements/${e.id}/avis`, { method: 'PUT', token, body: { statut, motif: statut === 'rejete' ? motif : undefined } });
+      setOuvert(null);
+      setMotif('');
+      charger();
+    } catch (err) {
+      setErreur(err.message);
+    }
+  };
+
+  if (erreur) return <Carte titre="La liste ne s’affiche pas"><p>{erreur}</p></Carte>;
+  if (!r) return <Chargement />;
+  const champ = 'min-h-[44px] rounded-xl border border-nuit-900/15 bg-white px-3 text-sm';
+  const pages = Math.max(1, Math.ceil(r.total / r.parPage));
+  const changer = (k) => (e) => { setFiltre((f) => ({ ...f, [k]: e.target.value })); setPage(1); };
+  return (
+    <section className="space-y-4">
+      <div className="grid gap-2 rounded-3xl bg-paper p-4 shadow-soft ring-1 ring-nuit-900/5 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="relative sm:col-span-2 lg:col-span-1">
+          <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-ardoise" aria-hidden />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Chercher un texte" className={`${champ} w-full pl-9`} aria-label="Chercher un texte" />
+        </label>
+        <select value={filtre.statut} onChange={changer('statut')} className={champ} aria-label="Statut">
+          <option value="">Tous les statuts</option><option value="nouveau">À relire</option><option value="valide">Validés</option><option value="rejete">À refaire</option>
+        </select>
+        <select value={filtre.voix} onChange={changer('voix')} className={champ} aria-label="Voix">
+          <option value="">Toutes les voix</option>
+          {Object.entries(VOIX_NOMS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <select value={filtre.locuteur} onChange={changer('locuteur')} className={champ} aria-label="Locuteur">
+          <option value="">Tous les locuteurs</option>
+          {(r.locuteurs ?? []).map((l) => <option key={l.id} value={l.id}>{l.nom} ({VOIX_NOMS[l.voix] ?? l.voix})</option>)}
+        </select>
+      </div>
+      <p className="text-sm text-ardoise">{r.total} enregistrement{r.total > 1 ? 's' : ''}</p>
+      {!r.data.length ? (
+        <Carte titre="Aucun enregistrement"><p>Rien ne correspond à ces filtres.</p></Carte>
+      ) : (
+        <ul className="space-y-2">
+          {r.data.map((e) => {
+            const [lib, cls] = STATUTS[e.statut] ?? [e.statut, 'bg-sable text-nuit-800 ring-nuit-900/10'];
+            const sien = moiId != null && e.locuteur?.id === moiId;
+            return (
+              <li key={e.id} className="rounded-2xl bg-paper p-4 shadow-soft ring-1 ring-nuit-900/5">
+                <div className="flex items-start gap-3">
+                  <Ecoute id={e.id} token={token} />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-lg font-bold leading-snug text-nuit-900">{e.texte}</p>
+                    <p className="mt-0.5 text-xs text-ardoise">
+                      {e.locuteur?.nom} · {VOIX_NOMS[e.voix] ?? e.voix}{e.duree ? ` · ${e.duree.toFixed(1)} s` : ''} · {new Date(e.updatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+                    </p>
+                    {e.statut === 'rejete' && e.motif && <p className="mt-1 text-xs text-brique-600">Motif : {e.motif}</p>}
+                  </div>
+                  <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ring-1 ${cls}`}>{lib}</span>
+                </div>
+                {!sien && (
+                  ouvert === e.id ? (
+                    <div className="mt-3 border-t border-nuit-900/10 pt-3">
+                      <div className="flex flex-wrap gap-2">
+                        {(motifs?.length ? motifs : MOTIFS_DEFAUT).map((m) => (
+                          <button key={m} type="button" onClick={() => setMotif(m)} aria-pressed={motif === m} className={`min-h-[36px] rounded-full px-3 text-xs font-semibold ${motif === m ? 'bg-brique-500 text-white' : 'bg-sable/60 text-nuit-800'}`}>{m}</button>
+                        ))}
+                      </div>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <button type="button" onClick={() => verdict(e, 'valide')} className={`${bouton} min-h-[40px] bg-teal-500 text-sm text-white`}><Check className="h-4 w-4" aria-hidden /> Bon</button>
+                        <button type="button" onClick={() => verdict(e, 'rejete')} disabled={!motif} className={`${bouton} min-h-[40px] bg-brique-500 text-sm text-white`}><X className="h-4 w-4" aria-hidden /> À refaire</button>
+                        <button type="button" onClick={() => { setOuvert(null); setMotif(''); }} className="min-h-[40px] px-3 text-sm font-semibold text-ardoise">Annuler</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => { setOuvert(e.id); setMotif(''); }} className="mt-2 text-sm font-semibold text-teal-700 underline">Changer le verdict</button>
+                  )
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {pages > 1 && (
+        <div className="flex items-center justify-center gap-3">
+          <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className={`${bouton} min-h-[40px] bg-sable text-sm text-nuit-900`}>Précédent</button>
+          <span className="text-sm text-ardoise">Page {page} / {pages}</span>
+          <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)} className={`${bouton} min-h-[40px] bg-sable text-sm text-nuit-900`}>Suivant</button>
+        </div>
+      )}
     </section>
   );
 }

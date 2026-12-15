@@ -8,6 +8,7 @@ import { jouer } from '@/components/musique/voix';
 import { demarrer, maintenant } from '@/components/musique/moteur';
 import { melanger, normaliser } from '@/lib/langues/exercices';
 import { jouerSon } from '@/lib/langues/sons';
+import { suivre } from '@/lib/suivi';
 
 /**
  * LE LECTEUR D'UNE CHANSON. La melodie est jouee par le navigateur (likembe,
@@ -34,7 +35,7 @@ const INSTRUMENTS = [
   ['piano', 'Piano'],
 ];
 
-export function LecteurChanson({ chanson, melodie, couleur }) {
+export function LecteurChanson({ chanson, melodie, couleur, langue, cle }) {
   const notes = useMemo(() => lireMelodie(melodie.musique).notes.filter((n) => n.n !== 'R' || true), [melodie.musique]);
   const vers = useMemo(() => decouper(chanson.vers), [chanson.vers]);
   // A chaque note chantee, la position (vers, mot, syllabe) qu'elle allume.
@@ -75,6 +76,7 @@ export function LecteurChanson({ chanson, melodie, couleur }) {
     }
     const ctx = demarrer();
     if (!ctx) return;
+    suivre('chanson', { l: langue, k: cle });
     const temps = 60 / (melodie.tempo * (lent ? 0.7 : 1));
     const t0 = maintenant() + 0.25;
     const chantees = [];

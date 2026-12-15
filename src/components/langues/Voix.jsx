@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Snail, Volume2 } from 'lucide-react';
+import { langueDuChemin, suivre } from '@/lib/suivi';
 
 /**
  * LA VOIX. Les enregistrements d'une page arrivent en une table
@@ -57,11 +58,11 @@ export function BoutonVoix({ texte, taille = 'normal', lent = true, clair = fals
   }`;
   return (
     <span className="inline-flex items-center gap-2">
-      <button type="button" onClick={() => jouer(texte)} className={`${base} ${grand ? 'h-16 w-16' : 'h-11 w-11'}`} aria-label={`Écouter : ${texte}`}>
+      <button type="button" onClick={() => { suivre('ecoute', { l: langueDuChemin(window.location.pathname), k: texte }); jouer(texte); }} className={`${base} ${grand ? 'h-16 w-16' : 'h-11 w-11'}`} aria-label={`Écouter : ${texte}`}>
         <Volume2 className={`${grand ? 'h-8 w-8' : 'h-5 w-5'} ${enCours === texte ? 'animate-pulse motion-reduce:animate-none' : ''}`} aria-hidden />
       </button>
       {lent && (
-        <button type="button" onClick={() => jouer(texte, { lent: true })} className={`${base} ${grand ? 'h-12 w-12' : 'h-9 w-9'}`} aria-label={`Écouter lentement : ${texte}`}>
+        <button type="button" onClick={() => { suivre('ecoute', { l: langueDuChemin(window.location.pathname), k: texte, n: 1 }); jouer(texte, { lent: true }); }} className={`${base} ${grand ? 'h-12 w-12' : 'h-9 w-9'}`} aria-label={`Écouter lentement : ${texte}`}>
           <Snail className={grand ? 'h-6 w-6' : 'h-4 w-4'} aria-hidden />
         </button>
       )}

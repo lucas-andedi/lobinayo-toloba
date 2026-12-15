@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Loader2, Search } from 'lucide-react';
 
 import { normaliser } from '@/lib/langues/exercices';
+import { suivre } from '@/lib/suivi';
 
 const VARIETES = { kituba: 'kikongo ya leta', kikongo: 'kikongo', 'les deux': 'les deux variétés' };
 export function Variete({ v }) {
@@ -33,6 +34,15 @@ export function RechercheDico({ langue }) {
         setEtat('pret');
       })
       .catch(() => setEtat('echec'));
+  }, [q, langue.cle]);
+
+  // La recherche n'est notee qu'une fois la frappe arretee (800 ms) : on compte
+  // les mots cherches, pas chaque lettre.
+  useEffect(() => {
+    const mot = q.trim().toLowerCase().slice(0, 60);
+    if (mot.length < 2) return undefined;
+    const t = setTimeout(() => suivre('dico', { l: langue.cle, k: mot }), 800);
+    return () => clearTimeout(t);
   }, [q, langue.cle]);
 
   const resultats = useMemo(() => {

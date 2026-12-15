@@ -6,6 +6,7 @@ import { Eye, EyeOff, RotateCcw } from 'lucide-react';
 
 import { melanger } from '@/lib/langues/exercices';
 import { jouerSon } from '@/lib/langues/sons';
+import { suivre } from '@/lib/suivi';
 import { BoutonVoix, FournisseurVoix, useVoix } from './Voix';
 import { useProgression } from './useProgression';
 
@@ -44,6 +45,10 @@ function Bulle({ cote, qui, texte, fr, voirFr, couleur }) {
 function Conversation({ langue, conversation, illustration }) {
   const c = conversation;
   const { enregistrer } = useProgression();
+  useEffect(() => {
+    suivre('conversation', { l: langue.cle, k: c.id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [c.id]);
   const { jouer } = useVoix();
   const [tour, setTour] = useState(0);
   const [fil, setFil] = useState([]); // ce qui a ete dit

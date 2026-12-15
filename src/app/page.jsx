@@ -15,7 +15,6 @@ import { EnVue } from '@/components/accueil/EnVue';
 // choses concretes, qu'on reconnait du premier coup d'oeil.
 const IMAGES_JEU = ['mangue', 'poisson', 'chien', 'moto', 'soleil', 'banane', 'poule', 'ballon', 'pirogue', 'maison', 'eau', 'enfant', 'chat', 'arbre', 'voiture'];
 const PAR_JEU = 5;
-const CONTACT = 'mailto:lobinayoo@gmail.com?subject=Toloba%20%3A%20je%20veux%20pr%C3%AAter%20ma%20voix';
 
 // Des halos de couleur peints une fois pour toutes (pas de flou anime : il pesait sur le defilement).
 const HALOS = 'radial-gradient(28rem 20rem at 0% 15%, rgba(174,69,39,0.28), transparent 70%), radial-gradient(30rem 22rem at 100% 45%, rgba(19,133,113,0.22), transparent 70%), radial-gradient(24rem 16rem at 40% 100%, rgba(224,169,60,0.14), transparent 70%)';
@@ -266,7 +265,7 @@ export default function Accueil() {
               Aucune machine ne sait encore parler le tshiluba ni le kikongo ya leta. Nous enregistrons des locuteurs natifs, depuis leur téléphone, pour que chaque mot de Toloba s’entende avec la vraie prononciation, et pour construire les premières voix de synthèse de nos langues. Ton nom figurera parmi ceux qui ont donné leur voix.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={CONTACT} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300">Je veux enregistrer <ArrowRight className="h-4 w-4" aria-hidden /></a>
+              <Link href="/voix" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300">Je veux enregistrer <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               <Link href="/studio" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 hover:bg-creme/20">J’ai un code : le studio</Link>
             </div>
           </Revele>

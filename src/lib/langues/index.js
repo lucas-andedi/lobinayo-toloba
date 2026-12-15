@@ -15,12 +15,34 @@ import { join } from 'node:path';
 
 import { LANGUES } from './langues';
 import { normaliser } from './exercices';
+import { appliquerCorrections } from './corrections';
 
 export { LANGUES, RACINE_LANGUES } from './langues';
 
 // LANGUES_DOSSIER : pour essayer un cours d'ailleurs (tests, brouillons).
 const DOSSIER = process.env.LANGUES_DOSSIER || join(process.cwd(), 'src', 'lib', 'langues');
 const memoire = new Map();
+
+/**
+ * Les corrections publiees dans l'administration (corrections.js), tirees par
+ * outils/tirer-corrections.mjs avant la construction. Absent : aucune.
+ */
+let corrections = null;
+function lesCorrections() {
+  if (corrections) return corrections;
+  const f = join(DOSSIER, 'corrections.json');
+  corrections = [];
+  if (existsSync(f)) {
+    try {
+      const d = JSON.parse(readFileSync(f, 'utf8'));
+      corrections = Array.isArray(d) ? d : [];
+    } catch {
+      corrections = [];
+    }
+  }
+  return corrections;
+}
+const corriger = (objet, langue, fichier) => appliquerCorrections(objet, lesCorrections(), { langue, fichier });
 
 /** Le cours complet d'une langue, ou null s'il n'existe pas encore. */
 export function lireCours(cle) {
@@ -30,7 +52,7 @@ export function lireCours(cle) {
   let cours = null;
   if (meta && existsSync(f)) {
     try {
-      const brut = JSON.parse(readFileSync(f, 'utf8'));
+      const brut = corriger(JSON.parse(readFileSync(f, 'utf8')), cle, 'cours');
       // UN PROVERBE DOUTEUX NE SE PUBLIE PAS. Un mot incertain sert encore a
       // l'exercice (le relecteur le corrigera) ; un proverbe, lui, se donne
       // comme une sagesse transmise : s'il n'est pas atteste, ce serait une
@@ -131,7 +153,7 @@ export function lireDictionnaire(cle) {
   let dico = null;
   if (cours && existsSync(f)) {
     try {
-      dico = JSON.parse(readFileSync(f, 'utf8'));
+      dico = corriger(JSON.parse(readFileSync(f, 'utf8')), cle, 'dictionnaire');
     } catch {
       dico = null;
     }
@@ -175,7 +197,7 @@ function lireJson(cle, nom) {
   const f = join(DOSSIER, cle, nom);
   if (!existsSync(f)) return null;
   try {
-    return JSON.parse(readFileSync(f, 'utf8'));
+    return corriger(JSON.parse(readFileSync(f, 'utf8')), cle, nom.replace(/\.json$/, ''));
   } catch {
     return null;
   }

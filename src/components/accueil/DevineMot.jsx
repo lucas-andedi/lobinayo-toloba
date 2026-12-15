@@ -8,6 +8,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
 
+import { suivre } from '@/lib/suivi';
+
 export function DevineMot({ langues }) {
   const [li, setLi] = useState(0);
   const [q, setQ] = useState(0);
@@ -30,6 +32,8 @@ export function DevineMot({ langues }) {
     if (m === x.mot) setBons((b) => b + 1);
   };
   const suivant = () => {
+    // Fin de partie : le score en pourcentage, pour la mesure d'audience.
+    if (q + 1 >= l.questions.length) suivre('jeu', { l: l.cle, n: (bons / l.questions.length) * 100 });
     setChoix(null);
     setQ((n) => n + 1);
   };

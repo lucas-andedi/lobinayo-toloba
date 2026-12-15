@@ -14,6 +14,7 @@ import { Dessin } from '@/components/scenes/Dessin';
 import { FicheGrammaire, Paragraphes } from './Fiche';
 import { Signaler } from './Signaler';
 import { useProgression } from './useProgression';
+import { suivre } from '@/lib/suivi';
 
 const BRAVO = ['Bien joué !', 'Exact !', 'Bravo !', 'C’est ça !', 'Parfait !', 'Tu l’as !'];
 
@@ -51,7 +52,10 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
   useEffect(() => {
     setSons(sonsActifs());
     if (revision) setItems(construireRevision(revision.mots, connus, audios));
-    else setItems(construireLecon({ lecon: { ...lecon, fiche }, nouveaux, connus, autresPhrases, audios, avance }));
+    else {
+      setItems(construireLecon({ lecon: { ...lecon, fiche }, nouveaux, connus, autresPhrases, audios, avance }));
+      suivre('lecon-debut', { l: langue.cle, k: lecon.id });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -72,6 +76,7 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
     const avant = serie(lireEtatSur()).jours;
     const etat = enregistrer({ langue: langue.cle, lecon: revision ? null : lecon.id, gagnes, precision, resultats: s.resultats });
     jouerSon('fin');
+    suivre(revision ? 'revision-fin' : 'lecon-fin', { l: langue.cle, k: revision ? undefined : lecon.id, n: precision * 100 });
     setFini({ gagnes, precision, serie: serie(etat), avant, jour: points(etat).jour, objectif: etat.objectif });
   }, [i, items, enregistrer, langue.cle, lecon, nouveaux, revision]);
 

@@ -27,6 +27,8 @@ export function Footer({ ouvertes = [] }) {
           <ul className="mt-3 space-y-2 text-sm">
             <li><a href={LOBINAYO_URL} className="text-creme/85 hover:text-creme">Lobinayo, l’orientation</a></li>
             <li><a href={LEARNING_URL} className="text-creme/85 hover:text-creme">Lobinayo Learning, l’encyclopédie</a></li>
+            <li><Link href="/voix" className="text-creme/85 hover:text-creme">Prête ta voix à ta langue</Link></li>
+            <li><Link href="/studio" className="text-creme/85 hover:text-creme">Le studio des voix</Link></li>
           </ul>
         </nav>
       </div>

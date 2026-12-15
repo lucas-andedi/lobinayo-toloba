@@ -26,7 +26,7 @@ export default function PageChanson({ params }) {
     <main className="pb-10">
       <EnteteLangue cours={c} actif="chansons" titre={x.titre} intro={x.genre === 'traditionnelle' ? 'Un chant traditionnel congolais.' : 'Une chanson pour apprendre.'} etapes={[{ href: `/${c.langue}/chansons`, libelle: 'Chansons' }]} />
       <div className="mx-auto mt-6 w-full max-w-6xl px-4 sm:px-6">
-        <LecteurChanson chanson={{ titre: x.titre, vers: x.vers, note: x.note ?? null }} melodie={{ musique: m.musique, tempo: m.tempo, titre: m.titre, origine: m.origine, droits: m.droits }} couleur={c.meta.couleur} />
+        <LecteurChanson langue={params.langue} cle={x.cle} chanson={{ titre: x.titre, vers: x.vers, note: x.note ?? null }} melodie={{ musique: m.musique, tempo: m.tempo, titre: m.titre, origine: m.origine, droits: m.droits }} couleur={c.meta.couleur} />
       </div>
     </main>
   );

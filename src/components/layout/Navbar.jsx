@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, Menu, UserRound, X } from 'lucide-react';
+import { Flame, Menu, Mic, ShieldCheck, UserRound, X } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
@@ -47,8 +47,15 @@ function Compte() {
   if (loading) return <span className="h-10 w-24" aria-hidden />;
   if (user) {
     return (
-      <span className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper px-3 text-sm font-semibold text-nuit-800 ring-1 ring-nuit-900/10">
-        <UserRound className="h-4 w-4" aria-hidden /> {String(user.prenom || 'Mon compte').split(/\s+/)[0]}
+      <span className="inline-flex items-center gap-2">
+        {user.role === 'ADMIN' && (
+          <Link href="/admin" className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-nuit-900 px-3 text-sm font-bold text-creme hover:bg-nuit-800">
+            <ShieldCheck className="h-4 w-4" aria-hidden /> Administration
+          </Link>
+        )}
+        <span className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper px-3 text-sm font-semibold text-nuit-800 ring-1 ring-nuit-900/10">
+          <UserRound className="h-4 w-4" aria-hidden /> {String(user.prenom || 'Mon compte').split(/\s+/)[0]}
+        </span>
       </span>
     );
   }
@@ -113,6 +120,13 @@ export function Navbar({ ouvertes = [] }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/voix" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+                <Mic className="h-4 w-4 text-brique-500" aria-hidden />
+                <span className="flex-1">Prête ta voix</span>
+                <span className="text-xs font-normal text-ardoise">enregistrer ta langue</span>
+              </Link>
+            </li>
           </ul>
           <div className="mt-3 sm:hidden"><Compte /></div>
         </nav>
