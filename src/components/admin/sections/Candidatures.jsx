@@ -10,6 +10,7 @@ import {
   Badge, Bouton, BoutonCopier, Carte, Champ, Chargement, Choix, Erreur, Fenetre, Vide, classeChamp, date, NOM_LANGUE, useAdmin, useCharger,
 } from '../outils';
 import { lienWhatsapp, messageContact, messageInvitation } from '../messages';
+import { HORS_RDC, NOMS_PROVINCES } from '@/lib/lieux';
 
 const STATUTS = [
   ['nouvelle', 'Nouvelles'],
@@ -34,7 +35,8 @@ export function voixProbable(c) {
 
 export default function Candidatures() {
   const [statut, setStatut] = useState('nouvelle');
-  const { donnees, erreur, chargement, recharger } = useCharger(`/candidatures?statut=${statut}`);
+  const [province, setProvince] = useState('');
+  const { donnees, erreur, chargement, recharger } = useCharger(`/candidatures?statut=${statut}${province ? `&province=${encodeURIComponent(province)}` : ''}`);
   const [invitation, setInvitation] = useState(null);
   const compte = donnees?.compte || {};
   const liste = donnees?.data || [];
@@ -47,6 +49,10 @@ export default function Candidatures() {
             {l} <span className="ml-1 tabular-nums opacity-70">{compte[v] || 0}</span>
           </button>
         ))}
+        <select value={province} onChange={(e) => setProvince(e.target.value)} aria-label="Filtrer par province" className="min-h-[40px] rounded-full border border-nuit-900/15 bg-paper px-4 text-sm font-semibold text-nuit-800">
+          <option value="">Toutes les provinces</option>
+          {[...NOMS_PROVINCES, HORS_RDC].map((p) => <option key={p} value={p}>{p}</option>)}
+        </select>
       </div>
       {erreur && <Erreur message={erreur} recharger={recharger} />}
       {chargement && !donnees ? <Chargement /> : !liste.length ? (
@@ -115,7 +121,8 @@ function CarteCandidature({ c, onChange, onInviter }) {
       <dl className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
         <div><dt className="inline text-ardoise">Langues : </dt><dd className="inline font-semibold">{langues.map((l) => NOM_LANGUE[l] || l).join(', ')}</dd></div>
         <div><dt className="inline text-ardoise">Souhaite : </dt><dd className="inline">{ROLE[c.role] || c.role}</dd></div>
-        <div><dt className="inline text-ardoise">Ville : </dt><dd className="inline">{c.ville || '—'}</dd></div>
+        <div><dt className="inline text-ardoise">Vit à : </dt><dd className="inline">{[c.ville, c.province].filter(Boolean).join(', ') || '—'}</dd></div>
+        <div><dt className="inline text-ardoise">A grandi : </dt><dd className="inline">{c.provinceOrigine || '—'}</dd></div>
         <div><dt className="inline text-ardoise">Langue maternelle : </dt><dd className="inline">{c.langueMaternelle ? 'oui' : 'non, apprise plus tard'}</dd></div>
         <div><dt className="inline text-ardoise">Disponibilité : </dt><dd className="inline">{c.disponibilite || '—'}</dd></div>
         <div><dt className="inline text-ardoise">Téléphone : </dt><dd className="inline tabular-nums">{c.telephone}</dd></div>

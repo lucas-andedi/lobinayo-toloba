@@ -10,6 +10,7 @@ import { LANGUES } from '@/lib/langues/langues';
 import { suivre } from '@/lib/suivi';
 import { TableauStudio } from '@/components/studio/TableauStudio';
 import { MesContrats, SignerContrat } from '@/components/studio/Contrat';
+import { HORS_RDC, NOMS_PROVINCES } from '@/lib/lieux';
 
 /**
  * LE STUDIO DES VOIX. Un locuteur se connecte (compte Lobinayo), entre son
@@ -181,7 +182,7 @@ function Inscription({ token, onFait, deja }) {
         <label className="block"><span className="mb-1 block text-sm font-semibold">Ton année de naissance</span><input id="studio-annee" type="number" inputMode="numeric" required min={1920} max={new Date().getFullYear() - 14} value={f.anneeNaissance} onChange={(e) => setF({ ...f, anneeNaissance: e.target.value })} className={champ} placeholder="1990" /><span className="mt-1 block text-xs text-ardoise">Elle range ta voix : jeune (18 à 35 ans) ou aînée (50 ans et plus).</span></label>
         <label className="block"><span className="mb-1 block text-sm font-semibold">Ton numéro (WhatsApp, pour le paiement)</span><input id="studio-tel" type="tel" inputMode="tel" value={f.telephone} onChange={(e) => setF({ ...f, telephone: e.target.value })} className={champ} placeholder="+243 81 234 5678" /></label>
       </div>
-      <label className="block"><span className="mb-1 block text-sm font-semibold">Où as-tu grandi ? (ville, province)</span><input id="studio-region" value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={champ} /></label>
+      <label className="block"><span className="mb-1 block text-sm font-semibold">La province où tu as grandi</span><select id="studio-region" value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={champ}><option value="">Choisir une province</option>{[...NOMS_PROVINCES, HORS_RDC].map((p) => <option key={p} value={p}>{p}</option>)}</select><span className="mt-1 block text-xs text-ardoise">Elle compte pour l’accent de ta voix.</span></label>
       <p className="rounded-2xl bg-sable/40 p-4 text-sm leading-relaxed text-nuit-800">Juste après, tu liras ton contrat de prestation, rempli à ton nom : ce que tu fais, ton forfait, les droits sur tes enregistrements. Tu le signes en ligne et tu en reçois une copie.</p>
       {etat && etat !== 'envoi' && <p className="text-sm font-semibold text-brique-600">{etat}</p>}
       <button type="submit" disabled={etat === 'envoi'} className={`${bouton} w-full bg-teal-500 text-white`}>{etat === 'envoi' ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}Entrer au studio</button>

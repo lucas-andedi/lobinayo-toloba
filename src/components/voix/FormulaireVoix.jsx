@@ -11,10 +11,13 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
 import { suivre } from '@/lib/suivi';
+import { AUTRE, CANAUX, DISPONIBILITES, HORS_RDC, PROVINCES } from '@/lib/lieux';
 
 const ANNEE = new Date().getFullYear();
 const champ = 'min-h-[48px] w-full rounded-xl border border-nuit-900/15 bg-white px-3 text-base focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100';
-const VIDE = { nom: '', telephone: '', email: '', langues: [], role: '', genre: '', anneeNaissance: '', ville: '', langueMaternelle: 'oui', disponibilite: '', connu: '', message: '', siteWeb: '' };
+const VIDE = { nom: '', telephone: '', email: '', langues: [], role: '', genre: '', anneeNaissance: '', province: '', ville: '', villeAutre: '', provinceOrigine: '', langueMaternelle: 'oui', disponibilites: [], connu: '', connuAutre: '', message: '', siteWeb: '' };
+// Les listes gardent la fleche du telephone : on voit tout de suite qu'elles se deroulent.
+const choix = `${champ} cursor-pointer pr-3`;
 
 function Pastilles({ nom, valeur, options, onChange, multiple = false }) {
   return (
@@ -91,10 +94,13 @@ export function FormulaireVoix() {
           role: f.role,
           genre: f.genre,
           anneeNaissance: annee,
-          ville: f.ville.trim() || undefined,
+          province: f.province || undefined,
+          ville: (f.ville === AUTRE ? f.villeAutre.trim() : f.ville) || undefined,
+          provinceOrigine: f.provinceOrigine || undefined,
           langueMaternelle: f.langueMaternelle === 'oui',
-          disponibilite: f.disponibilite.trim() || undefined,
-          connu: f.connu.trim() || undefined,
+          // Les cases cochees, dans l'ordre de la semaine, separees par « · » (lisibles et faciles a relire en machine).
+          disponibilite: DISPONIBILITES.filter((d) => f.disponibilites.includes(d)).join(' · ') || undefined,
+          connu: (f.connu === AUTRE ? `Autre : ${f.connuAutre.trim()}` : f.connu) || undefined,
           message: f.message.trim() || undefined,
           siteWeb: f.siteWeb,
         },
@@ -138,10 +144,42 @@ export function FormulaireVoix() {
         <Bloc champ id="c-email" libelle="Ton e-mail (facultatif)" erreur={erreurs.email}>
           <input value={f.email} onChange={maj('email')} type="email" autoComplete="email" className={champ} maxLength={160} />
         </Bloc>
-        <Bloc champ id="c-ville" libelle="Ta ville (et où tu as grandi)" erreur={erreurs.ville}>
-          <input value={f.ville} onChange={maj('ville')} className={champ} maxLength={120} placeholder="Kinshasa, grandi à Mbandaka" />
+        <Bloc champ id="c-province" libelle="La province où tu vis" erreur={erreurs.province}>
+          <select value={f.province} onChange={(e) => setF((x) => ({ ...x, province: e.target.value, ville: '', villeAutre: '' }))} className={choix}>
+            <option value="">Choisir une province</option>
+            {PROVINCES.map((p) => <option key={p.nom} value={p.nom}>{p.nom}</option>)}
+            <option value={HORS_RDC}>{HORS_RDC}</option>
+          </select>
         </Bloc>
       </div>
+
+      {f.province && (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {f.province !== HORS_RDC ? (
+            <Bloc champ id="c-ville" libelle={f.province === 'Kinshasa' ? 'Ta commune' : 'Ta ville ou ton territoire'} erreur={erreurs.ville}>
+              <select value={f.ville} onChange={maj('ville')} className={choix}>
+                <option value="">{f.province === 'Kinshasa' ? 'Choisir une commune' : 'Choisir une ville'}</option>
+                {PROVINCES.find((p) => p.nom === f.province)?.villes.map((v) => <option key={v} value={v}>{v}</option>)}
+                <option value={AUTRE}>Autre (je l’écris)</option>
+              </select>
+            </Bloc>
+          ) : null}
+          {(f.ville === AUTRE || f.province === HORS_RDC) && (
+            <Bloc champ id="c-villeAutre" libelle={f.province === HORS_RDC ? 'Ta ville et ton pays' : 'Écris ta ville ou ton territoire'} erreur={erreurs.villeAutre}>
+              <input value={f.villeAutre} onChange={maj('villeAutre')} className={champ} maxLength={120} placeholder={f.province === HORS_RDC ? 'Brazzaville, Congo' : ''} />
+            </Bloc>
+          )}
+        </div>
+      )}
+
+      <Bloc champ id="c-provinceOrigine" libelle="La province où tu as grandi" erreur={erreurs.provinceOrigine} aide="Elle compte pour l’accent : une voix de Mbandaka ne sonne pas comme une voix de Kinshasa.">
+        <select value={f.provinceOrigine} onChange={maj('provinceOrigine')} className={`${choix} sm:max-w-[calc(50%-0.625rem)]`}>
+          <option value="">Choisir une province</option>
+          {f.province && f.province !== HORS_RDC && <option value={f.province}>La même ({f.province})</option>}
+          {PROVINCES.filter((p) => p.nom !== f.province).map((p) => <option key={p.nom} value={p.nom}>{p.nom}</option>)}
+          <option value={HORS_RDC}>{HORS_RDC}</option>
+        </select>
+      </Bloc>
 
       <Bloc id="c-langues" libelle="La ou les langues que tu parles depuis l’enfance *" erreur={erreurs.langues}>
         <Pastilles nom="langues" multiple valeur={f.langues} onChange={maj('langues')} options={LANGUES.map((l) => [l.cle, l.nom])} />
@@ -164,13 +202,22 @@ export function FormulaireVoix() {
         </Bloc>
       </div>
 
+      <Bloc id="c-disponibilite" libelle="Quand es-tu disponible ?" erreur={erreurs.disponibilite} aide="Coche tout ce qui te convient.">
+        <Pastilles nom="disponibilites" multiple valeur={f.disponibilites} onChange={maj('disponibilites')} options={DISPONIBILITES.map((d) => [d, d])} />
+      </Bloc>
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <Bloc champ id="c-disponibilite" libelle="Tes disponibilités" erreur={erreurs.disponibilite}>
-          <input value={f.disponibilite} onChange={maj('disponibilite')} className={champ} maxLength={120} placeholder="Le soir en semaine, le samedi matin…" />
-        </Bloc>
         <Bloc champ id="c-connu" libelle="Comment as-tu connu Toloba ?" erreur={erreurs.connu}>
-          <input value={f.connu} onChange={maj('connu')} className={champ} maxLength={120} placeholder="Un ami, WhatsApp, Facebook…" />
+          <select value={f.connu} onChange={maj('connu')} className={choix}>
+            <option value="">Choisir</option>
+            {CANAUX.map((c) => <option key={c} value={c}>{c === AUTRE ? 'Autrement (je l’écris)' : c}</option>)}
+          </select>
         </Bloc>
+        {f.connu === AUTRE && (
+          <Bloc champ id="c-connuAutre" libelle="Comment ?" erreur={erreurs.connuAutre}>
+            <input value={f.connuAutre} onChange={maj('connuAutre')} className={champ} maxLength={100} />
+          </Bloc>
+        )}
       </div>
 
       <Bloc champ id="c-message" libelle="Un mot pour l’équipe (facultatif)" erreur={erreurs.message}>
