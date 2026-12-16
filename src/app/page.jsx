@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Heart, Languages, MapPin, Mic, Music, RotateCcw, School, Timer, WifiOff } from 'lucide-react';
+import { ArrowRight, BookOpen, Heart, Languages, Mic, Music, RotateCcw, Timer, WifiOff } from 'lucide-react';
 
 import { LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
 import { Avancee } from '@/components/langues/Avancee';
@@ -90,18 +90,6 @@ export default function Accueil() {
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-creme/85">
               Toloba t’apprend le lingala, le kiswahili, le kikongo ya leta et le tshiluba, les quatre langues nationales de la RD Congo. Des leçons de quelques minutes sur ton téléphone, du premier bonjour jusqu’aux discussions du marché et de la famille.
             </p>
-            <ul className="mt-6 max-w-xl space-y-3 text-[15px] leading-relaxed text-creme/80">
-              {[
-                [MapPin, 'Faite pour le Congo.', 'Les grandes applications de langues ne proposent ni le lingala, ni le tshiluba, ni le kikongo ya leta. Ici, chaque phrase vient de la vie d’ici : le taxi-bus, la parcelle, le marché, la famille.'],
-                [School, 'Fidèle à l’école.', 'La même orthographe et les mêmes mots que les manuels du programme national. Les enfants y apprennent aussi à lire dans leur langue.'],
-                [BookOpen, 'Expliquée en français.', 'La grammaire dite simplement, un dictionnaire, un traducteur, des conversations à jouer et des chansons à chanter.'],
-              ].map(([Icone, titre, texte]) => (
-                <li key={titre} className="flex gap-3">
-                  <Icone className="mt-1 h-5 w-5 shrink-0 text-or-300" aria-hidden />
-                  <span><b className="font-semibold text-creme">{titre}</b> {texte}</span>
-                </li>
-              ))}
-            </ul>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="#langues" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 shadow-glow transition hover:-translate-y-0.5 hover:bg-or-300">
                 Choisir ma langue <ArrowRight className="h-5 w-5" aria-hidden />
