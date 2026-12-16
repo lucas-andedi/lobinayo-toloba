@@ -11,11 +11,10 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
 import { suivre } from '@/lib/suivi';
-import { AUTRE, CANAUX, DISPONIBILITES, HORS_RDC, PROVINCES } from '@/lib/lieux';
+import { AUTRE, CANAUX, DISPONIBILITES, HORS_RDC, PROVINCES, TRANCHES_AGE } from '@/lib/lieux';
 
-const ANNEE = new Date().getFullYear();
 const champ = 'min-h-[48px] w-full rounded-xl border border-nuit-900/15 bg-white px-3 text-base focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100';
-const VIDE = { nom: '', telephone: '', email: '', langues: [], role: '', genre: '', anneeNaissance: '', province: '', ville: '', villeAutre: '', provinceOrigine: '', langueMaternelle: 'oui', disponibilites: [], connu: '', connuAutre: '', message: '', siteWeb: '' };
+const VIDE = { nom: '', telephone: '', email: '', langues: [], role: '', genre: '', trancheAge: '', province: '', ville: '', villeAutre: '', provinceOrigine: '', langueMaternelle: 'oui', disponibilites: [], connu: '', connuAutre: '', message: '', siteWeb: '' };
 // Les listes gardent la fleche du telephone : on voit tout de suite qu'elles se deroulent.
 const choix = `${champ} cursor-pointer pr-3`;
 
@@ -74,8 +73,7 @@ export function FormulaireVoix() {
     if (!f.langues.length) err.langues = 'Choisis au moins une langue.';
     if (!f.role) err.role = 'Dis-nous ce que tu veux faire.';
     if (!f.genre) err.genre = 'Ce choix range ta voix parmi les quatre que nous cherchons.';
-    const annee = Number(f.anneeNaissance);
-    if (!annee || annee < 1920 || annee > ANNEE - 16) err.anneeNaissance = 'Une année de naissance valable (il faut avoir au moins 16 ans).';
+    if (!f.trancheAge) err.trancheAge = 'Choisis ta tranche d’âge (il faut avoir au moins 18 ans).';
     setErreurs(err);
     if (Object.keys(err).length) {
       document.getElementById(`c-${Object.keys(err)[0]}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -93,7 +91,7 @@ export function FormulaireVoix() {
           langues: f.langues,
           role: f.role,
           genre: f.genre,
-          anneeNaissance: annee,
+          trancheAge: f.trancheAge,
           province: f.province || undefined,
           ville: (f.ville === AUTRE ? f.villeAutre.trim() : f.ville) || undefined,
           provinceOrigine: f.provinceOrigine || undefined,
@@ -193,12 +191,12 @@ export function FormulaireVoix() {
         <Pastilles nom="role" valeur={f.role} onChange={maj('role')} options={[['locuteur', 'Enregistrer ma voix'], ['relecteur', 'Relire les enregistrements'], ['les-deux', 'Les deux']]} />
       </Bloc>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5">
         <Bloc id="c-genre" libelle="Ta voix *" erreur={erreurs.genre}>
           <Pastilles nom="genre" valeur={f.genre} onChange={maj('genre')} options={[['f', 'Voix de femme'], ['m', 'Voix d’homme']]} />
         </Bloc>
-        <Bloc champ id="c-anneeNaissance" libelle="Ton année de naissance *" erreur={erreurs.anneeNaissance} aide="Nous cherchons des voix de 18 à 35 ans et de 50 ans et plus.">
-          <input value={f.anneeNaissance} onChange={maj('anneeNaissance')} type="number" inputMode="numeric" min={1920} max={ANNEE - 16} className={champ} placeholder="1990" />
+        <Bloc id="c-trancheAge" libelle="Ton âge *" erreur={erreurs.trancheAge} aide="Nous cherchons des voix de 18 à 35 ans et de 50 ans et plus. Il faut avoir au moins 18 ans.">
+          <Pastilles nom="trancheAge" valeur={f.trancheAge} onChange={maj('trancheAge')} options={TRANCHES_AGE} />
         </Bloc>
       </div>
 

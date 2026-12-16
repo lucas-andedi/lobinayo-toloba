@@ -13,6 +13,7 @@ import {
   Badge, Bouton, Carte, Champ, Chargement, Chiffre, Choix, Erreur, Fenetre, Tableau, classeChamp, date, dollars, duree, heures,
   NOM_LANGUE, NOM_VOIX, OPTIONS_LANGUES, nombre, useAdmin, useCharger,
 } from '../outils';
+import { TRANCHES_AGE } from '@/lib/lieux';
 
 const MOYENS = ['Mobile money', 'M-Pesa', 'Airtel Money', 'Orange Money', 'Espèces', 'Virement'];
 
@@ -96,7 +97,7 @@ function FicheParticipant({ id, fermer, aller, onChange }) {
   useEffect(() => {
     if (!p) return;
     setF({
-      role: p.role, voix: p.voix === 'a-preciser' ? `-${p.genre}` : p.voix, anneeNaissance: p.anneeNaissance ?? '', telephone: p.telephone ?? '',
+      role: p.role, voix: p.voix === 'a-preciser' ? `-${p.genre}` : p.voix, trancheAge: p.trancheAge ?? '', telephone: p.telephone ?? '',
       region: p.region ?? '', actif: p.actif, noteAdmin: p.noteAdmin ?? '', nom: p.nom,
     });
     setPaiement({ montant: p.travail?.du ? String(p.travail.du) : '', moyen: 'M-Pesa', reference: '', periodeDu: '', periodeAu: '', note: '' });
@@ -109,7 +110,7 @@ function FicheParticipant({ id, fermer, aller, onChange }) {
     setEtat('envoi');
     try {
       await envoyer('PUT', `/participants/${id}`, {
-        role: f.role, nom: f.nom.trim(), genre, tranche: tranche || null, anneeNaissance: f.anneeNaissance ? Number(f.anneeNaissance) : null,
+        role: f.role, nom: f.nom.trim(), genre, tranche: tranche || null, trancheAge: f.trancheAge || null,
         telephone: f.telephone.trim() || null, region: f.region.trim() || null, actif: f.actif, noteAdmin: f.noteAdmin.trim() || null,
       });
       setEtat('ok');
@@ -184,7 +185,7 @@ function FicheParticipant({ id, fermer, aller, onChange }) {
               <Champ libelle="Voix">
                 <Choix valeur={f.voix} onChange={(v) => setF({ ...f, voix: v })} options={[['jeune-f', 'Jeune femme'], ['jeune-m', 'Jeune homme'], ['aine-f', 'Femme aînée'], ['aine-m', 'Homme aîné'], ['-f', 'Femme, âge à préciser'], ['-m', 'Homme, âge à préciser']]} />
               </Champ>
-              <Champ libelle="Année de naissance"><input inputMode="numeric" value={f.anneeNaissance} onChange={(e) => setF({ ...f, anneeNaissance: e.target.value.replace(/\D/g, '').slice(0, 4) })} className={classeChamp} /></Champ>
+              <Champ libelle="Âge"><Choix valeur={f.trancheAge} onChange={(v) => setF({ ...f, trancheAge: v })} options={[['', 'Non renseignée'], ...TRANCHES_AGE]} /></Champ>
               <Champ libelle="Téléphone (paiement)"><input value={f.telephone} onChange={(e) => setF({ ...f, telephone: e.target.value })} className={classeChamp} /></Champ>
               <Champ libelle="Ville ou région"><input value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={classeChamp} /></Champ>
               <Champ libelle="Note interne"><textarea rows={3} value={f.noteAdmin} onChange={(e) => setF({ ...f, noteAdmin: e.target.value })} className={`${classeChamp} py-2`} /></Champ>

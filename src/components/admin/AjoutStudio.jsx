@@ -28,7 +28,7 @@ export function AjoutStudio({ ouvert, fermer, compte: compteInitial = null, onFa
   const [compte, setCompte] = useState(compteInitial);
   const [q, setQ] = useState('');
   const [resultats, setResultats] = useState(null);
-  const [f, setF] = useState({ langue: 'lingala', role: 'locuteur', voix: 'jeune-f', nom: '', anneeNaissance: '', telephone: '', region: '' });
+  const [f, setF] = useState({ langue: 'lingala', role: 'locuteur', voix: 'jeune-f', nom: '', trancheAge: '', telephone: '', region: '' });
   const [etat, setEtat] = useState(null);
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export function AjoutStudio({ ouvert, fermer, compte: compteInitial = null, onFa
     try {
       await envoyer('POST', '/participants', {
         userId: compte.id, langue: f.langue, role: f.role, nom: f.nom.trim(), genre, tranche: tranche || null,
-        anneeNaissance: f.anneeNaissance ? Number(f.anneeNaissance) : null,
+        trancheAge: f.trancheAge || null,
         telephone: f.telephone.trim() || null, region: f.region.trim() || null,
       });
       setEtat(null);
@@ -111,7 +111,7 @@ export function AjoutStudio({ ouvert, fermer, compte: compteInitial = null, onFa
             <Champ libelle="Rôle"><Choix valeur={f.role} onChange={(v) => setF({ ...f, role: v })} options={[['locuteur', 'Locuteur (enregistre)'], ['relecteur', 'Relecteur (enregistre et relit)']]} /></Champ>
             <Champ libelle="Voix"><Choix valeur={f.voix} onChange={(v) => setF({ ...f, voix: v })} options={OPTIONS_VOIX_AJOUT} /></Champ>
             <Champ libelle="Nom crédité"><input value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} className={classeChamp} /></Champ>
-            <Champ libelle="Année de naissance"><input inputMode="numeric" value={f.anneeNaissance} onChange={(e) => setF({ ...f, anneeNaissance: e.target.value.replace(/\D/g, '').slice(0, 4) })} className={classeChamp} /></Champ>
+            <Champ libelle="Âge"><Choix valeur={f.trancheAge} onChange={(v) => setF({ ...f, trancheAge: v })} options={[['', 'Non renseignée'], ...TRANCHES_AGE]} /></Champ>
             <Champ libelle="Téléphone"><input value={f.telephone} onChange={(e) => setF({ ...f, telephone: e.target.value })} className={classeChamp} /></Champ>
             <Champ libelle="Ville ou région"><input value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={classeChamp} /></Champ>
           </div>

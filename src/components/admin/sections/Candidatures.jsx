@@ -10,7 +10,7 @@ import {
   Badge, Bouton, BoutonCopier, Carte, Champ, Chargement, Choix, Erreur, Fenetre, Vide, classeChamp, date, NOM_LANGUE, useAdmin, useCharger,
 } from '../outils';
 import { lienWhatsapp, messageContact, messageInvitation } from '../messages';
-import { HORS_RDC, NOMS_PROVINCES } from '@/lib/lieux';
+import { HORS_RDC, NOMS_PROVINCES, libelleAge, voixDeTranche } from '@/lib/lieux';
 
 const STATUTS = [
   ['nouvelle', 'Nouvelles'],
@@ -24,9 +24,16 @@ const ROLE = { locuteur: 'Lire (locuteur)', relecteur: 'Relire (relecteur)', 'le
 
 /** L'age et la voix probable (jeune jusqu'a 35 ans, ainee des 50 ans). */
 export function voixProbable(c) {
-  if (!c.anneeNaissance) return { age: null, tranche: null, libelle: 'âge inconnu' };
-  const age = new Date().getFullYear() - c.anneeNaissance;
-  const tranche = age <= 35 ? 'jeune' : age >= 50 ? 'aine' : null;
+  let age = null;
+  let tranche = null;
+  if (c.trancheAge) {
+    age = libelleAge(c.trancheAge);
+    tranche = voixDeTranche(c.trancheAge);
+  } else if (c.anneeNaissance) {
+    const n = new Date().getFullYear() - c.anneeNaissance;
+    age = `${n} ans`;
+    tranche = n <= 35 ? 'jeune' : n >= 50 ? 'aine' : null;
+  } else return { age: null, tranche: null, libelle: 'âge inconnu' };
   const libelle = tranche === 'jeune'
     ? (c.genre === 'f' ? 'jeune femme' : 'jeune homme')
     : tranche === 'aine' ? (c.genre === 'f' ? 'femme aînée' : 'homme aîné') : 'hors des quatre voix (36 à 49 ans)';
@@ -112,7 +119,7 @@ function CarteCandidature({ c, onChange, onInviter }) {
         <div>
           <h3 className="font-display text-lg font-bold text-nuit-900">{c.nom}</h3>
           <p className="text-sm text-ardoise">
-            {c.genre === 'f' ? 'Femme' : 'Homme'}{v.age != null ? `, ${v.age} ans` : ''} · voix probable : <b className={v.tranche ? 'text-nuit-900' : 'text-or-700'}>{v.libelle}</b>
+            {c.genre === 'f' ? 'Femme' : 'Homme'}{v.age != null ? `, ${v.age}` : ''} · voix probable : <b className={v.tranche ? 'text-nuit-900' : 'text-or-700'}>{v.libelle}</b>
           </p>
         </div>
         <Badge ton={TON_STATUT[c.statut]}>{LIB_STATUT[c.statut]}</Badge>

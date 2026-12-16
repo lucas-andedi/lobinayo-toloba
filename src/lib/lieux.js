@@ -55,3 +55,15 @@ export const DISPONIBILITES = ['En semaine, le matin', 'En semaine, l’après-m
 
 /** Comment la personne a connu Toloba. */
 export const CANAUX = ['Un ami ou un proche', 'WhatsApp', 'Facebook', 'TikTok', 'Instagram', 'YouTube', 'La radio ou la télévision', 'L’école ou l’université', 'L’église', 'Le site Lobinayo', AUTRE];
+
+/** Les tranches d'age (meme liste que l'API : TRANCHES_AGE). Il faut avoir 18 ans. */
+export const TRANCHES_AGE = [
+  ['18-25', '18 à 25 ans'],
+  ['26-35', '26 à 35 ans'],
+  ['36-49', '36 à 49 ans'],
+  ['50-59', '50 à 59 ans'],
+  ['60+', '60 ans et plus'],
+];
+export const libelleAge = (t) => TRANCHES_AGE.find(([v]) => v === t)?.[1] ?? null;
+/** La voix d'une tranche : jeune (18 a 35 ans), aine (50 ans et plus), sinon null. */
+export const voixDeTranche = (t) => (t === '18-25' || t === '26-35' ? 'jeune' : t === '50-59' || t === '60+' ? 'aine' : null);

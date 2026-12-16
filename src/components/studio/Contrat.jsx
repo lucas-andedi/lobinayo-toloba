@@ -12,6 +12,7 @@ import { CheckCircle2, Download, FileSignature, Loader2, ShieldCheck } from 'luc
 import { api } from '@/lib/api';
 import { dateKinshasa, telechargerContrat } from '@/lib/contrat-pdf';
 import { LANGUES } from '@/lib/langues/langues';
+import { libelleAge } from '@/lib/lieux';
 
 const bouton = 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-5 font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 disabled:opacity-40';
 
@@ -34,6 +35,7 @@ export function TexteContrat({ contrat }) {
           {p.prestataire.email && <p>Compte Lobinayo : {p.prestataire.email}</p>}
           {p.prestataire.telephone && <p>Téléphone : {p.prestataire.telephone}</p>}
           {p.prestataire.anneeNaissance && <p>Né(e) en {p.prestataire.anneeNaissance}</p>}
+          {!p.prestataire.anneeNaissance && p.prestataire.trancheAge && <p>Âge : {libelleAge(p.prestataire.trancheAge)}</p>}
           <p>{p.prestataire.role === 'relecteur' ? 'Relecteur' : 'Locuteur'} de {p.prestataire.langue}{p.prestataire.voix ? ` (voix : ${p.prestataire.voix})` : ''}</p>
         </div>
       </div>

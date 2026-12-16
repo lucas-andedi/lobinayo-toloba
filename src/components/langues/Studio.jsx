@@ -10,7 +10,7 @@ import { LANGUES } from '@/lib/langues/langues';
 import { suivre } from '@/lib/suivi';
 import { TableauStudio } from '@/components/studio/TableauStudio';
 import { MesContrats, SignerContrat } from '@/components/studio/Contrat';
-import { HORS_RDC, NOMS_PROVINCES } from '@/lib/lieux';
+import { HORS_RDC, NOMS_PROVINCES, TRANCHES_AGE } from '@/lib/lieux';
 
 /**
  * LE STUDIO DES VOIX. Un locuteur se connecte (compte Lobinayo), entre son
@@ -145,7 +145,7 @@ function Carte({ titre, children }) {
 // ---------------------------------------------------------------- inscription
 function Inscription({ token, onFait, deja }) {
   const [ouvert, setOuvert] = useState(!deja);
-  const [f, setF] = useState({ code: '', nom: '', genre: '', anneeNaissance: '', telephone: '', region: '' });
+  const [f, setF] = useState({ code: '', nom: '', genre: '', trancheAge: '', telephone: '', region: '' });
   const [etat, setEtat] = useState(null);
   if (!ouvert) {
     return <button type="button" onClick={() => setOuvert(true)} className="text-sm font-semibold text-teal-700 underline">J’ai un autre code (autre langue, relecture)</button>;
@@ -154,7 +154,7 @@ function Inscription({ token, onFait, deja }) {
     e.preventDefault();
     setEtat('envoi');
     try {
-      await api('/langues/studio/inscription', { method: 'POST', token, body: { code: f.code.trim(), nom: f.nom, genre: f.genre, anneeNaissance: Number(f.anneeNaissance) || undefined, telephone: f.telephone.trim() || undefined, region: f.region || undefined } });
+      await api('/langues/studio/inscription', { method: 'POST', token, body: { code: f.code.trim(), nom: f.nom, genre: f.genre, trancheAge: f.trancheAge || undefined, telephone: f.telephone.trim() || undefined, region: f.region || undefined } });
       setEtat(null);
       setOuvert(false);
       onFait();
@@ -179,7 +179,7 @@ function Inscription({ token, onFait, deja }) {
         </div>
       </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block"><span className="mb-1 block text-sm font-semibold">Ton année de naissance</span><input id="studio-annee" type="number" inputMode="numeric" required min={1920} max={new Date().getFullYear() - 14} value={f.anneeNaissance} onChange={(e) => setF({ ...f, anneeNaissance: e.target.value })} className={champ} placeholder="1990" /><span className="mt-1 block text-xs text-ardoise">Elle range ta voix : jeune (18 à 35 ans) ou aînée (50 ans et plus).</span></label>
+        <label className="block"><span className="mb-1 block text-sm font-semibold">Ton âge</span><select id="studio-age" required value={f.trancheAge} onChange={(e) => setF({ ...f, trancheAge: e.target.value })} className={champ}><option value="">Choisir une tranche d’âge</option>{TRANCHES_AGE.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select><span className="mt-1 block text-xs text-ardoise">Il range ta voix : jeune (18 à 35 ans) ou aînée (50 ans et plus).</span></label>
         <label className="block"><span className="mb-1 block text-sm font-semibold">Ton numéro (WhatsApp, pour le paiement)</span><input id="studio-tel" type="tel" inputMode="tel" value={f.telephone} onChange={(e) => setF({ ...f, telephone: e.target.value })} className={champ} placeholder="+243 81 234 5678" /></label>
       </div>
       <label className="block"><span className="mb-1 block text-sm font-semibold">La province où tu as grandi</span><select id="studio-region" value={f.region} onChange={(e) => setF({ ...f, region: e.target.value })} className={champ}><option value="">Choisir une province</option>{[...NOMS_PROVINCES, HORS_RDC].map((p) => <option key={p} value={p}>{p}</option>)}</select><span className="mt-1 block text-xs text-ardoise">Elle compte pour l’accent de ta voix.</span></label>

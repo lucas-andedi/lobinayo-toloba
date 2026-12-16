@@ -10,6 +10,8 @@
 // signature electronique d'Idolo Technologies : n'importe qui peut la verifier
 // sur toloba.lobinayo.com/contrat/verifier.
 
+import { libelleAge } from './lieux';
+
 const NUIT = '#0C2A3A';
 const ENCRE = '#13232C';
 const TEAL = '#0F7C6C';
@@ -241,7 +243,7 @@ export async function fabriquerContrat(copie) {
   const p = contrat.parties;
   const blocs = [
     ['Entre', [`${p.idolo.nom}`, p.idolo.adresse, `RCCM : ${p.idolo.rccm}`, `Id. Nat. : ${p.idolo.idnat} · N° Impôt : ${p.idolo.impot}`, `Représentée par ${p.idolo.representant}, ${p.idolo.qualite}`, '(ci-après « Idolo Technologies »)']],
-    ['Et', [p.prestataire.nom, p.prestataire.email ? `Compte Lobinayo : ${p.prestataire.email}` : null, p.prestataire.telephone ? `Téléphone : ${p.prestataire.telephone}` : null, p.prestataire.anneeNaissance ? `Né(e) en ${p.prestataire.anneeNaissance}` : null, p.prestataire.region ? `Région : ${p.prestataire.region}` : null, `${p.prestataire.role === 'relecteur' ? 'Relecteur' : 'Locuteur'} de ${p.prestataire.langue}${p.prestataire.voix ? ` (voix : ${p.prestataire.voix})` : ''}`, '(ci-après « le Prestataire »)'].filter(Boolean)],
+    ['Et', [p.prestataire.nom, p.prestataire.email ? `Compte Lobinayo : ${p.prestataire.email}` : null, p.prestataire.telephone ? `Téléphone : ${p.prestataire.telephone}` : null, p.prestataire.anneeNaissance ? `Né(e) en ${p.prestataire.anneeNaissance}` : null, !p.prestataire.anneeNaissance && p.prestataire.trancheAge ? `Âge : ${libelleAge(p.prestataire.trancheAge)}` : null, p.prestataire.region ? `Région : ${p.prestataire.region}` : null, `${p.prestataire.role === 'relecteur' ? 'Relecteur' : 'Locuteur'} de ${p.prestataire.langue}${p.prestataire.voix ? ` (voix : ${p.prestataire.voix})` : ''}`, '(ci-après « le Prestataire »)'].filter(Boolean)],
   ];
   const colL = (UTILE - 6) / 2;
   doc.setFontSize(8.6);
