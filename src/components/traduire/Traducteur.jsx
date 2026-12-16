@@ -212,8 +212,8 @@ function Proches({ proches }) {
       <p className="mt-1 text-sm text-ardoise">Des phrases du cours qui partagent des mots avec ton texte.</p>
       <ul className="mt-3 space-y-3">
         {proches.map((x) => (
-          <li key={`${x.langue}-${x.texte}`} className="rounded-2xl bg-creme p-3" style={{ borderLeft: `4px solid ${FICHES[x.langue]?.couleur ?? '#0C2A3A'}` }}>
-            <p className="font-semibold text-nuit-900" lang={CODES[x.langue]}>{x.texte}</p>
+          <li key={`${x.langue}-${x.texte}`} className="rounded-2xl bg-creme p-3">
+            <p className="flex items-baseline gap-2 font-semibold text-nuit-900" lang={CODES[x.langue]}><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: FICHES[x.langue]?.couleur ?? '#0C2A3A' }} aria-hidden />{x.texte}</p>
             <p className="text-sm text-nuit-800" lang="fr">{x.fr}</p>
             <p className="mt-0.5 text-xs text-ardoise">{nomDe(x.langue)}{x.aVerifier ? ' · attend la relecture d’un locuteur' : ''}</p>
           </li>
@@ -652,7 +652,7 @@ export function Traducteur({ ouvertes = [] }) {
                 <button type="button" onClick={() => reprendre(x)} className="block min-h-[48px] w-full rounded-2xl bg-paper px-4 py-2.5 text-left ring-1 ring-nuit-900/10 hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
                   <span className="block text-xs font-bold text-ardoise">{nomDe(x.de)} → {nomDe(x.vers)}</span>
                   <span className="block truncate text-nuit-900" lang={CODES[x.de]}>{x.texte}</span>
-                  {x.traduction && <span className="mt-0.5 block truncate border-l-4 pl-2 text-sm font-semibold text-nuit-800" style={{ borderColor: FICHES[x.vers]?.couleur }} lang={CODES[x.vers]}>{x.traduction}</span>}
+                  {x.traduction && <span className="mt-0.5 flex items-baseline gap-2 truncate text-sm font-semibold text-nuit-800" lang={CODES[x.vers]}><span className="h-2 w-2 shrink-0 rounded-full" style={{ background: FICHES[x.vers]?.couleur }} aria-hidden /><span className="truncate">{x.traduction}</span></span>}
                 </button>
               </li>
             ))}

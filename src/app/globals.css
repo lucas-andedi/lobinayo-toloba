@@ -197,8 +197,9 @@
 }
 .editeur-riche blockquote {
   margin: 0 0 0.6rem;
-  padding: 0.35rem 0.75rem;
-  border-left: 3px solid rgba(224, 169, 60, 0.6);
+  padding: 0.5rem 0.85rem;
+  background: rgba(224, 169, 60, 0.1);
+  border-radius: 0.75rem;
   font-style: italic;
 }
 .editeur-riche a {
