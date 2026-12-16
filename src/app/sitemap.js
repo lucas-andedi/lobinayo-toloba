@@ -8,6 +8,7 @@ export default function sitemap() {
   const page = (chemin, priorite = 0.6) => ({ url: `${SITE_URL}${chemin}`, changeFrequency: 'weekly', priority: priorite });
   return [
     page('/', 1),
+    page('/traduire', 0.8),
     page('/voix', 0.7),
     ...languesOuvertes().flatMap((c) => [
       page(`/${c.langue}`, 0.9),

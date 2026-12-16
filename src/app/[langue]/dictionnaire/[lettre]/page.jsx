@@ -6,6 +6,7 @@ import { metadonnees } from '@/lib/seo';
 import { EnteteLangue } from '@/components/langues/EnteteLangue';
 import { Credits } from '@/components/langues/Credits';
 import { Variete } from '@/components/langues/RechercheDico';
+import { ancreMot } from '@/lib/langues/traducteur';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,12 +31,20 @@ export default function PageLettre({ params }) {
   if (!d) notFound();
   const entrees = d.entrees.filter((e) => lettreDe(e.mot) === params.lettre);
   if (!entrees.length) notFound();
+  // L'ancre d'un mot (le traducteur y renvoie), posee sur sa premiere entree seulement.
+  const ancres = new Set();
+  const ancre = (mot) => {
+    const a = ancreMot(mot);
+    if (ancres.has(a)) return undefined;
+    ancres.add(a);
+    return a;
+  };
   return (
     <main className="pb-10">
       <EnteteLangue cours={c} actif="dictionnaire" titre={`Les mots en ${nomLettre(params.lettre)}`} intro={`${entrees.length} mots en ${c.meta.nom.toLowerCase()}.`} etapes={[{ href: `/${c.langue}/dictionnaire`, libelle: 'Dictionnaire' }]} />
       <dl className="mx-auto mt-8 w-full max-w-4xl divide-y divide-nuit-900/10 rounded-2xl bg-paper px-4 ring-1 ring-nuit-900/10 sm:px-6">
         {entrees.map((e) => (
-          <div key={`${e.mot}-${e.variete ?? ''}`} className="py-3">
+          <div key={`${e.mot}-${e.variete ?? ''}`} id={ancre(e.mot)} className="scroll-mt-24 py-3">
             <dt>
               <strong className="text-lg text-nuit-900">{e.mot}</strong>
               {e.nature && <span className="ml-2 text-xs text-ardoise">{e.nature}</span>}

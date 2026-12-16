@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Heart, Mic, Music, RotateCcw, Timer, WifiOff } from 'lucide-react';
+import { ArrowRight, BookOpen, Heart, Languages, Mic, Music, RotateCcw, Timer, WifiOff } from 'lucide-react';
 
 import { LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
 import { Avancee } from '@/components/langues/Avancee';
@@ -144,6 +144,30 @@ export default function Accueil() {
             );
           })}
         </ul>
+      </section>
+
+      {/* ------------------------------------------------ Le traducteur */}
+      <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6" aria-labelledby="titre-traduire">
+        <form action="/traduire" method="get" className="flex flex-col gap-4 rounded-[1.75rem] bg-nuit-900 p-6 text-creme shadow-card sm:p-8 lg:flex-row lg:items-end">
+          <div className="lg:max-w-xs">
+            <h2 id="titre-traduire" className="flex items-center gap-2 text-2xl text-creme sm:text-3xl"><Languages className="h-7 w-7 text-or-300" aria-hidden /> Traduire</h2>
+            <p className="mt-2 text-creme/80">Une phrase, un mot : le cours et le dictionnaire de Toloba d’abord, la machine ensuite.</p>
+          </div>
+          <input type="hidden" name="de" value="francais" />
+          <label className="min-w-0 flex-1">
+            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-or-300">En français</span>
+            <input name="t" maxLength={600} placeholder="Bonjour, comment vas-tu ?" className="min-h-[48px] w-full rounded-2xl border-2 border-creme/20 bg-creme px-4 text-base text-nuit-900 placeholder:text-ardoise focus:border-or-300 focus:outline-none" />
+          </label>
+          <label className="lg:w-48">
+            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-or-300">Vers</span>
+            <select name="vers" defaultValue={langues[0]?.cle} className="min-h-[48px] w-full rounded-2xl border-2 border-creme/20 bg-creme px-3 text-base font-bold text-nuit-900 focus:border-or-300 focus:outline-none">
+              {langues.map((l) => <option key={l.cle} value={l.cle}>{l.nom}</option>)}
+            </select>
+          </label>
+          <button type="submit" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
+            Traduire <ArrowRight className="h-4 w-4" aria-hidden />
+          </button>
+        </form>
       </section>
 
       {/* ------------------------------------------------ Lire et ecrire */}

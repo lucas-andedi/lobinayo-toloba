@@ -20,6 +20,7 @@ export function Footer({ ouvertes = [] }) {
             {LANGUES.filter((l) => ouvertes.includes(l.cle)).map((l) => (
               <li key={l.cle}><Link href={`/${l.cle}`} className="text-creme/85 hover:text-creme">{l.nom}</Link></li>
             ))}
+            <li><Link href="/traduire" className="text-creme/85 hover:text-creme">Traduire</Link></li>
           </ul>
         </nav>
         <nav aria-label="La famille Lobinayo">

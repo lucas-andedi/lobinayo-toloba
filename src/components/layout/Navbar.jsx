@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Flame, LayoutDashboard, LogIn, LogOut, Menu, Mic, ShieldCheck, UserRound, X } from 'lucide-react';
+import { ChevronDown, Flame, Languages, LayoutDashboard, LogIn, LogOut, Menu, Mic, ShieldCheck, UserRound, X } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
@@ -205,6 +205,13 @@ export function Navbar({ ouvertes = [] }) {
               {l.nom}
             </Link>
           ))}
+          <Link
+            href="/traduire"
+            aria-current={chemin === '/traduire' ? 'page' : undefined}
+            className={`ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${chemin === '/traduire' ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}
+          >
+            <Languages className="h-4 w-4" aria-hidden /> Traduire
+          </Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <Serie />
@@ -233,6 +240,13 @@ export function Navbar({ ouvertes = [] }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/traduire" aria-current={chemin === '/traduire' ? 'page' : undefined} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+                <Languages className="h-4 w-4 text-teal-700" aria-hidden />
+                <span className="flex-1">Traduire</span>
+                <span className="text-xs font-normal text-ardoise">une phrase, un mot</span>
+              </Link>
+            </li>
             <li>
               <Link href="/voix" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                 <Mic className="h-4 w-4 text-brique-500" aria-hidden />

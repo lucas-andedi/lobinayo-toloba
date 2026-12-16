@@ -1,7 +1,7 @@
 // LOBINAYO Toloba. LA MESURE D'AUDIENCE, ANONYME.
 //
 // Ce qu'on compte : les pages vues, les lecons commencees et finies, les
-// ecoutes, les recherches du dictionnaire, les parties de jeu… pour savoir ce
+// ecoutes, les recherches du dictionnaire, les traductions, les parties de jeu… pour savoir ce
 // qui sert et ce qui ne sert pas. Ce qu'on NE garde PAS : ni nom, ni adresse IP,
 // ni cookie. L'appareil tire un identifiant au hasard (localStorage), qui ne
 // dit rien de la personne ; s'il est efface, le visiteur redevient nouveau.
@@ -12,7 +12,7 @@
 // ferme) vers POST /api/langues/stats. Aucune erreur n'est jamais montree :
 // une mesure perdue ne doit rien casser.
 
-const TYPES = new Set(['vue', 'lecon-debut', 'lecon-fin', 'revision-fin', 'conversation', 'chanson', 'dico', 'ecoute', 'jeu', 'signalement', 'studio-envoi', 'candidature']);
+const TYPES = new Set(['vue', 'lecon-debut', 'lecon-fin', 'revision-fin', 'conversation', 'chanson', 'dico', 'ecoute', 'jeu', 'signalement', 'studio-envoi', 'candidature', 'traduction']);
 const LANGUES = new Set(['lingala', 'kiswahili', 'kikongo', 'tshiluba']);
 const CLE = 'toloba-visiteur';
 const API = process.env.NEXT_PUBLIC_API_URL ?? '';

@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  AudioLines, BarChart3, BookOpenText, ClipboardList, Flag, Gauge, Headphones, KeyRound, LogIn, Settings, UserCog, Users,
+  AudioLines, BarChart3, BookOpenText, ClipboardList, Flag, Gauge, Headphones, KeyRound, Languages, LogIn, Settings, UserCog, Users,
 } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
@@ -26,6 +26,7 @@ import Invitations from './sections/Invitations';
 import Utilisateurs from './sections/Utilisateurs';
 import Contenus from './sections/Contenus';
 import Signalements from './sections/Signalements';
+import Traductions from './sections/Traductions';
 import Reglages from './sections/Reglages';
 
 export const ONGLETS = [
@@ -39,6 +40,7 @@ export const ONGLETS = [
   { cle: 'utilisateurs', nom: 'Utilisateurs', icone: UserCog, Composant: Utilisateurs },
   { cle: 'contenus', nom: 'Contenus', icone: BookOpenText, Composant: Contenus, compteur: 'correctionsEnAttente' },
   { cle: 'signalements', nom: 'Signalements', icone: Flag, Composant: Signalements, compteur: 'signalementsOuverts' },
+  { cle: 'traductions', nom: 'Traductions', icone: Languages, Composant: Traductions },
   { cle: 'reglages', nom: 'Réglages', icone: Settings, Composant: Reglages },
 ];
 
