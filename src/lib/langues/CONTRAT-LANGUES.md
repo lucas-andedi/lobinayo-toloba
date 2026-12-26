@@ -469,3 +469,21 @@ l'usage du corpus est autorisé, l'éditeur ne demande pas de mention (consigne 
 propriétaire, 26 décembre 2026). Aucun texte du site ne nomme l'éditeur du corpus, et une entrée `corpus`
 n'affiche aucune étiquette de source (seulement « Sens à confirmer » si elle
 porte `aVerifier`).
+
+## 15. Les mots du lexique GATITOS
+
+Le lexique GATITOS (Google, jeu SMOL, CC BY 4.0) fournit des mots traduits de
+l'anglais pour le lingala, le tshiluba et le kituba. Un mot n'entre au
+dictionnaire que s'il est recoupé par le corpus aligné (§14), puis trié : tête
+d'article = lemme dans la graphie du cours (GATITOS se trompe souvent de
+graphie ou donne une forme conjuguée), sens traduits de l'anglais et vérifiés
+au concordancier, aucun terme religieux. Outils : `corpus/gatitos.py`, puis
+`corpus/dictionnaire/integrer_gatitos.py` (essai à blanc par défaut).
+
+Une telle entrée porte `"source": "gatitos"`,
+`"lien": "https://huggingface.co/datasets/google/smol"`, `"traduitDe": "en"`
+et `"aVerifier": true` si le sens n'est pas montré par au moins deux phrases.
+Le site affiche « GATITOS · sens traduit de l'anglais », plus « sens à
+confirmer » le cas échéant. Contrairement au corpus, la licence CC BY **exige**
+le crédit : l'entrée `GATITOS` de `credits` doit rester, et `construire.mjs` la
+garde avec les entrées lors d'une reconstruction. Même rangement qu'au §14.

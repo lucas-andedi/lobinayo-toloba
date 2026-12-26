@@ -679,8 +679,8 @@ for (const L of LANGUES) {
       if (e.variete === 'les deux') { dejaLa.add(cle(e.mot, 'kituba')); dejaLa.add(cle(e.mot, 'kikongo')); }
       dejaLa.add(cle(e.mot, e.variete));
     }
-    gardes = (actuel.entrees || []).filter((e) => (e.source === 'programme-national' || e.source === 'corpus') && !dejaLa.has(cle(e.mot, e.variete)));
-    creditsGardes = (actuel.credits || []).filter((c) => /minist|programme national/i.test(`${c.source || ''} ${c.texte || ''}`));
+    gardes = (actuel.entrees || []).filter((e) => (e.source === 'programme-national' || e.source === 'corpus' || e.source === 'gatitos') && !dejaLa.has(cle(e.mot, e.variete)));
+    creditsGardes = (actuel.credits || []).filter((c) => /minist|programme national|gatitos/i.test(`${c.source || ''} ${c.texte || ''}`));
   }
   entrees.push(...gardes);
   entrees.sort(triMot);
