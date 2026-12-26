@@ -404,3 +404,68 @@ manuels de lecture-écriture, partenariat Toloba »).
 Le parcours d'apprentissage de la lecture (lettres et sons, syllabes, mots,
 phrases), dans l'ordre du programme national, a son propre contrat :
 `LECTURE.md` (même dossier).
+
+## 13. Le niveau 4 : la vie de tous les jours (u28 à u35)
+
+Huit unités sur ce dont on parle vraiment entre amis, en famille et au travail.
+Les thèmes et beaucoup de mots viennent d'un grand corpus de textes traduits
+avec soin dans les quatre langues (publications grand public sur la famille,
+les jeunes, la santé, l'argent, le travail), aligné phrase par phrase avec le
+français. Le corpus montre comment les traducteurs congolais disent vraiment
+« s'inquiéter », « économiser » ou « se réconcilier ». Les textes du cours
+restent les nôtres, écrits pour Toloba, et sans aucun contenu religieux.
+
+| id   | titre (à garder)          | ce qu'on y apprend                                                              |
+|------|---------------------------|---------------------------------------------------------------------------------|
+| `u28`| Les émotions              | joie, tristesse, colère, peur, s'inquiéter, être stressé, se calmer, consoler, dire ce qu'on ressent |
+| `u29`| L'amitié                  | un vrai ami, la confiance, se disputer, se réconcilier, pardonner, garder un secret, la pression des copains |
+| `u30`| L'argent du ménage        | le salaire, dépenser, économiser, la dette, emprunter, prêter, le budget, acheter à crédit |
+| `u31`| Prendre soin de soi       | le sommeil, la fatigue, faire du sport, bien manger, boire de l'eau, l'alcool et le tabac, se laver les mains |
+| `u32`| Parents et ados           | conseiller, obéir, la permission, la règle, la liberté, parler ensemble, être fier de quelqu'un |
+| `u33`| Téléphone et écrans       | le téléphone, appeler, le message, la batterie, le crédit, internet, la photo, passer trop de temps sur l'écran |
+| `u34`| Projets et avenir         | le but, le projet, chercher du travail, le patron, réussir, échouer, recommencer, persévérer |
+| `u35`| Bien vivre entre voisins  | le voisin, aider, partager, le bruit, le conflit, s'excuser, l'honnêteté, tenir sa parole |
+
+Même modèle que les niveaux précédents : 4 leçons par unité (vocabulaire,
+vocabulaire, grammaire, dialogue), avec tout le §7 (scène et feuilleton,
+situations, phrases, `plusLoin`, images). Les unités présentes doivent se
+suivre à partir de `u28`.
+
+Le corpus est hors du dépôt (`/Users/mac/projet/lobinayo/corpus/`). Son
+concordancier montre, pour un mot français ou un mot de la langue, les phrases
+alignées où il apparaît, déjà dans l'orthographe du cours :
+`python3 -I chercher.py <langue> fr "<motif>"`.
+
+- Un mot nouveau du niveau 4 n'entre au lexique sans `aVerifier` que si le
+  corpus l'atteste : au moins 3 phrases où il apparaît avec ce sens. Sinon, il
+  porte `"aVerifier": true`.
+- On reprend les MOTS et les tournures du corpus, jamais ses phrases telles
+  quelles, ni rien de religieux (Dieu, la Bible, la prière, les noms bibliques).
+- Kikongo : le corpus de la RD Congo (kikongo ya leta) est petit. Le kituba
+  de Brazzaville (option `--bible`) est proche mais pas identique. Un mot qui
+  n'est attesté qu'à Brazzaville porte `aVerifier`.
+
+## 14. Les mots du corpus dans le dictionnaire
+
+Chaque `dictionnaire.json` s'enrichit des mots de la vie courante trouvés dans
+le corpus de textes traduits (§13). Une telle entrée porte
+`"source": "corpus"` et `"lien": null`, avec un exemple court tiré du corpus
+et sa traduction : `"exemple": { "texte": "…", "fr": "…" }`. Le mot est donné
+sous sa forme de dictionnaire (infinitif ko-/ku- pour un verbe, singulier pour
+un nom, pluriel dans `"pluriel"`), jamais sous une forme conjuguée.
+`"aVerifier": true` dès que le sens n'est pas évident d'après plusieurs
+phrases. Pas de vocabulaire religieux, pas de noms propres. Kikongo :
+`"variete": "kituba"`.
+
+Chaque fichier garde son rangement : lingala et kikongo dans
+l'ordre de `outils/dictionnaires/construire.mjs` (le test du lingala le
+contrôle), kiswahili et tshiluba avec les mots ajoutés à la fin du tableau (le test du kiswahili le
+contrôle). L'administration corrige les entrées par leur indice : ne jamais
+retrier un dictionnaire pour lequel des corrections sont publiées sans les
+reprendre.
+
+Pas de crédit ni de mention de la source dans `credits` ni ailleurs sur le site :
+l'usage du corpus est autorisé, l'éditeur ne demande pas de mention (consigne du
+propriétaire, 26 décembre 2026). Aucun texte du site ne nomme l'éditeur du corpus, et une entrée `corpus`
+n'affiche aucune étiquette de source (seulement « Sens à confirmer » si elle
+porte `aVerifier`).

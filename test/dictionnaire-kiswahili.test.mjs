@@ -49,11 +49,12 @@ test('programme national : aucun ch, th, dh, gh ni ng\' dans les mots', () => {
   assert.deepEqual(fautes, []);
 });
 
-// L'administration corrige les entrées par leur indice : les mots ajoutés viennent après les autres.
-test('les mots du programme national sont à la fin du tableau', () => {
+// L'administration corrige les entrées par leur indice : les mots ajoutés viennent après les autres
+// (ceux du programme national, puis ceux du corpus, §14).
+test('les mots du programme national et du corpus sont à la fin du tableau', () => {
   const premier = dico.entrees.findIndex((e) => e.source === 'programme-national');
   assert.ok(premier > 0);
-  assert.ok(dico.entrees.slice(premier).every((e) => e.source === 'programme-national'));
+  assert.ok(dico.entrees.slice(premier).every((e) => e.source === 'programme-national' || e.source === 'corpus'));
 });
 
 // Le lexique du cours n'est pas contrôlé ici : il grandit avec les unités, et un

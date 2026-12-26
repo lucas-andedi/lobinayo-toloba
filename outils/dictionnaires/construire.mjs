@@ -671,8 +671,15 @@ for (const L of LANGUES) {
   let creditsGardes = [];
   if (existsSync(fichierActuel)) {
     const actuel = JSON.parse(readFileSync(fichierActuel, 'utf8'));
-    const dejaLa = new Set(entrees.map((e) => sansTons(e.mot)));
-    gardes = (actuel.entrees || []).filter((e) => e.source === 'programme-national' && !dejaLa.has(sansTons(e.mot)));
+    // Un mot est deja la s'il existe dans la meme variete (ou dans « les deux ») :
+    // une « mbizi » kituba (poisson) n'est pas la « mbizi » kikongo (animal).
+    const cle = (mot, v) => `${sansTons(mot)}|${v || ''}`;
+    const dejaLa = new Set();
+    for (const e of entrees) {
+      if (e.variete === 'les deux') { dejaLa.add(cle(e.mot, 'kituba')); dejaLa.add(cle(e.mot, 'kikongo')); }
+      dejaLa.add(cle(e.mot, e.variete));
+    }
+    gardes = (actuel.entrees || []).filter((e) => (e.source === 'programme-national' || e.source === 'corpus') && !dejaLa.has(cle(e.mot, e.variete)));
     creditsGardes = (actuel.credits || []).filter((c) => /minist|programme national/i.test(`${c.source || ''} ${c.texte || ''}`));
   }
   entrees.push(...gardes);

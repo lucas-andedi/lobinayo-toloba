@@ -112,11 +112,12 @@ export function verifier(cours) {
   const introduits = new Map();
   const unites = cours.unites ?? [];
   // Niveau 1 : u01 a u10, obligatoires. Puis, facultatifs et dans l'ordre :
-  // niveau 2 (u11 a u20) et niveau 3, les themes du programme national (u21 a u27).
-  const NIVEAU2 = Array.from({ length: 17 }, (_, i) => `u${i + 11}`);
+  // niveau 2 (u11 a u20), niveau 3, les themes du programme national (u21 a u27),
+  // et niveau 4, la vie de tous les jours (u28 a u35).
+  const NIVEAU2 = Array.from({ length: 25 }, (_, i) => `u${i + 11}`);
   const ids = unites.map((u) => u.id);
   if (ids.slice(0, 10).join() !== UNITES.join() || ids.slice(10).join() !== NIVEAU2.slice(0, ids.length - 10).join()) {
-    e(`unites : ${UNITES.join(', ')} attendues dans cet ordre, puis eventuellement u11 a u27`);
+    e(`unites : ${UNITES.join(', ')} attendues dans cet ordre, puis eventuellement u11 a u35`);
   }
   for (const u of unites) {
     if (!texte(u.titre) || !texte(u.objectif)) e(`${u.id} : titre et objectif attendus`);

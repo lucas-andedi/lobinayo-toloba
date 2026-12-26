@@ -36,16 +36,18 @@ for (let i = 1; i <= 10; i++) {
   }));
 }
 
-// ---- Niveaux 2 et 3 (contrat §8 et §10) : u11 à u27, un fichier par unité (uNN.mjs) ----
+// ---- Niveaux 2, 3 et 4 (contrat §8, §10 et §13) : u11 à u35, un fichier par unité (uNN.mjs) ----
 // Chaque fichier exporte `unite` (les leçons portent tout : mots, phrases,
 // fiche, dialogue, exercices, scène, situations, plusLoin), `images` et
 // `fiches` (la fiche de grammaire nouvelle de l'unité). Les unités doivent se
 // suivre depuis u11 : on s'arrête au premier fichier absent. Le niveau 3
-// (u21 à u27, les thèmes du programme national) suit le même modèle.
-// Toutes les phrases des niveaux 2 et 3 passent par le contrôle « mots déjà vus ».
+// (u21 à u27, les thèmes du programme national) et le niveau 4 (u28 à u35, la
+// vie de tous les jours, mots relevés dans le corpus de textes traduits)
+// suivent le même modèle.
+// Toutes les phrases des niveaux 2 à 4 passent par le contrôle « mots déjà vus ».
 const fichesN2 = [];
 const NIVEAU2 = new Set();
-for (let i = 11; i <= 27; i++) {
+for (let i = 11; i <= 35; i++) {
   const m = await import(`./u${i}.mjs`).catch((err) => {
     if (err.code !== 'ERR_MODULE_NOT_FOUND') throw err;
     return null;
@@ -103,7 +105,7 @@ const unites = sources.map((u, iu) => {
         lexique.push(m);
         voir(m.mot); voir(m.pluriel); voir(m.exemple?.texte);
       }
-      // Niveaux 2 et 3 : les répliques du dialogue qui emploient une forme encore jamais montrée.
+      // Niveaux 2 à 4 : les répliques du dialogue qui emploient une forme encore jamais montrée.
       if (NIVEAU2.has(u.id)) for (const r of reste.dialogue?.repliques ?? []) { noter(dialogues, reste.id, inconnusDe(r.texte)); voir(r.texte); }
       // Ce que la version 1 montre déjà à l'élève dans cette leçon.
       for (const p of reste.phrases ?? []) voir(p.texte);
@@ -142,5 +144,5 @@ console.log(Object.keys(inconnus).length ? 'PHRASES AJOUTÉES : mots pas encore 
 for (const [k, s] of Object.entries(inconnus)) console.log('  ', k, [...s].join(', '));
 if (Object.keys(signales).length) console.log('Échanges et situations, mots pas encore vus (pour information) :');
 for (const [k, s] of Object.entries(signales)) console.log('  ', k, [...s].join(', '));
-if (Object.keys(dialogues).length) console.log('Dialogues des niveaux 2 et 3, formes nouvelles (pour information) :');
+if (Object.keys(dialogues).length) console.log('Dialogues des niveaux 2 à 4, formes nouvelles (pour information) :');
 for (const [k, s] of Object.entries(dialogues)) console.log('  ', k, [...s].join(', '));

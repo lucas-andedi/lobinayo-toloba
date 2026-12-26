@@ -82,6 +82,19 @@ export const STANDARD = {
   'kipimo ca homa': 'kipimo cha homa',
   canjo: 'chanjo',
   candarua: 'chandarua',
+  // Niveau 4 (u28 à u35)
+  macozi: 'machozi',
+  kupumuzika: 'kupumzika',
+  kufica: 'kuficha',
+  garama: 'gharama',
+  banke: 'benki',
+  mazoezo: 'mazoezi',
+  kuaca: 'kuacha',
+  kuzungumuza: 'kuzungumza',
+  azabu: 'adhabu',
+  pica: 'picha',
+  kucaji: 'kuchaji',
+  televizyo: 'televisheni',
 };
 
 // VARIANTES : l'autre forme que les livres de l'école emploient aussi pour le

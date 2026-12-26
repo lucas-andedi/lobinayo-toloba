@@ -2,8 +2,9 @@
 //   node contenu/kiswahili/build.mjs
 //
 // Niveau 1 : u01 à u10 ; niveau 2 : u11 à u20 (contrat §8) ; niveau 3 : u21 à
-// u27, les thèmes du programme national (contrat §10). Assemblés à la suite,
-// tant que les fichiers existent.
+// u27, les thèmes du programme national (contrat §10) ; niveau 4 : u28 à u35,
+// la vie de tous les jours (contrat §13). Assemblés à la suite, tant que les
+// fichiers existent.
 //
 // Chaque unité tient dans deux fichiers :
 //   uNN.mjs          les mots, les phrases, la fiche, le dialogue, les exercices (version 1) ;
@@ -24,7 +25,7 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = join(ICI, '../../src/lib/langues/kiswahili/cours.json');
 
 const unites = [];
-for (let i = 1; i <= 27; i++) {
+for (let i = 1; i <= 35; i++) {
   const n = String(i).padStart(2, '0');
   if (!existsSync(join(ICI, `u${n}.mjs`))) break;
   const u = (await import(`./u${n}.mjs`)).default;
