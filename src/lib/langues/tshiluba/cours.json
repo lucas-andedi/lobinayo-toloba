@@ -23113,7 +23113,11 @@
       "pluriel": "balongeshi",
       "classe": "1/2 (mu-/ba-)",
       "note": "Vient de kulongesha, enseigner : celui qui fait apprendre.",
-      "image": "enseignant"
+      "image": "enseignant",
+      "exemple": {
+        "texte": "Mulongi mmumanye kupita mulongeshi anyi?",
+        "fr": "L’élève en sait-il plus que l’enseignant ?"
+      }
     },
     {
       "id": "penyi",
@@ -23144,7 +23148,11 @@
       "nature": "nom",
       "pluriel": "misoko",
       "classe": "3/4 (mu-/mi-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Nunku, bakaya mu musoko mukuabu.",
+        "fr": "Puis ils sont allés dans un autre village."
+      }
     },
     {
       "id": "kulonga",
@@ -23174,7 +23182,11 @@
       "pluriel": "bana",
       "classe": "1/2 (mu-/ba-)",
       "note": "Se prononce « mwana ».",
-      "image": "enfant"
+      "image": "enfant",
+      "exemple": {
+        "texte": "Bana badi mua kunemeka baledi babu mushindu kayi?",
+        "fr": "Comment les enfants peuvent-ils respecter leurs parents ?"
+      }
     },
     {
       "id": "muntu",
@@ -23199,7 +23211,11 @@
       "nature": "nom",
       "pluriel": "balume",
       "classe": "1/2 (mu-/ba-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Bidi bikengela cinyi bua kuikala mulume muimpe?",
+        "fr": "Que faut-il pour être un bon mari ?"
+      }
     },
     {
       "id": "mukaji",
@@ -23223,7 +23239,11 @@
       "nature": "nom",
       "pluriel": "baledi",
       "classe": "2 (ba-)",
-      "note": "Au singulier, muledi : un parent. Vient de kulela, mettre au monde."
+      "note": "Au singulier, muledi : un parent. Vient de kulela, mettre au monde.",
+      "exemple": {
+        "texte": "Bana badi mua kunemeka baledi babu mushindu kayi?",
+        "fr": "Comment les enfants peuvent-ils respecter leurs parents ?"
+      }
     },
     {
       "id": "muanetu",
@@ -24388,8 +24408,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "kusuna mayi : puiser de l'eau.",
-      "aVerifier": true
+      "note": "kusuna mayi : puiser de l'eau."
     },
     {
       "id": "mutu",
@@ -25386,7 +25405,11 @@
       "nature": "adjectif",
       "pluriel": null,
       "classe": null,
-      "note": "S'accorde : mukanda muimpe, mikanda mimpe, cintu cimpe."
+      "note": "S'accorde : mukanda muimpe, mikanda mimpe, cintu cimpe.",
+      "exemple": {
+        "texte": "Bidi bikengela cinyi bua kuikala mulume muimpe?",
+        "fr": "Que faut-il pour être un bon mari ?"
+      }
     },
     {
       "id": "mubi",
@@ -25608,8 +25631,7 @@
         "texte": "Muivi ! Muivi !",
         "fr": "Au voleur ! Au voleur !"
       },
-      "note": "On dit aussi muibi. C'est le cri qu'on lance pour alerter les passants.",
-      "aVerifier": true
+      "note": "On dit aussi muibi. C'est le cri qu'on lance pour alerter les passants."
     },
     {
       "id": "kuiba",
@@ -25885,8 +25907,7 @@
         "texte": "Cilamba cikunze.",
         "fr": "Un pagne rouge."
       },
-      "note": "S'accorde : cikunze, bikunze. On entend aussi -kunza.",
-      "aVerifier": true
+      "note": "S'accorde : cikunze, bikunze. On entend aussi -kunza."
     },
     {
       "id": "cilamba",
@@ -25933,8 +25954,7 @@
         "texte": "Cilamba cidi cilengele.",
         "fr": "Le pagne est beau."
       },
-      "note": "S'accorde : cilengele, bilengele. La beauté se dit bulenga.",
-      "aVerifier": true
+      "note": "S'accorde : cilengele, bilengele. La beauté se dit bulenga."
     },
     {
       "id": "kuleja",
@@ -26140,8 +26160,7 @@
       "nature": "adjectif",
       "pluriel": null,
       "classe": null,
-      "note": "Le contraire de mule, long. S'accorde : nkanzu muipi, bilamba bipi.",
-      "aVerifier": true
+      "note": "Le contraire de mule, long. S'accorde : nkanzu muipi, bilamba bipi."
     },
     {
       "id": "diselu",
@@ -26563,8 +26582,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "3 (mu-)",
-      "note": "Diba, c'est l'astre ; munya, sa lumière et sa chaleur.",
-      "aVerifier": true
+      "note": "Diba, c'est l'astre ; munya, sa lumière et sa chaleur."
     },
     {
       "id": "mutoto",
@@ -26583,7 +26601,6 @@
       "pluriel": "matutu",
       "classe": "5/6 (di-/ma-)",
       "note": null,
-      "aVerifier": true,
       "image": "nuage"
     },
     {
@@ -27043,8 +27060,7 @@
       "nature": "nom",
       "pluriel": "bapele",
       "classe": "1/2 (mu-/ba-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kusumbisha",
@@ -27277,8 +27293,7 @@
         "texte": "Temesha mudilu.",
         "fr": "Allume le feu."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kuosha",
@@ -27449,7 +27464,6 @@
         "fr": "Papa Kasonga est pêcheur."
       },
       "note": "De kuloba, pêcher.",
-      "aVerifier": true,
       "image": "pecheur"
     },
     {
@@ -27551,8 +27565,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "14 (bu-)",
-      "note": "De kuteya, tendre un piège.",
-      "aVerifier": true
+      "note": "De kuteya, tendre un piège."
     },
     {
       "id": "kulonda",
@@ -27959,8 +27972,7 @@
         "texte": "Ciena nkuteleja bimpe to.",
         "fr": "Je ne t'entends pas bien."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "makumi-abidi",
@@ -28044,8 +28056,7 @@
       "nature": "nombre",
       "pluriel": null,
       "classe": null,
-      "note": "Emprunté au français.",
-      "aVerifier": true
+      "note": "Emprunté au français."
     },
     {
       "id": "kubueja",
@@ -28163,8 +28174,7 @@
         "texte": "Mpeshaku ndambu.",
         "fr": "Donne-m'en une part, s'il te plaît."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kupingaja",
@@ -28309,8 +28319,7 @@
         "texte": "Udi ne dikima be.",
         "fr": "Il a beaucoup de courage."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "lutulu",
@@ -28484,7 +28493,11 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "6 (ma-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Wewe udi wela meji kayi?",
+        "fr": "Toi, qu’en penses-tu ?"
+      }
     },
     {
       "id": "kuela-meji",
@@ -29758,8 +29771,7 @@
         "texte": "Kajila kadi mu cisuku.",
         "fr": "Le sentier traverse la brousse."
       },
-      "note": "Le diminutif de njila. Le programme dit tujila tua cikosu : les pistes de brousse.",
-      "aVerifier": true
+      "note": "Le diminutif de njila. Le programme dit tujila tua cikosu : les pistes de brousse."
     },
     {
       "id": "bulaba",
@@ -29997,7 +30009,11 @@
       "nature": "nom",
       "pluriel": "mishindu",
       "classe": "3/4 (mu-/mi-)",
-      "note": "Mushindu kayi ? : de quelle manière ? Mishindu ya biambula : les sortes de transport."
+      "note": "Mushindu kayi ? : de quelle manière ? Mishindu ya biambula : les sortes de transport.",
+      "exemple": {
+        "texte": "Uvua muntu wa mushindu kayi?",
+        "fr": "Quelle sorte de personne était-il ?"
+      }
     },
     {
       "id": "buatu-bua-mashinyi",
@@ -30085,8 +30101,7 @@
         "texte": "Bana badi batumpika mulu.",
         "fr": "Les enfants sautent en l’air."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kututa-bikashi",
@@ -30540,8 +30555,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "di- avant le verbe veut dire « soi-même » : kukuba, protéger ; kudikuba, se protéger.",
-      "aVerifier": true
+      "note": "di- avant le verbe veut dire « soi-même » : kukuba, protéger ; kudikuba, se protéger."
     }
   ],
   "grammaire": [

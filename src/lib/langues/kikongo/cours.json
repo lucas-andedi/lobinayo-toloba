@@ -22580,7 +22580,11 @@
       "nature": "nom",
       "pluriel": "mabuta",
       "classe": "5/6 (di-/ma-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Dibuta na beto lenda vuanda na kiese?",
+        "fr": "Notre famille peut-elle être heureuse ?"
+      }
     },
     {
       "id": "mwana",
@@ -23071,8 +23075,7 @@
       "nature": "nombre",
       "pluriel": "mafunda",
       "classe": null,
-      "note": "Mafunda ya bantu : des milliers de gens.",
-      "aVerifier": true
+      "note": "Mafunda ya bantu : des milliers de gens."
     },
     {
       "id": "kulumusa",
@@ -25079,8 +25082,7 @@
         "texte": "Muyibi! Muyibi!",
         "fr": "Au voleur ! Au voleur !"
       },
-      "note": "Crié deux fois, c'est l'alerte qu'on entend au marché. Pour le pluriel, on entend aussi bamuyibi.",
-      "aVerifier": true
+      "note": "Crié deux fois, c'est l'alerte qu'on entend au marché. Pour le pluriel, on entend aussi bamuyibi."
     },
     {
       "id": "kuyiba",
@@ -25580,8 +25582,7 @@
       "nature": "nom",
       "pluriel": "mikaba",
       "classe": "3/4 (mu-/mi-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kitalatala",
@@ -25717,8 +25718,7 @@
       "nature": "nom",
       "pluriel": "mameme",
       "classe": "5/6 (di-/ma-)",
-      "note": "Pluriel en ma-, comme disu, meso.",
-      "aVerifier": true
+      "note": "Pluriel en ma-, comme disu, meso."
     },
     {
       "id": "diaki",
@@ -25904,8 +25904,7 @@
       "nature": "nom",
       "pluriel": "mikila",
       "classe": "3/4 (mu-/mi-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "nkanda",
@@ -26026,8 +26025,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Fréquent les matins de saison sèche, sur les collines.",
-      "aVerifier": true
+      "note": "Fréquent les matins de saison sèche, sur les collines."
     },
     {
       "id": "nti",
@@ -26081,7 +26079,6 @@
       "pluriel": "bamongo",
       "classe": "1a/2 (Ø/ba-)",
       "note": null,
-      "aVerifier": true,
       "image": "montagne"
     },
     {
@@ -26168,8 +26165,7 @@
       "nature": "nom",
       "pluriel": "bambwetete",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kupela",
@@ -26736,7 +26732,6 @@
       "pluriel": "babwatu",
       "classe": "1a/2 (Ø/ba-)",
       "note": "La pirogue, et parfois tout bateau.",
-      "aVerifier": true,
       "image": "pirogue"
     },
     {
@@ -26762,8 +26757,7 @@
       "nature": "nom",
       "pluriel": "bafile",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Vient du français « filet » ; c'est ainsi que beaucoup de pêcheurs le disent.",
-      "aVerifier": true
+      "note": "Vient du français « filet » ; c'est ainsi que beaucoup de pêcheurs le disent."
     },
     {
       "id": "dilobo",
@@ -26806,8 +26800,7 @@
       "nature": "nom",
       "pluriel": "bantambu",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Kutula ntambu : poser un piège.",
-      "aVerifier": true
+      "note": "Kutula ntambu : poser un piège."
     },
     {
       "id": "dikonga",
@@ -26969,7 +26962,6 @@
       "pluriel": "bamasuwa",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Le grand bateau, celui qui accoste au port de Matadi. Pour la pirogue, on dit bwatu.",
-      "aVerifier": true,
       "image": "bateau"
     },
     {
@@ -27294,8 +27286,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Vient de kudefa avec -isa : faire emprunter, donc prêter. Defisa mono… : prête-moi…",
-      "aVerifier": true
+      "note": "Vient de kudefa avec -isa : faire emprunter, donc prêter. Defisa mono… : prête-moi…"
     },
     {
       "id": "ndonga",
@@ -27513,8 +27504,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Banga ve ! : n'aie pas peur !",
-      "aVerifier": true
+      "note": "Banga ve ! : n'aie pas peur !"
     },
     {
       "id": "mbi",
@@ -27819,8 +27809,7 @@
       "nature": "nom",
       "pluriel": "bagato",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Du français.",
-      "aVerifier": true
+      "note": "Du français."
     },
     {
       "id": "kutonda",
@@ -27912,8 +27901,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Nzo ya nyanga : une case au toit de paille.",
-      "aVerifier": true
+      "note": "Nzo ya nyanga : une case au toit de paille."
     },
     {
       "id": "nkulu",
@@ -28210,8 +28198,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Kusukula maboko : se laver les mains.",
-      "aVerifier": true
+      "note": "Kusukula maboko : se laver les mains."
     },
     {
       "id": "nto",
@@ -28658,8 +28645,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Surtout pour une rivière : kusabuka nzadi.",
-      "aVerifier": true
+      "note": "Surtout pour une rivière : kusabuka nzadi."
     },
     {
       "id": "kudinda",

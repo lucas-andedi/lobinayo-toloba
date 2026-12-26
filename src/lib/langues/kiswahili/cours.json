@@ -22423,7 +22423,11 @@
       "nature": "nom",
       "pluriel": "familia",
       "classe": "9/10 (n-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Familia yetu inaweza kuwa na furaha?",
+        "fr": "Notre famille peut-elle être heureuse ?"
+      }
     },
     {
       "id": "ndugu",
@@ -23085,7 +23089,6 @@
       "pluriel": "samaki",
       "classe": "9/10 (n-)",
       "note": "À Goma et Bukavu, le petit poisson du lac Kivu s'appelle « sambaza ». Au Katanga, les petits poissons séchés s'appellent « ndakala ».",
-      "aVerifier": true,
       "image": "poisson"
     },
     {
@@ -26854,8 +26857,7 @@
       "nature": "nom",
       "pluriel": "zoruba",
       "classe": "9/10 (n-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kuzama",
@@ -28037,7 +28039,11 @@
       "nature": "nom",
       "pluriel": "vijiji",
       "classe": "7/8 (ki-/vi-)",
-      "note": "Kijijini : au village. Le mot revient dans toutes les leçons des livres de l'école."
+      "note": "Kijijini : au village. Le mot revient dans toutes les leçons des livres de l'école.",
+      "exemple": {
+        "texte": "Basi wakaenda kwenye kijiji kingine.",
+        "fr": "Alors ils sont allés dans un autre village."
+      }
     },
     {
       "id": "mwanakijiji",

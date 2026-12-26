@@ -22547,7 +22547,11 @@
       "nature": "adjectif",
       "pluriel": null,
       "classe": null,
-      "note": "Ne change jamais de forme : « mwana malamu » (un bon enfant), « bana malamu » (de bons enfants)."
+      "note": "Ne change jamais de forme : « mwana malamu » (un bon enfant), « bana malamu » (de bons enfants).",
+      "exemple": {
+        "texte": "Mpo na nini ezali na ntina kopona baninga malamu?",
+        "fr": "Pourquoi est-il important de bien choisir ses amis ?"
+      }
     },
     {
       "id": "kozala",
@@ -22878,7 +22882,11 @@
       "nature": "nom",
       "pluriel": "bamboka",
       "classe": "9/10",
-      "note": "Ton pays, ton village d'origine ou ta ville : un Kinois parle de Kinshasa comme de « mboka na ngai ». Un mwana mboka, c'est un compatriote."
+      "note": "Ton pays, ton village d'origine ou ta ville : un Kinois parle de Kinshasa comme de « mboka na ngai ». Un mwana mboka, c'est un compatriote.",
+      "exemple": {
+        "texte": "Mpe bakendaki na mboka mosusu.",
+        "fr": "Puis ils sont allés dans un autre village."
+      }
     },
     {
       "id": "moto",
@@ -23096,7 +23104,11 @@
       "nature": "nom",
       "pluriel": "baninga",
       "classe": "1/2 (mo-/ba-)",
-      "note": "« Moninga na ngai » : mon ami, mon amie. Le mot veut dire aussi « l'autre », le prochain."
+      "note": "« Moninga na ngai » : mon ami, mon amie. Le mot veut dire aussi « l'autre », le prochain.",
+      "exemple": {
+        "texte": "Ndenge nini baninga ya solosolo basalisanaka?",
+        "fr": "Comment les vrais amis s’entraident-ils ?"
+      }
     },
     {
       "id": "awa",
@@ -23199,7 +23211,11 @@
       "nature": "nom",
       "pluriel": "mabota",
       "classe": "5/6 (li-/ma-)",
-      "note": "« Libota na ngai » : ma famille. Le mot couvre large : oncles, tantes, cousins, tout le monde en fait partie."
+      "note": "« Libota na ngai » : ma famille. Le mot couvre large : oncles, tantes, cousins, tout le monde en fait partie.",
+      "exemple": {
+        "texte": "Libota ezali nini?",
+        "fr": "Qu’est-ce qu’une famille ?"
+      }
     },
     {
       "id": "mwana",
@@ -23214,7 +23230,11 @@
       "pluriel": "bana",
       "classe": "1/2 (mo-/ba-)",
       "note": "« Mwana mobali » : garçon, fils ; « mwana mwasi » : fille. « Bana na ngai » : mes enfants.",
-      "image": "enfant"
+      "image": "enfant",
+      "exemple": {
+        "texte": "Azalaki na bana mibali nsambo mpe bana basi misato.",
+        "fr": "Il avait sept fils et trois filles."
+      }
     },
     {
       "id": "ndeko",
@@ -23443,7 +23463,11 @@
       "nature": "adjectif",
       "pluriel": null,
       "classe": null,
-      "note": "Se met après le nom : « bato nyonso », tout le monde ; « libota nyonso », toute la famille."
+      "note": "Se met après le nom : « bato nyonso », tout le monde ; « libota nyonso », toute la famille.",
+      "exemple": {
+        "texte": "Mpo na nini osengeli kozala ntango nyonso sembo?",
+        "fr": "Pourquoi dois-tu être honnête tout le temps ?"
+      }
     },
     {
       "id": "kuna",
@@ -23523,7 +23547,11 @@
       "nature": "adjectif",
       "pluriel": null,
       "classe": null,
-      "note": "« Ndako monene » : une grande maison. Avec un nom en mi- au pluriel, on dit minene : « mituka minene », de gros camions."
+      "note": "« Ndako monene » : une grande maison. Avec un nom en mi- au pluriel, on dit minene : « mituka minene », de gros camions.",
+      "exemple": {
+        "texte": "Bongo esengo monene ezalaki na engumba yango.",
+        "fr": "Alors il y eut une grande joie dans cette ville."
+      }
     },
     {
       "id": "moko",
@@ -23846,7 +23874,11 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "« Komela nkisi » : prendre un médicament."
+      "note": "« Komela nkisi » : prendre un médicament.",
+      "exemple": {
+        "texte": "Monganga apekisi yo komela masanga.",
+        "fr": "Le médecin t’a interdit de boire de l’alcool."
+      }
     },
     {
       "id": "mai",
@@ -23908,7 +23940,11 @@
       "pluriel": "bambisi",
       "classe": "9/10",
       "note": "Le poisson frais. Le poisson salé ou séché a son propre nom : makayabu.",
-      "image": "poisson"
+      "image": "poisson",
+      "exemple": {
+        "texte": "Bongo bapesaki ye ndambo ya mbisi ya kotumba.",
+        "fr": "Alors ils lui ont donné un morceau de poisson grillé."
+      }
     },
     {
       "id": "loso",
@@ -24717,7 +24753,11 @@
       "pluriel": "minganga",
       "classe": "3/4 (mo-/mi-)",
       "note": "Un nom de personne qui fait pourtant son pluriel en mi- : minganga. Le mot désigne aussi le guérisseur ; pour être clair, beaucoup disent « docteur ».",
-      "image": "medecin"
+      "image": "medecin",
+      "exemple": {
+        "texte": "Monganga apekisi yo komela masanga.",
+        "fr": "Le médecin t’a interdit de boire de l’alcool."
+      }
     },
     {
       "id": "lopitalo",
@@ -25162,7 +25202,11 @@
       "nature": "nom",
       "pluriel": "mikolo",
       "classe": "3/4 (mo-/mi-)",
-      "note": "« Mokolo ya liboso » : lundi, le premier jour. « Mikolo nyonso » : tous les jours."
+      "note": "« Mokolo ya liboso » : lundi, le premier jour. « Mikolo nyonso » : tous les jours.",
+      "exemple": {
+        "texte": "Mpe mikolo misato azalaki komona te, azalaki kolya te mpe komela te.",
+        "fr": "Pendant trois jours, il ne voyait rien, il ne mangeait pas et ne buvait pas."
+      }
     },
     {
       "id": "poso",
@@ -25358,7 +25402,11 @@
       "nature": "nom",
       "pluriel": "bafeti",
       "classe": "9/10 (pluriel en ba-)",
-      "note": "Du français « fête ». Pour la fête religieuse ou le jour férié, on dit plutôt eyenga."
+      "note": "Du français « fête ». Pour la fête religieuse ou le jour férié, on dit plutôt eyenga.",
+      "exemple": {
+        "texte": "Bafeti nini esalemaka na esika oyo ofandi?",
+        "fr": "Quelles fêtes célèbre-t-on là où tu habites ?"
+      }
     },
     {
       "id": "kobenga",
@@ -25476,7 +25524,11 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Moyekoli, l'élève, vient de ce verbe."
+      "note": "Moyekoli, l'élève, vient de ce verbe.",
+      "exemple": {
+        "texte": "Makambo nini okosepela koyekola?",
+        "fr": "Qu’est-ce que tu aimerais apprendre ?"
+      }
     },
     {
       "id": "mosala",
@@ -25503,7 +25555,11 @@
       "nature": "nom",
       "pluriel": "basali",
       "classe": "1/2 (mo-/ba-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Mosali akozwa litomba nini mpo na milende na ye nyonso?",
+        "fr": "Que gagne le travailleur avec tous ses efforts ?"
+      }
     },
     {
       "id": "moteki",
@@ -25862,7 +25918,11 @@
       "nature": "nom",
       "pluriel": "makama",
       "classe": "5/6 (li-/ma-)",
-      "note": "« Likama ya motuka » : un accident de voiture."
+      "note": "« Likama ya motuka » : un accident de voiture.",
+      "exemple": {
+        "texte": "Wapi makama ya komela masanga mingi?",
+        "fr": "Quels sont les dangers de trop boire ?"
+      }
     },
     {
       "id": "mbangu",
@@ -26458,7 +26518,11 @@
       "pluriel": "bangulu",
       "classe": "9/10 (pluriel en ba-)",
       "note": "Le même mot pour l'animal et pour sa viande : « nyama ya ngulu », la viande de porc.",
-      "image": "cochon"
+      "image": "cochon",
+      "exemple": {
+        "texte": "Mwa mosika na bango, etonga moko ya ebele ya bangulu ezalaki kolya.",
+        "fr": "Un peu plus loin, un grand troupeau de porcs était en train de manger."
+      }
     },
     {
       "id": "ngombe",
@@ -26859,7 +26923,11 @@
       "pluriel": "bangomba",
       "classe": "9/10 (pluriel en ba-)",
       "note": "« Ngomba moto », la montagne de feu : le volcan, comme le Nyiragongo au-dessus de Goma.",
-      "image": "montagne"
+      "image": "montagne",
+      "exemple": {
+        "texte": "Nsima ya kokita na ngomba, ebele ya bato balandaki ye.",
+        "fr": "Quand il est descendu de la montagne, beaucoup de gens l’ont suivi."
+      }
     },
     {
       "id": "libanga",
@@ -28324,8 +28392,7 @@
       "nature": "nom",
       "pluriel": "bamilio",
       "classe": "9/10 (pluriel en ba-)",
-      "note": "Du français. « Milio moko » : un million.",
-      "aVerifier": true
+      "note": "Du français. « Milio moko » : un million."
     },
     {
       "id": "dolare",
@@ -28649,7 +28716,11 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "14 (bo-)",
-      "note": "Le mot de toutes les chansons. « Bolingo na ngai » : mon amour."
+      "note": "Le mot de toutes les chansons. « Bolingo na ngai » : mon amour.",
+      "exemple": {
+        "texte": "Bosala makambo nyonso na bolingo.",
+        "fr": "Faites tout avec amour."
+      }
     },
     {
       "id": "bosolo",
@@ -29222,8 +29293,7 @@
       "nature": "nom",
       "pluriel": "bambano",
       "classe": null,
-      "note": "À l'école, « mbano ya liboso » : le premier prix.",
-      "aVerifier": true
+      "note": "À l'école, « mbano ya liboso » : le premier prix."
     },
     {
       "id": "kapita",
@@ -29325,7 +29395,11 @@
       "nature": "nom",
       "pluriel": "bingumba",
       "classe": "7/8 (e-/bi-)",
-      "note": "Le mot des livres d'école. Dans la rue, à Kinshasa, on dit plus souvent mboka, et « na ville » pour le centre."
+      "note": "Le mot des livres d'école. Dans la rue, à Kinshasa, on dit plus souvent mboka, et « na ville » pour le centre.",
+      "exemple": {
+        "texte": "Bongo esengo monene ezalaki na engumba yango.",
+        "fr": "Alors il y eut une grande joie dans cette ville."
+      }
     },
     {
       "id": "kartie",
@@ -30109,7 +30183,11 @@
       "nature": "nom",
       "pluriel": "mikumba",
       "classe": "3/4 (mo-/mi-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Mpo moto na moto akomema mokumba na ye moko.",
+        "fr": "Car chacun portera sa propre charge."
+      }
     },
     {
       "id": "kokumba",
@@ -30244,7 +30322,11 @@
       "nature": "nom",
       "pluriel": "masano",
       "classe": "5/6 (li-/ma-)",
-      "note": null
+      "note": null,
+      "exemple": {
+        "texte": "Masano ya mbongo ezali malamu?",
+        "fr": "Les jeux d’argent, est-ce une bonne chose ?"
+      }
     },
     {
       "id": "kosana",
