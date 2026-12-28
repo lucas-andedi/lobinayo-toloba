@@ -1,15 +1,14 @@
 import Link from 'next/link';
-import { ArrowRight, Building2, Check, GraduationCap, HeartPulse, Landmark, Phone, Radio, Smartphone } from 'lucide-react';
+import { ArrowRight, Building2, Check, GraduationCap, HeartPulse, Phone, Radio, Smartphone } from 'lucide-react';
 
 export const metadata = {
   title: 'Toloba TTS, la voix de synthèse de nos langues',
   description:
-    'Faites parler vos messages en lingala, kiswahili, kikongo ya leta et tshiluba : serveurs vocaux, mobile money, prévention santé, institutions, médias. Chaque audio est contrôlé avant livraison.',
+    'Faites parler vos messages en lingala, kiswahili, kikongo ya leta et tshiluba : serveurs vocaux, mobile money, prévention santé, institutions, médias. Essai gratuit, paiement par mobile money ou carte.',
   alternates: { canonical: '/voix-de-synthese' },
 };
 
-const WHATSAPP = `https://wa.me/243825144699?text=${encodeURIComponent('Bonjour, je souhaite utiliser Toloba TTS (voix de synthèse) pour mon organisation.')}`;
-const COURRIEL = 'mailto:contact@idolotech.com?subject=Toloba%20TTS';
+const STUDIO = '/voix-de-synthese/studio';
 
 const LANGUES = [
   ['Lingala', 'Kinshasa, l’ouest et le nord'],
@@ -29,31 +28,31 @@ const USAGES = [
 
 const FORMULES = [
   {
-    nom: 'Découverte',
+    nom: 'Essai',
     prix: 'Gratuit',
-    detail: '2 000 caractères par mois, environ 2 minutes d’audio',
-    points: ['Les 4 langues, 16 voix', 'Téléchargement MP3', 'Usage personnel'],
+    detail: '2 000 caractères offerts à la création du compte, environ 2 minutes d’audio',
+    points: ['Les 4 langues, 16 voix', 'Téléchargement MP3', 'Sans carte ni engagement'],
   },
   {
     nom: 'Créateur',
-    prix: '9 $',
-    periode: 'par mois',
-    detail: '50 000 caractères, environ 50 minutes d’audio',
-    points: ['Usage commercial', 'Les 16 voix', 'MP3 et WAV'],
+    prix: '15 $',
+    periode: 'pour 30 jours',
+    detail: '40 000 caractères, environ 40 minutes d’audio',
+    points: ['Usage commercial', 'Les 16 voix', 'Historique et téléchargements'],
   },
   {
     nom: 'Pro',
-    prix: '49 $',
-    periode: 'par mois',
-    detail: '500 000 caractères, environ 8 heures d’audio',
-    points: ['Accès par API', 'Format téléphonique 8 kHz pour serveurs vocaux', 'Au-delà : 0,08 $ les 1 000 caractères'],
+    prix: '69 $',
+    periode: 'pour 30 jours',
+    detail: '250 000 caractères, environ 4 heures d’audio',
+    points: ['Accès par API, clé personnelle', 'Pour les serveurs vocaux, applications et sites', 'Chaque achat s’ajoute : les gros volumes cumulent'],
     phare: true,
   },
   {
-    nom: 'Entreprise et institutions',
-    prix: 'Sur devis',
-    detail: 'Opérateurs, banques, ministères, ONG, médias',
-    points: ['Volumes dès 0,04 $ les 1 000 caractères', 'Voix de marque dédiée, avec l’accord de la personne', 'Relecture par des locuteurs natifs', 'Engagement de service et facture'],
+    nom: 'Recharge',
+    prix: '20 $',
+    detail: '50 000 caractères de plus, sur un abonnement en cours',
+    points: ['Ne change pas la date de fin', 'Créateur ou Pro', 'Ajoutée dès le paiement confirmé'],
   },
 ];
 
@@ -68,8 +67,8 @@ export default function PageVoixDeSynthese() {
             La voix de synthèse de Toloba parle le lingala, le kiswahili, le kikongo ya leta et le tshiluba, avec seize voix : jeunes et aînés, femmes et hommes. Vous écrivez le texte, vous recevez l’audio.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={WHATSAPP} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300">Demander un accès <ArrowRight className="h-4 w-4" aria-hidden /></a>
-            <a href={COURRIEL} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 hover:bg-creme/20">contact@idolotech.com</a>
+            <Link href={STUDIO} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300">Essayer gratuitement <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            <a href="#titre-formules" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 hover:bg-creme/20">Voir les formules</a>
           </div>
         </div>
       </section>
@@ -101,16 +100,16 @@ export default function PageVoixDeSynthese() {
 
       <section className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6" aria-labelledby="titre-fiabilite">
         <div className="rounded-[1.75rem] bg-nuit-50 p-6 sm:p-8">
-          <h2 id="titre-fiabilite" className="font-display text-3xl font-bold text-nuit-900">Un audio n’est livré que s’il est juste</h2>
+          <h2 id="titre-fiabilite" className="font-display text-3xl font-bold text-nuit-900">Des voix entraînées sur nos langues</h2>
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-nuit-700">
-            Chaque audio est réécouté par une machine : si elle n’entend pas exactement le texte demandé, l’audio est refait. Pour un message de santé, de sécurité ou d’une institution, un locuteur natif relit le texte avant la voix. Les textes et les voix ne servent qu’à vous : rien n’est publié sans votre accord.
+            Les modèles de Toloba ont appris chacune des quatre langues, et leurs voix sont réécoutées par une machine de transcription sur des milliers de phrases de nos leçons. La voix lit exactement ce que vous écrivez : faites relire un message de santé, de sécurité ou d’une institution par un locuteur natif avant de le diffuser. Vos textes et vos audios ne servent qu’à vous, et les fichiers sont effacés au bout de 30 jours.
           </p>
         </div>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6" aria-labelledby="titre-formules">
         <h2 id="titre-formules" className="font-display text-3xl font-bold text-nuit-900">Formules</h2>
-        <p className="mt-2 text-nuit-700">Tarifs de lancement. Paiement par mobile money ou carte, en francs congolais au taux du jour. 1 000 caractères font environ une minute d’audio.</p>
+        <p className="mt-2 text-nuit-700">Paiement en dollars par mobile money (M-Pesa, Orange Money, Airtel Money) ou par carte. Un paiement vaut 30 jours : rien n’est prélevé ensuite. 1 000 caractères, espaces compris, font environ une minute d’audio.</p>
         <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {FORMULES.map((f) => (
             <li key={f.nom} className={`flex flex-col rounded-3xl p-6 ${f.phare ? 'bg-nuit-900 text-creme shadow-card' : 'bg-paper shadow-soft ring-1 ring-nuit-900/5'}`}>
@@ -128,19 +127,16 @@ export default function PageVoixDeSynthese() {
             </li>
           ))}
         </ul>
-        <div className="mt-6 rounded-3xl bg-or-50 p-5 text-nuit-700">
-          <p><strong className="text-nuit-900">Message clé en main</strong> : traduction, relecture par un locuteur natif et audio, à partir de 10 $ par message court et par langue.</p>
-          <p className="mt-2"><strong className="text-nuit-900">Tarif solidaire</strong> : moitié prix pour les écoles publiques, les centres de santé et les associations locales. Les recettes de Toloba TTS financent les écoles publiques de l’intérieur du pays.</p>
-        </div>
+        <p className="mt-6 rounded-3xl bg-or-50 p-5 text-nuit-700">Les recettes de Toloba TTS financent les écoles publiques de l’intérieur du pays.</p>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6">
         <div className="flex flex-col gap-4 rounded-[1.75rem] bg-nuit-900 p-6 text-creme sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="font-display text-2xl font-bold">Un projet, une campagne, un serveur vocal ?</p>
-            <p className="mt-1 text-creme/80">Envoyez-nous un exemple de texte : nous vous renvoyons l’audio dans les quatre langues.</p>
+            <p className="mt-1 text-creme/80">Créez votre compte, écrivez votre texte, écoutez-le dans les quatre langues. Les 2 000 premiers caractères sont offerts.</p>
           </div>
-          <a href={WHATSAPP} className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300">Écrire sur WhatsApp <ArrowRight className="h-4 w-4" aria-hidden /></a>
+          <Link href={STUDIO} className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300">Ouvrir le studio <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>
         <p className="mt-6 text-sm text-nuit-700">L’apprentissage des langues sur Toloba reste gratuit. <Link href="/" className="underline">Retour aux cours</Link></p>
       </section>
