@@ -2166,6 +2166,993 @@
         "texte": "Ee, mbasi na nkokila. Bikala mbote, Zola!",
         "fr": "Oui, demain soir. Au revoir, Zola !"
       }
+    },
+    {
+      "id": "c11",
+      "titre": "Un billet pour Kinshasa",
+      "unite": "u18",
+      "objectif": "Acheter ton billet de bus à Kikwit, demander l'heure du départ et l'heure d'arrivée à Kinshasa.",
+      "toi": "Luzolo",
+      "scene": {
+        "decor": "arret-bus",
+        "moment": "matin",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Luzolo",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "noisette",
+            "coiffure": "tresses",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": "argent",
+            "bulle": "Tike kele ntalu ikwa?"
+          },
+          {
+            "nom": "Tata Kimpa",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "casquette",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Baka tike na nge."
+          }
+        ],
+        "objets": [
+          "taxi-bus"
+        ],
+        "recit": "Six heures et demie à la gare routière de Kikwit. Luzolo part seule chez sa tante, à Kinshasa, l'argent du voyage serré dans la main. Devant son bus, le chauffeur, Tata Kimpa, appelle les voyageurs."
+      },
+      "tours": [
+        {
+          "qui": "Tata Kimpa",
+          "texte": "Mbote, mwana. Nge ke kwenda wapi?",
+          "fr": "Bonjour, mon enfant. Tu vas où ?",
+          "preuve": "Bahati, Kikongo ya leta (cours 21) : « Nge ke kwenda wapi ? : Où vas-tu ? »",
+          "reponses": [
+            {
+              "texte": "Mbote, tata. Mono ke kwenda na Kinshasa.",
+              "fr": "Bonjour, papa. Je vais à Kinshasa.",
+              "juste": true,
+              "preuve": "Cours Toloba u10 : « Mono ke kwenda na nzo-nkanda. » (même construction)"
+            },
+            {
+              "texte": "Mono ke zinga na Kikwit.",
+              "fr": "J'habite à Kikwit.",
+              "juste": false,
+              "pourquoi": "Il ne te demande pas où tu habites, mais où tu vas.",
+              "preuve": "Cours Toloba u02 : « Ee, mono ke zinga na Kikwit. »"
+            },
+            {
+              "texte": "Mono me katuka na Kinshasa.",
+              "fr": "Je viens de Kinshasa.",
+              "juste": false,
+              "pourquoi": "Tu ne viens pas de Kinshasa, tu y vas ! « Me katuka na », c'est l'endroit d'où l'on vient.",
+              "preuve": "Cours Toloba u02 : « Kansi mono me katuka na Bulungu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kimpa",
+          "texte": "Bisi yai ke kwenda na Kinshasa.",
+          "fr": "Ce bus va à Kinshasa.",
+          "preuve": "Cours Toloba u08 : « Bisi yai ke kwenda na Boma? » (même construction)",
+          "reponses": [
+            {
+              "texte": "Tike kele ntalu ikwa?",
+              "fr": "Combien coûte le billet ?",
+              "juste": true,
+              "preuve": "Cours Toloba u18 : « Tike kele ntalu ikwa? »"
+            },
+            {
+              "texte": "Bisi yai ke kwenda na Boma?",
+              "fr": "Ce bus va à Boma ?",
+              "juste": false,
+              "pourquoi": "Tu ne vas pas à Boma, et il vient de te dire où va ce bus. Demande plutôt le prix.",
+              "preuve": "Cours Toloba u08 : « Bisi yai ke kwenda na Boma? »"
+            },
+            {
+              "texte": "Mono ke vingila bisi.",
+              "fr": "J'attends le bus.",
+              "juste": false,
+              "pourquoi": "Le bus est juste devant toi ! Avant de monter, il faut acheter ton billet.",
+              "preuve": "Cours Toloba u18 : « Mono ke vingila bisi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kimpa",
+          "texte": "Tike kele mafunda makumi tatu.",
+          "fr": "Le billet coûte trente mille francs.",
+          "preuve": "Cours Toloba u12 : « Lobe kele mafunda kumi. » ; Bahati, Kikongo ya leta (cours 21) : « bakilo makumi tatu »",
+          "reponses": [
+            {
+              "texte": "Ke mbote, baka mbongo.",
+              "fr": "C'est bon, prenez l'argent.",
+              "juste": true,
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Ke mbote, baka mbongo : C'est bon, prenez l'argent »"
+            },
+            {
+              "texte": "Mono kele ti mbongo ve.",
+              "fr": "Je n'ai pas d'argent.",
+              "juste": false,
+              "pourquoi": "Si, tu as l'argent du voyage dans la main ! Paie ton billet.",
+              "preuve": "Cours Toloba u04 : « Mono kele ti mbongo ve. »"
+            },
+            {
+              "texte": "Mono ta vutula mbongo na nge mbasi.",
+              "fr": "Je te rendrai l'argent demain.",
+              "juste": false,
+              "pourquoi": "Tu ne lui dois rien, et demain tu seras à Kinshasa. Le billet se paie maintenant.",
+              "preuve": "Cours Toloba u19 : « Mono ta vutula mbongo na nge mbasi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kimpa",
+          "texte": "Baka tike na nge.",
+          "fr": "Prends ton billet.",
+          "preuve": "Cours Toloba u18 : « Baka tike na nge. »",
+          "reponses": [
+            {
+              "texte": "Matondo, tata. Inki ntangu bisi ke katuka?",
+              "fr": "Merci, papa. Le bus part à quelle heure ?",
+              "juste": true,
+              "preuve": "Cours Toloba u18 : « Bisi ke katuka na ngunga ya nana. » ; u32 : « Na ngunga ikwa, tata? »"
+            },
+            {
+              "texte": "Mbongo me konda sambu na tike.",
+              "fr": "Il manque de l'argent pour le billet.",
+              "juste": false,
+              "pourquoi": "Tu as déjà payé, et le billet est dans ta main. Demande maintenant l'heure du départ.",
+              "preuve": "Cours Toloba u18 : « Mbongo me konda sambu na tike. »"
+            },
+            {
+              "texte": "Inki ntangu masini ke katuka?",
+              "fr": "Le train part quand ?",
+              "juste": false,
+              "pourquoi": "Tu voyages en bus, pas en train (masini).",
+              "preuve": "Cours Toloba u18 : « Masini ke katuka na Matadi. » ; u32 : « Na ngunga ikwa, tata? »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kimpa",
+          "texte": "Bisi ke katuka na suka-suka.",
+          "fr": "Le bus part de grand matin.",
+          "preuve": "Bahati Michel : « Kwiza na suka-suka : viens le grand matin »",
+          "reponses": [
+            {
+              "texte": "Pulasi mosi kele diaka na bisi?",
+              "fr": "Il reste une place dans le bus ?",
+              "juste": true,
+              "preuve": "Cours Toloba u18 : « Pulasi mosi kele diaka na bisi? »"
+            },
+            {
+              "texte": "Bisi ke katuka na nkokila?",
+              "fr": "Le bus part le soir ?",
+              "juste": false,
+              "pourquoi": "Écoute bien : il a dit suka-suka, de grand matin. Na nkokila, c’est le soir.",
+              "preuve": "Cours Toloba u18 : « Bisi ke katuka na ngunga ya nana. » ; lexique : « ngunga ya kumi »"
+            },
+            {
+              "texte": "Moto ke kwenda nswalu kuluta bisi.",
+              "fr": "La moto va plus vite que le bus.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas le moment de comparer : tu as ton billet de bus. Trouve-toi une place.",
+              "preuve": "Cours Toloba u18 : « Moto ke kwenda nswalu kuluta bisi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kimpa",
+          "texte": "Ee, mata nswalu!",
+          "fr": "Oui, monte vite !",
+          "preuve": "Cours Toloba u08 : « Ee, mata nswalu! »",
+          "reponses": [
+            {
+              "texte": "Matondo, tata! Inki ntangu beto ta kuma?",
+              "fr": "Merci, papa ! Nous arriverons à quelle heure ?",
+              "juste": true,
+              "preuve": "Cours Toloba u18 : « Beto ta kuma na nkokila. » ; u32 : « Na ngunga ikwa, tata? »"
+            },
+            {
+              "texte": "Ve, mono ta kwenda na makulu.",
+              "fr": "Non, j'irai à pied.",
+              "juste": false,
+              "pourquoi": "Kinshasa est à des centaines de kilomètres, et tu as payé ton billet !",
+              "preuve": "Cours Toloba u18 : « Beto ta kwenda na moto. » ; « Beno lenda kwenda na makulu. »"
+            },
+            {
+              "texte": "Beno sadisa beto kupusa bisi!",
+              "fr": "Aidez-nous à pousser le bus !",
+              "juste": false,
+              "pourquoi": "Le bus n'est pas en panne : le chauffeur t'invite à monter.",
+              "preuve": "Cours Toloba u18 : « Beno sadisa beto kupusa bisi! »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kimpa",
+          "texte": "Beto ta kuma na nkokila.",
+          "fr": "Nous arriverons le soir.",
+          "preuve": "Cours Toloba u18 : « Beto ta kuma na nkokila. »",
+          "reponses": [
+            {
+              "texte": "Matondo mingi, tata!",
+              "fr": "Merci beaucoup, papa !",
+              "juste": true,
+              "preuve": "Cours Toloba u21 : « Matondo mingi, tata! »"
+            },
+            {
+              "texte": "Mono ke vutuka na nkokila.",
+              "fr": "Je rentre le soir.",
+              "juste": false,
+              "pourquoi": "Tu ne rentres pas chez toi ce soir : tu pars à Kinshasa. Remercie-le pour le renseignement.",
+              "preuve": "Cours Toloba u08 : « Mono ke vutuka na nkokila. »"
+            },
+            {
+              "texte": "Kikwit kele ntama.",
+              "fr": "Kikwit est loin.",
+              "juste": false,
+              "pourquoi": "Tu es à Kikwit ! C'est Kinshasa qui est loin.",
+              "preuve": "Cours Toloba u08 : « Kikwit kele ntama. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Kimpa",
+        "texte": "Beno mata! Beto kwenda!",
+        "fr": "Montez ! On y va !",
+        "preuve": "Cours Toloba u18 : « Ee, beno mata! » ; u21 : « Beto kwenda! »"
+      }
+    },
+    {
+      "id": "c12",
+      "titre": "Maman, le bus est en panne",
+      "unite": "u33",
+      "objectif": "Répondre à ta mère au téléphone : dire où tu es, ce qui se passe et quand tu arrives.",
+      "toi": "Nzuzi",
+      "scene": {
+        "decor": "arret-bus",
+        "moment": "midi",
+        "paysage": "savane",
+        "personnages": [
+          {
+            "nom": "Nzuzi",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "tshirt",
+            "peau": "cannelle",
+            "coiffure": "nattes",
+            "pose": "parle",
+            "regard": "face",
+            "tient": "telephone",
+            "bulle": "Mama, mono kele na bisi."
+          },
+          {
+            "nom": "Le chauffeur",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "tshirt",
+            "peau": "brun",
+            "coiffure": "casquette",
+            "pose": "debout",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": null
+          }
+        ],
+        "objets": [
+          "taxi-bus"
+        ],
+        "recit": "Midi, sur la route de Kinshasa à Matadi. Nzuzi rentre chez elle à Matadi, mais le bus est tombé en panne et le chauffeur ouvre le capot. Son téléphone sonne : c'est sa mère, Mama Mpemba."
+      },
+      "tours": [
+        {
+          "qui": "Mama Mpemba",
+          "texte": "Nzuzi! Nge kele wapi?",
+          "fr": "Nzuzi ! Tu es où ?",
+          "preuve": "Cours Toloba u03 : « Leke na nge kele wapi? » (même construction)",
+          "reponses": [
+            {
+              "texte": "Mama, mono kele na bisi.",
+              "fr": "Maman, je suis dans le bus.",
+              "juste": true,
+              "preuve": "Cours Toloba u07 : « Munganga kele na lupitalu. » ; u18 : « … kele diaka na bisi? »"
+            },
+            {
+              "texte": "Mama, mono kele na nzo.",
+              "fr": "Maman, je suis à la maison.",
+              "juste": false,
+              "pourquoi": "Tu n'es pas encore à la maison : c'est justement là que ta mère t'attend !",
+              "preuve": "Cours Toloba u06 : « Mama kele na nzo ve. »"
+            },
+            {
+              "texte": "Mama kele wapi?",
+              "fr": "Où est maman ?",
+              "juste": false,
+              "pourquoi": "C'est ta mère elle-même qui te parle au téléphone ! Dis-lui où tu es.",
+              "preuve": "Cours Toloba u06 : « Mama kele wapi? »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Mpemba",
+          "texte": "Inki ntangu nge ta kuma?",
+          "fr": "Tu arriveras à quelle heure ?",
+          "preuve": "FSI Kituba 1963 : « Inki ntangu mu ke kwiza ? »",
+          "reponses": [
+            {
+              "texte": "Mono ke zaba ve, mama. Bisi me beba na nzila.",
+              "fr": "Je ne sais pas, maman. Le bus est tombé en panne en route.",
+              "juste": true,
+              "preuve": "Cours Toloba u27 : « Mono ke zaba ve. » ; u18 : « Bisi me beba na nzila. »"
+            },
+            {
+              "texte": "Mono me kuma na Matadi.",
+              "fr": "Je suis arrivée à Matadi.",
+              "juste": false,
+              "pourquoi": "Tu n'es pas encore arrivée : le bus est en panne au bord de la route.",
+              "preuve": "Cours Toloba u22 : « Mono me kuma na bwala. » (même construction)"
+            },
+            {
+              "texte": "Bisi ke katuka na suka-suka.",
+              "fr": "Le bus part de grand matin.",
+              "juste": false,
+              "pourquoi": "Le bus est parti ce matin. Ta mère veut savoir quand tu arrives.",
+              "preuve": "Cours Toloba u18 : « Bisi ke katuka na ngunga ya nana. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Mpemba",
+          "texte": "Mpasi mingi! Nge kele mbote?",
+          "fr": "Quelle galère ! Tu vas bien ?",
+          "preuve": "Cours Toloba u18 : « Mpasi mingi! » ; u01 : « Nge kele mbote? »",
+          "reponses": [
+            {
+              "texte": "Ee, mama, mono kele mbote.",
+              "fr": "Oui, maman, je vais bien.",
+              "juste": true,
+              "preuve": "Cours Toloba u01 : « Ee, mama, mono kele mbote. Nge? »"
+            },
+            {
+              "texte": "Ee, mama. Mono me beluka.",
+              "fr": "Oui, maman. Je suis guérie.",
+              "juste": false,
+              "pourquoi": "Tu n'étais pas malade : « me beluka », c'est être guéri. Dis-lui simplement que tu vas bien.",
+              "preuve": "Cours Toloba, grammaire : « Mono me beluka. »"
+            },
+            {
+              "texte": "Bikala mbote, mama!",
+              "fr": "Au revoir, maman !",
+              "juste": false,
+              "pourquoi": "Tu raccroches déjà ? Ta mère s'inquiète : rassure-la d'abord.",
+              "preuve": "Cours Toloba u01 : « Bikala mbote, mama. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Mpemba",
+          "texte": "Kana bisi me katuka, binga mono.",
+          "fr": "Quand le bus repartira, appelle-moi.",
+          "preuve": "Cours Toloba u11 : « Kana nge me zimbala, binga tata. » (même construction)",
+          "reponses": [
+            {
+              "texte": "Ee, mama. Mono ta binga nge.",
+              "fr": "Oui, maman. Je t'appellerai.",
+              "juste": true,
+              "preuve": "Cours Toloba u15 : « Mono ta sadisa nge. » (même construction) ; lexique : « kubinga : appeler »"
+            },
+            {
+              "texte": "Binga polisi nswalu!",
+              "fr": "Appelle vite la police !",
+              "juste": false,
+              "pourquoi": "Personne n'est en danger, le bus est juste en panne. Ne fais pas peur à ta mère !",
+              "preuve": "Cours Toloba u11 : « Binga polisi nswalu! »"
+            },
+            {
+              "texte": "Mono ke na kusonika mesaje.",
+              "fr": "Je suis en train d'écrire un message.",
+              "juste": false,
+              "pourquoi": "Tu es au téléphone avec elle, pas en train d'écrire. Promets-lui de rappeler.",
+              "preuve": "Cours Toloba u33 : « Mono ke na kusonika mesaje. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Mpemba",
+          "texte": "Nge kele ti mbongo?",
+          "fr": "Tu as de l'argent ?",
+          "preuve": "Cours Toloba u04 : « Mono kele ti mbongo fioti. » (même construction)",
+          "reponses": [
+            {
+              "texte": "Ee, kansi mono kele ti mbongo fioti.",
+              "fr": "Oui, mais j'en ai peu.",
+              "juste": true,
+              "preuve": "Cours Toloba u04 : « Ee, kansi mono kele ti mbongo fioti. »"
+            },
+            {
+              "texte": "Mbongo kele na zulu ya mesa.",
+              "fr": "L'argent est sur la table.",
+              "juste": false,
+              "pourquoi": "Tu es sur la route, pas à la maison : ta mère veut savoir si tu as de l'argent sur toi.",
+              "preuve": "Cours Toloba u08 : « Mbongo kele na zulu ya mesa. »"
+            },
+            {
+              "texte": "Mama me zanga mbongo.",
+              "fr": "Maman n'a plus d'argent.",
+              "juste": false,
+              "pourquoi": "C'est de toi qu'elle parle, pas d'elle. Réponds pour toi : mono.",
+              "preuve": "Cours Toloba u30 : « Mama me zanga mbongo. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Mpemba",
+          "texte": "Dia mbote, nwa masa mingi.",
+          "fr": "Mange bien, bois beaucoup d'eau.",
+          "preuve": "Cours Toloba u31 : « Mpi kudia mbote, nwa masa mingi. »",
+          "reponses": [
+            {
+              "texte": "Ee, mama. Mono ke ndima.",
+              "fr": "Oui, maman. D'accord.",
+              "juste": true,
+              "preuve": "Cours Toloba u33 : « Mono ke ndima, nkaka. »"
+            },
+            {
+              "texte": "Kana nge ke wa nzala, dia.",
+              "fr": "Si tu as faim, mange.",
+              "juste": false,
+              "pourquoi": "C'est un conseil de maman : tu ne vas pas le lui renvoyer. Dis-lui que tu es d'accord.",
+              "preuve": "Cours Toloba u05 : « Kana nge ke wa nzala, dia. »"
+            },
+            {
+              "texte": "Mono kele ti mpongi mingi.",
+              "fr": "J'ai très sommeil.",
+              "juste": false,
+              "pourquoi": "Elle te parle de manger et de boire. Réponds à son conseil.",
+              "preuve": "Cours Toloba u31 : « Mono kele ti mpongi mingi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Mpemba",
+          "texte": "Beto ke vingila nge na nzo.",
+          "fr": "On t'attend à la maison.",
+          "preuve": "Cours Toloba u18 : « Mono ke vingila bisi. » ; u33 : « Beto ke na kuvingila nge »",
+          "reponses": [
+            {
+              "texte": "Matondo, mama. Beto ta kuma na nkokila.",
+              "fr": "Merci, maman. Nous arriverons le soir.",
+              "juste": true,
+              "preuve": "Cours Toloba u18 : « Beto ta kuma na nkokila. »"
+            },
+            {
+              "texte": "Vingila mono, mono ke kwisa!",
+              "fr": "Attends-moi, j'arrive !",
+              "juste": false,
+              "pourquoi": "Le bus est encore en panne : tu n'arrives pas tout de suite. Dis-lui plutôt quand vous arriverez.",
+              "preuve": "Cours Toloba u18 : « Vingila mono, mono ke kwisa! »"
+            },
+            {
+              "texte": "Mono ke vutuka na Kinshasa.",
+              "fr": "Je rentre à Kinshasa.",
+              "juste": false,
+              "pourquoi": "Tu rentres à Matadi, chez toi, pas à Kinshasa d'où tu viens.",
+              "preuve": "Cours Toloba u08 : « Beto ke vutuka na Matadi. » (même construction)"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mama Mpemba",
+        "texte": "Kwenda malembe, mwana na mono!",
+        "fr": "Fais bien attention à toi, mon enfant !",
+        "preuve": "Cours Toloba u01 : « Kwenda malembe, yaya. » ; u03 : « Mbote, mwana na mono! »"
+      }
+    },
+    {
+      "id": "c13",
+      "titre": "Un mal de tête à la pharmacie",
+      "unite": "u27",
+      "objectif": "Expliquer au pharmacien où tu as mal, bien retenir comment prendre le médicament et payer.",
+      "toi": "Makiese",
+      "scene": {
+        "decor": "rue",
+        "moment": "soir",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Makiese",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "miel",
+            "coiffure": "foulard",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": "argent",
+            "bulle": "Mono kele ti mpasi ya ntu."
+          },
+          {
+            "nom": "Tata Mpanzu",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "blouse",
+            "peau": "ebene",
+            "coiffure": "ras",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Nge ke wa mpasi wapi?"
+          }
+        ],
+        "objets": [
+          "boutique"
+        ],
+        "recit": "Cinq heures du soir à Lemba, à Kinshasa. Makiese rentre du travail avec un mal de tête qui ne la lâche pas depuis midi. Elle s'arrête à la petite pharmacie du coin, où Tata Mpanzu range ses boîtes."
+      },
+      "tours": [
+        {
+          "qui": "Tata Mpanzu",
+          "texte": "Mbote, mama. Mono lenda sadisa nge?",
+          "fr": "Bonjour, madame. Je peux vous aider ?",
+          "preuve": "Bahati, Kikongo ya leta (cours 21) : « Mu lenda sadisa nge? : Puis-je t'aider ? »",
+          "reponses": [
+            {
+              "texte": "Mbote, tata. Mono ke zola kusumba nkisi.",
+              "fr": "Bonjour, monsieur. Je voudrais acheter un médicament.",
+              "juste": true,
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Mbote mpangi, mu ke zola kusumba nkisi. »"
+            },
+            {
+              "texte": "Mono ke zola kusumba lele.",
+              "fr": "Je voudrais acheter un pagne.",
+              "juste": false,
+              "pourquoi": "Tu es à la pharmacie, pas chez le marchand de tissus !",
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Mbote ! mu ke zola kusumba lele »"
+            },
+            {
+              "texte": "Pardo, lupitalu kele wapi?",
+              "fr": "S'il vous plaît, où est l'hôpital ?",
+              "juste": false,
+              "pourquoi": "Pour un mal de tête, pas besoin d'hôpital : tu es venue acheter un médicament ici.",
+              "preuve": "Cours Toloba u08 : « Mbote, mama. Pardo, lupitalu kele wapi? »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mpanzu",
+          "texte": "Nge ke wa mpasi wapi?",
+          "fr": "Où avez-vous mal ?",
+          "preuve": "Cours Toloba u07 : « Mbote, mwana. Nge ke wa mpasi wapi? »",
+          "reponses": [
+            {
+              "texte": "Mono kele ti mpasi ya ntu.",
+              "fr": "J'ai mal à la tête.",
+              "juste": true,
+              "preuve": "Cours Toloba u27 : « mpasi ya ntu » ; u28 : « Bunzi kele ti mpasi na ntima. »"
+            },
+            {
+              "texte": "Disu na mono kele mbote ve.",
+              "fr": "Mon œil ne va pas bien.",
+              "juste": false,
+              "pourquoi": "C'est ta tête qui te fait mal, pas ton œil : il te donnerait le mauvais médicament.",
+              "preuve": "Cours Toloba u07 : « Disu na mono kele mbote ve. »"
+            },
+            {
+              "texte": "Mono ke wa nzala mingi.",
+              "fr": "J'ai très faim.",
+              "juste": false,
+              "pourquoi": "La faim ne se soigne pas à la pharmacie ! Dis-lui où tu as mal.",
+              "preuve": "Cours Toloba u05 : « Mbote, mama! Mono ke wa nzala mingi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mpanzu",
+          "texte": "Keti nge me dia?",
+          "fr": "Vous avez déjà mangé ?",
+          "preuve": "CELTA 1988 : « keti nge medya ? inga »",
+          "reponses": [
+            {
+              "texte": "Ee, tata. Mono me dia.",
+              "fr": "Oui, j’ai mangé.",
+              "juste": true,
+              "preuve": "CELTA 1988 : passé récent me- (« metuba »), kudia"
+            },
+            {
+              "texte": "Mono kele ti mpasi ya ntu.",
+              "fr": "J’ai mal à la tête.",
+              "juste": false,
+              "pourquoi": "Tu l’as déjà dit. Il demande si tu as mangé : certains médicaments se prennent après le repas.",
+              "preuve": "réplique précédente de cette conversation"
+            },
+            {
+              "texte": "Mono ke kwenda na lupitalu.",
+              "fr": "Je vais à l’hôpital.",
+              "juste": false,
+              "pourquoi": "Il ne te demande pas où tu vas, mais si tu as déjà mangé.",
+              "preuve": "cours Toloba : « kwenda na lupitalu »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mpanzu",
+          "texte": "Nwa nkisi yai mbala tatu na kilumbu.",
+          "fr": "Prenez ce médicament trois fois par jour.",
+          "preuve": "Cours Toloba u27 : « Nwa nkisi yai mbala tatu na kilumbu. »",
+          "reponses": [
+            {
+              "texte": "Mbala tatu: na suka, na midi mpi na nkokila?",
+              "fr": "Trois fois : le matin, à midi et le soir ?",
+              "juste": true,
+              "preuve": "Cours Toloba u07 : « Nwa nkisi yai mbala tatu: na suka, na midi mpi na nkokila. »"
+            },
+            {
+              "texte": "Mbala zole na kilumbu?",
+              "fr": "Deux fois par jour ?",
+              "juste": false,
+              "pourquoi": "Écoute bien : il a dit mbala tatu, trois fois. Avec un médicament, on ne se trompe pas.",
+              "preuve": "Cours Toloba u27 : « mbala tatu na kilumbu » ; u19 : « mbala zole »"
+            },
+            {
+              "texte": "Mono me nwa nkisi.",
+              "fr": "J'ai pris le médicament.",
+              "juste": false,
+              "pourquoi": "Tu ne l'as même pas encore acheté !",
+              "preuve": "Cours Toloba u07 : « Nge me nwa nkisi? » (même construction)"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mpanzu",
+          "texte": "Ee. Mpi nwa masa mingi.",
+          "fr": "Oui. Et buvez beaucoup d'eau.",
+          "preuve": "Cours Toloba u31 : « Mpi kudia mbote, nwa masa mingi. »",
+          "reponses": [
+            {
+              "texte": "Mbote. Nkisi yai kele ntalu ikwa?",
+              "fr": "Bien. Combien coûte ce médicament ?",
+              "juste": true,
+              "preuve": "Cours Toloba u15 : « Savoka kele ntalu ikwa? » ; u07 : « Nwa nkisi yai. »"
+            },
+            {
+              "texte": "Ee, mono ta nwa malafu.",
+              "fr": "Oui, je boirai de l'alcool.",
+              "juste": false,
+              "pourquoi": "Il a dit de l'eau (masa), pas de l'alcool (malafu) ! Surtout pas avec un médicament.",
+              "preuve": "Cours Toloba u31 : « kunwa malafu mingi »"
+            },
+            {
+              "texte": "Mono ke zola kunwa masa.",
+              "fr": "Je veux boire de l'eau.",
+              "juste": false,
+              "pourquoi": "Il ne t'offre pas à boire maintenant : c'est un conseil pour les jours qui viennent. Demande plutôt le prix.",
+              "preuve": "Cours Toloba u05 : « Mono ke zola kunwa masa. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mpanzu",
+          "texte": "Ntalu kele mafunda zole.",
+          "fr": "Ça coûte deux mille francs.",
+          "preuve": "Cours Toloba u04 : « Ntalu kele nkama tanu. » ; Bahati, Kikongo ya leta (cours 21) : « Kaka mafunda zole ya fc »",
+          "reponses": [
+            {
+              "texte": "Matondo, tata! Mono ke futa mafunda zole.",
+              "fr": "Merci, monsieur ! Je paie deux mille.",
+              "juste": true,
+              "preuve": "Cours Toloba u04 : « Matondo, mama! Mono ke futa nkama iya. »"
+            },
+            {
+              "texte": "Ntalu me luta, tata! Katula mbongo fioti.",
+              "fr": "C'est trop cher, monsieur ! Baissez le prix.",
+              "juste": false,
+              "pourquoi": "À la pharmacie, on ne marchande pas un médicament comme des tomates au marché.",
+              "preuve": "Cours Toloba u04 : « Ntalu me luta, mama! Katula mbongo fioti. »"
+            },
+            {
+              "texte": "Mono ta vutula mbongo na nge mbasi.",
+              "fr": "Je vous rendrai l'argent demain.",
+              "juste": false,
+              "pourquoi": "Tu as l'argent sur toi et tu ne lui dois rien : paie maintenant.",
+              "preuve": "Cours Toloba u19 : « Mono ta vutula mbongo na nge mbasi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mpanzu",
+          "texte": "Kana nge ke wa mpasi diaka, kwenda na lupitalu.",
+          "fr": "Si vous avez encore mal, allez à l'hôpital.",
+          "preuve": "Cours Toloba u11 : « Kana nge ke wa mpasi, kwenda na lupitalu. »",
+          "reponses": [
+            {
+              "texte": "Ee, tata. Matondo mingi!",
+              "fr": "Oui, monsieur. Merci beaucoup !",
+              "juste": true,
+              "preuve": "Cours Toloba u01 : « Matondo mingi, tata. »"
+            },
+            {
+              "texte": "Kwenda na lupitalu!",
+              "fr": "Va à l'hôpital !",
+              "juste": false,
+              "pourquoi": "C'est lui qui te donne ce conseil : tu ne vas pas le lui renvoyer. Remercie-le.",
+              "preuve": "Cours Toloba u07 : « Kwenda na lupitalu! »"
+            },
+            {
+              "texte": "Mono me beluka.",
+              "fr": "Je suis guérie.",
+              "juste": false,
+              "pourquoi": "Tu n'as même pas encore pris le médicament !",
+              "preuve": "Cours Toloba, grammaire : « Mono me beluka. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Mpanzu",
+        "texte": "Kwenda mbote, mama!",
+        "fr": "Au revoir, madame !",
+        "preuve": "Cours Toloba u01 : « Kwenda mbote, mpangi. »"
+      }
+    },
+    {
+      "id": "c14",
+      "titre": "Une maison à louer à Bandundu",
+      "unite": "u06",
+      "objectif": "Demander s'il y a une maison à louer, discuter le loyer du mois, et vérifier qu'il y a l'eau et l'électricité.",
+      "toi": "Mavungu",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "matin",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Mavungu",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "cacao",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Mono ke sosa nzo ya kufutila."
+          },
+          {
+            "nom": "Tata Mabiala",
+            "age": "aine",
+            "genre": "m",
+            "tenue": "boubou",
+            "peau": "ebene",
+            "coiffure": "gris",
+            "pose": "montre",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Nzo yai kele ya kufutila."
+          }
+        ],
+        "objets": [
+          "maison",
+          "seau"
+        ],
+        "recit": "Neuf heures du matin dans un quartier de Bandundu. Mavungu vient d'être nommé enseignant dans la ville et cherche où habiter. Devant une maison en briques, Tata Mabiala, le propriétaire, se tient sous le manguier."
+      },
+      "tours": [
+        {
+          "qui": "Tata Mabiala",
+          "texte": "Mbote, mwana. Nge ke sosa inki?",
+          "fr": "Bonjour, mon fils. Tu cherches quoi ?",
+          "preuve": "Bahati, Kikongo ya leta (cours 21) : « Nge ke zola inki ? » ; « Mu ke sosa Lotele »",
+          "reponses": [
+            {
+              "texte": "Mbote, tata. Mono ke sosa nzo ya kufutila.",
+              "fr": "Bonjour, papa. Je cherche une maison à louer.",
+              "juste": true,
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Mu ke sosa Lotele » ; FSI Kituba 1963 u15 : « ku-fut.il-a : to rent » ; CELTA 1988 : « nzo ya kulala »"
+            },
+            {
+              "texte": "Mono ke sosa lotele.",
+              "fr": "Je cherche un hôtel.",
+              "juste": false,
+              "pourquoi": "Tu ne viens pas pour une nuit : tu cherches une maison où habiter.",
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Mu ke sosa Lotele wapi mu lenda baka sika ya kulala »"
+            },
+            {
+              "texte": "Mono ke sosa kisalu.",
+              "fr": "Je cherche du travail.",
+              "juste": false,
+              "pourquoi": "Tu as déjà ton travail d'enseignant ; ce qu'il te faut, c'est un logement.",
+              "preuve": "FSI Kituba 1963 : « Dokotolo ke sosa kisalu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mabiala",
+          "texte": "Ee, nzo yai kele ya kufutila.",
+          "fr": "Oui, cette maison est à louer.",
+          "preuve": "Bahati, Kikongo ya leta (cours 21) : « Yinzo yayi kele ya kuteka? » ; FSI Kituba 1963 u15 : « ku-fut.il-a : to rent »",
+          "reponses": [
+            {
+              "texte": "Yo kele ntalu ikwa na ngonda?",
+              "fr": "Elle coûte combien par mois ?",
+              "juste": true,
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Yo ke ntalu ikwa ? » ; FSI Kituba 1963 u15 : « nkama tanu ya falanka na ngonda »"
+            },
+            {
+              "texte": "Mpimpa mosi kele ntalu ikwa?",
+              "fr": "Combien coûte une nuit ?",
+              "juste": false,
+              "pourquoi": "On ne loue pas une maison à la nuit comme une chambre d'hôtel : demande le prix par mois.",
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Mpimpa mosi kele ntalu ikwa ? : Combien coûte une nuitée ? »"
+            },
+            {
+              "texte": "Nzo yai kele ya kuteka?",
+              "fr": "Cette maison est à vendre ?",
+              "juste": false,
+              "pourquoi": "Il vient de te dire qu'elle est à louer, et tu ne veux pas l'acheter.",
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Yinzo yayi kele ya kuteka? : Cette case est-elle à vendre? »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mabiala",
+          "texte": "Mafunda makumi tanu na ngonda.",
+          "fr": "Cinquante mille francs par mois.",
+          "preuve": "Cours Toloba u25 : « Mafunda makumi tanu sambu na beno yonso. » ; FSI Kituba 1963 u15 : « na ngonda »",
+          "reponses": [
+            {
+              "texte": "Ntalu me luta, tata! Katula mbongo fioti.",
+              "fr": "C'est trop cher, papa ! Baisse un peu le prix.",
+              "juste": true,
+              "preuve": "Cours Toloba u04 : « Ntalu me luta, mama! Katula mbongo fioti. »"
+            },
+            {
+              "texte": "Mono kele ti mbongo nkama zole.",
+              "fr": "J'ai deux cents francs.",
+              "juste": false,
+              "pourquoi": "Deux cents francs pour un mois de loyer ? Il va rire ! Si c'est trop cher, demande-lui de baisser.",
+              "preuve": "Cours Toloba u04 : « Mono kele ti mbongo nkama zole. »"
+            },
+            {
+              "texte": "Ntalu ikwa?",
+              "fr": "C'est combien ?",
+              "juste": false,
+              "pourquoi": "Il vient de te le dire : cinquante mille par mois. Écoute bien les nombres.",
+              "preuve": "Cours Toloba u04 : « Ntalu ikwa? »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mabiala",
+          "texte": "Mafunda makumi iya. Mono ta soba ntalu diaka ve.",
+          "fr": "Quarante mille. Je ne changerai plus le prix.",
+          "preuve": "Cours Toloba u25 : « Mafunda makumi iya. Mono ta soba ntalu diaka ve. »",
+          "reponses": [
+            {
+              "texte": "Mbote, tata. Masa kele na nzo yai?",
+              "fr": "D'accord, papa. Il y a de l'eau dans cette maison ?",
+              "juste": true,
+              "preuve": "Cours Toloba u33 : « Internet kele ve na bwala. » ; u18 : « Pulasi mosi kele diaka na bisi? »"
+            },
+            {
+              "texte": "Ntalu me luta, tata!",
+              "fr": "C'est trop cher, papa !",
+              "juste": false,
+              "pourquoi": "Il a déjà baissé de dix mille et il a dit qu'il ne changerait plus le prix. Passe à l'eau et au courant.",
+              "preuve": "Cours Toloba u04 : « Ntalu me luta, mama! »"
+            },
+            {
+              "texte": "Bikala mbote, tata!",
+              "fr": "Au revoir, papa !",
+              "juste": false,
+              "pourquoi": "Tu pars déjà ? Tu n'as pas encore demandé pour l'eau et l'électricité.",
+              "preuve": "Cours Toloba u01 : « Bikala mbote, tata. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mabiala",
+          "texte": "Ee, masa kele pene-pene ya nzo.",
+          "fr": "Oui, il y a de l'eau tout près de la maison.",
+          "preuve": "Cours Toloba u22 : « Na bwala, nzo-nkanda kele pene-pene ya nzo. »",
+          "reponses": [
+            {
+              "texte": "Mpi mwinda kele?",
+              "fr": "Et l'électricité, il y en a ?",
+              "juste": true,
+              "preuve": "Bagó 2021 : « électricité : kuran, mwinda » ; FSI Kituba 1963 u24 : « Yau ke na minda? »"
+            },
+            {
+              "texte": "Mono ke zola kunwa masa.",
+              "fr": "Je veux boire de l'eau.",
+              "juste": false,
+              "pourquoi": "Il ne t'offre pas à boire : il parle de l'eau de la maison. Demande maintenant pour l'électricité.",
+              "preuve": "Cours Toloba u05 : « Mono ke zola kunwa masa. »"
+            },
+            {
+              "texte": "Nata masa, beto zima tiya.",
+              "fr": "Apporte de l'eau, on éteint le feu.",
+              "juste": false,
+              "pourquoi": "Il n'y a pas le feu ! Pense plutôt à l'électricité.",
+              "preuve": "Cours Toloba u11 : « Nata masa, beto zima tiya. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mabiala",
+          "texte": "Ee, mwinda kele. Kansi lupangu kele fioti.",
+          "fr": "Oui, il y a l'électricité. Mais la parcelle est petite.",
+          "preuve": "Cours Toloba u06 : « Ee, kansi lupangu kele fioti. »",
+          "reponses": [
+            {
+              "texte": "Diambu ve. Mono ke zola nzo yai.",
+              "fr": "Ce n'est pas grave. Je veux cette maison.",
+              "juste": true,
+              "preuve": "Cours Toloba u29 : « Diambu ve, beto kele diaka bankundi. » ; Bahati, Kikongo ya leta (cours 21) : « Mu ke zola yayi ya mbwaki »"
+            },
+            {
+              "texte": "Mono ke sosa nzo ya kufutila.",
+              "fr": "Je cherche une maison à louer.",
+              "juste": false,
+              "pourquoi": "Tu l'as trouvée, ta maison à louer ! Dis-lui si tu la prends.",
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Mu ke sosa Lotele » ; FSI Kituba 1963 u15 : « ku-fut.il-a : to rent » ; CELTA 1988 : « nzo ya kulala »"
+            },
+            {
+              "texte": "Nzo na beno kele nene!",
+              "fr": "Votre maison est grande !",
+              "juste": false,
+              "pourquoi": "Il vient de te parler de la parcelle, et il attend de savoir si tu prends la maison.",
+              "preuve": "Cours Toloba u06 : « Nzo na beno kele nene! »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Mabiala",
+          "texte": "Mbote. Ntete, nge fwete futa ngonda mosi.",
+          "fr": "Bien. D'abord, tu dois payer un mois.",
+          "preuve": "Cours Toloba u24 : « Ntete nge fwete zaba kusadila bisadilu. » ; u19 : « Futa mfuka na nge. »",
+          "reponses": [
+            {
+              "texte": "Ke mbote, tata. Baka mbongo.",
+              "fr": "C'est bon, papa. Prends l'argent.",
+              "juste": true,
+              "preuve": "Bahati, Kikongo ya leta (cours 21) : « Ke mbote, baka mbongo : C'est bon, prenez l'argent »"
+            },
+            {
+              "texte": "Mono lenda defa mbongo na nge?",
+              "fr": "Je peux t'emprunter de l'argent ?",
+              "juste": false,
+              "pourquoi": "Emprunter à ton propriétaire pour le payer ? Tu as l'argent du premier mois sur toi.",
+              "preuve": "Cours Toloba u19 : « Mono lenda defa mbongo na nge? »"
+            },
+            {
+              "texte": "Mbongo me konda na nsuka ya ngonda.",
+              "fr": "L'argent manque à la fin du mois.",
+              "juste": false,
+              "pourquoi": "Le mois n'a même pas commencé ! Paie-le, tu as l'argent sur toi.",
+              "preuve": "Cours Toloba u30 : « Mbongo me konda na nsuka ya ngonda. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Mabiala",
+        "texte": "Matondo. Kota na nzo na nge!",
+        "fr": "Merci. Entre dans ta maison !",
+        "preuve": "Cours Toloba u08 : « Kota na nzo! »"
+      },
+      "aVerifier": true,
+      "aVerifierPourquoi": "« nzo ya kufutila » (maison a louer) et « mwinda » (courant) : a confirmer par un locuteur"
     }
   ]
 }

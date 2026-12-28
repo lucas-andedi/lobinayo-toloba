@@ -902,6 +902,976 @@
         }
       ],
       "fin": { "qui": "Mamu Kabedi", "texte": "Balongi, angatayi mikanda yenu!", "fr": "Les élèves, prenez vos livres !", "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)" }
+    },
+    {
+      "id": "c11",
+      "titre": "Une nouvelle collègue à Kananga",
+      "unite": "u02",
+      "objectif": "Te présenter à un nouveau collègue : dire ton nom, ce que tu enseignes, d'où tu viens et où tu habites, puis saluer une autre collègue.",
+      "toi": "Tshibola",
+      "scene": {
+        "decor": "cour-ecole",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Tshibola",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "cannelle",
+            "coiffure": "tresses",
+            "pose": "serre-main",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Dina dianyi ndi Tshibola."
+          },
+          {
+            "nom": "Tatu Kalonji",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "ras",
+            "pose": "serre-main",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Moyo! Dina diebe nganyi?"
+          },
+          {
+            "nom": "Mamu Kapinga",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "brun",
+            "coiffure": "foulard",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": "cahier",
+            "bulle": null
+          }
+        ],
+        "objets": [
+          "livre",
+          "cartable"
+        ],
+        "recit": "Lundi, sept heures et demie, dans la cour d'une école primaire de Kananga. Tshibola arrive de Mbuji-Mayi : c'est la nouvelle enseignante de français, et elle loge chez sa tante, à Katoka. Tatu Kalonji vient lui serrer la main ; Mamu Kapinga, qui enseigne le ciluba, range ses cahiers à côté."
+      },
+      "tours": [
+        {
+          "qui": "Tatu Kalonji",
+          "texte": "Moyo! Dina diebe nganyi?",
+          "fr": "Bonjour ! Comment t'appelles-tu ?",
+          "preuve": "Cours Toloba : « Moyo ! Dina diebe nganyi ? »",
+          "reponses": [
+            {
+              "texte": "Moyo! Dina dianyi ndi Tshibola.",
+              "fr": "Bonjour ! Je m'appelle Tshibola.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Dina dianyi ndi Tshibola. »"
+            },
+            {
+              "texte": "Yeye udi Kalala.",
+              "fr": "Lui, c'est Kalala.",
+              "juste": false,
+              "pourquoi": "Il te demande ton nom à toi ; « yeye udi… » sert à présenter quelqu'un d'autre.",
+              "preuve": "Cours Toloba : « Yeye udi Kalala. »"
+            },
+            {
+              "texte": "Tuasakidila, netumonangane!",
+              "fr": "Merci, à bientôt !",
+              "juste": false,
+              "pourquoi": "Vous venez à peine de vous rencontrer : ce n'est pas le moment de se dire au revoir.",
+              "preuve": "Cours Toloba : « Tuasakidila, netumonangane ! »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kalonji",
+          "texte": "Meme ndi Kalonji. Udi mulongeshi anyi?",
+          "fr": "Moi, c'est Kalonji. Tu es enseignante ?",
+          "preuve": "Cours Toloba : « Meme ndi Kanku, kadi wewe ? » ; « Udi mulongeshi anyi ? »",
+          "reponses": [
+            {
+              "texte": "Eyo, meme ndi mulongeshi.",
+              "fr": "Oui, je suis enseignante.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Bimpe. Meme ndi mulongeshi. »"
+            },
+            {
+              "texte": "To, meme ndi mulongi.",
+              "fr": "Non, moi, je suis élève.",
+              "juste": false,
+              "pourquoi": "Tu n'es pas élève : tu es la nouvelle enseignante de l'école.",
+              "preuve": "Cours Toloba : « To, mamu. » ; « Meme ndi mulongi. »"
+            },
+            {
+              "texte": "Yeye udi mulongeshi.",
+              "fr": "Il est enseignant.",
+              "juste": false,
+              "pourquoi": "« Yeye » parle d'une autre personne ; il veut savoir si toi, tu enseignes.",
+              "preuve": "Cours Toloba : « Yeye udi mulongeshi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kalonji",
+          "texte": "Bimpe! Udi ulongesha cinyi?",
+          "fr": "Bien ! Qu'est-ce que tu enseignes ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Tudi tulongesha tshinyi ? »",
+          "reponses": [
+            {
+              "texte": "Ndi ndongesha Mfualanse.",
+              "fr": "J'enseigne le français.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « Ndi ndongesha nkayanyi » ; Cours Toloba : « Mulongeshi wetu udi ulongesha Mfualanse. »"
+            },
+            {
+              "texte": "Ndi ndonga Ciluba.",
+              "fr": "J'apprends le ciluba.",
+              "juste": false,
+              "pourquoi": "« Ndonga », c'est apprendre ; pour dire ce que tu enseignes, on dit « ndongesha ».",
+              "preuve": "Cours Toloba : « Kakese. Ndi ndonga Ciluba. »"
+            },
+            {
+              "texte": "Ndi mfunda mu kaye.",
+              "fr": "J'écris dans le cahier.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas ce que tu fais en ce moment, mais la matière que tu enseignes.",
+              "preuve": "Cours Toloba : « Ndi mfunda mu kaye. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kalonji",
+          "texte": "Udi mufume penyi?",
+          "fr": "Tu viens d'où ?",
+          "preuve": "Cours Toloba : « Meme ndi Mbuyi. Udi mufume penyi ? »",
+          "reponses": [
+            {
+              "texte": "Ndi mufume ku Mbujimayi.",
+              "fr": "Je viens de Mbuji-Mayi.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Ndi mufume ku Kananga. »"
+            },
+            {
+              "texte": "Ndi nya ku kalasa.",
+              "fr": "Je vais en classe.",
+              "juste": false,
+              "pourquoi": "Il demande d'où tu viens, pas où tu vas.",
+              "preuve": "Cours Toloba : « Ndi nya ku kalasa. »"
+            },
+            {
+              "texte": "Badi bena Tshikapa.",
+              "fr": "Ils sont de Tshikapa.",
+              "juste": false,
+              "pourquoi": "« Badi » parle d'autres personnes, et toi, tu viens de Mbuji-Mayi.",
+              "preuve": "Cours Toloba : « Badi bena Tshikapa. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kalonji",
+          "texte": "Mu Kananga, udi musombele penyi?",
+          "fr": "Et à Kananga, tu habites où ?",
+          "preuve": "Cours Toloba : « Bimpe be ! Udi musombele penyi ? »",
+          "reponses": [
+            {
+              "texte": "Ndi musombele mu Katoka.",
+              "fr": "J'habite à Katoka.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Ndi musombele mu Mwene-Ditu. » ; « Kananga en compte cinq : Kananga, Katoka, Lukonga »"
+            },
+            {
+              "texte": "Ndi ndala mu cibambalu.",
+              "fr": "Je dors dans la chambre.",
+              "juste": false,
+              "pourquoi": "Il veut savoir dans quel coin de Kananga tu habites, pas dans quelle pièce tu dors.",
+              "preuve": "Cours Toloba : « Ndi ndala mu cibambalu. »"
+            },
+            {
+              "texte": "Bobu badi basombele mu Kananga.",
+              "fr": "Eux, ils habitent à Kananga.",
+              "juste": false,
+              "pourquoi": "« Bobu badi… » parle d'autres gens ; c'est ton quartier à toi qu'il demande.",
+              "preuve": "Cours Toloba : « Bobu badi basombele mu Kananga. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kalonji",
+          "texte": "Bimpe be! Yeye udi Mamu Kapinga.",
+          "fr": "Très bien ! Elle, c'est Mamu Kapinga.",
+          "preuve": "Cours Toloba : « Bimpe be ! » ; « Yeye udi Mbuyi. »",
+          "reponses": [
+            {
+              "texte": "Moyo webe, mamu! Meme ndi Tshibola.",
+              "fr": "Bonjour à toi, maman ! Moi, c'est Tshibola.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Moyo webe, mamu ! » ; « Meme ndi Tshibola. »"
+            },
+            {
+              "texte": "Dina diebe nganyi?",
+              "fr": "Comment t'appelles-tu ?",
+              "juste": false,
+              "pourquoi": "Tatu Kalonji vient de te dire son nom : salue-la et présente-toi.",
+              "preuve": "Cours Toloba : « Dina diebe nganyi ? »"
+            },
+            {
+              "texte": "Shala bimpe, mamu!",
+              "fr": "Au revoir, maman !",
+              "juste": false,
+              "pourquoi": "Tu fais sa connaissance, tu ne la quittes pas.",
+              "preuve": "Cours Toloba : « Shala bimpe, mamu. Netumonangane ! »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Kapinga",
+          "texte": "Moyo, Tshibola! Udi wakula Ciluba anyi?",
+          "fr": "Bonjour, Tshibola ! Tu parles ciluba ?",
+          "preuve": "Cours Toloba : « Moyo, Kasonga ! Udi bimpe anyi ? » ; « Udi wakula Ciluba anyi ? »",
+          "reponses": [
+            {
+              "texte": "Eyo, ndi ngakula Ciluba ne Mfualanse.",
+              "fr": "Oui, je parle ciluba et français.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Ndi ngakula Ciluba ne Mfualanse. »"
+            },
+            {
+              "texte": "Eyo, tudi balongi.",
+              "fr": "Oui, nous sommes élèves.",
+              "juste": false,
+              "pourquoi": "Elle te demande quelles langues tu parles. Et puis vous êtes enseignantes, pas élèves.",
+              "preuve": "Cours Toloba : « Tudi balongi. »"
+            },
+            {
+              "texte": "Nudi balongi anyi?",
+              "fr": "Vous êtes élèves ?",
+              "juste": false,
+              "pourquoi": "Tu poses une question qui n'a rien à voir : elle veut savoir si tu parles ciluba.",
+              "preuve": "Cours Toloba : « Nudi balongi anyi ? »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mamu Kapinga",
+        "texte": "Bimpe be, Tshibola!",
+        "fr": "Très bien, Tshibola !",
+        "preuve": "Cours Toloba : « Bimpe be ! »"
+      }
+    },
+    {
+      "id": "c12",
+      "titre": "Le pagne rouge de Ngoyi",
+      "unite": "u12",
+      "objectif": "Acheter un pagne au marché : dire ce que tu veux, demander le prix, discuter jusqu'au dernier prix, payer et prendre congé.",
+      "toi": "Ngoyi",
+      "scene": {
+        "decor": "marche",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Ngoyi",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "cacao",
+            "coiffure": "chignon",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": "argent",
+            "bulle": "Mmushinga mukole be!"
+          },
+          {
+            "nom": "Tatu Kazadi",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "brun",
+            "coiffure": "casquette",
+            "pose": "montre",
+            "regard": "gauche",
+            "tient": "pagne",
+            "bulle": "Angataku. Cilamba cipia."
+          }
+        ],
+        "objets": [
+          "pagne",
+          "chemise"
+        ],
+        "recit": "Samedi matin, au grand marché de Mbuji-Mayi. Ngoyi cherche un pagne rouge pour le mariage de sa cousine, et elle n'a que huit mille francs dans son sac. Tatu Kazadi, le vendeur de pagnes, en déplie un tout neuf et le lui tend."
+      },
+      "tours": [
+        {
+          "qui": "Tatu Kazadi",
+          "texte": "Moyo, mamu! Udi musue kusumba cinyi?",
+          "fr": "Bonjour, madame ! Qu'est-ce que tu veux acheter ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Udi musua kusumba tshinyi ? »",
+          "reponses": [
+            {
+              "texte": "Moyo, tatu! Ndi musue cilamba cikunze.",
+              "fr": "Bonjour, monsieur ! Je veux un pagne rouge.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Meme kabidi, ndi musue cilamba cikunze. »"
+            },
+            {
+              "texte": "Udi upana bibote anyi?",
+              "fr": "Tu vends des bananes ?",
+              "juste": false,
+              "pourquoi": "Il vend des pagnes, pas des bananes, et tu es venue pour un pagne rouge.",
+              "preuve": "Cours Toloba : « Udi upana bibote anyi ? »"
+            },
+            {
+              "texte": "Cilamba cianyi cidi citoke.",
+              "fr": "Mon pagne est blanc.",
+              "juste": false,
+              "pourquoi": "Il ne te demande pas la couleur de ton pagne, mais ce que tu veux acheter.",
+              "preuve": "Cours Toloba : « Cilamba cianyi cidi citoke. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kazadi",
+          "texte": "Angataku. Cilamba cipia.",
+          "fr": "Tiens, prends. C'est un pagne neuf.",
+          "preuve": "Cours Toloba : « Angataku. Cilamba cipia. »",
+          "reponses": [
+            {
+              "texte": "Cidi cilengele be! Mushinga kayi?",
+              "fr": "Il est très beau ! Quel prix ?",
+              "juste": true,
+              "preuve": "Cours Toloba : « Cidi cilengele be ! » ; « Mushinga kayi ? »"
+            },
+            {
+              "texte": "Ndejaku cilamba cikunze.",
+              "fr": "Montre-moi le pagne rouge, s'il te plaît.",
+              "juste": false,
+              "pourquoi": "Le pagne rouge, tu l'as déjà dans les mains : demande plutôt son prix.",
+              "preuve": "Cours Toloba : « Ndejaku cilamba cikunze. »"
+            },
+            {
+              "texte": "Mamu udi wowesha bilamba.",
+              "fr": "Maman lave le linge.",
+              "juste": false,
+              "pourquoi": "Ta maman n'a rien à voir ici : tu tiens le pagne, demande combien il coûte.",
+              "preuve": "Cours Toloba : « Mamu udi wowesha bilamba. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kazadi",
+          "texte": "Binunu dikumi.",
+          "fr": "Dix mille francs.",
+          "preuve": "Cours Toloba : « Cilamba cia binunu dikumi. »",
+          "reponses": [
+            {
+              "texte": "Mmushinga mukole be! Puekesha, tatu.",
+              "fr": "C'est trop cher ! Baisse un peu, monsieur.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Mmushinga mukole be ! Puekesha, mamu. »"
+            },
+            {
+              "texte": "Mmushinga mutekete! Ndi nsumba.",
+              "fr": "C'est bon marché ! J'achète.",
+              "juste": false,
+              "pourquoi": "Tu n'as que huit mille francs : dix mille, c'est trop pour toi, il faut discuter.",
+              "preuve": "Cours Toloba : « Mmushinga mutekete ! Ndi nsumba. »"
+            },
+            {
+              "texte": "Ndi nsumba bibote bibidi.",
+              "fr": "J'achète deux bananes.",
+              "juste": false,
+              "pourquoi": "Tu es devant les pagnes, pas devant un étal de bananes.",
+              "preuve": "Cours Toloba : « Ndi nsumba bibote bibidi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kazadi",
+          "texte": "Udi ne makuta bungi kayi?",
+          "fr": "Tu as combien d'argent ?",
+          "preuve": "Cours Toloba : « Udi ne makuta bungi kayi ? »",
+          "reponses": [
+            {
+              "texte": "Ndi amu ne binunu muanda mukulu.",
+              "fr": "Je n'ai que huit mille francs.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « Ndi amu ne Zaires makumi anayi. » ; Cours Toloba : « Ndi ne makuta binunu bibidi. »"
+            },
+            {
+              "texte": "Udi ne makuta bungi kayi?",
+              "fr": "Tu as combien d'argent ?",
+              "juste": false,
+              "pourquoi": "Tu lui renvoies sa question : c'est à toi de dire combien tu as.",
+              "preuve": "Cours Toloba : « Udi ne makuta bungi kayi ? »"
+            },
+            {
+              "texte": "Ndi ne bana basatu.",
+              "fr": "J'ai trois enfants.",
+              "juste": false,
+              "pourquoi": "Il demande combien d'argent tu as, pas combien d'enfants.",
+              "preuve": "Cours Toloba : « Ndi ne bana basatu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kazadi",
+          "texte": "Mushinga wa ndekelu udi binunu citema.",
+          "fr": "Mon dernier prix, c'est neuf mille francs.",
+          "preuve": "Peace Corps, Ciluba 1986 : « Mushinga wa ndekelu udi Zatres » ; Cours Toloba : « Muanda mukulu, citema, dikumi. »",
+          "reponses": [
+            {
+              "texte": "Angataku binunu muanda mukulu, tatu.",
+              "fr": "Prends huit mille francs, monsieur.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « Angataku Zaires makumi atanu. »"
+            },
+            {
+              "texte": "Bimpe, binunu citema.",
+              "fr": "D'accord, neuf mille.",
+              "juste": false,
+              "pourquoi": "Neuf mille, tu ne les as pas : tu n'as que huit mille francs dans ton sac.",
+              "preuve": "Cours Toloba : « Muanda mukulu, citema, dikumi. » ; « Bimpe, nkama muanda mukulu. Angataku. »"
+            },
+            {
+              "texte": "Binunu dikumi.",
+              "fr": "Dix mille francs.",
+              "juste": false,
+              "pourquoi": "Dix mille, c'était son premier prix : tu remontes au lieu de descendre.",
+              "preuve": "Cours Toloba : « Cilamba cia binunu dikumi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kazadi",
+          "texte": "Bimpe, binunu muanda mukulu. Angataku.",
+          "fr": "D'accord, huit mille. Prends-le.",
+          "preuve": "Cours Toloba : « Bimpe, nkama muanda mukulu. Angataku. »",
+          "reponses": [
+            {
+              "texte": "Tuasakidila be, tatu!",
+              "fr": "Merci beaucoup, monsieur !",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuasakidila be, mamu ! »"
+            },
+            {
+              "texte": "Puekesha, tatu.",
+              "fr": "Baisse un peu, monsieur.",
+              "juste": false,
+              "pourquoi": "Il vient d'accepter ton prix : on ne marchande plus, on remercie.",
+              "preuve": "Cours Toloba : « Mmushinga mukole be ! Puekesha, mamu. »"
+            },
+            {
+              "texte": "Cilamba cikunze.",
+              "fr": "Un pagne rouge.",
+              "juste": false,
+              "pourquoi": "Il a déjà compris ce que tu voulais, et l'affaire est faite : remercie-le.",
+              "preuve": "Cours Toloba : « Cilamba cikunze. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kazadi",
+          "texte": "Tuasakidila be, mamu!",
+          "fr": "Merci beaucoup, madame !",
+          "preuve": "Cours Toloba : « Tuasakidila be, mamu ! »",
+          "reponses": [
+            {
+              "texte": "Shala bimpe, tatu!",
+              "fr": "Au revoir, monsieur !",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuasakidila, tatu ! Shala bimpe. »"
+            },
+            {
+              "texte": "Waya bimpe, tatu!",
+              "fr": "Va bien, monsieur !",
+              "juste": false,
+              "pourquoi": "C'est toi qui t'en vas, lui reste à son étal : à celui qui reste, on dit « shala bimpe ».",
+              "preuve": "Cours Toloba : « Waya bimpe, muananyi. »"
+            },
+            {
+              "texte": "Moyo webe, tatu!",
+              "fr": "Bonjour à toi, monsieur !",
+              "juste": false,
+              "pourquoi": "Vous vous êtes salués en arrivant ; maintenant, tu prends congé.",
+              "preuve": "Cours Toloba : « Moyo webe, tatu ! »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tatu Kazadi",
+        "texte": "Netumonangane, mamu!",
+        "fr": "À bientôt, madame !",
+        "preuve": "Cours Toloba : « Netumonangane, mamu ! »"
+      }
+    },
+    {
+      "id": "c13",
+      "titre": "Le dimanche de Ntumba",
+      "unite": "u09",
+      "objectif": "Raconter à un collègue ce que tu as fait dimanche : où vous êtes allés, ce que vous avez mangé, ce que vous avez fait ensuite et quand vous êtes rentrés.",
+      "toi": "Ntumba",
+      "scene": {
+        "decor": "bureau",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Ntumba",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "noisette",
+            "coiffure": "tresses",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Tuakaya kudi kaku."
+          },
+          {
+            "nom": "Tatu Mulumba",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "costume",
+            "peau": "ebene",
+            "coiffure": "ras",
+            "pose": "assis",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Mu dialumingu wakenza cinyi?"
+          }
+        ],
+        "objets": [
+          "calendrier"
+        ],
+        "recit": "Lundi, huit heures, dans un bureau de Tshikapa. Dimanche, Ntumba a passé la journée chez sa grand-mère avec ses enfants : du bidia au poulet à midi, puis une promenade au bord de la rivière Kasaï, et retour à la maison le soir. Son collègue, Tatu Mulumba, lève la tête de ses dossiers."
+      },
+      "tours": [
+        {
+          "qui": "Tatu Mulumba",
+          "texte": "Moyo, Ntumba! Malu kayi?",
+          "fr": "Bonjour, Ntumba ! Quelles nouvelles ?",
+          "preuve": "Cours Toloba : « Moyo, tatu ! Malu kayi ? »",
+          "reponses": [
+            {
+              "texte": "Malu mimpe. Kadi wewe?",
+              "fr": "Ça va bien. Et toi ?",
+              "juste": true,
+              "preuve": "Cours Toloba : « Malu mimpe. Kadi wewe ? »"
+            },
+            {
+              "texte": "Shala bimpe, Mulumba!",
+              "fr": "Au revoir, Mulumba !",
+              "juste": false,
+              "pourquoi": "Tu viens d'arriver au bureau : on donne ses nouvelles, on ne dit pas au revoir.",
+              "preuve": "Cours Toloba : « Shala bimpe, mamu. Netumonangane ! »"
+            },
+            {
+              "texte": "Tuasakidila be!",
+              "fr": "Merci beaucoup !",
+              "juste": false,
+              "pourquoi": "Il ne t'a rien donné : il te demande de tes nouvelles.",
+              "preuve": "Cours Toloba : « Tuasakidila be, mamu ! »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Mulumba",
+          "texte": "Bimpe. Mu dialumingu wakenza cinyi?",
+          "fr": "Bien. Dimanche, qu'est-ce que tu as fait ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Mu dialumingu uvua muenza tshinyi ? » ; Cours Toloba : « Pashishe wakenza cinyi ? »",
+          "reponses": [
+            {
+              "texte": "Tuakaya kudi kaku ne bana.",
+              "fr": "Nous sommes allés chez grand-mère, avec les enfants.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuakaya kudi kaku. » ; « Ngakaya ku ekeleziya ne mamu. »"
+            },
+            {
+              "texte": "Mu dialumingu ndi nya kudi kaku.",
+              "fr": "Le dimanche, je vais chez grand-mère.",
+              "juste": false,
+              "pourquoi": "Tu dis ce que tu fais d'habitude ; il demande ce que tu as fait ce dimanche-là, au passé : « tuakaya ».",
+              "preuve": "Cours Toloba : « Mu disambombo ndi nya ku cisalu. » ; « Tuakaya kudi kaku. »"
+            },
+            {
+              "texte": "Lelu tudi mu dimue.",
+              "fr": "Aujourd'hui, c'est lundi.",
+              "juste": false,
+              "pourquoi": "Il sait bien qu'on est lundi : il veut savoir ce que tu as fait dimanche.",
+              "preuve": "Cours Toloba : « Lelu tudi mu dimue. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Mulumba",
+          "texte": "Nuakadia cinyi kudi kaku?",
+          "fr": "Qu'est-ce que vous avez mangé chez grand-mère ?",
+          "preuve": "Cours Toloba : « Nuakadia cinyi ? » ; « Tuakaya kudi kaku. »",
+          "reponses": [
+            {
+              "texte": "Tuakadia bidia ne nzolo.",
+              "fr": "Nous avons mangé du bidia avec du poulet.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuakadia bidia ne nzolo. »"
+            },
+            {
+              "texte": "Mpindieu ndi ndia bidia.",
+              "fr": "Maintenant, je mange du bidia.",
+              "juste": false,
+              "pourquoi": "« Mpindieu ndi ndia », c'est maintenant ; il parle du repas de dimanche.",
+              "preuve": "Cours Toloba : « Mpindieu ndi ndia bidia. »"
+            },
+            {
+              "texte": "Bana badi ne nzala.",
+              "fr": "Les enfants ont faim.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas si les enfants ont faim, mais ce que vous avez mangé.",
+              "preuve": "Cours Toloba : « Bana badi ne nzala. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Mulumba",
+          "texte": "Pashishe nuakenza cinyi?",
+          "fr": "Et ensuite, qu'est-ce que vous avez fait ?",
+          "preuve": "Cours Toloba : « Pashishe wakenza cinyi ? » ; « Nuakadia cinyi ? »",
+          "reponses": [
+            {
+              "texte": "Tuakaya ku musulu Kasai.",
+              "fr": "Nous sommes allés à la rivière Kasaï.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuakaya kudi kaku. » ; « Musulu Kasai udi munene. »"
+            },
+            {
+              "texte": "Tudi tupingana ku nzubu.",
+              "fr": "Nous rentrons à la maison.",
+              "juste": false,
+              "pourquoi": "C'est le présent, « nous rentrons » ; il demande ce que vous avez fait dimanche, après le repas.",
+              "preuve": "Cours Toloba : « Tudi tupingana ku nzubu. »"
+            },
+            {
+              "texte": "Musulu Kasai udi munene be!",
+              "fr": "La rivière Kasaï est vraiment grande !",
+              "juste": false,
+              "pourquoi": "C'est vrai, mais ce n'est pas la réponse : il veut savoir ce que vous avez fait ensuite.",
+              "preuve": "Cours Toloba : « Musulu Kasai udi munene be ! »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Mulumba",
+          "texte": "Nuakapingana diba kayi?",
+          "fr": "Vous êtes rentrés à quelle heure ?",
+          "preuve": "Cours Toloba : « Pashishe, tuakapingana. » ; « Diba kayi ? »",
+          "reponses": [
+            {
+              "texte": "Tuakapingana mu dilolo.",
+              "fr": "Nous sommes rentrés le soir.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « malaba, mu dilolo mvua mu kalasa » ; Cours Toloba : « Pashishe, tuakapingana. »"
+            },
+            {
+              "texte": "Nempingane mu disambombo.",
+              "fr": "Je reviendrai samedi.",
+              "juste": false,
+              "pourquoi": "C'est le futur, et un autre jour : il demande quand vous êtes rentrés dimanche.",
+              "preuve": "Cours Toloba : « Nempingane mu disambombo. »"
+            },
+            {
+              "texte": "Ndi ndala dilolo.",
+              "fr": "Je me couche le soir.",
+              "juste": false,
+              "pourquoi": "Tu dis à quel moment tu te couches ; il demande quand vous êtes rentrés.",
+              "preuve": "Cours Toloba : « Ndi ndala dilolo. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Mulumba",
+          "texte": "Kaku udi bimpe anyi?",
+          "fr": "Ta grand-mère va bien ?",
+          "preuve": "Cours Toloba : « Mbuyi, udi bimpe anyi ? »",
+          "reponses": [
+            {
+              "texte": "Eyo, udi bimpe.",
+              "fr": "Oui, elle va bien.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « Ndi bimpe » ; Cours Toloba : « Mbuyi, udi bimpe anyi ? »"
+            },
+            {
+              "texte": "Eyo, ndi bimpe.",
+              "fr": "Oui, je vais bien.",
+              "juste": false,
+              "pourquoi": "« Ndi », c'est toi ; il demande des nouvelles de ta grand-mère, et pour elle on dit « udi ».",
+              "preuve": "Peace Corps, Ciluba 1986 : « Ndi bimpe »"
+            },
+            {
+              "texte": "Kaku udi ne mbua munene.",
+              "fr": "Grand-mère a un gros chien.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas ce qu'elle a chez elle, mais comment elle va.",
+              "preuve": "Cours Toloba : « Kaku udi ne mbua munene. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Mulumba",
+          "texte": "Bimpe be! Mpindieu, tudi ne cia kuenza mudimu.",
+          "fr": "Très bien ! Maintenant, il faut qu'on se mette au travail.",
+          "preuve": "Peace Corps, Ciluba 1986 : « tudi ne tshia kuenza mudimu » ; Cours Toloba : « Udi wenza cinyi mpindieu ? »",
+          "reponses": [
+            {
+              "texte": "Eyo, bimpe. Tuyaku!",
+              "fr": "Oui, d'accord. Allons-y !",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « Eyowal bimpa. Tuyaku. »"
+            },
+            {
+              "texte": "Netumonangane!",
+              "fr": "À bientôt !",
+              "juste": false,
+              "pourquoi": "Vous travaillez dans le même bureau : personne ne s'en va.",
+              "preuve": "Cours Toloba : « Tuasakidila, Mbuyi. Netumonangane ! »"
+            },
+            {
+              "texte": "Udi wenza mudimu kayi?",
+              "fr": "Quel travail fais-tu ?",
+              "juste": false,
+              "pourquoi": "C'est ton collègue, tu connais son travail : il te propose simplement de vous y mettre.",
+              "preuve": "Cours Toloba : « Udi wenza mudimu kayi ? »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tatu Mulumba",
+        "texte": "Bimpe be, Ntumba!",
+        "fr": "Très bien, Ntumba !",
+        "preuve": "Cours Toloba : « Bimpe be ! »"
+      }
+    },
+    {
+      "id": "c14",
+      "titre": "Rendez-vous pour le marché",
+      "unite": "u09",
+      "objectif": "Dire ce que tu feras demain et à quelle heure, accepter qu'une amie t'accompagne au marché et la rassurer.",
+      "toi": "Ngalula",
+      "scene": {
+        "decor": "rue",
+        "moment": "soir",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Ngalula",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "tshirt",
+            "peau": "miel",
+            "coiffure": "nattes",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Nenye ku cisalu ne mamu."
+          },
+          {
+            "nom": "Mbombo",
+            "age": "ado",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "brun",
+            "coiffure": "tresses",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Ndi mua kuya nebe anyi?"
+          }
+        ],
+        "objets": [
+          "boutique"
+        ],
+        "recit": "Vendredi, six heures du soir, dans une rue de Kananga. Mbombo est arrivée de Kinshasa la semaine dernière et habite chez son oncle, à côté de chez Ngalula ; elle ne connaît pas encore le marché. Ngalula, elle, y va chaque samedi à sept heures avec sa mère, pour acheter du sel et de l'huile."
+      },
+      "tours": [
+        {
+          "qui": "Mbombo",
+          "texte": "Ngalula, malaba neuye ku cisalu anyi?",
+          "fr": "Ngalula, demain, tu vas au marché ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Mu disambombo ne uya mu tshisalu » ; Cours Toloba : « Bimpe be ! Kadi malaba neuye kuepi ? »",
+          "reponses": [
+            {
+              "texte": "Eyo, nenye ku cisalu ne mamu.",
+              "fr": "Oui, j'irai au marché avec maman.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Ndi mumanye, tatu ! Nenye ku cisalu ne mamu. »"
+            },
+            {
+              "texte": "Eyo, makelela ngakaya ku cisalu.",
+              "fr": "Oui, hier, je suis allée au marché.",
+              "juste": false,
+              "pourquoi": "Elle parle de demain, « malaba », et tu réponds sur hier : il faut le futur, « nenye ».",
+              "preuve": "Cours Toloba : « Makelela ngakaya ku cisalu. »"
+            },
+            {
+              "texte": "Mamu udi ku cisalu.",
+              "fr": "Maman est au marché.",
+              "juste": false,
+              "pourquoi": "Elle ne demande pas où est ta maman en ce moment, mais si toi, tu iras au marché demain.",
+              "preuve": "Cours Toloba : « Mamu udi ku cisalu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mbombo",
+          "texte": "Neuye diba kayi?",
+          "fr": "Tu y vas à quelle heure ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Ne uya mu ville diba kayi ? »",
+          "reponses": [
+            {
+              "texte": "Nenye ku diba muanda mutekete.",
+              "fr": "J'irai à sept heures.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « Ndi nya mu tshidiilu ku diba muanda mutekete. » ; Cours Toloba : « Nenye ku cisalu ne mamu. »"
+            },
+            {
+              "texte": "Nenye mu disambombo.",
+              "fr": "J'irai samedi.",
+              "juste": false,
+              "pourquoi": "Le jour, elle le connaît déjà, c'est demain : elle te demande l'heure.",
+              "preuve": "Cours Toloba : « Nempingane mu disambombo. » ; « Nenye ku cisalu ne mamu. »"
+            },
+            {
+              "texte": "Ndi ne bidimu dikumi ne itanu.",
+              "fr": "J'ai quinze ans.",
+              "juste": false,
+              "pourquoi": "Elle demande l'heure, « diba », pas ton âge, « bidimu ».",
+              "preuve": "Cours Toloba : « Ndi ne bidimu dikumi ne itanu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mbombo",
+          "texte": "Ndi mua kuya nebe anyi?",
+          "fr": "Je peux venir avec toi ?",
+          "preuve": "Cours Toloba : « Ndi mua kuya ku cisalu anyi ? » ; « Ntumba udi uya nebe anyi ? »",
+          "reponses": [
+            {
+              "texte": "Eyo, udi mua kuya.",
+              "fr": "Oui, tu peux venir.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Eyo, udi mua kuya ku makasa. »"
+            },
+            {
+              "texte": "Eyo, ndi mua kuya ku makasa.",
+              "fr": "Oui, je peux y aller à pied.",
+              "juste": false,
+              "pourquoi": "Tu parles de toi ; c'est elle qui demande si elle peut venir : réponds « udi mua kuya », tu peux.",
+              "preuve": "Cours Toloba : « Ndi mua kuya ku makasa. »"
+            },
+            {
+              "texte": "Waya bimpe, Mbombo!",
+              "fr": "Va bien, Mbombo !",
+              "juste": false,
+              "pourquoi": "Elle ne s'en va pas : elle te demande si elle peut t'accompagner.",
+              "preuve": "Cours Toloba : « Waya bimpe, Kanku ! »"
+            }
+          ]
+        },
+        {
+          "qui": "Mbombo",
+          "texte": "Mamu webe udi musue kusumba cinyi?",
+          "fr": "Ta maman veut acheter quoi ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Udi musua kusumba tshinyi ? » ; Cours Toloba : « Mamu udi musue cilamba cipia. »",
+          "reponses": [
+            {
+              "texte": "Mukele ne mafuta.",
+              "fr": "Du sel et de l'huile.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Mukele ne mafuta. »"
+            },
+            {
+              "texte": "Mamu udi upana mafuta.",
+              "fr": "Maman vend de l'huile.",
+              "juste": false,
+              "pourquoi": "« Upana », c'est vendre ; ta maman va au marché pour acheter du sel et de l'huile.",
+              "preuve": "Cours Toloba : « Mamu udi upana mafuta. »"
+            },
+            {
+              "texte": "Mamu udi wowesha bilamba.",
+              "fr": "Maman lave le linge.",
+              "juste": false,
+              "pourquoi": "Elle demande ce que ta maman veut acheter, pas ce qu'elle fait en ce moment.",
+              "preuve": "Cours Toloba : « Mamu udi wowesha bilamba. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mbombo",
+          "texte": "Ciena mumanye mua kusumba bintu mu cisalu to.",
+          "fr": "Je ne sais pas acheter au marché.",
+          "preuve": "Peace Corps, Ciluba 1986 : « Tshiena mumanya mua kusumba bintu mu tshisalu to. » ; Cours Toloba : « Ciena mumanye to. »",
+          "reponses": [
+            {
+              "texte": "Kucinyi! Meme ndi mumanye.",
+              "fr": "N'aie pas peur ! Moi, je sais.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « mema ndi mumanya mua kusumba bintu » ; Cours Toloba : « Kucinyi, Tshiamala ! »"
+            },
+            {
+              "texte": "Ciena mumanye to.",
+              "fr": "Je ne sais pas.",
+              "juste": false,
+              "pourquoi": "Tu y vas chaque samedi avec ta mère : tu sais acheter au marché, alors rassure-la.",
+              "preuve": "Cours Toloba : « Ciena mumanye to. »"
+            },
+            {
+              "texte": "Mmushinga mukole be!",
+              "fr": "C'est trop cher !",
+              "juste": false,
+              "pourquoi": "Personne n'a donné de prix : elle te dit qu'elle a peur de ne pas savoir acheter.",
+              "preuve": "Cours Toloba : « Mmushinga mukole be ! »"
+            }
+          ]
+        },
+        {
+          "qui": "Mbombo",
+          "texte": "Tuasakidila be! Shala bimpe, Ngalula.",
+          "fr": "Merci beaucoup ! Au revoir, Ngalula.",
+          "preuve": "Cours Toloba : « Tuasakidila be, mamu ! » ; « Shala bimpe, mamu. Netumonangane ! »",
+          "reponses": [
+            {
+              "texte": "Waya bimpe, Mbombo! Netumonangane.",
+              "fr": "Rentre bien, Mbombo ! À bientôt.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Waya bimpe, Kanku ! » ; « Netumonangane, mamu ! »"
+            },
+            {
+              "texte": "Shala bimpe, Mbombo!",
+              "fr": "Reste bien, Mbombo !",
+              "juste": false,
+              "pourquoi": "C'est Mbombo qui rentre chez son oncle, toi tu restes : à celle qui part, on dit « waya bimpe ».",
+              "preuve": "Cours Toloba : « Shala bimpe, mamu. Netumonangane ! »"
+            },
+            {
+              "texte": "Moyo webe, Mbombo!",
+              "fr": "Bonjour à toi, Mbombo !",
+              "juste": false,
+              "pourquoi": "Vous vous quittez : ce n'est pas le moment de dire bonjour.",
+              "preuve": "Cours Toloba : « Moyo webe, mamu ! »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mbombo",
+        "texte": "Eyo! Malaba, ku diba muanda mutekete.",
+        "fr": "Oui ! Demain, à sept heures.",
+        "preuve": "Peace Corps, Ciluba 1986 : « Ndi nya mu tshidiilu ku diba muanda mutekete. » ; Cours Toloba : « Makelela ne malaba. »"
+      }
     }
   ]
 }
