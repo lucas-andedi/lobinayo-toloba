@@ -1872,6 +1872,936 @@
         "fr": "Oui ! Demain, à sept heures.",
         "preuve": "Peace Corps, Ciluba 1986 : « Ndi nya mu tshidiilu ku diba muanda mutekete. » ; Cours Toloba : « Makelela ne malaba. »"
       }
+    },
+    {
+      "id": "c15",
+      "titre": "Au guichet de la banque",
+      "unite": "u30",
+      "objectif": "Dire à la caissière que tu veux retirer de l'argent, donner ton nom et le montant, compter les billets et prendre congé.",
+      "toi": "Kalonji",
+      "scene": {
+        "decor": "bureau",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Kalonji",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "brun",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Ndi musue kuangata makuta."
+          },
+          {
+            "nom": "Mamu Ngandu",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "cacao",
+            "coiffure": "chignon",
+            "pose": "assis",
+            "regard": "gauche",
+            "tient": "argent",
+            "bulle": "Udi musue makuta bungi kayi?"
+          }
+        ],
+        "objets": [],
+        "recit": "Lundi, dix heures, dans une agence bancaire du centre de Mbuji-Mayi. Kalonji vient retirer cinquante mille francs pour payer l'école de ses enfants. Au guichet, Mamu Ngandu, la caissière, lève les yeux vers lui."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Moyo, tatu. Udi musue cinyi?",
+          "fr": "Bonjour, monsieur. Que voulez-vous ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Udi musua kusumba tshinyi ? » ; Cours Toloba : « Ndi musue cimenga. »",
+          "reponses": [
+            {
+              "texte": "Ndi musue kuangata makuta.",
+              "fr": "Je veux retirer de l'argent.",
+              "juste": true,
+              "preuve": "Bago (Sene Mongaba, 2021), « retirer de l'argent » : « kwangata makuta, kupatula makuta » ; Cours Toloba : « Angataku buanga. »"
+            },
+            {
+              "texte": "Ndi musue kunua mayi.",
+              "fr": "Je veux boire de l'eau.",
+              "juste": false,
+              "pourquoi": "Tu es au guichet de la banque pour retirer ton argent, pas pour boire.",
+              "preuve": "Cours Toloba : « Ndi musue kunua mayi. »"
+            },
+            {
+              "texte": "Ndi nkeba lupitadi.",
+              "fr": "Je cherche l'hôpital.",
+              "juste": false,
+              "pourquoi": "Tu ne cherches pas ton chemin : tu es devant la caissière, et elle attend ta demande.",
+              "preuve": "Cours Toloba : « Ndi nkeba lupitadi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Dina diebe nganyi?",
+          "fr": "Quel est votre nom ?",
+          "preuve": "Cours Toloba : « Dina diebe nganyi ? »",
+          "reponses": [
+            {
+              "texte": "Dina dianyi ndi Kalonji.",
+              "fr": "Je m'appelle Kalonji.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Dina dianyi ndi Kabeya. »"
+            },
+            {
+              "texte": "Dina diende ndi Kalonji.",
+              "fr": "Il s'appelle Kalonji.",
+              "juste": false,
+              "pourquoi": "« Dina diende », c'est son nom à lui. Elle demande TON nom : dina dianyi, mon nom.",
+              "preuve": "Cours Toloba : « Kucinyi, muananyi. Dina diende nganyi ? »"
+            },
+            {
+              "texte": "Ndi muena Mbujimayi.",
+              "fr": "Je suis de Mbuji-Mayi.",
+              "juste": false,
+              "pourquoi": "Elle ne demande pas d'où tu es, mais comment tu t'appelles.",
+              "preuve": "Cours Toloba : « Ndi muena Mbujimayi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Udi musue makuta bungi kayi?",
+          "fr": "Combien voulez-vous ?",
+          "preuve": "Cours Toloba : « Udi ne makuta bungi kayi ? » ; « Ndi musue mayi abidi. »",
+          "reponses": [
+            {
+              "texte": "Binunu makumi atanu, mamu.",
+              "fr": "Cinquante mille, madame.",
+              "juste": true,
+              "preuve": "Cours Toloba : lexique « binunu dikumi » (dix mille), « makumi atanu » (cinquante)"
+            },
+            {
+              "texte": "Ndi ne bidimu makumi atanu.",
+              "fr": "J'ai cinquante ans.",
+              "juste": false,
+              "pourquoi": "« Bidimu », ce sont les années, ton âge. Elle te demande combien d'argent tu veux retirer.",
+              "preuve": "Cours Toloba : « Ndi ne bidimu dikumi ne itanu. » ; lexique « makumi atanu »"
+            },
+            {
+              "texte": "Mushinga mukole!",
+              "fr": "C'est cher !",
+              "juste": false,
+              "pourquoi": "Tu n'achètes rien ici : c'est ton propre argent que tu retires, il n'y a pas de prix à discuter.",
+              "preuve": "Cours Toloba : lexique « mushinga mukole » (cher)"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Badika makuta ebe, tatu.",
+          "fr": "Comptez votre argent, monsieur.",
+          "preuve": "Cours Toloba : « Tatu udi ubadika makuta. » ; « Makanda ebe a mubidi adi ne mushinga. »",
+          "reponses": [
+            {
+              "texte": "Makuta adi akumbana. Tuasakidila.",
+              "fr": "Le compte y est. Merci.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Makuta aa kaena akumbana to. » ; lexique « kukumbana » (suffire)"
+            },
+            {
+              "texte": "Tatu udi ubadika makuta.",
+              "fr": "Papa compte l'argent.",
+              "juste": false,
+              "pourquoi": "Tu parles de ton père. C'est toi qui comptes, et la caissière attend de savoir si le compte est bon.",
+              "preuve": "Cours Toloba : « Tatu udi ubadika makuta. »"
+            },
+            {
+              "texte": "Ndi ne makuta kakese.",
+              "fr": "J'ai un peu d'argent.",
+              "juste": false,
+              "pourquoi": "Elle vient de te remettre cinquante mille francs : dis-lui plutôt si le compte y est.",
+              "preuve": "Cours Toloba : « Ndi ne makuta kakese. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Udi ne dijinga dia cintu cikuabu anyi?",
+          "fr": "Vous avez besoin d'autre chose ?",
+          "preuve": "Cours Toloba : « Mubidi udi ne dijinga dia dikisha. » ; « Udi ne dibanza dia ngondo mukuabu. » ; Peace Corps, Ciluba 1986 : « Udi dijinga ne makuta anyi ? »",
+          "reponses": [
+            {
+              "texte": "To, mamu. Tuasakidila be.",
+              "fr": "Non, madame. Merci beaucoup.",
+              "juste": true,
+              "preuve": "Cours Toloba : lexique « to », « tuasakidila », « be »"
+            },
+            {
+              "texte": "Eyo, ndi ne nzala.",
+              "fr": "Oui, j'ai faim.",
+              "juste": false,
+              "pourquoi": "Elle parle de ce que la banque peut encore faire pour toi. Ta faim, c'est au malewa qu'il faut la dire.",
+              "preuve": "Cours Toloba : « Bana badi ne nzala. » ; lexique « nzala » (faim)"
+            },
+            {
+              "texte": "Mamu, ndi nkeba mudimu.",
+              "fr": "Madame, je cherche du travail.",
+              "juste": false,
+              "pourquoi": "Tu es venu retirer ton argent, pas chercher un emploi : tu as ce qu'il te faut, remercie-la.",
+              "preuve": "Cours Toloba : « Mamu, ndi nkeba mudimu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngandu",
+          "texte": "Waya bimpe, tatu!",
+          "fr": "Au revoir, monsieur !",
+          "preuve": "Cours Toloba : lexique « waya bimpe » (au revoir, à celui qui part)",
+          "reponses": [
+            {
+              "texte": "Shala bimpe, mamu.",
+              "fr": "Au revoir, madame.",
+              "juste": true,
+              "preuve": "Cours Toloba : lexique « shala bimpe » (au revoir, à celui qui reste)"
+            },
+            {
+              "texte": "Waya bimpe, mamu.",
+              "fr": "Au revoir (pars bien), madame.",
+              "juste": false,
+              "pourquoi": "« Waya bimpe » se dit à celui qui s'en va. C'est toi qui pars ; elle reste à son guichet : shala bimpe.",
+              "preuve": "Cours Toloba : lexique « waya bimpe »"
+            },
+            {
+              "texte": "Moyo, mamu.",
+              "fr": "Bonjour, madame.",
+              "juste": false,
+              "pourquoi": "« Moyo », c'est pour saluer. Elle te dit au revoir : réponds-lui à celle qui reste, shala bimpe.",
+              "preuve": "Cours Toloba : « Moyo, mamu ! Buelaku. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mamu Ngandu",
+        "texte": "Netumonangane!",
+        "fr": "À bientôt !",
+        "preuve": "Cours Toloba : lexique « netumonangane » (à bientôt)"
+      }
+    },
+    {
+      "id": "c16",
+      "titre": "Le relais communautaire passe",
+      "unite": "u27",
+      "objectif": "Accueillir le relais communautaire du centre de santé, comprendre trois messages de prévention (la moustiquaire, le lavage des mains, l'enfant qui a de la fièvre) et lui montrer que tu as compris.",
+      "toi": "Kapinga",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Kapinga",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "cannelle",
+            "coiffure": "foulard",
+            "pose": "ecoute",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Moyo, tatu. Buelaku, sombaku."
+          },
+          {
+            "nom": "Tatu Ilunga",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "casquette",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Ndi mufume ku ciondopelu."
+          }
+        ],
+        "objets": [
+          "moustiquaire",
+          "savon",
+          "seau"
+        ],
+        "recit": "Mercredi, neuf heures, dans une parcelle de Kananga. Kapinga étend le linge pendant que ses deux enfants jouent sous le manguier. Tatu Ilunga, relais communautaire du centre de santé du quartier, pousse le portail : il passe de maison en maison avec trois messages de prévention."
+      },
+      "tours": [
+        {
+          "qui": "Tatu Ilunga",
+          "texte": "Moyo, mamu! Ndi mufume ku ciondopelu.",
+          "fr": "Bonjour, madame ! Je viens du centre de santé.",
+          "preuve": "Cours Toloba : « Ndi mufume ku Tshikapa. » ; « Tudi tuya ku ciondopelu. »",
+          "reponses": [
+            {
+              "texte": "Moyo, tatu. Buelaku, sombaku.",
+              "fr": "Bonjour, monsieur. Entrez, asseyez-vous.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Moyo, mamu ! Buelaku. » ; lexique « sombaku »"
+            },
+            {
+              "texte": "Waya bimpe, tatu!",
+              "fr": "Au revoir, monsieur !",
+              "juste": false,
+              "pourquoi": "Il vient d'arriver dans ta parcelle : on l'accueille, on ne lui dit pas au revoir.",
+              "preuve": "Cours Toloba : lexique « waya bimpe »"
+            },
+            {
+              "texte": "Ndi nkeba lupitadi.",
+              "fr": "Je cherche l'hôpital.",
+              "juste": false,
+              "pourquoi": "Tu es chez toi et personne n'est malade : c'est le centre de santé qui vient à toi.",
+              "preuve": "Cours Toloba : « Ndi nkeba lupitadi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Ilunga",
+          "texte": "Udi ne bana bungi kayi?",
+          "fr": "Combien d'enfants avez-vous ?",
+          "preuve": "Cours Toloba : « Udi ne makuta bungi kayi ? » ; « Ndi ne bana babidi. »",
+          "reponses": [
+            {
+              "texte": "Ndi ne bana babidi.",
+              "fr": "J'ai deux enfants.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Ndi ne bana babidi. »"
+            },
+            {
+              "texte": "Ndi ne makuta kakese.",
+              "fr": "J'ai un peu d'argent.",
+              "juste": false,
+              "pourquoi": "Il ne parle pas d'argent : il demande combien d'enfants vivent ici, « bana ».",
+              "preuve": "Cours Toloba : « Ndi ne makuta kakese. »"
+            },
+            {
+              "texte": "Matuku abidi.",
+              "fr": "Deux jours.",
+              "juste": false,
+              "pourquoi": "« Bungi kayi ? » demande bien un nombre, mais de bana, d'enfants, pas de jours.",
+              "preuve": "Cours Toloba : « Matuku abidi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Ilunga",
+          "texte": "Nulale mu bukondo bua tumue budi ne buanga butuku buonso, nangananga bana ne bakaji badi ne difu.",
+          "fr": "Dormez sous une moustiquaire imprégnée chaque nuit, surtout les enfants et les femmes enceintes.",
+          "aVerifier": true,
+          "preuve": "Cours Toloba : « Nudi ne cia kulala mu bukondo bua tumue. » ; « Nuikale ne disanka ! » ; « Ciondopelu cidi ne mankenda. » ; lexique « buanga » (médicament) ; Peace Corps, Ciluba 1986 : « Dituku dionso ndi nya mu kalasa » ; Bago (Sene Mongaba, 2021) : « surtout » (p. 250) : nangananga ; « enceinte » (p. 108) : difu, dimi. « Imprégnée » rendu par « budi ne buanga » (qui a du produit) : calque non attesté, à faire confirmer",
+          "reponses": [
+            {
+              "texte": "Eyo, tatu. Tudi tulala mu bukondo bua tumue.",
+              "fr": "Oui, monsieur. Nous dormons sous la moustiquaire.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tudi tulala mu bukondo bua tumue. »"
+            },
+            {
+              "texte": "Bana badi balala dilolo.",
+              "fr": "Les enfants dorment le soir.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas à quelle heure dorment les enfants, mais sous quoi : sous la moustiquaire, chaque nuit.",
+              "preuve": "Cours Toloba : « Bana badi balala dilolo. »"
+            },
+            {
+              "texte": "Ndi mucioke, ndi musue kulala.",
+              "fr": "Je suis fatiguée, je veux dormir.",
+              "juste": false,
+              "pourquoi": "Il ne te propose pas d'aller dormir maintenant : il te dit comment dormir chaque nuit.",
+              "preuve": "Cours Toloba : « Ndi mucioke, ndi musue kulala. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Ilunga",
+          "texte": "Nuowe bianza ne mayi ne nsabanga kumpala kua kudia ne kunyima kua kuya ku nkumba.",
+          "fr": "Lavez-vous les mains avec de l'eau et du savon avant de manger et après les toilettes.",
+          "preuve": "Cours Toloba : « Tudi tuowa bianza kumpala kua kudia. » ; « Nuikale ne disanka ! » ; Peace Corps, Ciluba 1986 : « Kunyima kua didia » ; Bago (Sene Mongaba, 2021) : « savon » : nsabanga (p. 238) ; « toilettes » : nkumba (p. 258)",
+          "reponses": [
+            {
+              "texte": "Eyo. Tutu tuowa bianza misangu yonso.",
+              "fr": "Oui. Nous nous lavons toujours les mains.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tutu tuowa bianza misangu yonso. »"
+            },
+            {
+              "texte": "Bimpe! Ndi musue kunua mayi.",
+              "fr": "D'accord ! Je veux boire de l'eau.",
+              "juste": false,
+              "pourquoi": "L'eau dont il parle sert à se laver les mains avec le savon, pas à boire.",
+              "preuve": "Cours Toloba : « Bimpe ! Ndi musue kunua mayi. »"
+            },
+            {
+              "texte": "Padiye upingana, tudi tudia pamue.",
+              "fr": "Quand il rentre, nous mangeons ensemble.",
+              "juste": false,
+              "pourquoi": "Il parle du repas, mais pour dire qu'on se lave les mains avant. Qui mange avec qui, il ne l'a pas demandé.",
+              "preuve": "Cours Toloba : « Padiye upingana, tudi tudia pamue. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Ilunga",
+          "texte": "Nudi ne cia kuowa bianza ne cinyi?",
+          "fr": "Avec quoi devez-vous vous laver les mains ?",
+          "preuve": "Cours Toloba : « Badi ne cia kuowa bianza. » ; « Ngalula, udi ufunda cinyi ? »",
+          "reponses": [
+            {
+              "texte": "Ne mayi ne nsabanga.",
+              "fr": "Avec de l'eau et du savon.",
+              "juste": true,
+              "preuve": "Cours Toloba : lexique « mayi » (eau), « ne » ; Bago (Sene Mongaba, 2021) : « savon » : nsabanga"
+            },
+            {
+              "texte": "Ne mafuta.",
+              "fr": "Avec de l'huile.",
+              "juste": false,
+              "pourquoi": "L'huile, c'est pour la cuisine. Il vient de le dire : de l'eau et du savon.",
+              "preuve": "Cours Toloba : « Mukele ne mafuta. »"
+            },
+            {
+              "texte": "Ne mukele.",
+              "fr": "Avec du sel.",
+              "juste": false,
+              "pourquoi": "Le sel va dans la marmite. Pour les mains, il faut de l'eau et du savon, nsabanga.",
+              "preuve": "Cours Toloba : « Mukele ne mafuta. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Ilunga",
+          "texte": "Muana padiye ne disama dia luya, nuye nende ku ciondopelu dituku adi.",
+          "fr": "Si un enfant a de la fièvre, emmenez-le au centre de santé le jour même.",
+          "preuve": "Cours Toloba : « Padiye upingana, tudi tudia pamue. » ; « Udi ne disama dia luya anyi ? » ; « Malaba tuye ku lupitadi, mamu. » ; « nende » ; Peace Corps, Ciluba 1986 : « Padiye kayi ne makuta » ; « menemune diba adi » (à ce moment-là)",
+          "reponses": [
+            {
+              "texte": "Eyo, tatu. Nenye nende ku ciondopelu.",
+              "fr": "Oui, monsieur. J'irai avec lui au centre de santé.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Nenye ku cisalu ne mamu. » ; « Kapinga udi uyukila nende. »"
+            },
+            {
+              "texte": "Nenye nende malaba.",
+              "fr": "J'irai avec lui demain.",
+              "juste": false,
+              "pourquoi": "Le relais a dit « dituku adi », le jour même : avec la fièvre, on n'attend pas le lendemain.",
+              "preuve": "Cours Toloba : « Nenye ku cisalu ne mamu. » ; lexique « malaba » (demain)"
+            },
+            {
+              "texte": "Muana udi ulala.",
+              "fr": "L'enfant dort.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas ce que fait ton enfant en ce moment : il te dit quoi faire s'il a de la fièvre.",
+              "preuve": "Cours Toloba : « Muana udi ulala. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Ilunga",
+          "texte": "Tuasakidila bua kuteleja, mamu.",
+          "fr": "Merci de m'avoir écouté, madame.",
+          "preuve": "Cours Toloba : lexique « tuasakidila », « kuteleja » (écouter) ; Peace Corps, Ciluba 1986 : « Udi dijinga ne makuta bua kusumba tshinyi ? »",
+          "reponses": [
+            {
+              "texte": "Tuasakidila, tatu. Waya bimpe!",
+              "fr": "Merci, monsieur. Au revoir !",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuasakidila, munganga. » ; lexique « waya bimpe »"
+            },
+            {
+              "texte": "Shala bimpe, tatu.",
+              "fr": "Au revoir (reste bien), monsieur.",
+              "juste": false,
+              "pourquoi": "« Shala bimpe » se dit à celui qui reste. C'est lui qui repart vers la parcelle voisine : waya bimpe.",
+              "preuve": "Cours Toloba : lexique « shala bimpe »"
+            },
+            {
+              "texte": "Moyo, tatu! Buelaku.",
+              "fr": "Bonjour, monsieur ! Entrez.",
+              "juste": false,
+              "pourquoi": "Il est déjà entré et il s'en va : on ne l'accueille pas une deuxième fois.",
+              "preuve": "Cours Toloba : « Moyo, mamu ! Buelaku. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tatu Ilunga",
+        "texte": "Shala bimpe, mamu!",
+        "fr": "Au revoir, madame !",
+        "preuve": "Cours Toloba : lexique « shala bimpe »"
+      }
+    },
+    {
+      "id": "c17",
+      "titre": "Déclarer une naissance à la commune",
+      "unite": "u21",
+      "objectif": "Déclarer la naissance de ta fille à l'état civil : dire ce que tu viens chercher, donner son nom, le jour de sa naissance et le nom de sa mère, puis recevoir l'acte.",
+      "toi": "Mukendi",
+      "scene": {
+        "decor": "bureau",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Mukendi",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "noisette",
+            "coiffure": "ras",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Dina diende ndi Ngalula."
+          },
+          {
+            "nom": "Mamu Ngoyi",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "brun",
+            "coiffure": "tresses",
+            "pose": "ecrit",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Dina diende nganyi?"
+          }
+        ],
+        "objets": [
+          "calendrier",
+          "livre"
+        ],
+        "recit": "Mardi, neuf heures, au bureau de l'état civil de la commune, à Kananga. Mukendi vient déclarer la naissance de sa fille, née samedi : il est dans les délais, l'acte de naissance est donc gratuit. Mamu Ngoyi, l'agente, ouvre le registre."
+      },
+      "tours": [
+        {
+          "qui": "Mamu Ngoyi",
+          "texte": "Moyo, tatu. Udi musue cinyi?",
+          "fr": "Bonjour, monsieur. Que voulez-vous ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Udi musua kusumba tshinyi ? » ; Cours Toloba : « Ndi musue cimenga. »",
+          "reponses": [
+            {
+              "texte": "Ndi musue mukanda wa diledibua.",
+              "fr": "Je veux un acte de naissance.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Ndi ne mukanda wa luendu. » ; « Lelu mmufikilu wa diledibua dianyi. » ; lexique « diledibua » (naissance)"
+            },
+            {
+              "texte": "Ndi musue mukanda wa luendu.",
+              "fr": "Je veux un billet de voyage.",
+              "juste": false,
+              "pourquoi": "« Mukanda wa luendu », c'est un billet. À la commune, tu viens pour la naissance de ta fille : mukanda wa diledibua.",
+              "preuve": "Cours Toloba : « Ndi ne mukanda wa luendu. »"
+            },
+            {
+              "texte": "Mamu, ndi nkeba mudimu.",
+              "fr": "Madame, je cherche du travail.",
+              "juste": false,
+              "pourquoi": "Tu n'es pas venu chercher un emploi, mais déclarer ta fille.",
+              "preuve": "Cours Toloba : « Mamu, ndi nkeba mudimu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngoyi",
+          "texte": "Muana udi muana wa balume anyi muana wa bakaji?",
+          "fr": "L'enfant est un garçon ou une fille ?",
+          "preuve": "Cours Toloba : lexique « muana wa balume » (garçon), « muana wa bakaji » (fille) ; « Udi udia diampa anyi losa ? »",
+          "reponses": [
+            {
+              "texte": "Muana wa bakaji, mamu.",
+              "fr": "Une fille, madame.",
+              "juste": true,
+              "preuve": "Cours Toloba : lexique « muana wa bakaji » (fille)"
+            },
+            {
+              "texte": "Muana wa balume, mamu.",
+              "fr": "Un garçon, madame.",
+              "juste": false,
+              "pourquoi": "Ta fille Ngalula est une fille : muana wa bakaji. Une erreur ici irait tout droit dans le registre.",
+              "preuve": "Cours Toloba : lexique « muana wa balume » (garçon)"
+            },
+            {
+              "texte": "Badi baledi.",
+              "fr": "Ce sont les parents.",
+              "juste": false,
+              "pourquoi": "Elle te demande si l'enfant est un garçon ou une fille, pas qui sont ces gens.",
+              "preuve": "Cours Toloba : « Badi baledi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngoyi",
+          "texte": "Dina diende nganyi?",
+          "fr": "Comment s'appelle-t-elle ?",
+          "preuve": "Cours Toloba : « Kucinyi, muananyi. Dina diende nganyi ? »",
+          "reponses": [
+            {
+              "texte": "Dina diende ndi Ngalula.",
+              "fr": "Elle s'appelle Ngalula.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Dina dianyi ndi Ngalula. » ; « Dina diende nganyi ? »"
+            },
+            {
+              "texte": "Dina dianyi ndi Mukendi.",
+              "fr": "Je m'appelle Mukendi.",
+              "juste": false,
+              "pourquoi": "« Dina diende », son nom à elle : on te demande le nom de ta fille, pas le tien.",
+              "preuve": "Cours Toloba : « Dina dianyi ndi Kabeya. »"
+            },
+            {
+              "texte": "Muana udi ulala.",
+              "fr": "L'enfant dort.",
+              "juste": false,
+              "pourquoi": "Ce que fait le bébé à la maison, l'agente ne l'a pas demandé : elle veut son nom.",
+              "preuve": "Cours Toloba : « Muana udi ulala. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngoyi",
+          "texte": "Diledibua diende ndituku kayi?",
+          "fr": "Elle est née quel jour ?",
+          "preuve": "Peace Corps, Ciluba 1986 : « Lelu ndituku kayi ? » ; Cours Toloba : « Lelu mmufikilu wa diledibua dianyi. » ; « Dina diende nganyi ? »",
+          "reponses": [
+            {
+              "texte": "Mu disambombo, mamu.",
+              "fr": "Samedi, madame.",
+              "juste": true,
+              "preuve": "Peace Corps, Ciluba 1986 : « Mu disambombo ne uya mu tshisalu » ; Cours Toloba : lexique « disambombo » (samedi)"
+            },
+            {
+              "texte": "Malaba, mamu.",
+              "fr": "Demain, madame.",
+              "juste": false,
+              "pourquoi": "Ta fille est déjà née : samedi dernier, pas demain.",
+              "preuve": "Cours Toloba : lexique « malaba » (demain)"
+            },
+            {
+              "texte": "Ku diba muanda mutekete.",
+              "fr": "À sept heures.",
+              "juste": false,
+              "pourquoi": "« Dituku kayi », c'est quel jour ; l'heure, elle ne l'a pas demandée.",
+              "preuve": "Peace Corps, Ciluba 1986 : « Ndi nya mu tshidiilu ku diba muanda mutekete. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngoyi",
+          "texte": "Mamu wende nganyi?",
+          "fr": "Qui est sa mère ?",
+          "preuve": "Cours Toloba : « Bayende nganyi ? » ; « Dina diende nganyi ? » ; « Tatu wende »",
+          "reponses": [
+            {
+              "texte": "Mamu wende udi Mbombo.",
+              "fr": "Sa mère, c'est Mbombo.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Mulongeshi wetu udi Mamu Kabedi. » ; lexique « wende » (son, sa)"
+            },
+            {
+              "texte": "Tatu wende mmeme.",
+              "fr": "Son père, c'est moi.",
+              "juste": false,
+              "pourquoi": "C'est vrai, mais elle le sait déjà : tu es là pour déclarer ta fille. Elle demande le nom de la mère.",
+              "preuve": "Cours Toloba : lexique « mmeme » (c'est moi), « wende »"
+            },
+            {
+              "texte": "Mamu udi ku cisalu.",
+              "fr": "Maman est au marché.",
+              "juste": false,
+              "pourquoi": "Elle ne demande pas où est la maman, mais qui elle est : son nom, pour l'acte.",
+              "preuve": "Cours Toloba : « Mamu udi ku cisalu. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngoyi",
+          "texte": "Bimpe be. Kuena ne cia kufuta to.",
+          "fr": "Très bien. Vous n'avez rien à payer.",
+          "preuve": "Cours Toloba : « Kuena ne cia kucina to. » ; « Ndi ne cia kufuta dibanza. »",
+          "reponses": [
+            {
+              "texte": "Tuasakidila, mamu!",
+              "fr": "Merci, madame !",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuasakidila, mamu. »"
+            },
+            {
+              "texte": "Ciena mua kufuta lelu to.",
+              "fr": "Je ne peux pas payer aujourd'hui.",
+              "juste": false,
+              "pourquoi": "Elle vient de te dire qu'il n'y a rien à payer : dans les délais, l'acte est gratuit.",
+              "preuve": "Cours Toloba : « Ciena mua kufuta lelu to. »"
+            },
+            {
+              "texte": "Mushinga mukole!",
+              "fr": "C'est cher !",
+              "juste": false,
+              "pourquoi": "Rien n'est cher puisque c'est gratuit : remercie-la.",
+              "preuve": "Cours Toloba : lexique « mushinga mukole » (cher)"
+            }
+          ]
+        },
+        {
+          "qui": "Mamu Ngoyi",
+          "texte": "Angataku mukanda ewu.",
+          "fr": "Prenez ce document.",
+          "preuve": "Cours Toloba : « Angataku buanga. » ; « Musoko ewu udi munene. »",
+          "reponses": [
+            {
+              "texte": "Tuasakidila be, mamu. Shala bimpe.",
+              "fr": "Merci beaucoup, madame. Au revoir.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Eyo, kaku. Shala bimpe. » ; lexique « tuasakidila », « be »"
+            },
+            {
+              "texte": "Waya bimpe, mamu.",
+              "fr": "Au revoir (pars bien), madame.",
+              "juste": false,
+              "pourquoi": "C'est toi qui t'en vas avec l'acte ; elle reste à son bureau : shala bimpe.",
+              "preuve": "Cours Toloba : lexique « waya bimpe »"
+            },
+            {
+              "texte": "Ndi mfunda mu kaye.",
+              "fr": "J'écris dans le cahier.",
+              "juste": false,
+              "pourquoi": "Tout est déjà écrit : elle te tend l'acte, il reste à le prendre et à remercier.",
+              "preuve": "Cours Toloba : « Ndi mfunda mu kaye. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mamu Ngoyi",
+        "texte": "Waya bimpe, tatu!",
+        "fr": "Au revoir, monsieur !",
+        "preuve": "Cours Toloba : lexique « waya bimpe »"
+      }
+    },
+    {
+      "id": "c18",
+      "titre": "Rencontre avec l'enseignant",
+      "unite": "u10",
+      "objectif": "Rencontrer l'enseignant de ta fille, comprendre ce qui va bien et ce qui ne va pas, et t'engager à suivre son cahier à la maison.",
+      "toi": "Mbombo",
+      "scene": {
+        "decor": "salle-de-classe",
+        "moment": "soir",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Mbombo",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "miel",
+            "coiffure": "foulard",
+            "pose": "ecoute",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Bimpe be! Ndi ne disanka."
+          },
+          {
+            "nom": "Tatu Kabeya",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": "cahier",
+            "bulle": "Ngalula udi ubala bimpe be."
+          }
+        ],
+        "objets": [
+          "tableau-noir"
+        ],
+        "recit": "Vendredi, quatre heures de l'après-midi, dans une salle de classe vide de Kananga. Tatu Kabeya, l'enseignant de Ngalula, a demandé à voir les parents après les résultats du trimestre : Ngalula lit très bien, mais à la maison elle ne fait pas ses devoirs."
+      },
+      "tours": [
+        {
+          "qui": "Tatu Kabeya",
+          "texte": "Moyo, mamu. Udi mamu wa Ngalula anyi?",
+          "fr": "Bonjour, madame. Vous êtes la maman de Ngalula ?",
+          "preuve": "Cours Toloba : « Udi mulongeshi anyi ? » ; « Muivi wakiba telefone wa Mbaya. »",
+          "reponses": [
+            {
+              "texte": "Eyo, mmeme.",
+              "fr": "Oui, c'est moi.",
+              "juste": true,
+              "preuve": "Cours Toloba : lexique « eyo », « mmeme » (c'est moi)"
+            },
+            {
+              "texte": "Eyo, ndi mulongeshi.",
+              "fr": "Oui, je suis enseignante.",
+              "juste": false,
+              "pourquoi": "Il ne te demande pas ton métier : il veut savoir si tu es la maman de Ngalula.",
+              "preuve": "Cours Toloba : « Bimpe. Meme ndi mulongeshi. »"
+            },
+            {
+              "texte": "Ndi ne bana babidi.",
+              "fr": "J'ai deux enfants.",
+              "juste": false,
+              "pourquoi": "Combien d'enfants tu as, il ne l'a pas demandé : réponds d'abord à sa question, oui, c'est toi.",
+              "preuve": "Cours Toloba : « Ndi ne bana babidi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kabeya",
+          "texte": "Sombaku, mamu.",
+          "fr": "Asseyez-vous, madame.",
+          "preuve": "Cours Toloba : « Tuasakidila, mamu. Sombaku, bantu badi baja. »",
+          "reponses": [
+            {
+              "texte": "Tuasakidila, mulongeshi.",
+              "fr": "Merci, monsieur.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuasakidila, munganga. » ; lexique « mulongeshi »"
+            },
+            {
+              "texte": "Shala bimpe, mulongeshi.",
+              "fr": "Au revoir, monsieur.",
+              "juste": false,
+              "pourquoi": "Tu viens d'arriver et il t'offre une chaise : ce n'est pas le moment de partir.",
+              "preuve": "Cours Toloba : lexique « shala bimpe »"
+            },
+            {
+              "texte": "Buelaku!",
+              "fr": "Entrez !",
+              "juste": false,
+              "pourquoi": "C'est sa classe, c'est lui qui te reçoit : « buelaku », c'est à lui de le dire.",
+              "preuve": "Cours Toloba : lexique « buelaku » (entre, s'il te plaît)"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kabeya",
+          "texte": "Ngalula udi ubala bimpe be.",
+          "fr": "Ngalula lit très bien.",
+          "preuve": "Cours Toloba : « Balongi badi babala mikanda. » ; « Eyo, manseba. Ndi ndonga bimpe be. »",
+          "reponses": [
+            {
+              "texte": "Bimpe be! Ndi ne disanka.",
+              "fr": "Très bien ! Je suis contente.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Bimpe be ! » ; « Tuasakidila ! Ndi ne disanka. »"
+            },
+            {
+              "texte": "Muana udi usama.",
+              "fr": "L'enfant est malade.",
+              "juste": false,
+              "pourquoi": "Il parle des résultats de ta fille, pas de sa santé : et la nouvelle est bonne.",
+              "preuve": "Cours Toloba : « Muana udi usama. »"
+            },
+            {
+              "texte": "Kalasa kadi kanene.",
+              "fr": "La classe est grande.",
+              "juste": false,
+              "pourquoi": "Il parle de la lecture de Ngalula, pas de la salle où vous êtes assis.",
+              "preuve": "Cours Toloba : « Kalasa kadi kanene. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kabeya",
+          "texte": "Kadi kena ufunda mu kaye ku nzubu to.",
+          "fr": "Mais à la maison, elle n'écrit pas dans son cahier.",
+          "preuve": "Cours Toloba : « Udi ufunda mu kaye anyi ? » ; « Kaku kena wandamuna to. » ; « Tudi tupingana ku nzubu. »",
+          "reponses": [
+            {
+              "texte": "Bulelela? Ciena mumanye to.",
+              "fr": "Vraiment ? Je ne le savais pas.",
+              "juste": true,
+              "preuve": "Cours Toloba : lexique « bulelela » ; « Ciena mumanye to. »"
+            },
+            {
+              "texte": "Ndi mfunda mu kaye.",
+              "fr": "J'écris dans le cahier.",
+              "juste": false,
+              "pourquoi": "C'est Ngalula qui doit écrire dans son cahier, pas toi.",
+              "preuve": "Cours Toloba : « Ndi mfunda mu kaye. »"
+            },
+            {
+              "texte": "Ngalula udi musue kuikala munganga.",
+              "fr": "Ngalula veut être médecin.",
+              "juste": false,
+              "pourquoi": "C'est peut-être vrai, mais il te parle de ses devoirs : réagis d'abord à ce qu'il vient de dire.",
+              "preuve": "Cours Toloba : « Ndi musue kuikala munganga. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kabeya",
+          "texte": "Udi ne cia kutangila kaye kende dilolo dionso.",
+          "fr": "Vous devez regarder son cahier chaque soir.",
+          "preuve": "Cours Toloba : « Udi ne cia kunua manga. » ; « Tangila cimfuanyi eci. » ; « Kalasa kadi kanene. » ; « Mutombo udi unaya manaya dinda dionso. »",
+          "reponses": [
+            {
+              "texte": "Eyo, mulongeshi. Ndi ne cia kuenza nunku.",
+              "fr": "Oui, monsieur. C'est ce que je dois faire.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Ndi ne cia kuenza cinyi kabidi ? » ; lexique « nunku » (ainsi)"
+            },
+            {
+              "texte": "Ndi mucioke.",
+              "fr": "Je suis fatiguée.",
+              "juste": false,
+              "pourquoi": "Fatiguée ou non, il te demande de suivre le cahier de ta fille chaque soir : dis-lui que tu le feras.",
+              "preuve": "Cours Toloba : « Ndi mucioke. »"
+            },
+            {
+              "texte": "Ndi mua kusumba diampa.",
+              "fr": "Je peux acheter du pain.",
+              "juste": false,
+              "pourquoi": "Le pain n'a rien à voir ici : il parle du cahier de Ngalula.",
+              "preuve": "Cours Toloba : « Ndi mua kusumba diampa. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tatu Kabeya",
+          "texte": "Bimpe be. Ngalula udi mua kulonga bimpe be.",
+          "fr": "Très bien. Ngalula peut très bien réussir.",
+          "preuve": "Cours Toloba : « Ndi mua kusumba diampa. » ; « Eyo, manseba. Ndi ndonga bimpe be. »",
+          "reponses": [
+            {
+              "texte": "Tuasakidila, mulongeshi. Shala bimpe.",
+              "fr": "Merci, monsieur. Au revoir.",
+              "juste": true,
+              "preuve": "Cours Toloba : « Tuasakidila, mamu. » ; « Eyo, kaku. Shala bimpe. »"
+            },
+            {
+              "texte": "Waya bimpe, mulongeshi.",
+              "fr": "Au revoir (pars bien), monsieur.",
+              "juste": false,
+              "pourquoi": "Il reste dans sa classe ; c'est toi qui rentres à la maison : shala bimpe.",
+              "preuve": "Cours Toloba : lexique « waya bimpe »"
+            },
+            {
+              "texte": "Ndi musue kujikija cilongelu.",
+              "fr": "Je veux terminer l'école.",
+              "juste": false,
+              "pourquoi": "C'est Ngalula, l'élève, et il parle d'elle. Remercie-le et prends congé.",
+              "preuve": "Cours Toloba : « Ndi musue kujikija cilongelu. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tatu Kabeya",
+        "texte": "Waya bimpe, mamu!",
+        "fr": "Au revoir, madame !",
+        "preuve": "Cours Toloba : lexique « waya bimpe »"
+      }
     }
   ]
 }

@@ -1817,6 +1817,1355 @@
         "fr": "Merci, Christian ! Tu es bien gentil.",
         "preuve": "cours Toloba : u35-l1 « Matondi! Bozali na boboto mingi. »"
       }
+    },
+    {
+      "id": "c15",
+      "titre": "Le crédit qui a disparu",
+      "unite": "u33",
+      "objectif": "Appeler le service client de ton opérateur : choisir la bonne touche au serveur vocal, expliquer au conseiller que ton crédit a disparu, comprendre la cause et ne jamais donner ton code secret.",
+      "toi": "Patience",
+      "scene": {
+        "decor": "rue",
+        "moment": "midi",
+        "paysage": "aucun",
+        "personnages": [
+          {
+            "nom": "Patience",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "brun",
+            "coiffure": "foulard",
+            "pose": "parle",
+            "regard": "face",
+            "tient": "telephone",
+            "bulle": "Nafini misato."
+          }
+        ],
+        "objets": [],
+        "recit": "Midi, devant le kiosque de crédit d'une rue de Kintambo. Hier soir, Patience a acheté du crédit pour mille francs ; ce matin, il n'en reste rien. Elle appelle le service client de son opérateur."
+      },
+      "tours": [
+        {
+          "qui": "Le serveur vocal",
+          "texte": "Mbote! Mpo na kosomba kredi, fina moko. Mpo na internet, fina mibale. Mpo na kosolola na mosali, fina misato.",
+          "fr": "Bonjour ! Pour acheter du crédit, tapez 1. Pour internet, tapez 2. Pour parler à un conseiller, tapez 3.",
+          "preuve": "OIF : appuyer « kofina » ; cours Toloba : u33-l1 « Somba kredi liboso! », u33 « Internet ezali te lelo. », lexique « mosali » (travailleur), « Tokoki kosolola? » ; u30-l2 « Eteni moko mpo na bilei. »",
+          "reponses": [
+            {
+              "texte": "Nafini misato.",
+              "fr": "Je tape 3.",
+              "juste": true,
+              "preuve": "OIF : « kofina » ; cours Toloba : lexique « misato » ; forme en -i comme u33-l1 « Nasombi kredi ya nkoto moko. »"
+            },
+            {
+              "texte": "Nafini moko.",
+              "fr": "Je tape 1.",
+              "juste": false,
+              "pourquoi": "Le 1 sert à acheter du crédit. Toi, tu en as déjà acheté et il a disparu : il faut parler à un conseiller, c'est le 3.",
+              "preuve": "OIF : « kofina » ; cours Toloba : lexique « moko »"
+            },
+            {
+              "texte": "Nafini mibale.",
+              "fr": "Je tape 2.",
+              "juste": false,
+              "pourquoi": "Le 2, c'est pour internet. Ton problème, c'est ton crédit : tape 3 pour parler à quelqu'un.",
+              "preuve": "OIF : « kofina » ; cours Toloba : lexique « mibale »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Christian",
+          "texte": "Mbote, mama! Nkombo na ngai Christian. Nakoki kosalisa yo?",
+          "fr": "Bonjour, madame ! Je m'appelle Christian. Je peux vous aider ?",
+          "preuve": "cours Toloba : u01-l1 « Mbote, mama. » ; u02-l1 « Nkombo na ngai Merveille. » ; conversation c14 « Tata, nakoki kosalisa yo? »",
+          "reponses": [
+            {
+              "texte": "Ee. Lobi nasombaki kredi, lelo esili!",
+              "fr": "Oui. Hier, j'ai acheté du crédit, et aujourd'hui il n'y en a plus !",
+              "juste": true,
+              "preuve": "cours Toloba : u33-l1 « Nasombi kredi ya nkoto moko. » ; u33 « Batri esili, kredi mpe esili! » ; u09-l3 « Lobi nalyaki fufu na pondu. »"
+            },
+            {
+              "texte": "Ee, nazali malamu.",
+              "fr": "Oui, je vais bien.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas comment tu vas : il propose son aide. Explique ton problème.",
+              "preuve": "cours Toloba : u01-l2 « Ee, nazali malamu. »"
+            },
+            {
+              "texte": "Kende malamu, tata!",
+              "fr": "Au revoir, monsieur !",
+              "juste": false,
+              "pourquoi": "Tu viens à peine de l'avoir au bout du fil : explique-lui d'abord ce qui t'arrive.",
+              "preuve": "cours Toloba : u01-l2 « Kende malamu, tata! »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Christian",
+          "texte": "Osombaki kredi ya boni?",
+          "fr": "Vous aviez acheté du crédit pour combien ?",
+          "preuve": "cours Toloba : u33-l1 « Nasombi kredi ya nkoto moko. » ; grammaire « boni vient après le nom : bana boni ? »",
+          "reponses": [
+            {
+              "texte": "Nasombaki kredi ya nkoto moko.",
+              "fr": "J'ai acheté du crédit pour mille francs.",
+              "juste": true,
+              "preuve": "cours Toloba : u33-l1 « Nasombi kredi ya nkoto moko. » (au passé en -aki)"
+            },
+            {
+              "texte": "Nazali na kredi te.",
+              "fr": "Je n'ai pas de crédit.",
+              "juste": false,
+              "pourquoi": "Il le sait déjà : il te demande pour combien tu en avais acheté.",
+              "preuve": "cours Toloba : u33-l1 « Nazali na kredi te. »"
+            },
+            {
+              "texte": "Nkombo na ngai Patience.",
+              "fr": "Je m'appelle Patience.",
+              "juste": false,
+              "pourquoi": "Il demande le montant du crédit, pas ton nom.",
+              "preuve": "cours Toloba : u02-l1 « Nkombo na ngai Grâce. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Christian",
+          "texte": "Nazali kotala nimero na yo. Internet esilisi kredi na yo.",
+          "fr": "Je regarde votre numéro. C'est internet qui a consommé votre crédit.",
+          "preuve": "cours Toloba : u06-l3 « Ozali kosala nini sikawa? » ; u33-l1 « Nimero oyo ezali ya nani? » ; u30-l3 « Tosilisi mbongo ya sanza. »",
+          "reponses": [
+            {
+              "texte": "Bongo nasala nini?",
+              "fr": "Alors, je fais quoi ?",
+              "juste": true,
+              "preuve": "cours Toloba : u16-l4 « Nasala nini sikawa? » ; u30-l4 « Bongo mbongo oyo etikali, tokosala nini? »"
+            },
+            {
+              "texte": "Internet ezali te lelo.",
+              "fr": "Il n'y a pas internet aujourd'hui.",
+              "juste": false,
+              "pourquoi": "Justement si : internet marchait sur ton téléphone, et c'est lui qui a mangé ton crédit. Demande plutôt quoi faire.",
+              "preuve": "cours Toloba : u33 « Internet ezali te lelo. »"
+            },
+            {
+              "texte": "Malamu mingi!",
+              "fr": "Très bien !",
+              "juste": false,
+              "pourquoi": "Tu as perdu ton crédit : ce n'est pas une bonne nouvelle. Demande-lui ce que tu dois faire.",
+              "preuve": "cours Toloba : u16-l4 « Malamu mingi! Nakoya noki. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Christian",
+          "texte": "Soki ozali kosalela internet te, kanga yango.",
+          "fr": "Quand vous n'utilisez pas internet, coupez-le.",
+          "preuve": "cours Toloba : u34-l2 « Oyebi kosalela masini? » ; u33-l1 « kokanga telefone » (éteindre) ; u29-l3 « Soki ozali moninga na ngai, bomba sekele. »",
+          "reponses": [
+            {
+              "texte": "Ee. Nakangi yango.",
+              "fr": "D'accord. Je l'ai coupé.",
+              "juste": true,
+              "preuve": "cours Toloba : u33 « Ee, koko. Nakangi yango. »"
+            },
+            {
+              "texte": "Somba kredi liboso!",
+              "fr": "Achète d'abord du crédit !",
+              "juste": false,
+              "pourquoi": "On ne donne pas d'ordre au conseiller. Il t'explique comment ne plus perdre ton crédit : coupe internet.",
+              "preuve": "cours Toloba : u33 « Somba kredi liboso! »"
+            },
+            {
+              "texte": "Pesa ngai nimero na yo.",
+              "fr": "Donne-moi ton numéro.",
+              "juste": false,
+              "pourquoi": "Tu appelles le service client : tu n'as pas besoin du numéro du conseiller.",
+              "preuve": "cours Toloba : u33-l1 « Pesa ngai nimero na yo. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Christian",
+          "texte": "Malamu. Likambo mosusu?",
+          "fr": "Bien. Autre chose ?",
+          "preuve": "cours Toloba : u01-l1 « Malamu, mama. » ; u33 « Likambo nini? » ; u30-l2 « Eteni mosusu mpo na kelasi ya bana. »",
+          "reponses": [
+            {
+              "texte": "Te. Matondi mingi, tata!",
+              "fr": "Non. Merci beaucoup, monsieur !",
+              "juste": true,
+              "preuve": "cours Toloba : u11-l4 « Matondi mingi, tata! »"
+            },
+            {
+              "texte": "Ee. Tala nimero na ngai ya sekele.",
+              "fr": "Oui. Voici mon code secret.",
+              "juste": false,
+              "pourquoi": "Jamais ! Un vrai conseiller ne te demande jamais ton code secret. Il ne sert qu'à toi, garde-le.",
+              "preuve": "cours Toloba : u19-l4 « Tala mbongo. » ; u33-l1 « nimero » ; OIF : secret « -a sɛkɛlɛ »"
+            },
+            {
+              "texte": "Ee. Nakobeta yo telefone na mpokwa.",
+              "fr": "Oui. Je t'appellerai ce soir.",
+              "juste": false,
+              "pourquoi": "Ton problème est réglé et il est déjà au bout du fil : remercie-le.",
+              "preuve": "cours Toloba : u33-l1 « Nakobeta yo telefone na mpokwa. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Christian",
+        "texte": "Matondi, mama. Tikala malamu!",
+        "fr": "Merci, madame. Au revoir !",
+        "preuve": "cours Toloba : u10-l4 « Matondi. Mpe yo? » ; u01-l2 « Tikala malamu, mama. »"
+      }
+    },
+    {
+      "id": "c16",
+      "titre": "Envoyer de l'argent à maman",
+      "unite": "u33",
+      "objectif": "Chez un agent de mobile money : dire combien tu envoies et à qui, vérifier le numéro chiffre par chiffre, calculer les frais, et garder ton code secret pour toi.",
+      "toi": "Didier",
+      "scene": {
+        "decor": "rue",
+        "moment": "matin",
+        "paysage": "aucun",
+        "personnages": [
+          {
+            "nom": "Didier",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "cacao",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": "argent",
+            "bulle": "Tala nimero na ye."
+          },
+          {
+            "nom": "Mama Solange",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "ebene",
+            "coiffure": "tresses",
+            "pose": "ecoute",
+            "regard": "gauche",
+            "tient": "telephone",
+            "bulle": "Mbongo boni?"
+          }
+        ],
+        "objets": [],
+        "recit": "Samedi matin, au kiosque de mobile money au coin de l'avenue, à Matete. Didier veut envoyer dix mille francs à sa mère, à Kikwit. Sur l'écran de son téléphone, le numéro de sa mère finit par 6, 4, 8."
+      },
+      "tours": [
+        {
+          "qui": "Mama Solange",
+          "texte": "Mbote, tata! Nakoki kosalisa yo?",
+          "fr": "Bonjour, monsieur ! Je peux vous aider ?",
+          "preuve": "cours Toloba : u01-l1 « Mbote, tata. » ; conversation c14 « Tata, nakoki kosalisa yo? »",
+          "reponses": [
+            {
+              "texte": "Mbote, mama! Nalingi kotindela mama na ngai mbongo.",
+              "fr": "Bonjour, madame ! Je veux envoyer de l'argent à ma mère.",
+              "juste": true,
+              "preuve": "FSI 1964, unité 23 : « Natindeli ye chec. » (je lui ai envoyé un chèque) ; cours Toloba : u04-l2 « Nalingi kosomba ndako. »"
+            },
+            {
+              "texte": "Nalingi kosomba kredi.",
+              "fr": "Je veux acheter du crédit.",
+              "juste": false,
+              "pourquoi": "Tu es venu envoyer de l'argent à ta mère, pas acheter du crédit.",
+              "preuve": "cours Toloba : u33 « Somba kredi liboso! » ; u04-l2 « Nalingi kosomba ndako. »"
+            },
+            {
+              "texte": "Nabungisi mbongo na ngai.",
+              "fr": "J'ai perdu mon argent.",
+              "juste": false,
+              "pourquoi": "Tu n'as rien perdu : ton argent est dans ta poche, et tu veux l'envoyer.",
+              "preuve": "cours Toloba : u19-l2 « Nabungisi mbongo na ngai. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Solange",
+          "texte": "Malamu. Mbongo boni?",
+          "fr": "Bien. Combien ?",
+          "preuve": "cours Toloba : u01-l1 « Malamu, mama. » ; u04-l2 « Mama, mbongo boni? »",
+          "reponses": [
+            {
+              "texte": "Nkoto zomi.",
+              "fr": "Dix mille.",
+              "juste": true,
+              "preuve": "cours Toloba : grammaire « nkoto zomi, dix mille » ; u30-l4 « Totikali na nkoto zomi. »"
+            },
+            {
+              "texte": "Mbongo boni?",
+              "fr": "Combien ?",
+              "juste": false,
+              "pourquoi": "C'est elle qui te pose la question : c'est à toi de dire la somme.",
+              "preuve": "cours Toloba : u04-l2 « Mama, mbongo boni? »"
+            },
+            {
+              "texte": "Nazali na mbongo te.",
+              "fr": "Je n'ai pas d'argent.",
+              "juste": false,
+              "pourquoi": "Tu as les dix mille francs sur toi : dis-lui la somme.",
+              "preuve": "cours Toloba : u33-l1 « Nazali na kredi te. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Solange",
+          "texte": "Pesa ngai nimero ya mama na yo.",
+          "fr": "Donnez-moi le numéro de votre mère.",
+          "preuve": "cours Toloba : u33-l1 « Pesa ngai nimero na yo. » ; u03 « mama na yo »",
+          "reponses": [
+            {
+              "texte": "Tala nimero na ye.",
+              "fr": "Voici son numéro.",
+              "juste": true,
+              "preuve": "cours Toloba : u19-l4 « Matondi. Tala mbongo. » ; u33-l1 « nimero »"
+            },
+            {
+              "texte": "Pesa ngai nimero na yo.",
+              "fr": "Donne-moi ton numéro.",
+              "juste": false,
+              "pourquoi": "C'est l'agent qui a besoin du numéro de ta mère, pas toi du sien.",
+              "preuve": "cours Toloba : u33-l1 « Pesa ngai nimero na yo. »"
+            },
+            {
+              "texte": "Nimero oyo ezali ya nani?",
+              "fr": "C'est le numéro de qui ?",
+              "juste": false,
+              "pourquoi": "C'est toi qui donnes le numéro, et tu sais qu'il est à ta mère.",
+              "preuve": "cours Toloba : u33-l1 « Nimero oyo ezali ya nani? »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Solange",
+          "texte": "Tika natanga nimero moko moko.",
+          "fr": "Laissez-moi relire le numéro chiffre par chiffre.",
+          "preuve": "cours Toloba : u27-l2 « Tika napima mwana liboso. » ; u19-l1 « Tanga mbongo moko moko. »",
+          "reponses": [
+            {
+              "texte": "Ee, tanga yango malembe.",
+              "fr": "Oui, lis-le doucement.",
+              "juste": true,
+              "preuve": "cours Toloba : u33-l3 « Tanga yango boye, malembe. »"
+            },
+            {
+              "texte": "Kobungisa ntango te!",
+              "fr": "Ne perds pas de temps !",
+              "juste": false,
+              "pourquoi": "Relire n'est pas du temps perdu : un seul chiffre faux, et l'argent part chez un inconnu.",
+              "preuve": "cours Toloba : u33 « Kobungisa ntango na yo te. »"
+            },
+            {
+              "texte": "Tanga mbongo moko moko.",
+              "fr": "Compte l'argent billet par billet.",
+              "juste": false,
+              "pourquoi": "Elle relit d'abord le numéro ; l'argent, on le comptera après.",
+              "preuve": "cours Toloba : u19-l1 « Tanga mbongo moko moko. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Solange",
+          "texte": "… motoba, minei, nsambo. Ezali malamu?",
+          "fr": "… six, quatre, sept. C'est bon ?",
+          "preuve": "cours Toloba : lexique « motoba », « minei », « nsambo » ; u27-l4 « Ezali malamu. »",
+          "reponses": [
+            {
+              "texte": "Te, osali libunga! Ya nsuka ezali mwambe.",
+              "fr": "Non, tu t'es trompée ! Le dernier, c'est huit.",
+              "juste": true,
+              "preuve": "cours Toloba : u19-l3 « Te, osali libunga! Ezali zomi na mibale. » ; u19-l3 « Mpe ya nsuka? » ; lexique « mwambe »"
+            },
+            {
+              "texte": "Ee, ezali malamu.",
+              "fr": "Oui, c'est bon.",
+              "juste": false,
+              "pourquoi": "Regarde ton écran : le numéro de ta mère finit par 8, pas par 7. Si tu dis oui, l'argent part chez quelqu'un d'autre.",
+              "preuve": "cours Toloba : u27-l4 « Ezali malamu. »"
+            },
+            {
+              "texte": "Mpe ya nsuka?",
+              "fr": "Et le dernier ?",
+              "juste": false,
+              "pourquoi": "Elle vient de le lire : c'est le 7, et il est faux. Dis-lui l'erreur.",
+              "preuve": "cours Toloba : u19-l3 « Mpe ya nsuka? »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Solange",
+          "texte": "Limbisa ngai: mwambe! Ntalo ya kotinda ezali nkama mitano.",
+          "fr": "Pardon : huit ! L'envoi coûte cinq cents francs.",
+          "preuve": "cours Toloba : lexique « Limbisa ngai. » ; u30-l3 « Yebisa ngai ntalo na yango. » ; u19-l2 « Etikali nkama mitano. »",
+          "reponses": [
+            {
+              "texte": "Malamu. Nyonso elongo, nkoto zomi na nkama mitano.",
+              "fr": "D'accord. En tout, dix mille cinq cents.",
+              "juste": true,
+              "preuve": "cours Toloba : u19-l1 « Nyonso elongo ezali nkoto zomi. » ; u04-l2 « Nkoto mibale na nkama mitano. »"
+            },
+            {
+              "texte": "Nkoto zomi kaka.",
+              "fr": "Dix mille seulement.",
+              "juste": false,
+              "pourquoi": "Il faut ajouter les frais : dix mille plus cinq cents, ça fait dix mille cinq cents.",
+              "preuve": "cours Toloba : u19-l4 « Nazali na nkoto mibale kaka. »"
+            },
+            {
+              "texte": "Defisa ngai nkama mitano.",
+              "fr": "Prête-moi cinq cents francs.",
+              "juste": false,
+              "pourquoi": "Tu as l'argent sur toi : ce n'est pas le moment d'emprunter à l'agent. Calcule plutôt le total.",
+              "preuve": "cours Toloba : u19-l4 « Defisa ngai nkama motoba. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Solange",
+          "texte": "Kopesa nimero na yo ya sekele na moto ata mokolo moko te, ata na moto oyo alobi ete asalaka na kompani ya telefone.",
+          "fr": "Ne donne jamais ton code secret à personne, même pas à quelqu'un qui dit travailler pour l'opérateur.",
+          "preuve": "cours Toloba : u35-l3 « Nakobosana elaka na ngai ata mokolo moko te. » ; u23-l2 « Kobwaka bosoto na nzela te! » ; u21-l4 « Nayoki ete olongi Exetat! » ; u10-l2 « Tata azali kosala na biro. » ; OIF : secret « -a sɛkɛlɛ », banque « kompaní » ; u33-l1 « nimero »",
+          "reponses": [
+            {
+              "texte": "Ee, mama. Nakobomba yango.",
+              "fr": "Oui, madame. Je le garderai pour moi.",
+              "juste": true,
+              "preuve": "cours Toloba : u29-l1 « Nakobomba yango. Ozali moninga na ngai ya solosolo. »"
+            },
+            {
+              "texte": "Malamu. Tala nimero na ngai ya sekele.",
+              "fr": "D'accord. Voici mon code secret.",
+              "juste": false,
+              "pourquoi": "Elle vient de te dire de ne le donner à personne, et ça vaut aussi pour elle : c'est toi seul qui le tapes, sur ton téléphone.",
+              "preuve": "cours Toloba : u19-l4 « Tala mbongo. » ; OIF : secret « -a sɛkɛlɛ »"
+            },
+            {
+              "texte": "Pesa ngai nimero na yo ya sekele.",
+              "fr": "Donne-moi ton code secret.",
+              "juste": false,
+              "pourquoi": "On ne demande pas non plus le code des autres : chacun garde le sien.",
+              "preuve": "cours Toloba : u33-l1 « Pesa ngai nimero na yo. » ; OIF : secret « -a sɛkɛlɛ »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mama Solange",
+        "texte": "Mbongo ekomi epai ya mama na yo. Kende malamu!",
+        "fr": "L'argent est arrivé chez votre mère. Bonne route !",
+        "preuve": "cours Toloba : u10-l1 « Nakomi na kelasi. » ; lexique « Nafandi epai ya noko. » ; u01-l2 « Kende malamu, tata! »"
+      }
+    },
+    {
+      "id": "c17",
+      "titre": "Au guichet de la banque",
+      "unite": "u30",
+      "objectif": "Retirer de l'argent au guichet : dire ce que tu viens faire, donner ta carte, annoncer le montant, écrire ton nom, compter les billets, puis prendre congé poliment.",
+      "toi": "Mama Thérèse",
+      "scene": {
+        "decor": "bureau",
+        "moment": "matin",
+        "paysage": "immeubles",
+        "personnages": [
+          {
+            "nom": "Mama Thérèse",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "miel",
+            "coiffure": "foulard",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Nayei kozwa mbongo."
+          },
+          {
+            "nom": "Tata Kabasele",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "costume",
+            "peau": "ebene",
+            "coiffure": "courts",
+            "pose": "assis",
+            "regard": "gauche",
+            "tient": "argent",
+            "bulle": "Tala mbongo."
+          }
+        ],
+        "objets": [],
+        "recit": "Lundi, neuf heures, dans une agence bancaire du boulevard du 30 Juin, à la Gombe. Mama Thérèse garde son argent à la banque ; aujourd'hui, elle vient retirer cent mille francs pour la rentrée des enfants."
+      },
+      "tours": [
+        {
+          "qui": "Tata Kabasele",
+          "texte": "Mbote, mama! Olingi nini?",
+          "fr": "Bonjour, madame ! Que désirez-vous ?",
+          "preuve": "cours Toloba : u01-l1 « Mbote, mama. » ; u10-l4 « Mpe yo, olingi nini? »",
+          "reponses": [
+            {
+              "texte": "Mbote, tata! Nayei kozwa mbongo.",
+              "fr": "Bonjour, monsieur ! Je viens retirer de l'argent.",
+              "juste": true,
+              "preuve": "FSI 1964, unité 23 : « Nakei kozwa mbongo na banki. » ; cours Toloba : lexique « Nayei kosenga bolimbisi. »"
+            },
+            {
+              "texte": "Nayei kosenga bolimbisi.",
+              "fr": "Je viens demander pardon.",
+              "juste": false,
+              "pourquoi": "Tu n'as rien fait de mal : tu viens retirer de l'argent.",
+              "preuve": "cours Toloba : lexique « Nayei kosenga bolimbisi. »"
+            },
+            {
+              "texte": "Nalingi kodefa mbongo.",
+              "fr": "Je veux emprunter de l'argent.",
+              "juste": false,
+              "pourquoi": "Tu viens retirer TON argent, pas emprunter celui de la banque : un emprunt, c'est une dette.",
+              "preuve": "FSI 1964, unité 23 : « Nakei kodefa mbongo na banki. » ; cours Toloba : u04-l2 « kodefa »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kabasele",
+          "texte": "Malamu. Pesa ngai kalati na yo.",
+          "fr": "Bien. Donnez-moi votre carte.",
+          "preuve": "cours Toloba : u10-l1 « Pesa ngai buku na yo. » ; OIF : carte « kálati » ; u27-l2 « kalati ya mangbele »",
+          "reponses": [
+            {
+              "texte": "Tala yango.",
+              "fr": "La voici.",
+              "juste": true,
+              "preuve": "cours Toloba : u19-l4 « Matondi. Tala mbongo. » ; u33 « Ee, koko. Nakangi yango. »"
+            },
+            {
+              "texte": "Pesa ngai kalati na yo.",
+              "fr": "Donnez-moi votre carte.",
+              "juste": false,
+              "pourquoi": "C'est le guichetier qui te demande ta carte, pas l'inverse.",
+              "preuve": "cours Toloba : u10-l1 « Pesa ngai buku na yo. »"
+            },
+            {
+              "texte": "Kalati na ngai ezali wapi?",
+              "fr": "Où est ma carte ?",
+              "juste": false,
+              "pourquoi": "Ta carte est dans ton sac, tu l'as apportée exprès : donne-la-lui.",
+              "preuve": "cours Toloba : u10-l1 « Kaye na ngai ezali wapi? »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kabasele",
+          "texte": "Olingi kozwa mbongo boni?",
+          "fr": "Combien voulez-vous retirer ?",
+          "preuve": "FSI 1964 : « Nazwi mbongo na banki. » (j'ai retiré de l'argent) ; cours Toloba : u04-l2 « Mama, mbongo boni? »",
+          "reponses": [
+            {
+              "texte": "Nkoto nkama moko.",
+              "fr": "Cent mille francs.",
+              "juste": true,
+              "preuve": "cours Toloba : u19-l1 « Nkoto nkama moko. »"
+            },
+            {
+              "texte": "Mbongo boni?",
+              "fr": "Combien ?",
+              "juste": false,
+              "pourquoi": "C'est à toi de dire combien tu veux retirer.",
+              "preuve": "cours Toloba : u04-l2 « Mama, mbongo boni? »"
+            },
+            {
+              "texte": "Nalingi kobomba mbongo.",
+              "fr": "Je veux mettre de l'argent de côté.",
+              "juste": false,
+              "pourquoi": "Garder de l'argent à la banque, c'est déposer. Aujourd'hui, tu viens en retirer.",
+              "preuve": "cours Toloba : u30-l1 « Mama abombaka mbongo na banki. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kabasele",
+          "texte": "Malamu. Koma nkombo na yo awa.",
+          "fr": "Bien. Écrivez votre nom ici.",
+          "preuve": "cours Toloba : u10-l1 « Bana, bokoma! » ; u02-l1 « Nkombo na yo nani? » ; u02-l3 « Biso tozali awa. »",
+          "reponses": [
+            {
+              "texte": "Ee. Nakomi yango.",
+              "fr": "Voilà, je l'ai écrit.",
+              "juste": true,
+              "preuve": "cours Toloba : u10-l1 « Nakomi mokanda. » ; u33 « Nakangi yango. »"
+            },
+            {
+              "texte": "Nkombo na ngai Thérèse.",
+              "fr": "Je m'appelle Thérèse.",
+              "juste": false,
+              "pourquoi": "Il ne te demande pas de dire ton nom, mais de l'écrire sur la fiche.",
+              "preuve": "cours Toloba : u02-l1 « Nkombo na ngai Grâce. »"
+            },
+            {
+              "texte": "Tanga maloba oyo akomi.",
+              "fr": "Lis les mots qu'il a écrits.",
+              "juste": false,
+              "pourquoi": "Personne n'a rien écrit : c'est à toi d'écrire ton nom.",
+              "preuve": "cours Toloba : u33-l3 « Tanga maloba oyo akomi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kabasele",
+          "texte": "Tala mbongo. Tanga yango moko moko.",
+          "fr": "Voici l'argent. Comptez-le billet par billet.",
+          "preuve": "cours Toloba : u19-l4 « Matondi. Tala mbongo. » ; u19-l1 « Tanga mbongo moko moko. »",
+          "reponses": [
+            {
+              "texte": "Nyonso elongo nkoto nkama moko. Ezali malamu!",
+              "fr": "En tout, cent mille. C'est bon !",
+              "juste": true,
+              "preuve": "cours Toloba : u19-l1 « Nyonso elongo nkoto zomi! » ; u19-l1 « Nkoto nkama moko. » ; u27-l4 « Ezali malamu. »"
+            },
+            {
+              "texte": "Nyonso elongo nkoto zomi!",
+              "fr": "En tout, dix mille !",
+              "juste": false,
+              "pourquoi": "Recompte : nkoto zomi, c'est dix mille. Tu as demandé nkoto nkama moko, cent mille, et c'est bien ce qu'il t'a donné.",
+              "preuve": "cours Toloba : u19-l1 « Nyonso elongo nkoto zomi! »"
+            },
+            {
+              "texte": "Matondi. Tala mbongo.",
+              "fr": "Merci. Voici l'argent.",
+              "juste": false,
+              "pourquoi": "C'est lui qui te donne l'argent : toi, tu le reçois et tu le comptes.",
+              "preuve": "cours Toloba : u19-l4 « Matondi. Tala mbongo. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Kabasele",
+          "texte": "Bomba yango malamu. Mibatela!",
+          "fr": "Rangez-le bien. Faites attention à vous !",
+          "preuve": "cours Toloba : u30-l1 « Mama abombaka mbongo na banki. » ; lexique « Mibatela! »",
+          "reponses": [
+            {
+              "texte": "Matondi mingi, tata! Tikala malamu.",
+              "fr": "Merci beaucoup, monsieur ! Au revoir.",
+              "juste": true,
+              "preuve": "cours Toloba : u11-l4 « Matondi mingi, tata! » ; u01-l2 « Tikala malamu! »"
+            },
+            {
+              "texte": "Kende malamu, tata!",
+              "fr": "Bonne route, monsieur !",
+              "juste": false,
+              "pourquoi": "C'est toi qui t'en vas. À celui qui reste à son guichet, on dit « tikala malamu ».",
+              "preuve": "cours Toloba : u01-l2 « Kende malamu, tata! »"
+            },
+            {
+              "texte": "Limbisa ngai, tata.",
+              "fr": "Pardon, monsieur.",
+              "juste": false,
+              "pourquoi": "Tu n'as rien fait de mal : il te souhaite de rentrer sans souci, remercie-le.",
+              "preuve": "cours Toloba : u26-l3 « Limbisa ngai, tata. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Kabasele",
+        "texte": "Kende malamu, mama!",
+        "fr": "Bonne route, madame !",
+        "preuve": "cours Toloba : u01-l2 « Kende malamu, tata! »"
+      }
+    },
+    {
+      "id": "c18",
+      "titre": "Le relais communautaire passe",
+      "unite": "u27",
+      "objectif": "Accueillir le relais communautaire du centre de santé et comprendre trois messages de prévention : se laver les mains, aller au centre de santé dès la fièvre, faire vacciner les enfants gratuitement et garder la carte.",
+      "toi": "Mama Josée",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "matin",
+        "paysage": "aucun",
+        "personnages": [
+          {
+            "nom": "Mama Josée",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "cacao",
+            "coiffure": "foulard",
+            "pose": "ecoute",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Mbote, tata! Boyei malamu."
+          },
+          {
+            "nom": "Tata Bienvenu",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": "savon",
+            "bulle": "Nauti na disipasele."
+          }
+        ],
+        "objets": [
+          "seau",
+          "bassine"
+        ],
+        "recit": "Mercredi, huit heures, dans une parcelle de Masina. Tata Bienvenu, relais communautaire du centre de santé, passe de parcelle en parcelle, un savon à la main. Mama Josée et ses trois enfants l'accueillent."
+      },
+      "tours": [
+        {
+          "qui": "Tata Bienvenu",
+          "texte": "Mbote, mama! Nauti na disipasele. Nayei kopesa bino toli.",
+          "fr": "Bonjour, madame ! Je viens du centre de santé. Je viens vous donner des conseils.",
+          "preuve": "cours Toloba : u01-l1 « Mbote, mama. » ; u02-l1 « Nauti na Mbandaka. » ; u27-l2 « Tokendeki na disipasele. » ; u32-l1 « kopesa toli » (conseiller) ; lexique « Nayei kosenga bolimbisi. »",
+          "reponses": [
+            {
+              "texte": "Mbote, tata! Boyei malamu. Bofanda.",
+              "fr": "Bonjour, monsieur ! Soyez le bienvenu. Asseyez-vous.",
+              "juste": true,
+              "preuve": "cours Toloba : u01-l1 « Mbote, tata. » ; u21-l1 « Boyei malamu! Bofanda. »"
+            },
+            {
+              "texte": "Kende malamu, tata!",
+              "fr": "Bonne route, monsieur !",
+              "juste": false,
+              "pourquoi": "Il arrive à peine : accueille-le avant de lui dire au revoir.",
+              "preuve": "cours Toloba : u01-l2 « Kende malamu, tata! »"
+            },
+            {
+              "texte": "Nazali na bokono te.",
+              "fr": "Je ne suis pas malade.",
+              "juste": false,
+              "pourquoi": "Il ne vient pas soigner un malade : il passe dans toutes les parcelles pour donner des conseils. Accueille-le.",
+              "preuve": "cours Toloba : u27-l1 « Moïse azali na bokono. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Bienvenu",
+          "texte": "Bozali na bana boni?",
+          "fr": "Vous avez combien d'enfants ?",
+          "preuve": "cours Toloba : grammaire « bana boni ?, combien d'enfants ? » ; u03-l1 « Baboti na yo bazali awa? »",
+          "reponses": [
+            {
+              "texte": "Nazali na bana misato.",
+              "fr": "J'ai trois enfants.",
+              "juste": true,
+              "preuve": "cours Toloba : grammaire « Nazali na maboko mibale. » ; lexique « misato »"
+            },
+            {
+              "texte": "Bana mike bazali kosakana.",
+              "fr": "Les petits enfants jouent.",
+              "juste": false,
+              "pourquoi": "Il demande combien tu as d'enfants, pas ce qu'ils font.",
+              "preuve": "cours Toloba : grammaire « Bana mike bazali kosakana. »"
+            },
+            {
+              "texte": "Nazali na mibu zomi na motoba.",
+              "fr": "J'ai seize ans.",
+              "juste": false,
+              "pourquoi": "Il demande le nombre de tes enfants, pas ton âge.",
+              "preuve": "cours Toloba : grammaire « nazali na mibu zomi na motoba »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Bienvenu",
+          "texte": "Bosukola maboko na mai mpe na sabuni liboso ya kolya mpe nsima ya kokende na kabine.",
+          "fr": "Lavez-vous les mains avec de l'eau et du savon avant de manger et après les toilettes.",
+          "preuve": "cours Toloba : u23-l2 « Sukola maboko na sabuni. » ; u31-l3 « Sukola maboko liboso ya kolya! » ; u31-l3 « Sukola maboko nsima ya kosakana. » ; OIF : toilettes « zɔngɔ, kabinɛ »",
+          "reponses": [
+            {
+              "texte": "Ee, tata. Tokosala yango.",
+              "fr": "Oui, monsieur. Nous le ferons.",
+              "juste": true,
+              "preuve": "cours Toloba : u33 « Tokosala yango elongo, malembe malembe. »"
+            },
+            {
+              "texte": "Nakosukola bilamba.",
+              "fr": "Je laverai le linge.",
+              "juste": false,
+              "pourquoi": "Il parle des mains, pas du linge.",
+              "preuve": "cours Toloba : u06-l2 « Mama azali kosukola bilamba. »"
+            },
+            {
+              "texte": "Sukola maboko na yo.",
+              "fr": "Lave-toi les mains.",
+              "juste": false,
+              "pourquoi": "C'est un conseil pour toi et tes enfants, pas un ordre à lui renvoyer.",
+              "preuve": "cours Toloba : u07-l2 « Sukola maboko na yo. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Bienvenu",
+          "texte": "Soki mwana azali na molunge, bomema ye na disipasele mokolo yango kaka.",
+          "fr": "Si un enfant a de la fièvre, emmenez-le au centre de santé le jour même.",
+          "preuve": "cours Toloba : u27-l1 « Azali na molunge makasi. » ; u18-l4 « Okoki komema biso epai ya koko? » ; u27-l2 « Tokendeki na disipasele. » ; OIF : même « yangó káka »",
+          "reponses": [
+            {
+              "texte": "Malamu. Disipasele ezali pene na ndako na biso.",
+              "fr": "D'accord. Le centre de santé est près de chez nous.",
+              "juste": true,
+              "preuve": "cours Toloba : u27-l2 « Disipasele ezali pene na ndako na biso. »"
+            },
+            {
+              "texte": "Tokokende lobi na ntongo.",
+              "fr": "Nous irons demain matin.",
+              "juste": false,
+              "pourquoi": "Non : avec de la fièvre, c'est le jour même, pas le lendemain.",
+              "preuve": "cours Toloba : u27-l1 « Lobi na ntongo, tokokende kotala monganga. »"
+            },
+            {
+              "texte": "Mwana azali na molunge te.",
+              "fr": "L'enfant n'a pas de fièvre.",
+              "juste": false,
+              "pourquoi": "Il ne dit pas que ton enfant est malade : il explique quoi faire si ça arrive.",
+              "preuve": "cours Toloba : u27-l1 « Azali na molunge makasi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Bienvenu",
+          "texte": "Mangbele ya bana ezali ofele na disipasele. Bobomba kalati ya mangbele.",
+          "fr": "La vaccination des enfants est gratuite au centre de santé. Gardez la carte de vaccination.",
+          "preuve": "cours Toloba : lexique « mangbele » ; u27-l2 « kalati ya mangbele » ; u29-l1 « Bomba sekele oyo » ; OIF : vaccination « mángbelé », gratuit « ofelé »",
+          "reponses": [
+            {
+              "texte": "Matondi. Nabombaka kalati ya mangbele ya bana.",
+              "fr": "Merci. Je garde les cartes de vaccination des enfants.",
+              "juste": true,
+              "preuve": "cours Toloba : u19-l2 « Nabombaka mbongo mpo na kelasi. » ; u27-l2 « kalati ya mangbele »"
+            },
+            {
+              "texte": "Mangbele ezali ntalo makasi.",
+              "fr": "Le vaccin coûte très cher.",
+              "juste": false,
+              "pourquoi": "Il vient de dire le contraire : au centre de santé, c'est ofele, gratuit.",
+              "preuve": "cours Toloba : u04-l3 « Ezali ntalo makasi. »"
+            },
+            {
+              "texte": "Nakobwaka yango.",
+              "fr": "Je vais la jeter.",
+              "juste": false,
+              "pourquoi": "Au contraire : la carte de vaccination, on la garde.",
+              "preuve": "cours Toloba : u23-l2 « Kobwaka bosoto na nzela te! »"
+            }
+          ]
+        },
+        {
+          "qui": "Tata Bienvenu",
+          "texte": "Bososoli malamu?",
+          "fr": "Vous avez bien compris ?",
+          "preuve": "cours Toloba : lexique « Nasosoli. » ; u32-l2 « Nayoki yo, kasi nasosoli te. »",
+          "reponses": [
+            {
+              "texte": "Ee, nasosoli. Matondi mingi, tata!",
+              "fr": "Oui, j'ai compris. Merci beaucoup, monsieur !",
+              "juste": true,
+              "preuve": "cours Toloba : lexique « Nasosoli. » ; u11-l4 « Matondi mingi, tata! »"
+            },
+            {
+              "texte": "Nayebi te!",
+              "fr": "Je ne sais pas !",
+              "juste": false,
+              "pourquoi": "Ce n'est pas une colle : il veut juste savoir si ses conseils sont clairs. Réponds-lui.",
+              "preuve": "cours Toloba : u10-l1 « Nayebi te! »"
+            },
+            {
+              "texte": "Tokomonana lobi na kelasi!",
+              "fr": "À demain à l'école !",
+              "juste": false,
+              "pourquoi": "Ça, on le dit à un camarade de classe. Tata Bienvenu continue sa tournée des parcelles.",
+              "preuve": "cours Toloba : u10-l4 « Tokomonana lobi na kelasi! »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Tata Bienvenu",
+        "texte": "Malamu. Pesa bana mbote!",
+        "fr": "Bien. Saluez les enfants de ma part !",
+        "preuve": "cours Toloba : u09-l4 « Malamu! Pesa ye mbote. »"
+      }
+    },
+    {
+      "id": "c19",
+      "titre": "Déclarer la naissance de Glody",
+      "unite": "u09",
+      "objectif": "Au bureau de l'état civil : déclarer la naissance de ton fils, donner sa date de naissance, son nom et celui de ses parents, et comprendre que l'acte est gratuit quand on vient à temps.",
+      "toi": "Tata Héritier",
+      "scene": {
+        "decor": "bureau",
+        "moment": "matin",
+        "paysage": "aucun",
+        "personnages": [
+          {
+            "nom": "Tata Héritier",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "brun",
+            "coiffure": "ras",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Nayei kokoma nkombo na ye."
+          },
+          {
+            "nom": "Mama Kapinga",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "cannelle",
+            "coiffure": "chignon",
+            "pose": "ecrit",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Nkombo na ye nani?"
+          }
+        ],
+        "objets": [
+          "horloge",
+          "calendrier"
+        ],
+        "recit": "Mardi matin, au bureau de l'état civil de la commune de Lemba. Avant-hier soir, Esther, la femme d'Héritier, a mis au monde un petit garçon, Glody. Héritier vient le déclarer."
+      },
+      "tours": [
+        {
+          "qui": "Mama Kapinga",
+          "texte": "Mbote, tata! Likambo nini?",
+          "fr": "Bonjour, monsieur ! C'est pour quoi ?",
+          "preuve": "cours Toloba : u01-l1 « Mbote, tata. » ; u33 « Likambo nini? »",
+          "reponses": [
+            {
+              "texte": "Mbote, mama! Mwasi na ngai abotaki mwana mobali. Nayei kokoma nkombo na ye.",
+              "fr": "Bonjour, madame ! Ma femme a eu un garçon. Je viens le déclarer.",
+              "juste": true,
+              "preuve": "cours Toloba : lexique « Abotaki mwana mobali. » ; u03-l1 « Ye azali mwasi na ngai. » ; lexique « Nayei kosenga bolimbisi. » ; OIF : enregistrer une naissance « kokoma »"
+            },
+            {
+              "texte": "Nabotamaki na Kinshasa.",
+              "fr": "Je suis né à Kinshasa.",
+              "juste": false,
+              "pourquoi": "Tu viens déclarer la naissance de ton fils, pas parler de la tienne.",
+              "preuve": "cours Toloba : u09-l3 « Nabotamaki na Kinshasa. »"
+            },
+            {
+              "texte": "Mbote, mama. Nazali koluka mosala.",
+              "fr": "Bonjour, madame. Je cherche du travail.",
+              "juste": false,
+              "pourquoi": "Tu n'es pas venu chercher du travail : tu viens déclarer ton fils.",
+              "preuve": "cours Toloba : u34-l2 « Mbote, patro. Nazali koluka mosala. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Kapinga",
+          "texte": "Malamu mingi! Abotamaki mokolo nini?",
+          "fr": "Très bien ! Il est né quel jour ?",
+          "preuve": "cours Toloba : u16-l4 « Malamu mingi! » ; lexique « Obotamaki mobu nini? »",
+          "reponses": [
+            {
+              "texte": "Abotamaki lobi na butu.",
+              "fr": "Il est né hier soir, dans la nuit.",
+              "juste": true,
+              "preuve": "cours Toloba : u09-l3 « Nabotamaki na Kinshasa. » ; u27-l3 « Banda lobi na mpokwa. » ; u13-l3 « Bangungi bazali mingi na butu. »"
+            },
+            {
+              "texte": "Akobotama lobi.",
+              "fr": "Il naîtra demain.",
+              "juste": false,
+              "pourquoi": "Avec ko-, c'est le futur. Ton fils est déjà né : au passé, on dit abotamaki.",
+              "preuve": "cours Toloba : lexique « kobotama » ; u10-l3 « Lobi nakokende na kelasi. »"
+            },
+            {
+              "texte": "Azali na mibu mibale.",
+              "fr": "Il a deux ans.",
+              "juste": false,
+              "pourquoi": "Ton fils vient de naître, il n'a pas encore un an ! Elle te demande le jour de sa naissance.",
+              "preuve": "cours Toloba : u04-l3 « Leki na ngai azali na mibu motoba. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Kapinga",
+          "texte": "Nkombo na ye nani?",
+          "fr": "Comment s'appelle-t-il ?",
+          "preuve": "cours Toloba : u02-l1 « Nkombo na yo nani? » ; u13-l1 « Nkombo na ye nini? »",
+          "reponses": [
+            {
+              "texte": "Nkombo na ye Glody Mbala.",
+              "fr": "Il s'appelle Glody Mbala.",
+              "juste": true,
+              "preuve": "cours Toloba : u11-l4 « Nkombo na ye Dieumerci. »"
+            },
+            {
+              "texte": "Nkombo na ngai Héritier Mbala.",
+              "fr": "Je m'appelle Héritier Mbala.",
+              "juste": false,
+              "pourquoi": "Elle demande le nom de l'enfant (na ye), pas le tien (na ngai).",
+              "preuve": "cours Toloba : u02-l1 « Nkombo na ngai Grâce. »"
+            },
+            {
+              "texte": "Azali mwana mobali.",
+              "fr": "C'est un garçon.",
+              "juste": false,
+              "pourquoi": "Tu le lui as déjà dit : maintenant, elle veut son nom.",
+              "preuve": "cours Toloba : u03-l1 « mwana mobali » ; lexique « Abotaki mwana mobali. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Kapinga",
+          "texte": "Mpe baboti na ye? Nkombo ya mama na ye?",
+          "fr": "Et ses parents ? Le nom de sa mère ?",
+          "preuve": "cours Toloba : u03-l1 « Baboti na yo bazali awa? » ; u26-l4 « Mpe nsima? » ; u33-l1 « nimero »",
+          "reponses": [
+            {
+              "texte": "Mama na ye Esther Kapinga. Ngai nazali tata na ye.",
+              "fr": "Sa mère, c'est Esther Kapinga. Et moi, je suis son père.",
+              "juste": true,
+              "preuve": "cours Toloba : u11-l4 « Nkombo na ye Dieumerci. » ; u02-l2 « Nazali moyekoli. » ; u10-l4 « Tata alingi nazala molakisi lokola ye. »"
+            },
+            {
+              "texte": "Mama na ye azali malamu.",
+              "fr": "Sa mère va bien.",
+              "juste": false,
+              "pourquoi": "Elle demande son nom pour le registre, pas de ses nouvelles.",
+              "preuve": "cours Toloba : u01-l4 « Ee, azali malamu mingi. »"
+            },
+            {
+              "texte": "Nazali leki na ye.",
+              "fr": "Je suis son petit frère.",
+              "juste": false,
+              "pourquoi": "C'est ton fils : tu es son père (tata), pas son frère.",
+              "preuve": "cours Toloba : u02-l2 « Nazali moyekoli. » ; lexique « leki »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Kapinga",
+          "texte": "Malamu. Nakokoma nyonso na buku.",
+          "fr": "Bien. J'écris tout dans le registre.",
+          "preuve": "cours Toloba : u19-l4 « Malamu. Nakokoma nyongo na kaye. » ; OIF : enregistrer « kokoma, kotíya na búku »",
+          "reponses": [
+            {
+              "texte": "Ntalo boni?",
+              "fr": "C'est combien ?",
+              "juste": true,
+              "preuve": "cours Toloba : grammaire « Ntalo boni ?, c'est combien ? »"
+            },
+            {
+              "texte": "Ezali ntalo makasi.",
+              "fr": "C'est très cher.",
+              "juste": false,
+              "pourquoi": "Elle ne t'a encore rien demandé : demande d'abord le prix.",
+              "preuve": "cours Toloba : u04-l3 « Ezali ntalo makasi. »"
+            },
+            {
+              "texte": "Pesa ngai dolare moko.",
+              "fr": "Donne-moi un dollar.",
+              "juste": false,
+              "pourquoi": "L'agent ne te doit rien : c'est toi qui viens faire une démarche.",
+              "preuve": "cours Toloba : u19-l1 « Pesa ngai dolare moko. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Kapinga",
+          "texte": "Mokanda ya mbotama ezali ofele, mpo oyei noki.",
+          "fr": "L'acte de naissance est gratuit, parce que vous êtes venu à temps.",
+          "preuve": "OIF : acte de naissance « monkandá mwa mbótámá », gratuit « ofelé » ; cours Toloba : lexique « mokanda » ; u06-l4 « Zonga noki! » ; u21-l1 « Boyei malamu! »",
+          "reponses": [
+            {
+              "texte": "Matondi mingi, mama!",
+              "fr": "Merci beaucoup, madame !",
+              "juste": true,
+              "preuve": "cours Toloba : u11-l4 « Matondi mingi, tata! »"
+            },
+            {
+              "texte": "Nakozongisa yango lobi, solo!",
+              "fr": "Je le rendrai demain, promis !",
+              "juste": false,
+              "pourquoi": "Il n'y a rien à rendre ni à payer : c'est gratuit.",
+              "preuve": "cours Toloba : u19-l4 « Nakozongisa yango lobi, solo! »"
+            },
+            {
+              "texte": "Defisa ngai nkoto moko.",
+              "fr": "Prête-moi mille francs.",
+              "juste": false,
+              "pourquoi": "C'est gratuit : tu n'as besoin d'aucun argent.",
+              "preuve": "cours Toloba : lexique « Defisa ngai nkoto moko. »"
+            }
+          ]
+        },
+        {
+          "qui": "Mama Kapinga",
+          "texte": "Zonga lobi na ntongo, okozwa mokanda.",
+          "fr": "Revenez demain matin, vous recevrez l'acte.",
+          "preuve": "cours Toloba : u34-l2 « Bongo yaka lobi na ntongo. » ; u06-l4 « Zonga noki! » ; u27-l2 « Lelo, bana bakozwa mangbele. »",
+          "reponses": [
+            {
+              "texte": "Malamu, mama. Nakoya lobi na ntongo.",
+              "fr": "D'accord, madame. Je viendrai demain matin.",
+              "juste": true,
+              "preuve": "cours Toloba : u16-l4 « Nakoya noki. » ; u27-l1 « Lobi na ntongo, tokokende kotala monganga. »"
+            },
+            {
+              "texte": "Nakoya lobi na mpokwa.",
+              "fr": "Je viendrai demain soir.",
+              "juste": false,
+              "pourquoi": "Elle a dit demain matin (na ntongo), pas le soir.",
+              "preuve": "cours Toloba : u09-l1 « Okoya ntango nini? » ; u27-l3 « Banda lobi na mpokwa. »"
+            },
+            {
+              "texte": "Okoya ntango nini?",
+              "fr": "Tu viendras quand ?",
+              "juste": false,
+              "pourquoi": "C'est toi qui reviens, pas elle, et elle t'a déjà dit quand.",
+              "preuve": "cours Toloba : u09-l1 « Okoya ntango nini? »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mama Kapinga",
+        "texte": "Kende malamu, tata!",
+        "fr": "Bonne route, monsieur !",
+        "preuve": "cours Toloba : u01-l2 « Kende malamu, tata! »"
+      }
+    },
+    {
+      "id": "c20",
+      "titre": "Micro tendu le jour de la rentrée",
+      "unite": "u10",
+      "objectif": "Répondre au journaliste de la radio locale le jour de la rentrée : dire combien d'enfants tu as à l'école, parler de l'argent de l'école et des fournitures, puis adresser un message aux enseignants et aux élèves.",
+      "toi": "Mama Odile",
+      "scene": {
+        "decor": "cour-ecole",
+        "moment": "matin",
+        "paysage": "aucun",
+        "personnages": [
+          {
+            "nom": "Mama Odile",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "brun",
+            "coiffure": "tresses",
+            "pose": "ecoute",
+            "regard": "droite",
+            "tient": "cartable",
+            "bulle": "Ee, tata. Tokoki kosolola."
+          },
+          {
+            "nom": "Le journaliste",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "cacao",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": null,
+            "bulle": "Tokoki kosolola mwa moke?"
+          }
+        ],
+        "objets": [
+          "cahier",
+          "livre"
+        ],
+        "recit": "Lundi, sept heures et demie, devant l'école primaire de Bandal, le jour de la rentrée. Mama Odile vient d'accompagner ses deux enfants quand un journaliste de la radio locale l'arrête, micro à la main."
+      },
+      "tours": [
+        {
+          "qui": "Le journaliste",
+          "texte": "Mbote, mama! Nazali mopanzi sango ya radio. Tokoki kosolola mwa moke?",
+          "fr": "Bonjour, madame ! Je suis journaliste à la radio. On peut parler un peu ?",
+          "preuve": "OIF : journaliste « mopanzi sango … ya ladyó » ; cours Toloba : u33-l2 « radio » ; u20-l4 « Naomi, tokoki kosolola mwa moke? »",
+          "reponses": [
+            {
+              "texte": "Ee, tata. Tokoki kosolola.",
+              "fr": "Oui, monsieur. On peut parler.",
+              "juste": true,
+              "preuve": "cours Toloba : lexique « Tokoki kosolola? » ; u10-l3 « Ee, tata. Likambo te! »"
+            },
+            {
+              "texte": "Nakobeta yo telefone na mpokwa.",
+              "fr": "Je t'appellerai ce soir.",
+              "juste": false,
+              "pourquoi": "Il est là devant toi, micro à la main : il veut parler maintenant.",
+              "preuve": "cours Toloba : u33-l1 « Nakobeta yo telefone na mpokwa. »"
+            },
+            {
+              "texte": "Tikala malamu!",
+              "fr": "Au revoir !",
+              "juste": false,
+              "pourquoi": "Tu partirais sans lui répondre ? Il ne te demande que quelques minutes.",
+              "preuve": "cours Toloba : u01-l2 « Tikala malamu! »"
+            }
+          ]
+        },
+        {
+          "qui": "Le journaliste",
+          "texte": "Lelo kelasi ebandi. Ozali na bana boni na kelasi?",
+          "fr": "Aujourd'hui, c'est la rentrée. Combien d'enfants as-tu à l'école ?",
+          "preuve": "cours Toloba : u09-l2 « Libala ebandi. » ; grammaire « bana boni ? » ; u10-l1 « Nakei na kelasi. »",
+          "reponses": [
+            {
+              "texte": "Nazali na bana mibale na kelasi.",
+              "fr": "J'ai deux enfants à l'école.",
+              "juste": true,
+              "preuve": "cours Toloba : grammaire « Nazali na maboko mibale. » ; u10-l1 « Nakei na kelasi. »"
+            },
+            {
+              "texte": "Bana na ngai nyonso bazali awa.",
+              "fr": "Tous mes enfants sont ici.",
+              "juste": false,
+              "pourquoi": "Il demande combien d'enfants vont à l'école, pas où ils sont.",
+              "preuve": "cours Toloba : u03-l3 « Bana na ngai nyonso bazali awa. »"
+            },
+            {
+              "texte": "Nakei na kelasi.",
+              "fr": "Je vais à l'école.",
+              "juste": false,
+              "pourquoi": "Ce sont tes enfants qui vont en classe, pas toi.",
+              "preuve": "cours Toloba : u10-l1 « Nakei na kelasi. »"
+            }
+          ]
+        },
+        {
+          "qui": "Le journaliste",
+          "texte": "Kokokisa mbongo ya kelasi ezali makasi?",
+          "fr": "Réunir l'argent de l'école, c'est difficile ?",
+          "preuve": "cours Toloba : u19-l1 « Kokokisa mbongo ya kelasi ezali makasi. »",
+          "reponses": [
+            {
+              "texte": "Ee, ezali makasi. Nabombaka mbongo mpo na kelasi.",
+              "fr": "Oui, c'est dur. Je mets de l'argent de côté pour l'école.",
+              "juste": true,
+              "preuve": "cours Toloba : u10-l2 « Mosala ezali makasi. » ; u19-l2 « Nabombaka mbongo mpo na kelasi. »"
+            },
+            {
+              "texte": "Ee, nakoyekola makasi.",
+              "fr": "Oui, j'étudierai dur.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas toi qui vas en classe : il te parle de l'argent de la rentrée.",
+              "preuve": "cours Toloba : u10-l3 « Nakoyekola makasi. »"
+            },
+            {
+              "texte": "Nabungisi mbongo na ngai.",
+              "fr": "J'ai perdu mon argent.",
+              "juste": false,
+              "pourquoi": "Il ne s'agit pas d'argent perdu : il veut savoir comment tu t'organises pour payer l'école.",
+              "preuve": "cours Toloba : u19-l2 « Nabungisi mbongo na ngai. »"
+            }
+          ]
+        },
+        {
+          "qui": "Le journaliste",
+          "texte": "Bana na yo bazali na kaye mpe buku?",
+          "fr": "Tes enfants ont-ils des cahiers et des livres ?",
+          "preuve": "cours Toloba : lexique « kaye », « buku » ; u03-l1 « Nazali na leki ya mwasi. »",
+          "reponses": [
+            {
+              "texte": "Ee, nasombaki kaye mpe bikomeli.",
+              "fr": "Oui, j'ai acheté des cahiers et des stylos.",
+              "juste": true,
+              "preuve": "cours Toloba : u30-l4 « Tata asombaki telefone na nyongo te? » ; u10-l1 « ekomeli » (stylo)"
+            },
+            {
+              "texte": "Kaye na ngai ezali wapi?",
+              "fr": "Où est mon cahier ?",
+              "juste": false,
+              "pourquoi": "Il ne parle pas de ton cahier : il veut savoir si tes enfants ont leurs fournitures.",
+              "preuve": "cours Toloba : u10-l1 « Kaye na ngai ezali wapi? »"
+            },
+            {
+              "texte": "Tanga buku oyo.",
+              "fr": "Lis ce livre.",
+              "juste": false,
+              "pourquoi": "Il ne te demande pas de lire : il demande si les enfants ont ce qu'il faut pour la classe.",
+              "preuve": "cours Toloba : u10-l1 « Tanga buku oyo. »"
+            }
+          ]
+        },
+        {
+          "qui": "Le journaliste",
+          "texte": "Olingi koloba nini na balakisi?",
+          "fr": "Que veux-tu dire aux enseignants ?",
+          "preuve": "cours Toloba : u10-l4 « Mpe yo, olingi nini? » ; u29-l2 « Aboyi koloba na ngai. » ; lexique « molakisi »",
+          "reponses": [
+            {
+              "texte": "Bolakisa bana na biso malamu!",
+              "fr": "Enseignez bien nos enfants !",
+              "juste": true,
+              "preuve": "cours Toloba : u10-l2 « Molakisi azali kolakisa lingala. »"
+            },
+            {
+              "texte": "Bana, bokoma!",
+              "fr": "Les enfants, écrivez !",
+              "juste": false,
+              "pourquoi": "Ça, c'est le maître qui le dit en classe. Toi, tu t'adresses aux enseignants.",
+              "preuve": "cours Toloba : u10-l1 « Bana, bokoma! »"
+            },
+            {
+              "texte": "Lakisa ngai nzela.",
+              "fr": "Montre-moi le chemin.",
+              "juste": false,
+              "pourquoi": "Kolakisa veut dire montrer ou enseigner ; ici, il te demande ton message pour les enseignants, pas ton chemin.",
+              "preuve": "cours Toloba : u10-l2 « Lakisa ngai nzela. »"
+            }
+          ]
+        },
+        {
+          "qui": "Le journaliste",
+          "texte": "Mpe na bana?",
+          "fr": "Et aux enfants ?",
+          "preuve": "cours Toloba : u26-l4 « Mpe nsima? » ; u10-l4 « Matondi. Mpe yo? »",
+          "reponses": [
+            {
+              "texte": "Boyekola makasi!",
+              "fr": "Travaillez dur à l'école !",
+              "juste": true,
+              "preuve": "cours Toloba : u10-l3 « Nakoyekola makasi. » ; u10-l3 « Okoyekola makasi? »"
+            },
+            {
+              "texte": "Kende kolala.",
+              "fr": "Va dormir.",
+              "juste": false,
+              "pourquoi": "C'est le matin de la rentrée : ce n'est pas un message pour les élèves qui écoutent la radio.",
+              "preuve": "cours Toloba : u33-l2 « Kobungisa ntango na yo te. Kende kolala. »"
+            },
+            {
+              "texte": "Fanda nyee, mwana na ngai.",
+              "fr": "Calme-toi, mon enfant.",
+              "juste": false,
+              "pourquoi": "Il te demande un message pour tous les élèves, pas de calmer un enfant.",
+              "preuve": "cours Toloba : u28-l2 « Fanda nyee, mwana na ngai. »"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Le journaliste",
+        "texte": "Matondi mingi, mama! Tikala malamu.",
+        "fr": "Merci beaucoup, madame ! Au revoir.",
+        "preuve": "cours Toloba : u11-l4 « Matondi mingi, tata! » ; u01-l2 « Tikala malamu! »"
+      }
     }
   ]
 }

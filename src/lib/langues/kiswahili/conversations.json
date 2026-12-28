@@ -1818,6 +1818,1423 @@
         "fr": "Merci beaucoup, voisin ! Un voisin, c'est un frère.",
         "preuve": "calque. Cours Toloba u35-l4 : Jirani ni ndugu! Asante kwa wema wako."
       }
+    },
+    {
+      "id": "c15",
+      "titre": "Le crédit qui a disparu",
+      "unite": "u33",
+      "objectif": "Appeler le service client de ton opérateur : choisir la bonne touche au serveur vocal, expliquer ton problème au conseiller, donner ton numéro et retenir qu'on ne donne jamais son code secret.",
+      "toi": "Kahindo",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "soir",
+        "paysage": "volcan",
+        "personnages": [
+          {
+            "nom": "Kahindo",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "brun",
+            "coiffure": "foulard",
+            "pose": "parle",
+            "regard": "face",
+            "tient": "telephone",
+            "bulle": "Ninacagua tatu."
+          }
+        ],
+        "objets": [
+          "chaise",
+          "lampe"
+        ],
+        "recit": "Huit heures du soir à Goma. Hier, Kahindo a acheté du crédit ; ce soir, il n'en reste plus rien. Assise dans la cour, elle appelle le service client de son opérateur."
+      },
+      "tours": [
+        {
+          "qui": "Le serveur vocal",
+          "texte": "Karibu! Kwa salio, cagua moja. Kwa intaneti, cagua mbili.",
+          "fr": "Bienvenue ! Pour le crédit, choisissez 1. Pour internet, choisissez 2.",
+          "preuve": "calque. Bagó (Sene Mongaba) : choisir … kuchagua (écrit avec c, comme cakula, dans l'orthographe du cours) ; Cours Toloba u33-l1 : salio ; Cours Toloba u33-l2 : Intaneti haifanyi kazi leo. ; Cours Toloba u04-l1 : Moja, mbili, tatu",
+          "reponses": [
+            {
+              "texte": "Ninacagua moja.",
+              "fr": "Je choisis le 1.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u10-l2 : Ninajifunza Kiswahili. ; Bagó (Sene Mongaba) : choisir … kuchagua"
+            },
+            {
+              "texte": "Ninacagua mbili.",
+              "fr": "Je choisis le 2.",
+              "juste": false,
+              "pourquoi": "Le 2, c'est pour internet. Ton problème, c'est ton crédit : tape 1.",
+              "preuve": "calque. Cours Toloba u10-l2 : Ninajifunza Kiswahili. ; Bagó (Sene Mongaba) : choisir … kuchagua"
+            },
+            {
+              "texte": "Hapa hakuna mtandao.",
+              "fr": "Ici, il n'y a pas de réseau.",
+              "juste": false,
+              "pourquoi": "Le réseau marche, puisque tu entends le serveur vocal. Choisis plutôt une touche.",
+              "preuve": "Cours Toloba u33-l1 : Hapa hakuna mtandao."
+            }
+          ],
+          "note": "Au serveur vocal, « cagua » (choisis) annonce la touche à taper : « cagua moja », choisis le 1, donc tape 1."
+        },
+        {
+          "qui": "Le serveur vocal",
+          "texte": "Huna salio. Kuongea na mfanyakazi wetu, cagua tatu.",
+          "fr": "Vous n'avez pas de crédit. Pour parler à un conseiller, choisissez 3.",
+          "preuve": "calque. Cours Toloba u31-l1 : Asumani hana nguvu leo. ; Cours Toloba u32-l2 : Ongea na baba kwa heshima. ; Cours Toloba u30-l1 : mfanyakazi ; Bagó (Sene Mongaba) : choisir … kuchagua",
+          "reponses": [
+            {
+              "texte": "Ninacagua tatu.",
+              "fr": "Je choisis le 3.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u10-l2 : Ninajifunza Kiswahili. ; Bagó (Sene Mongaba) : choisir … kuchagua"
+            },
+            {
+              "texte": "Ninacagua moja.",
+              "fr": "Je choisis le 1.",
+              "juste": false,
+              "pourquoi": "Tu viens d'entendre ton crédit : zéro. Pour savoir où il est passé, il te faut un conseiller : tape 3.",
+              "preuve": "calque. Cours Toloba u10-l2 : Ninajifunza Kiswahili. ; Bagó (Sene Mongaba) : choisir … kuchagua"
+            },
+            {
+              "texte": "Nitakupigia simu jioni.",
+              "fr": "Je t'appellerai ce soir.",
+              "juste": false,
+              "pourquoi": "Tu parles à une machine, et tu es déjà en ligne : tape la touche du conseiller.",
+              "preuve": "Cours Toloba u33-l1 : Nitakupigia simu jioni."
+            }
+          ],
+          "note": "« Huna » : tu n'as pas. « Huna salio » : tu n'as pas de crédit."
+        },
+        {
+          "qui": "Bwana Paluku",
+          "texte": "Jambo, mama. Ninaitwa Paluku. Nikusaidie namna gani?",
+          "fr": "Bonjour, madame. Je m'appelle Paluku. Comment puis-je vous aider ?",
+          "preuve": "calque. Cours Toloba u01-l1 : Jambo, mama. ; Cours Toloba u02-l1 : Ninaitwa Furaha. ; Cours Toloba u16-l4 : Mama, nikusaidie? ; Cours Toloba u27-l4 : Nimpe dawa namna gani?",
+          "reponses": [
+            {
+              "texte": "Jana nilinunua salio, lakini leo sina salio tena.",
+              "fr": "Hier, j'ai acheté du crédit, mais aujourd'hui je n'en ai plus.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u31-l1 : Ulilala saa ngapi jana? ; Cours Toloba u04-l4 : Ninanunua nyanya kumi. ; Cours Toloba u33-l1 : salio ; Cours Toloba u20-l4 : Hakuna ugomvi tena."
+            },
+            {
+              "texte": "Ninaenda kucaji simu.",
+              "fr": "Je vais recharger le téléphone.",
+              "juste": false,
+              "pourquoi": "« Kucaji », c'est recharger la batterie. Ton problème, c'est le crédit qui a disparu.",
+              "preuve": "Cours Toloba u33-l1 : Ninaenda kucaji simu."
+            },
+            {
+              "texte": "Nimepata ujumbe wako.",
+              "fr": "J'ai reçu ton message.",
+              "juste": false,
+              "pourquoi": "Paluku ne t'a envoyé aucun message : il te demande ce qui ne va pas.",
+              "preuve": "Cours Toloba u33-l1 : Nimepata ujumbe wako."
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Paluku",
+          "texte": "Pole, mama. Nipe nambari yako ya simu.",
+          "fr": "Désolé, madame. Donnez-moi votre numéro de téléphone.",
+          "preuve": "calque. Cours Toloba u07-l3 : Pole, mwanangu. ; Cours Toloba u16-l3 : Nipe kisu, tafazali. ; Cours Toloba u33-l1 : nambari ya simu",
+          "reponses": [
+            {
+              "texte": "Ni sifuri, tisa, saba, moja, mbili, tatu, ine, tano, sita, saba.",
+              "fr": "C'est zéro, neuf, sept, un, deux, trois, quatre, cinq, six, sept.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u04-l1 : sifuri ; Cours Toloba u04-l1 : Moja, mbili, tatu, ine, tano. ; Cours Toloba u04-l1 : Sita, saba, munane, tisa, kumi."
+            },
+            {
+              "texte": "Hapana, sina simu.",
+              "fr": "Non, je n'ai pas de téléphone.",
+              "juste": false,
+              "pourquoi": "Tu l'appelles avec ton téléphone ! Il te demande simplement son numéro.",
+              "preuve": "Cours Toloba u33-l1 : Hapana, sina simu."
+            },
+            {
+              "texte": "Mama anakaa Goma.",
+              "fr": "Maman habite à Goma.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas où tu habites : il veut ton numéro, chiffre par chiffre.",
+              "preuve": "calque. Cours Toloba u03-l4 : Ni kaka yangu mkubwa, Daniel. Anakaa Kinshasa."
+            }
+          ],
+          "note": "Un numéro se dit chiffre par chiffre : sifuri (0), moja (1), mbili (2), tatu (3), ine (4), tano (5), sita (6), saba (7), munane (8), tisa (9)."
+        },
+        {
+          "qui": "Bwana Paluku",
+          "texte": "Asante. Jana usiku, simu yako ilitumia intaneti sana.",
+          "fr": "Merci. Hier soir, votre téléphone a beaucoup utilisé internet.",
+          "preuve": "calque. Cours Toloba u33-l3 : Unatumia simu kila wakati. ; Cours Toloba u31-l1 : Ulilala saa ngapi jana? ; Cours Toloba u33-l2 : Intaneti haifanyi kazi leo.",
+          "reponses": [
+            {
+              "texte": "Kweli? Sikujua.",
+              "fr": "Vraiment ? Je ne savais pas.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u28-l4 : Kweli? Nimeshangaa sana! ; Cours Toloba u33-l3 : Pole, mama. Sikusikia."
+            },
+            {
+              "texte": "Asante! Sasa nina salio!",
+              "fr": "Merci ! Maintenant, j'ai du crédit !",
+              "juste": false,
+              "pourquoi": "Non : ton crédit est parti dans internet. Il t'explique où il est passé.",
+              "preuve": "calque. Cours Toloba u05-l2 : Nina njaa. ; Cours Toloba u33-l1 : salio"
+            },
+            {
+              "texte": "Simu yangu iko wapi?",
+              "fr": "Où est mon téléphone ?",
+              "juste": false,
+              "pourquoi": "Ton téléphone est contre ton oreille : tu es en train de parler avec Paluku !",
+              "preuve": "Cours Toloba u11-l1 : Simu yangu iko wapi?"
+            }
+          ],
+          "note": "Quand internet reste ouvert, il mange le crédit sans que tu le voies."
+        },
+        {
+          "qui": "Bwana Paluku",
+          "texte": "Nunua salio tena, na uzime intaneti usiku.",
+          "fr": "Rachetez du crédit, et coupez internet la nuit.",
+          "preuve": "calque. Cours Toloba u04-l2 : Unanunua nini? ; Cours Toloba u33-l4 : Vizuri. Na uniacie simu hapa usiku. ; Cours Toloba u33-l4 : Nitazima simu saa tatu kila usiku.",
+          "reponses": [
+            {
+              "texte": "Sawa. Nitazima intaneti kila usiku.",
+              "fr": "D'accord. Je couperai internet chaque nuit.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u33-l4 : Sawa, babu. Nitazima simu saa tatu kila usiku."
+            },
+            {
+              "texte": "Usipoteze wakati wako.",
+              "fr": "Ne perds pas ton temps.",
+              "juste": false,
+              "pourquoi": "C'est impoli, et son conseil est bon : dis-lui que tu vas couper internet.",
+              "preuve": "Cours Toloba u33-l3 : Usipoteze wakati wako."
+            },
+            {
+              "texte": "Futa pica hii, tafazali.",
+              "fr": "Efface cette photo, s'il te plaît.",
+              "juste": false,
+              "pourquoi": "Il n'y a aucune photo dans cette affaire : il te parle d'internet et de crédit.",
+              "preuve": "Cours Toloba u33-l2 : Futa pica hii, tafazali."
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Paluku",
+          "texte": "Na sisi hatutakuomba kamwe nambari yako ya siri.",
+          "fr": "Et nous ne vous demanderons jamais votre code secret.",
+          "preuve": "calque. Cours Toloba u32-l1 : Baba hataniruhusu. ; Cours Toloba u32-l1 : Ninaomba ruhusa, mama. ; Bagó (Sene Mongaba) : jamais … kamwe ; Cours Toloba u33-l1 : nambari ya simu ; Cours Toloba u29-l1 : Nina siri moja.",
+          "reponses": [
+            {
+              "texte": "Sawa. Nitatunza siri yangu.",
+              "fr": "D'accord. Je garderai mon secret.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u29-l3 : Nitatunza siri zako. Nina hakika."
+            },
+            {
+              "texte": "Nambari yangu ya siri ni moja, tano, tano, tisa.",
+              "fr": "Mon code secret, c'est un, cinq, cinq, neuf.",
+              "juste": false,
+              "pourquoi": "Jamais ! Il vient de te dire que l'opérateur ne demande jamais le code secret. Ce code, tu ne le dis à personne.",
+              "preuve": "calque. Cours Toloba u33-l1 : nambari ya simu ; Cours Toloba u29-l1 : Nina siri moja. ; Cours Toloba u04-l1 : Moja, mbili, tatu, ine, tano."
+            },
+            {
+              "texte": "Sauti yako ni ndogo sana.",
+              "fr": "Ta voix est très faible.",
+              "juste": false,
+              "pourquoi": "Tu l'entends bien, puisque tu as compris tout ce qu'il a dit. Réponds à son conseil.",
+              "preuve": "Cours Toloba u33-l1 : Sauti yako ni ndogo sana."
+            }
+          ],
+          "note": "« Nambari ya siri » : le code secret. Celui qui te le demande au téléphone n'est pas ton opérateur."
+        }
+      ],
+      "fin": {
+        "qui": "Bwana Paluku",
+        "texte": "Asante kwa kupiga simu. Siku njema!",
+        "fr": "Merci d'avoir appelé. Bonne journée !",
+        "preuve": "calque. Cours Toloba u35-l2 : Samahani kwa kukusumbua. ; Cours Toloba u33-l1 : Siwezi kupiga simu. ; Cours Toloba u01-l2 : siku njema"
+      },
+      "aVerifier": true,
+      "aVerifierPourquoi": "Calques à faire relire par un locuteur : « cagua » (de kuchagua, Bagó) pour « tapez », « nambari ya siri » pour « code secret »."
+    },
+    {
+      "id": "c16",
+      "titre": "Vingt dollars pour maman",
+      "unite": "u30",
+      "objectif": "Envoyer de l'argent par mobile money chez un agent : dire le montant, donner le numéro et le vérifier chiffre par chiffre, payer les frais, et ne jamais donner ton code secret.",
+      "toi": "Bahati",
+      "scene": {
+        "decor": "rue",
+        "moment": "matin",
+        "paysage": "collines-lac",
+        "personnages": [
+          {
+            "nom": "Bahati",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": "argent",
+            "bulle": "Dola makumi mbili, tafazali."
+          },
+          {
+            "nom": "Mama Neema",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "cacao",
+            "coiffure": "foulard",
+            "pose": "assis",
+            "regard": "gauche",
+            "tient": "telephone",
+            "bulle": "Karibu, kaka. Unataka nini?"
+          }
+        ],
+        "objets": [
+          "boutique"
+        ],
+        "recit": "Neuf heures du matin à Bukavu. Bahati veut envoyer vingt dollars à sa mère, qui habite à Uvira. Il s'arrête au kiosque de Mama Neema, l'agent de mobile money du quartier."
+      },
+      "tours": [
+        {
+          "qui": "Mama Neema",
+          "texte": "Karibu, kaka. Unataka nini?",
+          "fr": "Bienvenue, mon frère. Que veux-tu ?",
+          "preuve": "calque. Cours Toloba u30-l4 : Karibu, Kalaba. Unataka nini? ; Cours Toloba u04-l2 : Ni rahisi, kaka.",
+          "reponses": [
+            {
+              "texte": "Ninataka kutuma feza kwa mama yangu.",
+              "fr": "Je veux envoyer de l'argent à ma mère.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u10-l4 : Ninataka kuwa mganga. ; Cours Toloba u33-l2 : Tumetuma ujumbe kwa shangazi. ; Cours Toloba u30-l1 : Usitumie feza yote!"
+            },
+            {
+              "texte": "Ninataka kukopa feza.",
+              "fr": "Je veux emprunter de l'argent.",
+              "juste": false,
+              "pourquoi": "Tu ne viens pas emprunter : tu viens envoyer de l'argent à ta mère.",
+              "preuve": "calque. Cours Toloba u30-l2 : Jirani anataka kukopa feza."
+            },
+            {
+              "texte": "Nimepata mkopo wa banke.",
+              "fr": "J'ai obtenu un prêt de la banque.",
+              "juste": false,
+              "pourquoi": "Elle te demande ce que tu veux faire ici, pas ce qui s'est passé à la banque.",
+              "preuve": "Cours Toloba u30-l2 : Nimepata mkopo wa banke."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Neema",
+          "texte": "Haya. Unataka kutuma feza ngapi?",
+          "fr": "D'accord. Tu veux envoyer combien ?",
+          "preuve": "calque. Cours Toloba u04-l3 : Ni faranga ngapi? ; Cours Toloba u33-l2 : Tumetuma ujumbe kwa shangazi.",
+          "reponses": [
+            {
+              "texte": "Dola makumi mbili, tafazali.",
+              "fr": "Vingt dollars, s'il te plaît.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u04-l3 : Ni dola makumi mbili na tano. ; Cours Toloba u04-l3 : Faranga mia tano, tafazali."
+            },
+            {
+              "texte": "Ni gali sana!",
+              "fr": "C'est trop cher !",
+              "juste": false,
+              "pourquoi": "Elle ne t'a annoncé aucun prix : elle demande la somme que tu veux envoyer.",
+              "preuve": "Cours Toloba u04-l2 : Ni gali sana!"
+            },
+            {
+              "texte": "Nina miaka makumi mbili.",
+              "fr": "J'ai vingt ans.",
+              "juste": false,
+              "pourquoi": "Elle ne demande pas ton âge, mais le montant à envoyer.",
+              "preuve": "calque. Cours Toloba u04-l3 : Nina miaka kumi na tano."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Neema",
+          "texte": "Nipe nambari ya simu ya mama yako.",
+          "fr": "Donne-moi le numéro de téléphone de ta mère.",
+          "preuve": "calque. Cours Toloba u16-l3 : Nipe kisu, tafazali. ; Cours Toloba u33-l1 : nambari ya simu ; Cours Toloba u28-l4 : Twende tumwambie mama yako.",
+          "reponses": [
+            {
+              "texte": "Sifuri, munane, moja, mbili, tatu, ine, tano, sita, saba, tisa.",
+              "fr": "Zéro, huit, un, deux, trois, quatre, cinq, six, sept, neuf.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u04-l1 : sifuri ; Cours Toloba u04-l1 : Moja, mbili, tatu, ine, tano. ; Cours Toloba u04-l1 : Sita, saba, munane, tisa, kumi."
+            },
+            {
+              "texte": "Mama yangu anakaa Uvira.",
+              "fr": "Ma mère habite à Uvira.",
+              "juste": false,
+              "pourquoi": "Pour envoyer l'argent, l'agent a besoin du numéro, pas de la ville.",
+              "preuve": "calque. Cours Toloba u03-l4 : Ni kaka yangu mkubwa, Daniel. Anakaa Kinshasa."
+            },
+            {
+              "texte": "Bibi hajibu simu.",
+              "fr": "Grand-mère ne répond pas au téléphone.",
+              "juste": false,
+              "pourquoi": "Tu envoies l'argent à ta mère, pas à ta grand-mère. Donne son numéro.",
+              "preuve": "Cours Toloba u33-l1 : Bibi hajibu simu."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Neema",
+          "texte": "Ninasoma: sifuri, munane, moja, mbili, tatu, ine, tano, sita, saba, munane. Ni sawa?",
+          "fr": "Je relis : zéro, huit, un, deux, trois, quatre, cinq, six, sept, huit. C'est bien ça ?",
+          "preuve": "calque. Cours Toloba u10-l1 : Ninasoma kitabu. ; Cours Toloba u04-l1 : Sita, saba, munane, tisa, kumi. ; Cours Toloba u19-l1 : Mbili na mbili ni sawa na ine.",
+          "reponses": [
+            {
+              "texte": "Hapana! Mwisho ni tisa, si munane.",
+              "fr": "Non ! À la fin, c'est neuf, pas huit.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u30-l1 : Leo ni mwisho wa mwezi. ; Cours Toloba u19-l1 : Sifuri si kitu."
+            },
+            {
+              "texte": "Ndiyo, ni sawa.",
+              "fr": "Oui, c'est bien ça.",
+              "juste": false,
+              "pourquoi": "Écoute le dernier chiffre : elle a dit huit, alors que le numéro de ta mère finit par neuf. Un seul chiffre faux, et l'argent part chez un inconnu.",
+              "preuve": "calque. Cours Toloba u19-l1 : Mbili na mbili ni sawa na ine."
+            },
+            {
+              "texte": "Hapana, sina simu.",
+              "fr": "Non, je n'ai pas de téléphone.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas la question : elle te demande si le numéro qu'elle a relu est juste.",
+              "preuve": "Cours Toloba u33-l1 : Hapana, sina simu."
+            }
+          ],
+          "note": "Fais toujours relire le numéro chiffre par chiffre avant d'envoyer."
+        },
+        {
+          "qui": "Mama Neema",
+          "texte": "Pole! Ni tisa. Garama ni dola moja. Jumla ni dola makumi mbili na moja.",
+          "fr": "Pardon ! C'est neuf. Les frais sont d'un dollar. En tout, vingt et un dollars.",
+          "preuve": "calque. Cours Toloba u07-l3 : Pole, mwanangu. ; Cours Toloba u30-l1 : Garama ya shule ni kubwa. ; Cours Toloba u19-l4 : Jumla ni ngapi? ; Cours Toloba u04-l3 : Ni dola makumi mbili na tano.",
+          "reponses": [
+            {
+              "texte": "Haya. Hii ni dola makumi mbili na moja.",
+              "fr": "D'accord. Voici vingt et un dollars.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u19-l4 : Haya. Hii ni elfu kumi. ; Cours Toloba u04-l3 : Ni dola makumi mbili na tano."
+            },
+            {
+              "texte": "Ni gali kidogo. Punguza, tafazali.",
+              "fr": "C'est un peu cher. Baisse le prix, s'il te plaît.",
+              "juste": false,
+              "pourquoi": "Les frais ne se marchandent pas : ce n'est pas l'agent qui les fixe.",
+              "preuve": "Cours Toloba u24-l4 : Ni gali kidogo. Punguza, tafazali."
+            },
+            {
+              "texte": "Nipe cenji yangu.",
+              "fr": "Donne-moi ma monnaie.",
+              "juste": false,
+              "pourquoi": "Tu n'as encore rien payé : il n'y a pas de monnaie à rendre.",
+              "preuve": "Cours Toloba u19-l3 : Nipe cenji yangu."
+            }
+          ],
+          "note": "« Garama » : les frais. « Jumla » : le total."
+        },
+        {
+          "qui": "Mama Neema",
+          "texte": "Sasa sikiliza: usimpe mtu nambari yako ya siri kamwe, hata mtu anayesema anafanya kazi katika kampuni ya simu.",
+          "fr": "Maintenant, écoute : ne donne jamais ton code secret à personne, même pas à quelqu'un qui dit travailler pour l'opérateur.",
+          "preuve": "calque. Cours Toloba u10-l3 : Sikiliza, tafazali. ; Cours Toloba u31-l2 : Usinywe pombe, wewe ni mtoto! ; Cours Toloba u16-l3 : Nipe kisu, tafazali. ; Bagó (Sene Mongaba) : jamais … kamwe ; Hawkinson 1979 (Peace Corps) : hata 'even' ; Hawkinson 1979 (Peace Corps) : Mimi ni mwalimu anayefundisha Kiswahili. ; Bagó (Sene Mongaba) : société … kampuni ; Cours Toloba u10-l2 : Mkulima anafanya kazi asubuhi.",
+          "reponses": [
+            {
+              "texte": "Asante, mama. Sitampa mtu.",
+              "fr": "Merci, madame. Je ne le donnerai à personne.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u20-l4 : Ahadi: sitasema uongo tena. ; Cours Toloba u16-l3 : Nipe kisu, tafazali."
+            },
+            {
+              "texte": "Sawa. Nambari yangu ya siri ni tano, saba, tano, saba.",
+              "fr": "D'accord. Mon code secret, c'est cinq, sept, cinq, sept.",
+              "juste": false,
+              "pourquoi": "Jamais ! Ton code secret, tu ne le dis à personne : ni à l'agent, ni à ta famille, ni à quelqu'un qui dit appeler de l'opérateur.",
+              "preuve": "calque. Cours Toloba u33-l1 : nambari ya simu ; Cours Toloba u29-l1 : Nina siri moja. ; Cours Toloba u04-l1 : Moja, mbili, tatu, ine, tano."
+            },
+            {
+              "texte": "Siwezi kukuambia siri yake.",
+              "fr": "Je ne peux pas te dire son secret.",
+              "juste": false,
+              "pourquoi": "Elle ne te demande le secret de personne : elle te donne un conseil de sécurité.",
+              "preuve": "Cours Toloba u29-l3 : Siwezi kukuambia siri yake."
+            }
+          ],
+          "note": "« Nambari ya siri » : le code secret. Celui qui te le demande, même au nom de l'opérateur, veut voler ton argent."
+        },
+        {
+          "qui": "Mama Neema",
+          "texte": "Nimetuma feza. Mama yako atapata ujumbe sasa.",
+          "fr": "J'ai envoyé l'argent. Ta mère va recevoir un message maintenant.",
+          "preuve": "calque. Cours Toloba u33-l2 : Tumetuma ujumbe kwa shangazi. ; Cours Toloba u33-l1 : Mama anapokea ujumbe kila siku. ; Cours Toloba u33-l1 : Nimepata ujumbe wako.",
+          "reponses": [
+            {
+              "texte": "Asante sana, mama. Nitampigia simu jioni.",
+              "fr": "Merci beaucoup, madame. Je l'appellerai ce soir.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u33-l1 : Nitakupigia simu jioni. ; Cours Toloba u01-l2 : Asante, mama!"
+            },
+            {
+              "texte": "Ndiyo, nimepata ujumbe wako.",
+              "fr": "Oui, j'ai reçu ton message.",
+              "juste": false,
+              "pourquoi": "Le message part chez ta mère, pas chez toi.",
+              "preuve": "calque. Cours Toloba u33-l1 : Nimepata ujumbe wako."
+            },
+            {
+              "texte": "Ninaenda kucaji simu.",
+              "fr": "Je vais recharger le téléphone.",
+              "juste": false,
+              "pourquoi": "Ta batterie n'a rien à voir : l'argent est parti, remercie l'agent.",
+              "preuve": "Cours Toloba u33-l1 : Ninaenda kucaji simu."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mama Neema",
+        "texte": "Karibu tena, kaka!",
+        "fr": "Reviens quand tu veux, mon frère !",
+        "preuve": "calque. Cours Toloba u04-l4 : Asante sana. Karibu tena! ; Cours Toloba u04-l2 : Ni rahisi, kaka."
+      },
+      "aVerifier": true,
+      "aVerifierPourquoi": "Calques à faire relire par un locuteur : « cagua » (de kuchagua, Bagó) pour « tapez », « nambari ya siri » pour « code secret »."
+    },
+    {
+      "id": "c17",
+      "titre": "Au guichet de la banque",
+      "unite": "u30",
+      "objectif": "Retirer de l'argent au guichet : dire ce que tu veux, montrer ta carte d'identité, donner le montant, écrire ton nom et compter les billets avant de partir.",
+      "toi": "Kabibi",
+      "scene": {
+        "decor": "bureau",
+        "moment": "matin",
+        "paysage": "terre-rouge",
+        "personnages": [
+          {
+            "nom": "Kabibi",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "brun",
+            "coiffure": "chignon",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Dola mia mbili, tafazali."
+          },
+          {
+            "nom": "Bwana Kasongo",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "costume",
+            "peau": "noisette",
+            "coiffure": "ras",
+            "pose": "assis",
+            "regard": "gauche",
+            "tient": "argent",
+            "bulle": "Unataka kutoa feza ngapi?"
+          }
+        ],
+        "objets": [
+          "horloge"
+        ],
+        "recit": "Dix heures du matin dans une banque du centre de Lubumbashi. Kabibi doit payer les frais scolaires de ses enfants : elle vient retirer deux cents dollars au guichet de Bwana Kasongo."
+      },
+      "tours": [
+        {
+          "qui": "Bwana Kasongo",
+          "texte": "Habari za asubuhi, mama. Nikusaidie?",
+          "fr": "Bonjour, madame. Je peux vous aider ?",
+          "preuve": "calque. Cours Toloba u01-l3 : Habari za asubuhi, mzee? ; Cours Toloba u16-l4 : Mama, nikusaidie?",
+          "reponses": [
+            {
+              "texte": "Ninataka kutoa feza yangu, tafazali.",
+              "fr": "Je veux retirer mon argent, s'il vous plaît.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u05-l2 : Ninataka maji, tafazali. ; Bagó (Sene Mongaba) : retirer de [l'argent] … kutoa pesa ; Cours Toloba u30-l2 : Feza yetu iko katika banke."
+            },
+            {
+              "texte": "Ninataka kukopa feza.",
+              "fr": "Je veux emprunter de l'argent.",
+              "juste": false,
+              "pourquoi": "Tu ne viens pas demander un prêt : tu viens retirer ton propre argent.",
+              "preuve": "calque. Cours Toloba u30-l2 : Jirani anataka kukopa feza."
+            },
+            {
+              "texte": "Feza yetu iko katika banke.",
+              "fr": "Notre argent est à la banque.",
+              "juste": false,
+              "pourquoi": "Il le sait bien, tu es dans la banque ! Dis-lui plutôt ce que tu veux faire.",
+              "preuve": "Cours Toloba u30-l2 : Feza yetu iko katika banke."
+            }
+          ],
+          "note": "« Kutoa feza » : retirer de l'argent (mot à mot, le sortir)."
+        },
+        {
+          "qui": "Bwana Kasongo",
+          "texte": "Sawa. Nipe kitambulisho cako, tafazali.",
+          "fr": "Bien. Donnez-moi votre carte d'identité, s'il vous plaît.",
+          "preuve": "calque. Cours Toloba u24-l4 : Sawa. Itakuwa tayari lini? ; Cours Toloba u16-l3 : Nipe kisu, tafazali. ; Cours Toloba u02-l1 : kitambulisho ; Cours Toloba u10-l1 : Kitabu cangu ni kikubwa.",
+          "reponses": [
+            {
+              "texte": "Ndiyo, hiki hapa.",
+              "fr": "Oui, la voici.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u21-l4 : Ndiyo, hiki hapa. Na alama nyingi!"
+            },
+            {
+              "texte": "Nipe cenji yangu.",
+              "fr": "Donnez-moi ma monnaie.",
+              "juste": false,
+              "pourquoi": "Tu n'as rien acheté : il te demande ta carte d'identité.",
+              "preuve": "Cours Toloba u19-l3 : Nipe cenji yangu."
+            },
+            {
+              "texte": "Andika nambari hii.",
+              "fr": "Écrivez ce numéro.",
+              "juste": false,
+              "pourquoi": "Il ne te demande pas un numéro, mais ta carte d'identité.",
+              "preuve": "Cours Toloba u19-l1 : Andika nambari hii."
+            }
+          ],
+          "note": "« Kitambulisho » : la carte d'identité. « Hiki hapa » : la voici (kitambulisho est de la classe ki-)."
+        },
+        {
+          "qui": "Bwana Kasongo",
+          "texte": "Asante. Unataka kutoa feza ngapi?",
+          "fr": "Merci. Vous voulez retirer combien ?",
+          "preuve": "calque. Cours Toloba u05-l2 : Unataka cai au maziwa? ; Bagó (Sene Mongaba) : retirer de [l'argent] … kutoa pesa ; Cours Toloba u04-l3 : Ni faranga ngapi?",
+          "reponses": [
+            {
+              "texte": "Dola mia mbili, tafazali.",
+              "fr": "Deux cents dollars, s'il vous plaît.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u04-l3 : Faranga mia tano, tafazali. ; Cours Toloba u04-l2 : Ni dola tano."
+            },
+            {
+              "texte": "Bei gani?",
+              "fr": "C'est combien ?",
+              "juste": false,
+              "pourquoi": "Tu n'achètes rien : il te demande la somme que tu veux retirer.",
+              "preuve": "Cours Toloba u04-l2 : Bei gani?"
+            },
+            {
+              "texte": "Nina miaka makumi tatu.",
+              "fr": "J'ai trente ans.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas ton âge, mais le montant.",
+              "preuve": "calque. Cours Toloba u04-l3 : Nina miaka kumi na tano."
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Kasongo",
+          "texte": "Andika jina lako hapa, tafazali.",
+          "fr": "Écrivez votre nom ici, s'il vous plaît.",
+          "preuve": "calque. Cours Toloba u19-l1 : Andika nambari hii. ; Cours Toloba u28-l4 : Ona jina lako hapa! Umefaulu!",
+          "reponses": [
+            {
+              "texte": "Sawa. Nimeandika.",
+              "fr": "D'accord. C'est écrit.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u34-l2 : Nimeandika barua ya kuomba kazi."
+            },
+            {
+              "texte": "Jina lako ni nani?",
+              "fr": "Quel est votre nom ?",
+              "juste": false,
+              "pourquoi": "C'est ton nom à toi qu'il faut écrire, pas le sien.",
+              "preuve": "Cours Toloba lexique (jina) : Jina lako ni nani?"
+            },
+            {
+              "texte": "Usiandike sasa!",
+              "fr": "N'écrivez pas maintenant !",
+              "juste": false,
+              "pourquoi": "C'est toi qui dois écrire ton nom, et tout de suite.",
+              "preuve": "Cours Toloba u10-l3 : Usiandike sasa!"
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Kasongo",
+          "texte": "Hii ni feza yako: noti makumi mbili za dola kumi. Hesabu, tafazali.",
+          "fr": "Voici votre argent : vingt billets de dix dollars. Comptez, s'il vous plaît.",
+          "preuve": "calque. Cours Toloba u30-l3 : Hii ni feza kwa ajili ya shule. ; Cours Toloba u04-l2 : noti ; Cours Toloba u30-l2 : Unaweza kunikopesha dola kumi? ; Cours Toloba u19-l1 : Hesabu kutoka moja hadi kumi.",
+          "reponses": [
+            {
+              "texte": "Nimehesabu. Ni dola mia mbili, ni sawa.",
+              "fr": "J'ai compté. Ça fait deux cents dollars, c'est juste.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u21-l1 : Mjomba anahesabu feza. ; Cours Toloba u04-l2 : Ni dola tano. ; Cours Toloba u19-l1 : Mbili na mbili ni sawa na ine."
+            },
+            {
+              "texte": "Feza iko katika mfuko wangu.",
+              "fr": "L'argent est dans ma poche.",
+              "juste": false,
+              "pourquoi": "Compte d'abord, devant le guichet : une erreur se corrige ici, pas une fois rentrée à la maison.",
+              "preuve": "Cours Toloba u30-l1 : Feza iko katika mfuko wangu."
+            },
+            {
+              "texte": "Kumi toa ine ni sita.",
+              "fr": "Dix moins quatre égale six.",
+              "juste": false,
+              "pourquoi": "Ce calcul ne sert à rien ici : compte tes billets.",
+              "preuve": "Cours Toloba u19-l2 : Kumi toa ine ni sita."
+            }
+          ],
+          "note": "Compte toujours les billets au guichet, sous les yeux du caissier."
+        },
+        {
+          "qui": "Bwana Kasongo",
+          "texte": "Vizuri. Weka feza yako vizuri.",
+          "fr": "Bien. Rangez bien votre argent.",
+          "preuve": "calque. Cours Toloba u12-l2 : Vizuri. Vaa koti lako pia. ; Cours Toloba u16-l2 : Weka cumvi kidogo. ; Cours Toloba u30-l1 : Usitumie feza yote!",
+          "reponses": [
+            {
+              "texte": "Asante, bwana. Siku njema!",
+              "fr": "Merci, monsieur. Bonne journée !",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u01-l2 : Asante, baba. Kwaheri! ; Cours Toloba u01-l2 : siku njema"
+            },
+            {
+              "texte": "Usiku mwema.",
+              "fr": "Bonne nuit.",
+              "juste": false,
+              "pourquoi": "Il est dix heures du matin : souhaite-lui plutôt une bonne journée.",
+              "preuve": "Cours Toloba u01-l2 : usiku mwema"
+            },
+            {
+              "texte": "Karibu tena!",
+              "fr": "Revenez quand vous voulez !",
+              "juste": false,
+              "pourquoi": "C'est au caissier de te dire cela : toi, tu es la cliente. Remercie-le.",
+              "preuve": "Cours Toloba u04-l4 : Asante sana. Karibu tena!"
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Bwana Kasongo",
+        "texte": "Karibu tena, mama!",
+        "fr": "Revenez quand vous voulez, madame !",
+        "preuve": "calque. Cours Toloba u04-l4 : Asante sana. Karibu tena! ; Cours Toloba u27-l2 : Karibu kituo ca afya, mama."
+      }
+    },
+    {
+      "id": "c18",
+      "titre": "La visite du relais communautaire",
+      "unite": "u27",
+      "objectif": "Accueillir le relais communautaire du centre de santé, comprendre trois messages de prévention (moustiquaire, lavage des mains, fièvre) et montrer que tu as retenu ce qu'il faut faire.",
+      "toi": "Asha",
+      "scene": {
+        "decor": "parcelle",
+        "moment": "matin",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Asha",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "pagne",
+            "peau": "cannelle",
+            "coiffure": "tresses",
+            "pose": "ecoute",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Karibu sana, mama Sifa!"
+          },
+          {
+            "nom": "Mama Sifa",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "ebene",
+            "coiffure": "foulard",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": "savon",
+            "bulle": "Ninatoka kituo ca afya."
+          },
+          {
+            "nom": "Salama",
+            "age": "enfant",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "cacao",
+            "coiffure": "nattes",
+            "pose": "debout",
+            "regard": "face",
+            "tient": null,
+            "bulle": null
+          }
+        ],
+        "objets": [
+          "moustiquaire",
+          "seau"
+        ],
+        "recit": "Huit heures du matin à Kisangani. Mama Sifa, relais communautaire du centre de santé, passe de parcelle en parcelle. Elle s'arrête chez Asha, qui étend le linge pendant que sa fille Salama joue dans la cour."
+      },
+      "tours": [
+        {
+          "qui": "Mama Sifa",
+          "texte": "Jambo! Ninaitwa Sifa. Ninatoka kituo ca afya.",
+          "fr": "Bonjour ! Je m'appelle Sifa. Je viens du centre de santé.",
+          "preuve": "calque. Cours Toloba u02-l4 : Jambo! Mimi ni Furaha. ; Cours Toloba u02-l4 : Ninaitwa Amani. Ninatoka Kinshasa. ; Cours Toloba u27-l2 : Kituo ca afya kiko karibu.",
+          "reponses": [
+            {
+              "texte": "Karibu sana, mama Sifa!",
+              "fr": "Sois la bienvenue, Mama Sifa !",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u02-l4 : Karibu sana, rafiki!"
+            },
+            {
+              "texte": "Kesho tutaenda kituo ca afya.",
+              "fr": "Demain, nous irons au centre de santé.",
+              "juste": false,
+              "pourquoi": "Personne n'est malade, et c'est le centre de santé qui vient à toi : accueille-la.",
+              "preuve": "Cours Toloba u27-l1 : Kesho tutaenda kituo ca afya."
+            },
+            {
+              "texte": "Kwaheri, mama.",
+              "fr": "Au revoir, madame.",
+              "juste": false,
+              "pourquoi": "Elle vient à peine d'arriver : on ne dit pas au revoir, on souhaite la bienvenue.",
+              "preuve": "calque. Cours Toloba u01-l2 : Kwaheri, dada."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Sifa",
+          "texte": "Mulale cini ya candarua yenye dawa kila usiku, hasa watoto na wajawazito.",
+          "fr": "Dormez sous une moustiquaire imprégnée chaque nuit, surtout les enfants et les femmes enceintes.",
+          "preuve": "calque. Cours Toloba u27-l4 : Mulale cini ya candarua kila usiku. ; Cours Toloba u35-l3 : Ni nyumba yenye mlango mwekundu. ; Cours Toloba u27-l3 : Kunywa dawa kwa siku tano. ; Bagó (Sene Mongaba) : especially … hasa ; Cours Toloba u27-l2 : mjamzito ; pluriel wajawazito (grammaire standard, classe 1/2)",
+          "reponses": [
+            {
+              "texte": "Sawa, mama. Tutalala cini ya candarua kila usiku.",
+              "fr": "D'accord, madame. Nous dormirons sous la moustiquaire chaque nuit.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u27-l4 : Mulale cini ya candarua kila usiku. ; Cours Toloba u27-l1 : Kesho tutaenda kituo ca afya."
+            },
+            {
+              "texte": "Ninalala usiku.",
+              "fr": "Je dors la nuit.",
+              "juste": false,
+              "pourquoi": "Elle ne demande pas quand tu dors : elle dit de dormir sous la moustiquaire.",
+              "preuve": "Cours Toloba u06-l2 : Ninalala usiku."
+            },
+            {
+              "texte": "Sifui nguo usiku.",
+              "fr": "Je ne lave pas le linge la nuit.",
+              "juste": false,
+              "pourquoi": "Elle ne parle pas de lessive, mais de la moustiquaire pour la nuit.",
+              "preuve": "Cours Toloba u06-l3 : Sifui nguo usiku."
+            }
+          ],
+          "note": "« Candarua yenye dawa » : la moustiquaire imprégnée, mot à mot « qui a du produit ». « Wajawazito » : les femmes enceintes (au singulier, mjamzito)."
+        },
+        {
+          "qui": "Mama Sifa",
+          "texte": "Naweni mikono kwa maji na sabuni kabla ya kula na baada ya kutoka cooni.",
+          "fr": "Lavez-vous les mains avec de l'eau et du savon avant de manger et après les toilettes.",
+          "preuve": "calque. Cours Toloba u31-l2 : Nawa mikono kwa sabuni. ; Thompson et Schleicher (ERIC ED455681) : imperative plural, forme du dictionnaire sans -a, plus -eni ; Cours Toloba u10-l3 : Sikilizeni mwalimu wenu. ; Cours Toloba u27-l3 : Osha mikono kabla ya kula. ; Cours Toloba u27-l3 : Meza kidonge baada ya kula. ; Hawkinson 1979 (Peace Corps) : Alitoka nyumbani. ; Cours Toloba u06-l1 : Nyumba yetu ina coo.",
+          "reponses": [
+            {
+              "texte": "Sawa. Tutanawa mikono kwa maji na sabuni.",
+              "fr": "D'accord. Nous nous laverons les mains avec de l'eau et du savon.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u31-l2 : Tunanawa mikono kabla ya kula. ; Cours Toloba u31-l2 : Nawa mikono kwa sabuni."
+            },
+            {
+              "texte": "Sabuni iko wapi?",
+              "fr": "Où est le savon ?",
+              "juste": false,
+              "pourquoi": "C'est ta maison : c'est toi qui sais où est le savon, pas Mama Sifa.",
+              "preuve": "Cours Toloba u31-l2 : Sabuni iko wapi?"
+            },
+            {
+              "texte": "Nyumba yetu ina coo.",
+              "fr": "Notre maison a des toilettes.",
+              "juste": false,
+              "pourquoi": "Elle ne demande pas si tu as des toilettes : elle dit de se laver les mains en sortant.",
+              "preuve": "Cours Toloba u06-l1 : Nyumba yetu ina coo."
+            }
+          ],
+          "note": "« Cooni » : aux toilettes. « Baada ya kutoka cooni » : après être sorti des toilettes."
+        },
+        {
+          "qui": "Mama Sifa",
+          "texte": "Mtoto akiwa na homa, mpelekeni kituo ca afya siku ile ile.",
+          "fr": "Si un enfant a de la fièvre, emmenez-le au centre de santé le jour même.",
+          "preuve": "calque. Delaunay, Grammaire kiswahili : Mtu akiwa na ugonjwa ; Cours Toloba u27-l1 : Banza ana homa na kikohozi. ; Cours Toloba u33-l2 : Pica hii utaipeleka wapi? ; Thompson et Schleicher (ERIC ED455681) : imperative plural en -eni ; Thompson et Schleicher (ERIC ED455681) : Alihudhuria shule ile ile (cette même école).",
+          "reponses": [
+            {
+              "texte": "Sawa, mama. Nimeelewa.",
+              "fr": "D'accord, madame. J'ai compris.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba lexique : kuelewa ; Cours Toloba u27-l2 : Sasa nimepona."
+            },
+            {
+              "texte": "Ni malaria, mganga?",
+              "fr": "C'est le paludisme, docteur ?",
+              "juste": false,
+              "pourquoi": "Mama Sifa n'est pas médecin, et aucun enfant n'est malade aujourd'hui : elle te dit quoi faire le jour où il le sera.",
+              "preuve": "calque. Cours Toloba u27-l4 : Tangu juzi usiku. Ni malaria, mganga?"
+            },
+            {
+              "texte": "Tangu Jumatatu.",
+              "fr": "Depuis lundi.",
+              "juste": false,
+              "pourquoi": "Elle ne demande pas depuis quand : elle donne un conseil.",
+              "preuve": "Cours Toloba u27-l3 : Tangu Jumatatu."
+            }
+          ],
+          "note": "« Akiwa na homa » : s'il a de la fièvre. « Siku ile ile » : le jour même."
+        },
+        {
+          "qui": "Mama Sifa",
+          "texte": "Sasa, mtoto akiwa na homa, mutafanya nini?",
+          "fr": "Alors, si un enfant a de la fièvre, que ferez-vous ?",
+          "preuve": "calque. Cours Toloba u28-l4 : Na sasa, kwa nini unalia? ; Delaunay, Grammaire kiswahili : Mtu akiwa na ugonjwa ; Cours Toloba u02-l3 : Nyinyi munasema luga gani? ; Cours Toloba u34-l2 : Una ujuzi gani?",
+          "reponses": [
+            {
+              "texte": "Tutampeleka kituo ca afya siku ile ile.",
+              "fr": "Nous l'emmènerons au centre de santé le jour même.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u27-l1 : Kesho tutaenda kituo ca afya. ; Cours Toloba u33-l2 : Pica hii utaipeleka wapi? ; Thompson et Schleicher (ERIC ED455681) : Alihudhuria shule ile ile."
+            },
+            {
+              "texte": "Tutasubiri kesho.",
+              "fr": "Nous attendrons demain.",
+              "juste": false,
+              "pourquoi": "Non : Mama Sifa a dit le jour même, pas le lendemain.",
+              "preuve": "calque. Cours Toloba u25-l1 : Tusubiri. Mvua inanyesha sana."
+            },
+            {
+              "texte": "Tutaenda sokoni.",
+              "fr": "Nous irons au marché.",
+              "juste": false,
+              "pourquoi": "Avec un enfant qui a de la fièvre, on va au centre de santé, pas au marché.",
+              "preuve": "calque. Cours Toloba u27-l1 : Kesho tutaenda kituo ca afya."
+            }
+          ]
+        },
+        {
+          "qui": "Mama Sifa",
+          "texte": "Vizuri sana! Afya ni mali.",
+          "fr": "Très bien ! La santé, c'est la richesse.",
+          "preuve": "calque. Cours Toloba u20-l1 : Vizuri sana! ; Cours Toloba u27-l2 : Afya ni mali.",
+          "reponses": [
+            {
+              "texte": "Asante sana, mama Sifa. Karibu tena!",
+              "fr": "Merci beaucoup, Mama Sifa. Reviens quand tu veux !",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u01-l4 : Asante sana, mzee. Kwaheri! ; Cours Toloba u04-l4 : Asante sana. Karibu tena!"
+            },
+            {
+              "texte": "Pole sana!",
+              "fr": "Je suis désolée !",
+              "juste": false,
+              "pourquoi": "Personne n'est malade ni dans la peine : remercie-la plutôt.",
+              "preuve": "Cours Toloba u10-l4 : Pole sana! Utafaulu, Pascal."
+            },
+            {
+              "texte": "Sina wakati sasa.",
+              "fr": "Je n'ai pas le temps maintenant.",
+              "juste": false,
+              "pourquoi": "C'est impoli : elle a pris le temps de passer chez toi. Remercie-la.",
+              "preuve": "Cours Toloba u33-l3 : Sina wakati sasa."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mama Sifa",
+        "texte": "Kwaheri, Asha!",
+        "fr": "Au revoir, Asha !",
+        "preuve": "calque. Cours Toloba u01-l2 : Kwaheri, dada."
+      }
+    },
+    {
+      "id": "c19",
+      "titre": "Déclarer la naissance de Baraka",
+      "unite": "u22",
+      "objectif": "Au bureau de l'état civil, déclarer la naissance de ton enfant : son nom, sa date de naissance, le nom de sa mère, ta carte d'identité, et apprendre que l'acte est gratuit quand on vient à temps.",
+      "toi": "Ilunga",
+      "scene": {
+        "decor": "bureau",
+        "moment": "matin",
+        "paysage": "collines-lac",
+        "personnages": [
+          {
+            "nom": "Ilunga",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "cacao",
+            "coiffure": "courts",
+            "pose": "parle",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Anaitwa Baraka Ilunga."
+          },
+          {
+            "nom": "Bwana Kalunga",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "brun",
+            "coiffure": "ras",
+            "pose": "ecrit",
+            "regard": "gauche",
+            "tient": "stylo",
+            "bulle": "Hongera! Mtoto anaitwa nani?"
+          }
+        ],
+        "objets": [
+          "calendrier"
+        ],
+        "recit": "Onze heures du matin à Kalemie. Au début du mois, Ngoie a mis au monde un petit garçon. Son mari, Ilunga, se présente au bureau de l'état civil pour déclarer la naissance."
+      },
+      "tours": [
+        {
+          "qui": "Bwana Kalunga",
+          "texte": "Karibu, bwana. Unataka nini?",
+          "fr": "Bienvenue, monsieur. Que désirez-vous ?",
+          "preuve": "calque. Cours Toloba u30-l4 : Karibu, Kalaba. Unataka nini? ; Cours Toloba u34-l2 : Habari, bwana. Ninatafuta kazi.",
+          "reponses": [
+            {
+              "texte": "Nimekuja kuomba ceti ca kuzaliwa ca mtoto wangu.",
+              "fr": "Je viens demander l'acte de naissance de mon enfant.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u24-l4 : Nimekuja kuagiza meza. ; Cours Toloba u32-l1 : Ninaomba ruhusa, mama. ; Cours Toloba lexique (ceti) : diplôme, certificat ; Cours Toloba u02-l1 : kuzaliwa ; Cours Toloba u27-l1 : kituo ca afya"
+            },
+            {
+              "texte": "Ninatafuta kazi. Hii ni barua yangu.",
+              "fr": "Je cherche du travail. Voici ma lettre.",
+              "juste": false,
+              "pourquoi": "Tu ne viens pas chercher un emploi : tu viens déclarer la naissance de ton fils.",
+              "preuve": "calque. Cours Toloba u34-l2 : Habari, bwana. Ninatafuta kazi. Hii ni barua yangu."
+            },
+            {
+              "texte": "Leo ni siku yangu ya kuzaliwa.",
+              "fr": "Aujourd'hui, c'est mon anniversaire.",
+              "juste": false,
+              "pourquoi": "Il s'agit de la naissance de ton enfant, pas de ton anniversaire.",
+              "preuve": "Cours Toloba u21-l2 : Leo ni siku yangu ya kuzaliwa."
+            }
+          ],
+          "note": "« Ceti ca kuzaliwa » : l'acte de naissance (ceti, le certificat ; kuzaliwa, naître)."
+        },
+        {
+          "qui": "Bwana Kalunga",
+          "texte": "Hongera! Mtoto anaitwa nani?",
+          "fr": "Félicitations ! Comment s'appelle l'enfant ?",
+          "preuve": "calque. Cours Toloba u21-l3 : Hongera sana, Tambwe! ; Cours Toloba u11-l4 : Anaitwa nani? Ana miaka mingapi?",
+          "reponses": [
+            {
+              "texte": "Anaitwa Baraka Ilunga.",
+              "fr": "Il s'appelle Baraka Ilunga.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u02-l1 : Anaitwa Bahati."
+            },
+            {
+              "texte": "Ninaitwa Ilunga.",
+              "fr": "Je m'appelle Ilunga.",
+              "juste": false,
+              "pourquoi": "Il demande le nom de l'enfant, pas le tien.",
+              "preuve": "calque. Cours Toloba u02-l1 : Ninaitwa Furaha."
+            },
+            {
+              "texte": "Ni mtoto wangu wa tatu.",
+              "fr": "C'est mon troisième enfant.",
+              "juste": false,
+              "pourquoi": "Il demande son nom, pas son rang dans la famille.",
+              "preuve": "calque. Cours Toloba u04-l1 : Mimi ni mtoto wa tatu."
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Kalunga",
+          "texte": "Alizaliwa lini?",
+          "fr": "Il est né quand ?",
+          "preuve": "calque. Cours Toloba u02-l1 : kuzaliwa ; Cours Toloba u21-l4 : Ulisoma sana, mcana na usiku. ; Cours Toloba u27-l3 : Tangu lini?",
+          "reponses": [
+            {
+              "texte": "Alizaliwa tarehe ine, mwezi wa kumi na mbili.",
+              "fr": "Il est né le 4 décembre.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u09-l1 : tarehe ; Cours Toloba u14-l3 : Kiangazi kinaanza mwezi wa sita. ; Cours Toloba u15-l2 : Tutavuna mahindi mwezi wa kwanza."
+            },
+            {
+              "texte": "Saa saba usiku.",
+              "fr": "À une heure du matin.",
+              "juste": false,
+              "pourquoi": "Il demande la date de naissance, pas l'heure.",
+              "preuve": "calque. Cours Toloba u31-l1 : Saa saba usiku. Nina usingizi sana."
+            },
+            {
+              "texte": "Tangu Jumatatu.",
+              "fr": "Depuis lundi.",
+              "juste": false,
+              "pourquoi": "Il ne demande pas depuis quand, mais le jour de la naissance.",
+              "preuve": "Cours Toloba u27-l3 : Tangu Jumatatu."
+            }
+          ],
+          "note": "« Mwezi wa kumi na mbili » : le douzième mois, décembre."
+        },
+        {
+          "qui": "Bwana Kalunga",
+          "texte": "Na mama yake anaitwa nani?",
+          "fr": "Et sa mère, comment s'appelle-t-elle ?",
+          "preuve": "calque. Cours Toloba u32-l4 : Mama yake atakuwa pale. ; Cours Toloba u11-l4 : Anaitwa nani?",
+          "reponses": [
+            {
+              "texte": "Anaitwa Ngoie Kabange. Ni mke wangu.",
+              "fr": "Elle s'appelle Ngoie Kabange. C'est ma femme.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u02-l1 : Anaitwa Bahati. ; Cours Toloba u03-l1 : Huyu ni mke wangu."
+            },
+            {
+              "texte": "Mama yake atakuwa pale.",
+              "fr": "Sa mère sera là.",
+              "juste": false,
+              "pourquoi": "Il te demande son nom, pas si elle viendra.",
+              "preuve": "calque. Cours Toloba u32-l4 : Mama yake atakuwa pale."
+            },
+            {
+              "texte": "Mama yangu anakaa Likasi.",
+              "fr": "Ma mère habite à Likasi.",
+              "juste": false,
+              "pourquoi": "Il parle de la mère du bébé, pas de ta mère à toi.",
+              "preuve": "calque. Cours Toloba u03-l4 : Ni kaka yangu mkubwa, Daniel. Anakaa Kinshasa."
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Kalunga",
+          "texte": "Nipe kitambulisho cako, tafazali.",
+          "fr": "Donnez-moi votre carte d'identité, s'il vous plaît.",
+          "preuve": "calque. Cours Toloba u16-l3 : Nipe kisu, tafazali. ; Cours Toloba u02-l1 : kitambulisho ; Cours Toloba u10-l1 : Kitabu cangu ni kikubwa.",
+          "reponses": [
+            {
+              "texte": "Ndiyo, hiki hapa.",
+              "fr": "Oui, la voici.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u21-l4 : Ndiyo, hiki hapa. Na alama nyingi!"
+            },
+            {
+              "texte": "Nipe cenji yangu.",
+              "fr": "Donnez-moi ma monnaie.",
+              "juste": false,
+              "pourquoi": "Tu n'as rien payé : il te demande ta carte d'identité.",
+              "preuve": "Cours Toloba u19-l3 : Nipe cenji yangu."
+            },
+            {
+              "texte": "Una hakika?",
+              "fr": "Vous êtes sûr ?",
+              "juste": false,
+              "pourquoi": "Il n'y a rien à discuter : pour déclarer une naissance, on montre sa carte d'identité.",
+              "preuve": "Cours Toloba u29-l3 : Una hakika?"
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Kalunga",
+          "texte": "Asante. Ceti ca kuzaliwa kiko tayari. Hiki hapa.",
+          "fr": "Merci. L'acte de naissance est prêt. Le voici.",
+          "preuve": "calque. Cours Toloba u27-l2 : Kituo ca afya kiko karibu. ; Cours Toloba u24-l4 : Sawa. Itakuwa tayari lini? ; Cours Toloba u21-l4 : Ndiyo, hiki hapa.",
+          "reponses": [
+            {
+              "texte": "Asante sana! Ni bei gani?",
+              "fr": "Merci beaucoup ! C'est combien ?",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u04-l4 : Asante sana. Karibu tena! ; Cours Toloba u24-l4 : Bei yake ni ngapi? ; Cours Toloba u04-l2 : Bei gani?"
+            },
+            {
+              "texte": "Ni gali sana!",
+              "fr": "C'est trop cher !",
+              "juste": false,
+              "pourquoi": "Il ne t'a annoncé aucun prix : demande-lui plutôt combien tu dois.",
+              "preuve": "Cours Toloba u04-l2 : Ni gali sana!"
+            },
+            {
+              "texte": "Umepata ceti cako?",
+              "fr": "Vous avez reçu votre diplôme ?",
+              "juste": false,
+              "pourquoi": "C'est toi qui reçois l'acte de naissance de ton fils, pas lui.",
+              "preuve": "Cours Toloba u21-l4 : Umepata ceti cako?"
+            }
+          ]
+        },
+        {
+          "qui": "Bwana Kalunga",
+          "texte": "Hulipi kitu, kwa sababu umekuja mapema.",
+          "fr": "Vous ne payez rien, parce que vous êtes venu dans les délais.",
+          "preuve": "calque. Cours Toloba u19-l4 : Ni elfu moja. Utalipa kesho, mzee. ; Cours Toloba u06-l3 : Sitaki kitu, asante. ; Cours Toloba u28-l3 : Tumefurahi kwa sababu umefaulu. ; Cours Toloba lexique (mapema) : tôt",
+          "reponses": [
+            {
+              "texte": "Asante sana, bwana. Siku njema!",
+              "fr": "Merci beaucoup, monsieur. Bonne journée !",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u01-l4 : Asante sana, mzee. Kwaheri! ; Cours Toloba u01-l2 : siku njema"
+            },
+            {
+              "texte": "Utalipa kesho, mzee.",
+              "fr": "Vous paierez demain, l'ancien.",
+              "juste": false,
+              "pourquoi": "Personne ne paie : l'acte est gratuit, puisque tu es venu à temps. Et c'est toi l'usager, pas lui.",
+              "preuve": "Cours Toloba u19-l4 : Ni elfu moja. Utalipa kesho, mzee."
+            },
+            {
+              "texte": "Usitumie feza yote!",
+              "fr": "Ne dépense pas tout l'argent !",
+              "juste": false,
+              "pourquoi": "Il ne dépense rien : remercie-le, tu repars avec l'acte sans rien payer.",
+              "preuve": "Cours Toloba u30-l1 : Usitumie feza yote!"
+            }
+          ],
+          "note": "Déclare la naissance sans tarder : dans les délais prévus, l'acte de naissance est gratuit."
+        }
+      ],
+      "fin": {
+        "qui": "Bwana Kalunga",
+        "texte": "Kwaheri, na hongera kwa mtoto!",
+        "fr": "Au revoir, et félicitations pour l'enfant !",
+        "preuve": "calque. Cours Toloba u01-l2 : Kwaheri, dada. ; Cours Toloba u21-l3 : Hongera sana, Tambwe! ; Cours Toloba u35-l2 : Samahani kwa kukusumbua."
+      }
+    },
+    {
+      "id": "c20",
+      "titre": "Rencontre avec la maîtresse",
+      "unite": "u10",
+      "objectif": "Rencontrer l'enseignante de ton fils : comprendre ce qu'elle dit de ses résultats et de son travail à la maison, et vous mettre d'accord pour l'aider.",
+      "toi": "Ramazani",
+      "scene": {
+        "decor": "salle-de-classe",
+        "moment": "midi",
+        "paysage": "fleuve",
+        "personnages": [
+          {
+            "nom": "Ramazani",
+            "age": "adulte",
+            "genre": "m",
+            "tenue": "chemise",
+            "peau": "ebene",
+            "coiffure": "courts",
+            "pose": "ecoute",
+            "regard": "droite",
+            "tient": null,
+            "bulle": "Kweli? Kwa nini, mwalimu?"
+          },
+          {
+            "nom": "Mwalimu Neema",
+            "age": "adulte",
+            "genre": "f",
+            "tenue": "robe",
+            "peau": "miel",
+            "coiffure": "chignon",
+            "pose": "parle",
+            "regard": "gauche",
+            "tient": "cahier",
+            "bulle": "Wewe ni baba wa Amisi?"
+          }
+        ],
+        "objets": [
+          "tableau-noir",
+          "livre"
+        ],
+        "recit": "Midi, dans une école de Kindu. La maîtresse d'Amisi a fait appeler son père, Ramazani, pour parler de ses résultats. Les élèves sont sortis, la classe est vide."
+      },
+      "tours": [
+        {
+          "qui": "Mwalimu Neema",
+          "texte": "Karibu, baba. Wewe ni baba wa Amisi?",
+          "fr": "Bienvenue, monsieur. Vous êtes le père d'Amisi ?",
+          "preuve": "calque. Cours Toloba u07-l4 : Karibu. Habari gani? ; Cours Toloba u02-l1 : Wewe ni nani? ; Cours Toloba u17-l2 : Mkuki wa babu ni mrefu.",
+          "reponses": [
+            {
+              "texte": "Ndiyo, mwalimu. Ninaitwa Ramazani.",
+              "fr": "Oui, maîtresse. Je m'appelle Ramazani.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u14-l3 : Mwezi wa sita, mwalimu. ; Cours Toloba u02-l1 : Ninaitwa Furaha."
+            },
+            {
+              "texte": "Hapana, mimi ni mwanafunzi.",
+              "fr": "Non, je suis élève.",
+              "juste": false,
+              "pourquoi": "Tu es le père d'Amisi, pas un élève.",
+              "preuve": "calque. Cours Toloba u02-l1 : Hapana, mimi ni Neema. ; Cours Toloba u02-l2 : Mimi ni mwanafunzi pia."
+            },
+            {
+              "texte": "Mama yangu ni mwalimu.",
+              "fr": "Ma mère est enseignante.",
+              "juste": false,
+              "pourquoi": "Elle te demande si tu es le père d'Amisi : réponds-lui.",
+              "preuve": "Cours Toloba u10-l2 : Mama yangu ni mwalimu."
+            }
+          ]
+        },
+        {
+          "qui": "Mwalimu Neema",
+          "texte": "Amisi ni mwanafunzi mzuri, lakini katika hesabu, hana alama nyingi.",
+          "fr": "Amisi est un bon élève, mais en calcul, il n'a pas de bonnes notes.",
+          "preuve": "calque. Cours Toloba u32-l1 : Neema ni kijana mzuri. ; Cours Toloba u19-l1 : Ninapenda hesabu. ; Cours Toloba u31-l1 : Asumani hana nguvu leo. ; Cours Toloba u21-l4 : Ndiyo, hiki hapa. Na alama nyingi!",
+          "reponses": [
+            {
+              "texte": "Kweli? Kwa nini, mwalimu?",
+              "fr": "Vraiment ? Pourquoi, maîtresse ?",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u28-l4 : Kweli? Ninaogopa kuyaangalia. ; Cours Toloba u23-l4 : Kwa nini miti ni muhimu, mwalimu?"
+            },
+            {
+              "texte": "Hongera sana!",
+              "fr": "Toutes mes félicitations !",
+              "juste": false,
+              "pourquoi": "De mauvaises notes en calcul, ce n'est pas une raison de féliciter.",
+              "preuve": "Cours Toloba u21-l3 : Hongera sana, Tambwe!"
+            },
+            {
+              "texte": "Unajua hesabu vizuri!",
+              "fr": "Tu calcules bien !",
+              "juste": false,
+              "pourquoi": "C'est ton fils qui a du mal en calcul, pas la maîtresse.",
+              "preuve": "Cours Toloba u19-l4 : Unajua hesabu vizuri!"
+            }
+          ],
+          "note": "« Alama nyingi » : de bonnes notes. « Hana alama nyingi » : il n'a pas de bonnes notes."
+        },
+        {
+          "qui": "Mwalimu Neema",
+          "texte": "Hasomi nyumbani, na mara nyingi anacelewa.",
+          "fr": "Il n'étudie pas à la maison, et il est souvent en retard.",
+          "preuve": "calque. Cours Toloba u33-l1 : Bibi hajibu simu. ; Cours Toloba lexique (kusoma) : lire, étudier ; Hawkinson 1979 (Peace Corps) : Alitoka nyumbani. ; Cours Toloba u33-l3 : Mara nyingi ninatuma ujumbe jioni. ; Cours Toloba lexique (kucelewa) : être en retard",
+          "reponses": [
+            {
+              "texte": "Ni kweli. Anatumia simu kila wakati.",
+              "fr": "C'est vrai. Il est tout le temps sur le téléphone.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u31-l4 : Ni kweli. Lakini ni vigumu kuaca. ; Cours Toloba u33-l3 : Unatumia simu kila wakati."
+            },
+            {
+              "texte": "Ninaenda shuleni kila siku.",
+              "fr": "Je vais à l'école tous les jours.",
+              "juste": false,
+              "pourquoi": "C'est Amisi qui va à l'école, pas toi. Elle parle de ce qu'il fait à la maison.",
+              "preuve": "Cours Toloba u10-l1 : Ninaenda shuleni kila siku."
+            },
+            {
+              "texte": "Mtihani ni mgumu.",
+              "fr": "L'examen est difficile.",
+              "juste": false,
+              "pourquoi": "Elle ne parle pas de l'examen, mais du travail à la maison et des retards.",
+              "preuve": "calque. Cours Toloba u10-l4 : Vizuri sana! Lakini mtihani ni mgumu."
+            }
+          ]
+        },
+        {
+          "qui": "Mwalimu Neema",
+          "texte": "Basi, tumsaidie pamoja. Kila jioni, angalia buku yake.",
+          "fr": "Alors, aidons-le ensemble. Chaque soir, regardez son cahier.",
+          "preuve": "calque. Cours Toloba u21-l4 : Basi tutaceza hadi asubuhi! ; Cours Toloba u33-l1 : Halafu tumpigie bibi simu. ; Cours Toloba u33-l2 : Angalia video hii! ; Cours Toloba u10-l1 : Ninaandika katika buku yangu.",
+          "reponses": [
+            {
+              "texte": "Sawa. Nitaangalia buku yake kila jioni.",
+              "fr": "D'accord. Je regarderai son cahier chaque soir.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u33-l4 : Sawa, babu. Nitazima simu saa tatu kila usiku. ; Cours Toloba u33-l2 : Angalia video hii!"
+            },
+            {
+              "texte": "Sina wakati sasa.",
+              "fr": "Je n'ai pas le temps maintenant.",
+              "juste": false,
+              "pourquoi": "La réussite de ton fils mérite quelques minutes chaque soir : accepte son conseil.",
+              "preuve": "Cours Toloba u33-l3 : Sina wakati sasa."
+            },
+            {
+              "texte": "Futa pica hii, tafazali.",
+              "fr": "Efface cette photo, s'il te plaît.",
+              "juste": false,
+              "pourquoi": "Il n'est pas question de photo : elle parle du cahier d'Amisi.",
+              "preuve": "Cours Toloba u33-l2 : Futa pica hii, tafazali."
+            }
+          ]
+        },
+        {
+          "qui": "Mwalimu Neema",
+          "texte": "Na mwambie azime simu wakati anasoma.",
+          "fr": "Et dites-lui d'éteindre le téléphone quand il étudie.",
+          "preuve": "calque. Cours Toloba u28-l4 : Twende tumwambie mama yako. ; Cours Toloba u32-l3 : Ameniambia nisiceze na simu. ; Cours Toloba u33-l4 : Nitazima simu saa tatu kila usiku. ; Cours Toloba u33-l3 : Wakati ninasoma, sipendi kelele.",
+          "reponses": [
+            {
+              "texte": "Sawa, mwalimu. Nitamwambia leo.",
+              "fr": "D'accord, maîtresse. Je le lui dirai aujourd'hui.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u28-l4 : Twende tumwambie mama yako. ; Cours Toloba u33-l1 : Nitakupigia simu jioni."
+            },
+            {
+              "texte": "Pokea simu, ni mama!",
+              "fr": "Décroche, c'est maman !",
+              "juste": false,
+              "pourquoi": "Personne n'appelle : elle te demande de parler du téléphone à ton fils.",
+              "preuve": "Cours Toloba u33-l1 : Pokea simu, ni mama!"
+            },
+            {
+              "texte": "Intaneti haifanyi kazi leo.",
+              "fr": "Internet ne marche pas aujourd'hui.",
+              "juste": false,
+              "pourquoi": "Ce n'est pas le sujet : il s'agit d'éteindre le téléphone pendant les devoirs.",
+              "preuve": "Cours Toloba u33-l2 : Intaneti haifanyi kazi leo."
+            }
+          ]
+        },
+        {
+          "qui": "Mwalimu Neema",
+          "texte": "Asante, baba. Amisi atafaulu, nina hakika.",
+          "fr": "Merci, monsieur. Amisi réussira, j'en suis sûre.",
+          "preuve": "calque. Cours Toloba u10-l4 : Pole sana! Utafaulu, Pascal. ; Cours Toloba u29-l3 : Nitatunza siri zako. Nina hakika.",
+          "reponses": [
+            {
+              "texte": "Asante sana, mwalimu. Tutasaidiana.",
+              "fr": "Merci beaucoup, maîtresse. Nous allons nous entraider.",
+              "juste": true,
+              "preuve": "calque. Cours Toloba u26-l3 : Tutasaidiana, babu. ; Cours Toloba u10-l3 : Mwalimu, rudia tafazali."
+            },
+            {
+              "texte": "Umefaulu!",
+              "fr": "Tu as réussi !",
+              "juste": false,
+              "pourquoi": "Personne n'a encore réussi : elle dit qu'Amisi réussira, si on l'aide.",
+              "preuve": "calque. Cours Toloba u28-l4 : Ona jina lako hapa! Umefaulu!"
+            },
+            {
+              "texte": "Pole sana!",
+              "fr": "Je suis désolé !",
+              "juste": false,
+              "pourquoi": "Elle t'encourage, il n'y a rien à plaindre : remercie-la.",
+              "preuve": "Cours Toloba u10-l4 : Pole sana! Utafaulu, Pascal."
+            }
+          ]
+        }
+      ],
+      "fin": {
+        "qui": "Mwalimu Neema",
+        "texte": "Karibu tena, baba!",
+        "fr": "Revenez quand vous voulez, monsieur !",
+        "preuve": "calque. Cours Toloba u04-l4 : Asante sana. Karibu tena! ; Cours Toloba u01-l2 : Asante, baba. Kwaheri!"
+      }
     }
   ]
 }
