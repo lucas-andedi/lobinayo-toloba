@@ -295,7 +295,7 @@
           "qui": "Maman Bijou",
           "texte": "Te, mwana na ngai. Lelo, matungulu ezali mingi te.",
           "fr": "Mais non, mon enfant. Aujourd'hui, il n'y a pas beaucoup d'oignons.",
-          "aVerifier": true,
+          "confirmePar": "FSI 1964",
           "reponses": [
             { "texte": "Kitisa mwa moke, nabondeli yo. Nkama mitano?", "fr": "Baisse un peu, s'il te plaît. Cinq cents ?", "juste": true },
             { "texte": "Kitisa mwa moke, nabondeli yo. Nkoto mibale?", "fr": "Baisse un peu, s'il te plaît. Deux mille ?", "juste": false, "pourquoi": "Deux mille, c'est le double de son prix ! Quand on marchande, on propose moins, pas plus." },
@@ -466,7 +466,7 @@
           "qui": "Maman Josée",
           "texte": "Na Kikwit, olamukaka ntango nini?",
           "fr": "À Kikwit, tu te lèves à quelle heure ?",
-          "aVerifier": true,
+          "confirmePar": "FSI 1964",
           "reponses": [
             { "texte": "Nalamukaka na ngonga ya mitano.", "fr": "Je me lève à cinq heures.", "juste": true },
             { "texte": "Nalamuki na ngonga ya mitano.", "fr": "Je me suis levée à cinq heures.", "juste": false, "pourquoi": "Ça, c'est ce matin. Elle te demande ce que tu fais d'habitude, à Kikwit : la finale -aka, nalamukaka." },

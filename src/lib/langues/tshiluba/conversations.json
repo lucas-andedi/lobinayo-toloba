@@ -236,9 +236,9 @@
         },
         {
           "qui": "Kaku",
-          "texte": "Muana wa bakaji! Dina diende nganyi?",
+          "texte": "Muana wa bakaji! Dina diende nnganyi?",
           "fr": "Une fille ! Comment s'appelle-t-elle ?",
-          "aVerifier": true,
+          "confirmePar": "Peace Corps, Ciluba 1986",
           "reponses": [
             { "texte": "Dina diende ndi Kapinga.", "fr": "Elle s'appelle Kapinga.", "juste": true, "aVerifier": true },
             { "texte": "Dina dianyi ndi Tshibola.", "fr": "Je m'appelle Tshibola.", "juste": false, "pourquoi": "Ça, c'est TON nom. Kaku demande le nom du bébé : « dina diende », son nom." },
@@ -518,7 +518,7 @@
           "qui": "Mamu Ngandu",
           "texte": "Pashishe, sunaku mayi ku musulu ne Kanku.",
           "fr": "Ensuite, va puiser de l'eau à la rivière avec Kanku.",
-          "aVerifier": true,
+          "confirmePar": "Peace Corps, Ciluba 1986",
           "reponses": [
             { "texte": "Eyo, mamu. Tudi tuya mpindieu.", "fr": "D'accord, maman. Nous y allons maintenant.", "juste": true },
             { "texte": "Makelela ngakaya ku musulu.", "fr": "Hier, je suis allée à la rivière.", "juste": false, "pourquoi": "C'est du passé. Elle te demande d'y aller aujourd'hui : réponds au présent." },
@@ -573,7 +573,7 @@
           "fr": "Et la tête, elle te fait mal ?",
           "aVerifier": true,
           "reponses": [
-            { "texte": "To, mamu. Mutu wanyi udi bimpe.", "fr": "Non, maman. Ma tête va bien.", "juste": true, "aVerifier": true },
+            { "texte": "To, mamu. Mutu wanyi udi bimpe.", "fr": "Non, maman. Ma tête va bien.", "juste": true, "confirmePar": "Peace Corps, Ciluba 1986" },
             { "texte": "Mutu wanyi ne maboko anyi.", "fr": "Ma tête et mes bras.", "juste": false, "pourquoi": "Tu récites ta leçon sur le corps ! Elle te pose une question : oui ou non, as-tu mal à la tête ?" },
             { "texte": "Munganga udi mu nzubu.", "fr": "Le médecin est dans la maison.", "juste": false, "pourquoi": "Elle t'interroge sur ta tête, pas sur le médecin." }
           ]
@@ -621,7 +621,7 @@
           ]
         }
       ],
-      "fin": { "qui": "Docteur Ilunga", "texte": "Waya bimpe, Mbuyi!", "fr": "Rentre bien, Mbuyi !", "aVerifier": true }
+      "fin": { "qui": "Docteur Ilunga", "texte": "Waya bimpe, Mbuyi!", "fr": "Rentre bien, Mbuyi !", "confirmePar": "Peace Corps, Ciluba 1986" }
     },
     {
       "id": "c08",
@@ -863,7 +863,7 @@
           "qui": "Mamu Kabedi",
           "texte": "Udi umuambuluisha anyi?",
           "fr": "Tu l'aides ?",
-          "aVerifier": true,
+          "confirmePar": "Peace Corps, Ciluba 1986",
           "reponses": [
             { "texte": "Eyo, mu disambombo ndi ngambuluisha tatu.", "fr": "Oui, le samedi, j'aide papa.", "juste": true },
             { "texte": "Bangenda mushinga badi ku cisalu.", "fr": "Les commerçants sont au marché.", "juste": false, "pourquoi": "Elle te demande si tu aides ton papa, pas où sont les commerçants." },

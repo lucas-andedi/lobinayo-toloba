@@ -476,8 +476,8 @@
             },
             {
               "mot": "kusakumuna",
-              "fr": "bénir (Nzambi kusakumuna nge : que Dieu te bénisse)",
-              "aVerifier": true
+              "fr": "bénir",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ]
         },
@@ -2816,12 +2816,12 @@
               "fr": "J'ai un peu d'argent."
             },
             {
-              "texte": "Ntalu kele mingi, mama!",
-              "fr": "C'est cher, maman !",
+              "texte": "Ntalu me luta, mama!",
+              "fr": "C'est trop cher, maman !",
               "variantesFr": [
                 "Le prix est trop élevé, madame !"
               ],
-              "aVerifier": true
+              "confirmePar": "Bahati Michel"
             },
             {
               "texte": "Tata ke futa mbongo.",
@@ -2906,9 +2906,9 @@
               "fr": "un panier"
             },
             {
-              "mot": "kuteza",
+              "mot": "kutesa kilo",
               "fr": "peser",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kudefa",
@@ -3225,9 +3225,9 @@
               },
               {
                 "qui": "A",
-                "texte": "Nkama tanu? Ntalu kele mingi, mama! Kulumusa ntalu, pardo.",
-                "fr": "Cinq cents ? C’est cher, maman ! Baisse le prix, s’il te plaît.",
-                "aVerifier": true
+                "texte": "Nkama tanu? Ntalu me luta, mama! Katula mbongo fioti.",
+                "fr": "Cinq cents ? C'est trop cher, maman ! Diminue le prix.",
+                "confirmePar": "Bahati Michel"
               },
               {
                 "qui": "B",
@@ -3505,14 +3505,14 @@
               "fr": "l'arachide, la cacahuète"
             },
             {
-              "mot": "dikondo",
-              "fr": "la banane plantain",
-              "aVerifier": true
+              "mot": "dinkondo",
+              "fr": "la banane",
+              "confirmePar": "Bahati Michel"
             },
             {
               "mot": "dyaki",
               "fr": "l'œuf",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "pilipili",
@@ -3699,9 +3699,9 @@
               "fr": "la cuillère"
             },
             {
-              "mot": "kukalinga",
+              "mot": "kukalanga",
               "fr": "frire, faire frire",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kuyoka",
@@ -3715,7 +3715,7 @@
             {
               "mot": "manteka",
               "fr": "le beurre",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ]
         },
@@ -4483,7 +4483,7 @@
             {
               "mot": "kusanula",
               "fr": "peigner",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kulota",
@@ -5008,7 +5008,7 @@
               "variantesFr": [
                 "Ton corps va bien ?"
               ],
-              "aVerifier": true
+              "confirmePar": "CELTA 1988 + Bahati Michel"
             },
             {
               "texte": "Mbombo ti munoko.",
@@ -5079,9 +5079,9 @@
               "fr": "les cheveux"
             },
             {
-              "mot": "kingu",
+              "mot": "nkingu",
               "fr": "le cou",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "ditama",
@@ -5161,9 +5161,9 @@
               },
               {
                 "qui": "Maman",
-                "texte": "Nge ke bela? Na suka, kwenda na lupitalu.",
-                "fr": "Tu es malade ? Demain matin, va au centre de santé.",
-                "aVerifier": true
+                "texte": "Nge ke bela? Mbasi na suka, kwenda na lupitalu.",
+                "fr": "Tu es malade ? Demain matin, va à l'hôpital.",
+                "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Malanda",
@@ -5258,9 +5258,9 @@
           "exercices": [],
           "plusLoin": [
             {
-              "mot": "kukosola",
+              "mot": "kukosula",
               "fr": "tousser",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "mputa",
@@ -5944,7 +5944,7 @@
                 "qui": "Le chauffeur",
                 "texte": "Ve, yo kele ntama fioti.",
                 "fr": "Non, c'est un peu loin.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               }
             ]
           },
@@ -6350,7 +6350,7 @@
                 "qui": "A",
                 "texte": "Mono ke kwenda kuna na makulu?",
                 "fr": "J’y vais à pied ?",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988 + FSI Kituba 1963"
               },
               {
                 "qui": "B",
@@ -6608,8 +6608,8 @@
           "plusLoin": [
             {
               "mot": "mwini",
-              "fr": "le soleil, la lumière du jour",
-              "aVerifier": true
+              "fr": "le soleil",
+              "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "mupepe",
@@ -6702,13 +6702,13 @@
                 "qui": "Nkembo",
                 "texte": "Ee. Beto ke solula fioti ti mama Nzinga.",
                 "fr": "Oui. On va bavarder un peu avec maman Nzinga.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "Mama Nzinga",
                 "texte": "Mbote, bana! Mvula yai ke mana nswalu.",
                 "fr": "Bonjour, les enfants ! Cette pluie va vite s’arrêter.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bagó 2021 + CELTA 1988"
               }
             ]
           },
@@ -6747,7 +6747,7 @@
             {
               "texte": "Ngonda yai mvula ke noka mingi.",
               "fr": "Ce mois-ci, il pleut beaucoup.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel"
             },
             {
               "texte": "Bana ke yantika kudia.",
@@ -7370,7 +7370,7 @@
                 "qui": "Tata Mukoko",
                 "texte": "Zola, tanga mukanda yai.",
                 "fr": "Zola, lis ce livre.",
-                "aVerifier": true
+                "confirmePar": "Bahati Michel + CELTA 1988"
               }
             ]
           },
@@ -7412,7 +7412,7 @@
               "variantesFr": [
                 "Notre maîtresse est gentille."
               ],
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + Bahati Michel"
             },
             {
               "texte": "Tanga mukanda yai.",
@@ -7536,13 +7536,13 @@
                 "qui": "Zola",
                 "texte": "Ee, mama. Kisalu yai kele ngolo!",
                 "fr": "Oui, maman. Ce travail est dur !",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "Maman",
                 "texte": "Ee. Kansi bilanga ke pesa beto madia.",
                 "fr": "Oui. Mais les champs nous donnent à manger.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
               }
             ]
           },
@@ -7646,7 +7646,7 @@
               "fr": "pêcher"
             },
             {
-              "mot": "soka",
+              "mot": "disoka",
               "fr": "la hache"
             },
             {
@@ -8406,7 +8406,7 @@
             {
               "texte": "Mwisi kele mingi na lupangu.",
               "fr": "Il y a beaucoup de fumée dans la parcelle.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988 + Bahati Michel"
             },
             {
               "texte": "Beto zima tiya nswalu!",
@@ -8490,8 +8490,8 @@
             },
             {
               "mot": "kupela",
-              "fr": "s'allumer, briller",
-              "aVerifier": true
+              "fr": "s'allumer",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kulenga",
@@ -8598,12 +8598,12 @@
             {
               "texte": "Ntangu muyibi kwisaka, mono vandaka na zandu.",
               "fr": "Quand le voleur est venu, j'étais au marché.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
-              "texte": "Ntangu yandi bwaka, yandi dilaka mingi.",
+              "texte": "Ntangu yandi kubwaka, yandi dilaka mingi.",
               "fr": "Quand il est tombé, il a beaucoup pleuré.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + CELTA 1988"
             },
             {
               "texte": "Kana nge me zimbisa mbongo, tuba na mama.",
@@ -8845,7 +8845,7 @@
                 "qui": "B",
                 "texte": "Mpi muyibi ya zandu, yandi kele na boloko.",
                 "fr": "Et le voleur du marché, il est en prison.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988"
               },
               {
                 "qui": "A",
@@ -9304,12 +9304,12 @@
             {
               "mot": "kazaka",
               "fr": "veste",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
-              "mot": "sosete",
+              "mot": "soseti",
               "fr": "chaussettes (du français)",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "sanduku",
@@ -9415,7 +9415,7 @@
             {
               "texte": "Sapatu ya mpa kele ntalu mingi.",
               "fr": "Les chaussures neuves sont chères.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
             }
           ],
           "fiche": "g-qualites",
@@ -9796,9 +9796,9 @@
               },
               {
                 "qui": "Kimbuta",
-                "texte": "Nkaka, nsusu me buta diaki!",
-                "fr": "Grand-père, la poule a pondu un œuf !",
-                "aVerifier": true
+                "texte": "Nkaka, nsusu me losa maki!",
+                "fr": "Grand-père, la poule a pondu des œufs !",
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Nkaka Mayala",
@@ -9848,9 +9848,9 @@
               "fr": "Malu donne à manger aux chèvres."
             },
             {
-              "texte": "Nsusu me buta diaki.",
-              "fr": "La poule a pondu un œuf.",
-              "aVerifier": true
+              "texte": "Nsusu me losa maki.",
+              "fr": "La poule a pondu des œufs.",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ],
           "situations": [
@@ -10573,7 +10573,7 @@
           "type": "vocabulaire",
           "nouveaux": [
             "nsungi",
-            "sivu",
+            "kisivu",
             "mupepe",
             "matuti",
             "nzazi",
@@ -10629,9 +10629,9 @@
               },
               {
                 "qui": "Vangu",
-                "texte": "Mono ke wa nzazi. Nsungi ya mvula me yantika!",
+                "texte": "Mono ke kuwa nzazi. Nsungi ya mvula me yantika!",
                 "fr": "J'entends le tonnerre. La saison des pluies a commencé !",
-                "aVerifier": true
+                "confirmePar": "Bahati Michel + Sene Mongaba, Bagó 2021"
               }
             ]
           },
@@ -10639,7 +10639,7 @@
             {
               "texte": "Nsungi ya mvula me yantika.",
               "fr": "La saison des pluies a commencé.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
             },
             {
               "texte": "Mupepe kele ngolo bubu.",
@@ -10654,9 +10654,9 @@
               "fr": "J'entends le tonnerre."
             },
             {
-              "texte": "Na sivu, madidi kele mingi.",
+              "texte": "Na kisivu, madidi kele mingi.",
               "fr": "En saison sèche, il fait frais.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Ntoto me yuma mingi.",
@@ -10674,7 +10674,7 @@
             {
               "texte": "Kana mupepe kele ngolo, mvula ta noka.",
               "fr": "Quand le vent est fort, la pluie va tomber.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988 + FSI Kituba 1963"
             },
             {
               "texte": "Mwini ke kota na nzo.",
@@ -10696,7 +10696,7 @@
             {
               "situation": "En juillet, à Mbanza-Ngungu, ton cousin de Kinshasa grelotte le matin. Tu lui expliques pourquoi.",
               "options": [
-                "Na sivu, madidi kele mingi.",
+                "Na kisivu, madidi kele mingi.",
                 "Na sivu, mvula ke noka mingi.",
                 "Nsungi ya mvula me yantika."
               ],
@@ -11031,9 +11031,9 @@
               ]
             },
             {
-              "texte": "Sivu ke kuma na ngonda ya sambanu.",
+              "texte": "Kisivu ke kuma na ngonda ya sambanu.",
               "fr": "La saison sèche arrive en juin.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + CELTA 1988"
             },
             {
               "texte": "Mono kele mwana ya ntete.",
@@ -11386,7 +11386,7 @@
             "manga",
             "savoka",
             "nanasi",
-            "dikondo",
+            "dinkondo",
             "ndimu",
             "nsafu",
             "kubuka"
@@ -11487,7 +11487,7 @@
             {
               "texte": "Buka bamanga na nti.",
               "fr": "Cueille les mangues sur l'arbre.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + CELTA 1988"
             },
             {
               "texte": "Makondo kele mingi na zandu bubu.",
@@ -11674,7 +11674,7 @@
             {
               "texte": "Mafuta ya ngazi kele mbote.",
               "fr": "L'huile de palme est bonne.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Bantu ya Kikwit ke dia madioko mingi.",
@@ -11728,9 +11728,9 @@
               "fr": "graine, semence"
             },
             {
-              "mot": "soka",
+              "mot": "disoka",
               "fr": "hache",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kubola",
@@ -11792,13 +11792,13 @@
                 "qui": "Mama Lufuma",
                 "texte": "Mbasi, mono ta tekila Tata Kafuti nguba ti masangu.",
                 "fr": "Demain, je vends les arachides et le maïs à Tata Kafuti.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988 + FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Nsiala",
                 "texte": "Ebuna nge ta sumbila mono sapatu ya mpa?",
                 "fr": "Alors tu m'achèteras des chaussures neuves ?",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988 + Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Mama Lufuma",
@@ -11816,7 +11816,7 @@
             {
               "texte": "Mono ta sumbila mama manga.",
               "fr": "J'achèterai une mangue pour maman.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988 + FSI Kituba 1963"
             },
             {
               "texte": "Mama ke disa bana.",
@@ -12344,9 +12344,9 @@
           "exercices": [],
           "plusLoin": [
             {
-              "mot": "sani",
-              "fr": "assiette (on dit aussi malonga)",
-              "aVerifier": true
+              "mot": "dilonga",
+              "fr": "assiette (pluriel : malonga)",
+              "confirmePar": "CELTA 1988"
             },
             {
               "mot": "kusesa",
@@ -12356,7 +12356,7 @@
             {
               "mot": "nzungu ya ntoto",
               "fr": "marmite en terre cuite",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kupedisa",
@@ -12371,7 +12371,7 @@
           "nouveaux": [
             "kuzenga",
             "kutula",
-            "kukalinga",
+            "kukalanga",
             "kuyoka",
             "kutokuta",
             "pilipili",
@@ -12440,9 +12440,9 @@
               },
               {
                 "qui": "Nkaka Lusala",
-                "texte": "Ndofunsu, kana masa me tokuta, tula loso.",
+                "texte": "Ndofunsu, ntangu masa ke na kutoka, tula loso.",
                 "fr": "Ndofunsu, quand l'eau bout, mets le riz.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               }
             ]
           },
@@ -12456,18 +12456,18 @@
               "fr": "Mets un peu de sel."
             },
             {
-              "texte": "Kalinga mbisi ya masa na mafuta.",
+              "texte": "Kalanga mbisi ya masa na mafuta.",
               "fr": "Fais frire le poisson dans l'huile.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + FSI Kituba 1963"
             },
             {
               "texte": "Nkaka ke yoka nsusu na tiya.",
               "fr": "Grand-mère grille le poulet sur le feu."
             },
             {
-              "texte": "Masa me tokuta.",
+              "texte": "Masa ke na kutoka.",
               "fr": "L'eau bout.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Tula loso na nzungu.",
@@ -12486,9 +12486,9 @@
               "fr": "Coupe la viande en petits morceaux."
             },
             {
-              "texte": "Kana masa me tokuta, tula loso.",
+              "texte": "Ntangu masa ke na kutoka, tula loso.",
               "fr": "Quand l'eau bout, mets le riz.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             }
           ],
           "situations": [
@@ -12543,7 +12543,7 @@
             {
               "mot": "matembele",
               "fr": "feuilles de patate douce",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "ngai-ngai",
@@ -12581,7 +12581,7 @@
                 "pose": "parle",
                 "regard": "droite",
                 "tient": null,
-                "bulle": "Ndofunsu, tuta ngazi na kinu."
+                "bulle": "Tuta ngazi na dibuka."
               },
               {
                 "nom": "Ndofunsu",
@@ -12617,9 +12617,9 @@
             "echange": [
               {
                 "qui": "Nkaka Lusala",
-                "texte": "Ndofunsu, tuta ngazi na kinu.",
+                "texte": "Ndofunsu, tuta ngazi na dibuka.",
                 "fr": "Ndofunsu, pile les noix de palme dans le mortier.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "Ndofunsu",
@@ -12641,9 +12641,9 @@
           },
           "phrases": [
             {
-              "texte": "Tuta ngazi na kinu.",
+              "texte": "Tuta ngazi na dibuka.",
               "fr": "Pile les noix de palme dans le mortier.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Beno sangisa yo malembe.",
@@ -12884,15 +12884,15 @@
               },
               {
                 "qui": "B",
-                "texte": "Ntete, mono tutaka ngazi na kinu.",
+                "texte": "Ntete, mono tutaka ngazi na dibuka.",
                 "fr": "D'abord, j'ai pilé les noix de palme au mortier.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "B",
                 "texte": "Ebuna mono tulaka nsusu na nzungu ti mafuta ya ngazi.",
-                "fr": "Ensuite, j'ai mis le poulet dans la marmite avec le jus de palme.",
-                "aVerifier": true
+                "fr": "Ensuite, j'ai mis le poulet dans la marmite avec l'huile de palme.",
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "A",
@@ -13463,7 +13463,7 @@
             {
               "texte": "Mono vandaka kuloba ntangu mvula yantikaka.",
               "fr": "Je pêchais quand la pluie a commencé.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
             },
             {
               "texte": "Na nsuka, tata manisaka kisalu.",
@@ -13688,7 +13688,7 @@
                 "qui": "B",
                 "texte": "Ve! Yo zaulaka nswalu kibeni. Beto mpi zaulaka!",
                 "fr": "Non ! Il a couru vraiment vite. Et nous aussi, on a couru !",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963 + Bahati Michel"
               },
               {
                 "qui": "A",
@@ -13876,7 +13876,7 @@
                 "qui": "Le chauffeur",
                 "texte": "Mafunda kumi. Kansi beno fwete vingila fioti.",
                 "fr": "Dix mille. Mais il faut attendre un peu.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988 + Bahati Michel"
               },
               {
                 "qui": "Mpova",
@@ -13974,12 +13974,12 @@
             {
               "mot": "kamio",
               "fr": "camion",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "mot": "nzila ya masini",
               "fr": "chemin de fer",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kisika ya bisi",
@@ -14002,7 +14002,7 @@
             "kuzunga",
             "kilometele",
             "kubeba",
-            "esanse",
+            "esansi",
             "kupusa"
           ],
           "scene": {
@@ -14265,7 +14265,7 @@
             {
               "texte": "Katuka na Matadi tii na Boma.",
               "fr": "De Matadi jusqu'à Boma.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Na moto, yo ke baka ngunga mosi.",
@@ -14704,7 +14704,7 @@
                 "qui": "Tata Mvemba",
                 "texte": "Mbote. Nkanu, kabula kumi na zole na bana tatu.",
                 "fr": "Bien. Nkanu, partage douze entre trois enfants.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Nkanu",
@@ -14717,12 +14717,12 @@
             {
               "texte": "Zole na tatu kele tanu.",
               "fr": "Deux et trois font cinq.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel"
             },
             {
               "texte": "Kabula mampa na bana zole.",
               "fr": "Partage le pain entre les deux enfants.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Sonika nimero na tablo.",
@@ -14736,7 +14736,7 @@
             {
               "texte": "Yika tanu na nkama mosi.",
               "fr": "Ajoute cinq à cent.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Bana yonso ya kalasi ke tanga.",
@@ -14894,7 +14894,7 @@
                 "qui": "Mama Nzuzi",
                 "texte": "Mafunda iya. Masiala, vutula mbongo na tata.",
                 "fr": "Quatre mille. Masiala, rends la monnaie au monsieur.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963 + Bahati Michel"
               },
               {
                 "qui": "Masiala",
@@ -14999,12 +14999,12 @@
             {
               "mot": "metele",
               "fr": "mètre (du français)",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
-              "mot": "kuteza",
-              "fr": "peser, mesurer",
-              "aVerifier": true
+              "mot": "kutesa kilo",
+              "fr": "peser",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "bunene",
@@ -15093,7 +15093,7 @@
             {
               "texte": "Katula tatu na kumi.",
               "fr": "Enlève trois de dix.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
             },
             {
               "texte": "Nsambwadi ke bikala.",
@@ -15527,16 +15527,16 @@
             {
               "texte": "Kinduku na beto kele ngolo.",
               "fr": "Notre amitié est solide.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + FSI Kituba 1963"
             },
             {
               "texte": "Luzolo ya mama kele nene.",
               "fr": "L'amour d'une mère est immense."
             },
             {
-              "texte": "Pesa bambuta luzitu.",
+              "texte": "Zitisa bambuta.",
               "fr": "Respecte les aînés.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Beto ke sepela kimpwanza na ngonda ya sambanu.",
@@ -15608,8 +15608,8 @@
             },
             {
               "mot": "lukwikilu",
-              "fr": "la foi, la confiance",
-              "aVerifier": true
+              "fr": "la foi",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "nzayilu",
@@ -15781,8 +15781,8 @@
           "plusLoin": [
             {
               "mot": "mawa",
-              "fr": "la pitié, la compassion",
-              "aVerifier": true
+              "fr": "le chagrin, la tristesse",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kuwa boma",
@@ -15795,7 +15795,7 @@
             {
               "mot": "lufwa",
               "fr": "la mort",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ]
         },
@@ -15910,7 +15910,7 @@
             {
               "texte": "Sambu na mono, kinduku kele kima ya nene.",
               "fr": "Pour moi, l'amitié, c'est quelque chose d'important.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Yo kele kieleka.",
@@ -16125,7 +16125,7 @@
                 "qui": "B",
                 "texte": "Mbote. Mono me lolula nge.",
                 "fr": "Bon. Je te pardonne.",
-                "aVerifier": true
+                "confirmePar": "Bahati Michel + Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "A",
@@ -16342,7 +16342,7 @@
             {
               "texte": "Makanda zole ke kutana bubu.",
               "fr": "Les deux familles se rencontrent aujourd'hui.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
             },
             {
               "texte": "Beto ke sambila Nzambi ntete.",
@@ -16532,7 +16532,7 @@
             {
               "texte": "Nge ke zaba kukina?",
               "fr": "Tu sais danser ?",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Yaya Nzolani ke kina ti bakala na yandi.",
@@ -16680,7 +16680,7 @@
                 "qui": "Mbuku",
                 "texte": "Matondo! Mono ta sumbila nge gato.",
                 "fr": "Merci ! Je t'achèterai un gâteau.",
-                "aVerifier": true
+                "confirmePar": "Bahati Michel + FSI Kituba 1963 + CELTA 1988"
               }
             ]
           },
@@ -16700,21 +16700,21 @@
             {
               "texte": "Mono ke tonda beno yonso.",
               "fr": "Je vous remercie tous.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Nge me mona bo?",
               "fr": "Tu les as vus ?"
             },
             {
-              "texte": "Beto ke zolela nge kiese mingi.",
+              "texte": "Beto ke zodila nge kiese mingi.",
               "fr": "Nous te souhaitons beaucoup de bonheur.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Sumbila yandi gato.",
               "fr": "Achète-lui un gâteau.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Feti ya mbote!",
@@ -16951,7 +16951,7 @@
                 "qui": "A",
                 "texte": "Ee. Nzambi sakumuna nge, mwana na mono.",
                 "fr": "Oui. Que Dieu te bénisse, mon fils.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988 + Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "B",
@@ -17144,8 +17144,8 @@
             },
             {
               "texte": "Nzo ya nkaka kele ya nyanga.",
-              "fr": "La maison de grand-père a un toit de paille.",
-              "aVerifier": true
+              "fr": "La maison de grand-père est en paille.",
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Bwala yai kele ya bankulu na beto.",
@@ -17168,7 +17168,7 @@
             {
               "texte": "Na mpimpa, bantu ke vukana na tiya.",
               "fr": "La nuit, les gens se rassemblent autour du feu.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
             },
             {
               "texte": "Bantu ya bwala ke zaba mfumu na bo.",
@@ -17494,9 +17494,9 @@
               "fr": "Le marché est là-bas, au bout de la rue."
             },
             {
-              "texte": "Tula saku vana.",
+              "texte": "Tula saki vana.",
               "fr": "Pose le sac là.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel + FSI Kituba 1963"
             },
             {
               "texte": "Lupitalu kele na bwala ve.",
@@ -17892,8 +17892,8 @@
               {
                 "qui": "Tata Wumba",
                 "texte": "Tala makaya ya nti yai. Beto fwete lunda mfinda.",
-                "fr": "Regardez les feuilles de cet arbre. Nous devons protéger la forêt.",
-                "aVerifier": true
+                "fr": "Regarde les feuilles de cet arbre. Nous devons protéger la forêt.",
+                "confirmePar": "FSI Kituba 1963 + CELTA 1988"
               },
               {
                 "qui": "Makanzu",
@@ -17939,7 +17939,7 @@
             {
               "texte": "Tata Wumba ke lunda mfinda ya Luki.",
               "fr": "Tata Wumba garde la forêt de Luki.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Zenga nti ve!",
@@ -18012,9 +18012,9 @@
               "aVerifier": true
             },
             {
-              "mot": "luwa",
+              "mot": "buwa",
               "fr": "le champignon",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "kinzenze",
@@ -18093,13 +18093,13 @@
                 "qui": "Nsumbu",
                 "texte": "Mama, mvindu kele mingi na nto!",
                 "fr": "Madame, il y a beaucoup de saletés à la source !",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
               },
               {
                 "qui": "Makanzu",
                 "texte": "Beto ta komba, ebuna beto ta sukula maboko ti sabuni.",
                 "fr": "On va balayer, puis on se lavera les mains au savon.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988 + Sene Mongaba, Bagó 2021 + FSI Kituba 1963"
               }
             ]
           },
@@ -18124,17 +18124,17 @@
             {
               "texte": "Masa ya nto kele ya mbote.",
               "fr": "L'eau de la source est bonne.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + CELTA 1988"
             },
             {
               "texte": "Sukula maboko ti sabuni.",
               "fr": "Lave-toi les mains avec du savon.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + Bahati Michel"
             },
             {
               "texte": "Mama ke sukula malonga.",
               "fr": "Maman rince les assiettes.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Beto ke komba lupangu konso suka.",
@@ -18143,12 +18143,12 @@
             {
               "texte": "Bana ke nata masa ya nto.",
               "fr": "Les enfants rapportent l'eau de la source.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Mvindu kele mingi na nto.",
               "fr": "Il y a beaucoup de saletés à la source.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
             }
           ],
           "situations": [
@@ -18279,7 +18279,7 @@
                 "qui": "Mama Nkanza",
                 "texte": "Beto sonika nsiku ya mfinda.",
                 "fr": "Écrivons les règles de la forêt.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Makanzu",
@@ -18298,7 +18298,7 @@
             {
               "texte": "Beto fwete lunda mfinda.",
               "fr": "Nous devons protéger la forêt.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Beto fwete kuna banti mingi.",
@@ -18307,7 +18307,7 @@
             {
               "texte": "Nge fwete losa mvindu na nzila ve.",
               "fr": "Tu ne dois pas jeter d'ordures dans la rue.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + CELTA 1988"
             },
             {
               "texte": "Bika kuzenga banti!",
@@ -18325,7 +18325,7 @@
             {
               "texte": "Beto fwete sukula maboko konso ntangu.",
               "fr": "Il faut toujours se laver les mains.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + CELTA 1988"
             },
             {
               "texte": "Nsiku yai kele ti mfunu.",
@@ -18744,7 +18744,7 @@
             {
               "texte": "Madia ya nzungu ya ntoto kele mbote.",
               "fr": "Ce qui cuit dans une marmite en terre est bon.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + FSI Kituba 1963"
             },
             {
               "texte": "Tiya ya mfuzi ke pia ngolo.",
@@ -18762,7 +18762,7 @@
             {
               "texte": "Kibende kele ngolo mingi.",
               "fr": "Le fer est très dur.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + FSI Kituba 1963"
             }
           ],
           "situations": [
@@ -18812,9 +18812,9 @@
           "exercices": [],
           "plusLoin": [
             {
-              "mot": "soka",
-              "fr": "la hache",
-              "aVerifier": true
+              "mot": "disoka",
+              "fr": "hache",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "nkonko",
@@ -18822,14 +18822,14 @@
               "aVerifier": true
             },
             {
-              "mot": "dikala",
+              "mot": "makala",
               "fr": "le charbon",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "mpemba",
-              "fr": "le kaolin, l'argile blanche",
-              "aVerifier": true
+              "fr": "la craie",
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ]
         },
@@ -18932,14 +18932,14 @@
               "aVerifier": true
             },
             {
-              "texte": "Pesa mono ntonga ti nsinga.",
+              "texte": "Pesa mono ntunga ti nsinga.",
               "fr": "Donne-moi l'aiguille et le fil.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Zenga lele ti sizo.",
               "fr": "Coupe le pagne avec les ciseaux.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988 + FSI Kituba 1963"
             },
             {
               "texte": "Mutungi ke pima nitu ti metele.",
@@ -19020,7 +19020,7 @@
             {
               "mot": "sanduku",
               "fr": "la caisse, la malle",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel"
             },
             {
               "mot": "mbeto ya mabaya",
@@ -19111,7 +19111,7 @@
             {
               "texte": "Nzungu yina mama sumbaka kele ya ntoto.",
               "fr": "La marmite que maman a achetée est en terre.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Muntu yina ke sala mesa kele menizie.",
@@ -19135,7 +19135,7 @@
             {
               "texte": "Bana yina ke longuka kisalu ta nunga.",
               "fr": "Les enfants qui apprennent un métier réussiront.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ],
           "fiche": "g-yina",
@@ -19345,7 +19345,7 @@
                 "qui": "B",
                 "texte": "Ntete, komba kisika ya kisalu. Na nima, mono ta monisa nge bisadilu.",
                 "fr": "D'abord, balaie l'atelier. Ensuite, je te montrerai les outils.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988"
               },
               {
                 "qui": "A",
@@ -19356,7 +19356,7 @@
                 "qui": "B",
                 "texte": "Ve! Malembe. Ntete nge fwete zaba kusadila bisadilu.",
                 "fr": "Non ! Doucement. D'abord, tu dois savoir te servir des outils.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "A",
@@ -19544,7 +19544,7 @@
             {
               "texte": "Kiamvu yai me beba.",
               "fr": "Ce pont est abîmé.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Potopoto kele mingi na nzila.",
@@ -19553,7 +19553,7 @@
             {
               "texte": "Tata ke tambusa kamio malembe.",
               "fr": "Papa conduit le camion doucement.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Beto fwete pusa kamio!",
@@ -19575,7 +19575,7 @@
             {
               "texte": "Kamio ke luta na zulu ya kiamvu.",
               "fr": "Le camion passe sur le pont.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             }
           ],
           "situations": [
@@ -19625,9 +19625,9 @@
           "exercices": [],
           "plusLoin": [
             {
-              "mot": "nzila ya kibende",
+              "mot": "nzila ya masini",
               "fr": "le chemin de fer",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "gudron",
@@ -19637,12 +19637,12 @@
             {
               "mot": "kutelemisa",
               "fr": "arrêter (un véhicule)",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "ntoto ya mbwaki",
               "fr": "la terre rouge",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             }
           ]
         },
@@ -19744,7 +19744,7 @@
             {
               "texte": "Beto ta sabuka nzadi na bwatu.",
               "fr": "Nous traverserons la rivière en pirogue.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Kana bima kele mingi, baleniele ta dinda.",
@@ -19834,7 +19834,7 @@
             {
               "mot": "motele",
               "fr": "le moteur",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "mot": "bato",
@@ -19895,7 +19895,7 @@
                 "qui": "Tata Kinzonzi",
                 "texte": "Mvula nokaka mingi, yo yina nzila me beba.",
                 "fr": "Il a beaucoup plu, c'est pourquoi la route est abîmée.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "Luvuezo",
@@ -19904,9 +19904,9 @@
               },
               {
                 "qui": "Tata Kinzonzi",
-                "texte": "Kiamvu me bwa. Kansi nzadi kele mbote.",
+                "texte": "Kiamvu me kubwa. Kansi nzadi kele mbote.",
                 "fr": "Le pont s'est effondré. Mais la rivière, elle, est bonne.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               }
             ]
           },
@@ -19922,12 +19922,12 @@
             {
               "texte": "Mvula nokaka mingi, yo yina nzila me beba.",
               "fr": "Il a beaucoup plu, c'est pourquoi la route est abîmée.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
-              "texte": "Kiamvu me bwa, yo yina beto ke vingila.",
+              "texte": "Kiamvu me kubwa, yo yina beto ke vingila.",
               "fr": "Le pont s'est effondré, c'est pourquoi nous attendons.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Kikuma ya mpasi yai kele inki?",
@@ -19965,7 +19965,7 @@
             {
               "situation": "Tu expliques au chauffeur d'une moto que le pont est tombé et que c'est pour ça que tout le monde attend.",
               "options": [
-                "Kiamvu me bwa, yo yina beto ke vingila.",
+                "Kiamvu me kubwa, yo yina beto ke vingila.",
                 "Kiamvu me bwa sambu beto ke vingila.",
                 "Kiamvu kele mpa, yo yina beto ke vingila."
               ],
@@ -20165,7 +20165,7 @@
                 "qui": "B",
                 "texte": "Mafunda makumi iya. Mono ta soba ntalu diaka ve.",
                 "fr": "Quarante mille. Je ne changerai plus le prix.",
-                "aVerifier": true
+                "confirmePar": "Bahati Michel"
               },
               {
                 "qui": "A",
@@ -20539,7 +20539,7 @@
             {
               "texte": "Ndandu ke bula bale ti banduku.",
               "fr": "Ndandu joue au foot avec ses amis.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Ekipe na beto kele ngolo.",
@@ -20697,7 +20697,7 @@
                 "qui": "Ndandu",
                 "texte": "Mavuela, nge ke zaba kubula bale?",
                 "fr": "Mavuela, tu sais jouer au foot ?",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "Mavuela",
@@ -20721,7 +20721,7 @@
             {
               "texte": "Mono ke zaba kubula bale.",
               "fr": "Je sais jouer au foot.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Nge ke zaba kusakana nzango?",
@@ -20731,7 +20731,7 @@
             {
               "texte": "Mono ke zaba kunwana ve.",
               "fr": "Je ne sais pas me battre.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Nge lenda kwisa na sitade lumingu?",
@@ -21094,7 +21094,7 @@
             "malaria",
             "mbembele",
             "mustikere",
-            "kukosola",
+            "kukosula",
             "pulupulu",
             "kuluka"
           ],
@@ -21162,7 +21162,7 @@
                 "qui": "Mama Kintoki",
                 "texte": "Yo lenda vanda malaria. Mbasi na suka, beto ta kwenda na lupitalu.",
                 "fr": "C'est peut-être le paludisme. Demain matin, on ira à l'hôpital.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               }
             ]
           },
@@ -21174,7 +21174,7 @@
             {
               "texte": "Mbembele ke nata malaria.",
               "fr": "Les moustiques donnent le paludisme.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Lala na nsi ya mustikere.",
@@ -21190,9 +21190,9 @@
               "aVerifier": true
             },
             {
-              "texte": "Mwana ke kosola mingi.",
+              "texte": "Mwana ke kosula mingi.",
               "fr": "L'enfant tousse beaucoup.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Yandi kele na pulupulu.",
@@ -21202,7 +21202,7 @@
             {
               "texte": "Wawa me luka madia yonso.",
               "fr": "Wawa a vomi tout son repas.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Nwa masa ya mbote mingi.",
@@ -21211,7 +21211,7 @@
             {
               "texte": "Mbembele kele mingi na mpimpa.",
               "fr": "Il y a beaucoup de moustiques la nuit.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Malaria kele maladi ya mbi.",
@@ -21269,7 +21269,7 @@
             {
               "mot": "kinini",
               "fr": "la quinine, le comprimé contre le paludisme",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel"
             },
             {
               "mot": "nitu ke pia",
@@ -21350,7 +21350,7 @@
                 "qui": "Tata Ndofula",
                 "texte": "Mbote, mama. Mbefo kele nani?",
                 "fr": "Bonjour, madame. Qui est le malade ?",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Mama Kintoki",
@@ -21379,7 +21379,7 @@
             {
               "texte": "Bambefo mingi ke vingila.",
               "fr": "Beaucoup de malades attendent.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Yandi ta baka piki.",
@@ -21409,7 +21409,7 @@
             {
               "texte": "Mbefo fwete pema mingi.",
               "fr": "Le malade doit beaucoup se reposer.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Dispanseri kele pene-pene ya nzo-nkanda.",
@@ -21468,7 +21468,7 @@
             {
               "mot": "dokotolo",
               "fr": "le docteur",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "mot": "bandeje",
@@ -21546,7 +21546,7 @@
                 "qui": "Tata Ndofula",
                 "texte": "Pesa yandi nkisi yai mbala tatu na kilumbu.",
                 "fr": "Donnez-lui ce médicament trois fois par jour.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "Mama Kintoki",
@@ -21570,7 +21570,7 @@
             {
               "texte": "Nwa nkisi yai mbala tatu na kilumbu.",
               "fr": "Prends ce médicament trois fois par jour.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Mina nkisi ti masa.",
@@ -21584,7 +21584,7 @@
             {
               "texte": "Sukula maboko ntangu yonso.",
               "fr": "Lave-toi toujours les mains.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Mbala mingi, bana ke bela na mvula.",
@@ -21604,7 +21604,7 @@
             {
               "texte": "Kwisa diaka na nima ya bilumbu tatu.",
               "fr": "Reviens dans trois jours.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             }
           ],
           "fiche": "g-frequence",
@@ -21814,7 +21814,7 @@
                 "qui": "B",
                 "texte": "Yandi nwaka nkisi mbala tatu na kilumbu, ntangu yonso.",
                 "fr": "Elle a pris le médicament trois fois par jour, sans oublier.",
-                "aVerifier": true
+                "confirmePar": "FSI Kituba 1963"
               },
               {
                 "qui": "A",
@@ -22046,7 +22046,7 @@
             {
               "texte": "Mono me yituka!",
               "fr": "Je suis surprise !",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Mpasi na ntima ta luta.",
@@ -22780,7 +22780,7 @@
                 "qui": "Mazola",
                 "texte": "Mbadu, mono kele ti diambu ya kinsweki.",
                 "fr": "Mbadu, j'ai un secret.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "Mbadu",
@@ -22814,9 +22814,9 @@
               "aVerifier": true
             },
             {
-              "texte": "Mono ke zola kutuba nge kinsweki.",
+              "texte": "Mono ke zola kutubila nge kinsweki.",
               "fr": "Je veux te dire un secret.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel"
             },
             {
               "texte": "Sweka yo, tuba yo na muntu ve.",
@@ -23796,7 +23796,7 @@
             {
               "texte": "Mama ke lunda mbongo konso ngonda.",
               "fr": "Maman met de l’argent de côté chaque mois.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Bebisa mbongo na nge ve.",
@@ -23835,7 +23835,7 @@
             {
               "texte": "Kana nge ke lunda mbongo, nge ta sumba.",
               "fr": "Si tu économises, tu pourras acheter.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             }
           ],
           "situations": [
@@ -24396,7 +24396,7 @@
             {
               "texte": "Lamusa mono na suka.",
               "fr": "Réveille-moi le matin.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Nzutu na mono me lemba.",
@@ -24603,7 +24603,7 @@
             {
               "texte": "Kizitu na yandi me kulumuka.",
               "fr": "Son poids a baissé.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Sukula maboko ti sabuni.",
@@ -25355,7 +25355,7 @@
                 "qui": "Tata Kimbembe",
                 "texte": "Dinanga, mama tubilaka mono nde nge kele ti diambu.",
                 "fr": "Dinanga, maman m'a dit que tu avais quelque chose à me dire.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988"
               },
               {
                 "qui": "Dinanga",
@@ -26333,7 +26333,7 @@
             {
               "texte": "Beto ke na kudia, binga mbasi.",
               "fr": "On est en train de manger, appelle demain.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Ndongala ke na kutala video.",
@@ -26342,7 +26342,7 @@
             {
               "texte": "Ntangu yai, mono ke na kisalu.",
               "fr": "En ce moment, je suis au travail.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Batri ke na kumana.",
@@ -26752,7 +26752,7 @@
             {
               "texte": "Nge ke yindula bilumbu ke kwisa?",
               "fr": "Tu penses à l'avenir ?",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Kivuvu ke pesa ngolo.",
@@ -26908,7 +26908,7 @@
                 "qui": "Tata Mbinda",
                 "texte": "Mbote. Tatamana kwisa. Kanga ntima.",
                 "fr": "Bien. Continue de venir. Tiens bon.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bago 2021"
               }
             ]
           },
@@ -27344,7 +27344,7 @@
                 "qui": "B",
                 "texte": "Matondo, tata! Nge ta vanda muntu ya ntete.",
                 "fr": "Merci, patron ! Tu seras le premier invité.",
-                "aVerifier": true
+                "confirmePar": "CELTA 1988"
               }
             ]
           },
@@ -27539,7 +27539,7 @@
             {
               "texte": "Beto ke sadisana na lupangu.",
               "fr": "Dans la parcelle, on s'entraide.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Kabila yandi ndambu ya mwamba.",
@@ -29371,7 +29371,7 @@
       "pluriel": "malala",
       "classe": "5/6 (di-/ma-)",
       "note": "Masa ya dilala : du jus d'orange.",
-      "aVerifier": true,
+      "confirmePar": "Bahati Michel",
       "image": "orange"
     },
     {
@@ -29500,7 +29500,7 @@
       "pluriel": "bambisi",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Désigne l'animal et sa viande. Mbisi ya mfinda : une bête de la forêt.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "viande"
     },
     {
@@ -30133,7 +30133,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kele ti divumu : être enceinte.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "ventre"
     },
     {
@@ -31462,7 +31462,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mwisi kele mingi : il y a beaucoup de fumée.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "kubwa",
@@ -31526,7 +31526,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mwana me zimbala : l'enfant s'est perdu. C'est la personne (ou la chose) elle-même qui disparaît.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kuzimbisa",
@@ -31539,7 +31539,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Perdre quelque chose : mono me zimbisa mbongo, j'ai perdu de l'argent. Comparer avec kuzimbala, se perdre.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kukanga",
@@ -31656,7 +31656,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Lele ya mbwaki : un pagne rouge. On entend aussi, selon les endroits, d'autres mots pour le rouge : demande autour de toi.",
-      "aVerifier": true
+      "confirmePar": "Bahati Michel"
     },
     {
       "id": "bule",
@@ -31671,7 +31671,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient du français « bleu ». Bule ya ndombe : bleu foncé, bleu marine, comme le bas de l'uniforme.",
-      "aVerifier": true
+      "confirmePar": "Bahati Michel"
     },
     {
       "id": "lele",
@@ -31697,7 +31697,7 @@
       "pluriel": "basimisi",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient du français. Simisi ya mpembe : la chemise blanche de l'uniforme.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "chemise"
     },
     {
@@ -31722,7 +31722,7 @@
       "pluriel": "bapantalo",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient du français. On entend aussi patalo.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "pantalon"
     },
     {
@@ -31749,7 +31749,7 @@
       "pluriel": "bampu",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Le mot ancien pour tout ce qui couvre la tête ; chez les Bakongo, la mpu était aussi la coiffe du chef.",
-      "aVerifier": true,
+      "confirmePar": "CELTA 1988",
       "image": "chapeau"
     },
     {
@@ -31782,7 +31782,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Le contraire de kulwata : katula mpu na nge, enlève ton chapeau. Sert aussi pour retirer une chose d'un endroit.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kumeka",
@@ -31887,7 +31887,7 @@
       "pluriel": "bansinga",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Le fil à coudre comme la corde : nsinga ya mpembe, du fil blanc.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "mbwa",
@@ -31979,7 +31979,7 @@
       "pluriel": "maki",
       "classe": "5/6 (di-/ma-)",
       "note": "On l'écrit aussi dyaki. Pluriel : maki, des œufs.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "oeuf"
     },
     {
@@ -32057,7 +32057,7 @@
       "pluriel": "bango",
       "classe": "1a/2 (Ø/ba-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kutambula",
@@ -32180,11 +32180,11 @@
       "pluriel": "bansungi",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Nsungi ya mvula : la saison des pluies. Beaucoup de gens disent aussi ntangu ya mvula, « le temps de la pluie ».",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
-      "id": "sivu",
-      "mot": "sivu",
+      "id": "kisivu",
+      "mot": "kisivu",
       "fr": "saison sèche",
       "autresFr": [
         "saison fraîche"
@@ -32193,7 +32193,7 @@
       "pluriel": null,
       "classe": null,
       "note": "La grande saison sèche, de juin à septembre, quand le ciel est gris et les matins frais.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "mupepe",
@@ -32251,7 +32251,7 @@
     {
       "id": "mwini",
       "mot": "mwini",
-      "fr": "lumière du jour",
+      "fr": "le soleil",
       "autresFr": [
         "soleil",
         "clarté"
@@ -32260,7 +32260,7 @@
       "pluriel": null,
       "classe": null,
       "note": "La clarté du soleil. Pour le soleil lui-même, on dit le plus souvent ntangu.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963 + Sene Mongaba, Bagó 2021",
       "image": "soleil"
     },
     {
@@ -32415,7 +32415,7 @@
     {
       "id": "kupela",
       "mot": "kupela",
-      "fr": "briller",
+      "fr": "s'allumer",
       "autresFr": [
         "s'allumer",
         "luire"
@@ -32424,7 +32424,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Bambwetete ke pela : les étoiles brillent.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "manga",
@@ -32447,7 +32447,7 @@
       "pluriel": "basavoka",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Le fruit, pas l'homme de loi ! Le même mot se dit en lingala.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "avocat"
     },
     {
@@ -32462,9 +32462,9 @@
       "image": "ananas"
     },
     {
-      "id": "dikondo",
-      "mot": "dikondo",
-      "fr": "banane plantain",
+      "id": "dinkondo",
+      "mot": "dinkondo",
+      "fr": "la banane",
       "autresFr": [
         "plantain",
         "banane"
@@ -32473,7 +32473,7 @@
       "pluriel": "makondo",
       "classe": "5/6 (di-/ma-)",
       "note": "La grosse banane qu'on cuit ou qu'on frit. Au pluriel, makondo.",
-      "aVerifier": true,
+      "confirmePar": "Bahati Michel",
       "image": "banane-plantain"
     },
     {
@@ -32602,7 +32602,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mafuta ya ngazi : l'huile de palme, l'huile rouge.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "malenge",
@@ -32629,7 +32629,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient de kuteka, vendre, avec -ila : vendre à quelqu'un, ou pour lui.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kusumbila",
@@ -32642,7 +32642,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient de kusumba, acheter : mono ta sumbila mama mampa, j'achèterai du pain pour maman.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kuyimbila",
@@ -32807,9 +32807,9 @@
       "note": "Tula mungwa : mets du sel. Tula yo na mesa : pose-le sur la table."
     },
     {
-      "id": "kukalinga",
-      "mot": "kukalinga",
-      "fr": "frire",
+      "id": "kukalanga",
+      "mot": "kukalanga",
+      "fr": "frire, faire frire",
       "autresFr": [
         "faire frire"
       ],
@@ -32817,7 +32817,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kukalinga makondo : faire frire des bananes plantains.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kuyoka",
@@ -32901,7 +32901,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kututa saka-saka : piler les feuilles de manioc au mortier.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "sukadi",
@@ -32911,7 +32911,7 @@
       "pluriel": null,
       "classe": null,
       "note": "On entend aussi sukali.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "sucre"
     },
     {
@@ -32951,7 +32951,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kukwenda kuloba : aller à la pêche.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "mulobi",
@@ -33066,7 +33066,7 @@
       "pluriel": "bansengo",
       "classe": "1a/2 (Ø/ba-)",
       "note": "L'outil de tous les champs du pays : une lame de fer au bout d'un manche court.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kulemba",
@@ -33101,7 +33101,7 @@
       "pluriel": "mabulu",
       "classe": "5/6 (di-/ma-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kutima",
@@ -33111,7 +33111,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kumanisa",
@@ -33178,7 +33178,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "moto",
@@ -33243,7 +33243,7 @@
       "pluriel": "bavelo",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient du français.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "velo"
     },
     {
@@ -33257,7 +33257,7 @@
       "pluriel": "batike",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient de l'anglais ou du français « ticket ».",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kuvingila",
@@ -33323,7 +33323,7 @@
       "pluriel": "bakilometele",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient du français. Beaucoup disent simplement « kilo » : bakilo kumi, dix kilomètres.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kubeba",
@@ -33341,8 +33341,8 @@
       "aVerifier": true
     },
     {
-      "id": "esanse",
-      "mot": "esanse",
+      "id": "esansi",
+      "mot": "esansi",
       "fr": "essence",
       "autresFr": [
         "carburant"
@@ -33351,7 +33351,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient du français. On dit aussi sans le e : sanse.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kupusa",
@@ -33361,7 +33361,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient du français. Kupusa bisi : pousser le bus.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "pulasi",
@@ -33399,7 +33399,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Pine me pasuka : le pneu a crevé.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "zero",
@@ -33445,7 +33445,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Yika tanu : ajoute cinq.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kukabula",
@@ -33485,7 +33485,7 @@
       "pluriel": "bakalasi",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient du français.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "kuvutula",
@@ -33509,7 +33509,7 @@
       "pluriel": "bamfuka",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Kele ti mfuka : avoir une dette. Kufuta mfuka : payer sa dette.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kudefa",
@@ -33542,7 +33542,7 @@
       "pluriel": "bandonga",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Kusala ndonga, kuvanda na ndonga : faire la queue.",
-      "aVerifier": true
+      "confirmePar": "Bahati Michel"
     },
     {
       "id": "litele",
@@ -33552,7 +33552,7 @@
       "pluriel": "balitele",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient du français.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kupima",
@@ -33576,7 +33576,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vukisa mbongo yonso : rassemble tout l'argent.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "mosi-mosi",
@@ -33653,7 +33653,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient de nduku, l'ami : le ki- devant en fait une idée.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "luzolo",
@@ -33731,7 +33731,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kele ti kiadi : être triste.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kubanga",
@@ -33757,7 +33757,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Le contraire de mbote. Kima ya mbi : une mauvaise chose.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "kuseka",
@@ -33779,7 +33779,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Ntembe kele ve : il n'y a pas de doute.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kubanza",
@@ -33844,7 +33844,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mono me lolula nge : je te pardonne.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kuzitisa",
@@ -33858,7 +33858,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient de luzitu, le respect.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "makwela",
@@ -33872,7 +33872,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Vient de kukwela, épouser. Feti ya makwela : la fête du mariage.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "dote",
@@ -34024,7 +34024,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot à mot « frapper les mains ».",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "kilumbu-ya-kubutuka",
@@ -34056,7 +34056,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Le verbe d'où vient matondo, merci. Mono ke tonda nge : je te remercie.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "kuzolela",
@@ -34102,7 +34102,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Nzambi sakumuna nge ! : que Dieu te bénisse ! Une formule qu'on entend souvent dans la bouche des parents.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "mfumu-ya-bwala",
@@ -34173,7 +34173,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kuvukisa, c'est rassembler les autres ; kuvukana, se rassembler soi-même, ensemble.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kartie",
@@ -34216,7 +34216,7 @@
       "pluriel": "bamagazini",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Du français, comme en lingala.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "boutique"
     },
     {
@@ -34265,7 +34265,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Un endroit tout proche, qu'on montre du doigt ou qui est près de celui qui écoute.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kintwadi",
@@ -34313,7 +34313,7 @@
       "pluriel": "bafololo",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Du français, comme en lingala.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "fleur"
     },
     {
@@ -34666,7 +34666,7 @@
       "pluriel": "basizo",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Du français.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "masini-ya-kutunga",
@@ -34689,7 +34689,7 @@
       "pluriel": "bametele",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Du français, comme kilometele.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kusadila",
@@ -34716,7 +34716,7 @@
       "pluriel": "bisadilu",
       "classe": "7/8 (ki-/bi-)",
       "note": "Ce qui sert à travailler, de kusadila.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kisalu-ya-maboko",
@@ -34777,7 +34777,7 @@
       "pluriel": "biamvu",
       "classe": "7/8 (ki-/bi-)",
       "note": "Beaucoup disent aussi pont, à la française. C'est aussi un nom de personne.",
-      "aVerifier": true,
+      "confirmePar": "FSI Kituba 1963",
       "image": "pont"
     },
     {
@@ -34800,7 +34800,7 @@
       "pluriel": "bakamio",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Du français.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "kukangama",
@@ -34829,7 +34829,7 @@
       "pluriel": null,
       "classe": null,
       "note": "De kutambula, marcher, avec -isa : faire marcher. Kutambusa kamio : conduire un camion.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "baleniele",
@@ -34926,7 +34926,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot à mot « c'est cela ». Il annonce la conséquence.",
-      "aVerifier": true
+      "confirmePar": "Bahati Michel"
     },
     {
       "id": "nkatu",
@@ -35128,7 +35128,7 @@
       "pluriel": "bambembele",
       "classe": "1a/2 (Ø/ba-)",
       "note": "C'est lui qui transmet le paludisme, la nuit.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "moustique"
     },
     {
@@ -35143,14 +35143,14 @@
       "image": "moustiquaire"
     },
     {
-      "id": "kukosola",
-      "mot": "kukosola",
+      "id": "kukosula",
+      "mot": "kukosula",
       "fr": "tousser",
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
       "note": "Mwana ke kosola : l'enfant tousse.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "pulupulu",
@@ -35170,7 +35170,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Yandi me luka : il a vomi.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "dispanseri",
@@ -35209,7 +35209,7 @@
       "pluriel": "bambefo",
       "classe": "1a/2 (Ø/ba-)",
       "note": "La personne malade. Vient de la même famille que kubela, être malade.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "piki",
@@ -35300,7 +35300,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kangula munoko ! : ouvre la bouche ! Le contraire de kukanga, fermer, attacher.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     },
     {
       "id": "mpasi-na-ntima",
@@ -35372,7 +35372,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mono me yituka ! : je suis surpris !",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "radio",
@@ -35876,7 +35876,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kulamuka avec -isa : faire se réveiller. Lamusa mono mbasi : réveille-moi demain.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "nzutu",
@@ -35899,7 +35899,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kupema (se reposer) avec -isa. Mpongi ke pemisa nzutu : le sommeil repose le corps.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "mpongi-ya-mbote",
@@ -35912,7 +35912,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Lala mpongi ya mbote ! : dors bien !",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kusala-sport",
@@ -35957,7 +35957,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kizitu ya nzutu : le poids du corps. Yo kele kizitu : c'est lourd.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kukikeba",
@@ -36515,7 +36515,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kusadisa avec -ana.",
-      "aVerifier": true
+      "confirmePar": "FSI Kituba 1963"
     },
     {
       "id": "ntima-ya-mbote",
@@ -36631,7 +36631,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kufunda muntu na mfumu ya kartie : porter l'affaire devant le chef de quartier.",
-      "aVerifier": true
+      "confirmePar": "CELTA 1988"
     }
   ],
   "grammaire": [
@@ -37844,9 +37844,9 @@
               "fr": "Si tu me suis, tu ne te perdras pas."
             },
             {
-              "texte": "Ntangu yandi bwaka, yandi dilaka mingi.",
+              "texte": "Ntangu yandi kubwaka, yandi dilaka mingi.",
               "fr": "Quand il est tombé, il a beaucoup pleuré.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + CELTA 1988"
             },
             {
               "texte": "Ntangu polisi kwisaka, muyibi tinaka.",
@@ -38149,9 +38149,9 @@
           "type": "exemples",
           "exemples": [
             {
-              "texte": "Sivu ke kuma na ngonda ya sambanu.",
+              "texte": "Kisivu ke kuma na ngonda ya sambanu.",
               "fr": "La saison sèche arrive en juin.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963 + CELTA 1988"
             },
             {
               "texte": "Yai kele mbala ya ntete.",
@@ -38253,7 +38253,7 @@
             {
               "texte": "Mono ta sumbila mama manga.",
               "fr": "J'achèterai une mangue pour maman.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988 + FSI Kituba 1963"
             },
             {
               "texte": "Beto ke yimbila Nzambi na dibundu.",
@@ -38420,7 +38420,7 @@
             {
               "texte": "Mono vandaka kuloba ntangu mvula yantikaka.",
               "fr": "Je pêchais quand la pluie a commencé.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + Bahati Michel"
             },
             {
               "texte": "Na nima, beto vutukaka na nzo.",
@@ -38501,7 +38501,7 @@
             {
               "texte": "Katuka na Matadi tii na Boma.",
               "fr": "De Matadi jusqu'à Boma.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Na moto, yo ke baka ngunga mosi.",
@@ -38705,7 +38705,7 @@
             {
               "texte": "Sambu na mono, kinduku kele kima ya nene.",
               "fr": "Pour moi, l'amitié, c'est important.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel + Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Nge ke banza inki?",
@@ -38803,12 +38803,12 @@
             {
               "texte": "Mono ke tonda beno yonso.",
               "fr": "Je vous remercie tous.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
-              "texte": "Beto ke zolela nge kiese mingi.",
+              "texte": "Beto ke zodila nge kiese mingi.",
               "fr": "Nous te souhaitons beaucoup de bonheur.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ]
         },
@@ -38845,7 +38845,7 @@
             [
               "vana",
               "là (tout près)",
-              "Tula saku vana.",
+              "Tula saki vana.",
               "Pose le sac là."
             ],
             [
@@ -38886,9 +38886,9 @@
               "fr": "Il n'y a pas d'hôpital au village."
             },
             {
-              "texte": "Tula saku vana.",
+              "texte": "Tula saki vana.",
               "fr": "Pose le sac là.",
-              "aVerifier": true
+              "confirmePar": "Bahati Michel + FSI Kituba 1963"
             }
           ]
         },
@@ -38965,7 +38965,7 @@
             {
               "texte": "Nge fwete losa mvindu na nzila ve.",
               "fr": "Tu ne dois pas jeter d'ordures dans la rue.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021 + CELTA 1988"
             },
             {
               "texte": "Bika kuzenga banti!",
@@ -39041,7 +39041,7 @@
             {
               "texte": "Nzungu yina mama sumbaka kele ya ntoto.",
               "fr": "La marmite que maman a achetée est en terre.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             },
             {
               "texte": "Muntu yina ke sala mesa kele menizie.",
@@ -39051,7 +39051,7 @@
             {
               "texte": "Bana yina ke longuka kisalu ta nunga.",
               "fr": "Les enfants qui apprennent un métier réussiront.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             }
           ]
         },
@@ -39131,9 +39131,9 @@
               "fr": "Parce qu'il a beaucoup plu."
             },
             {
-              "texte": "Kiamvu me bwa, yo yina beto ke vingila.",
+              "texte": "Kiamvu me kubwa, yo yina beto ke vingila.",
               "fr": "Le pont s'est effondré, c'est pourquoi nous attendons.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Ata nzila kele mbi, beto ta kuma.",
@@ -39212,7 +39212,7 @@
             {
               "texte": "Mono ke zaba kubula bale.",
               "fr": "Je sais jouer au foot.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Nge ke zaba kusakana nzango?",
@@ -39295,7 +39295,7 @@
             {
               "texte": "Nwa nkisi yai mbala tatu na kilumbu.",
               "fr": "Prends ce médicament trois fois par jour.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Lala na nsi ya mustikere konso mpimpa.",
@@ -39305,12 +39305,12 @@
             {
               "texte": "Sukula maboko ntangu yonso.",
               "fr": "Lave-toi toujours les mains.",
-              "aVerifier": true
+              "confirmePar": "FSI Kituba 1963"
             },
             {
               "texte": "Kwisa diaka na nima ya bilumbu tatu.",
               "fr": "Reviens dans trois jours.",
-              "aVerifier": true
+              "confirmePar": "CELTA 1988"
             }
           ]
         },

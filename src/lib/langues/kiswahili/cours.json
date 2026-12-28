@@ -9589,7 +9589,7 @@
             {
               "mot": "kikwembe",
               "fr": "pagne (au Katanga)",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "mot": "soksi",
@@ -14119,7 +14119,7 @@
             "kaskazini",
             "kusini",
             "mashariki",
-            "magaribi",
+            "magharibi",
             "ramani",
             "njia",
             "kusubiri",
@@ -20012,7 +20012,7 @@
                 "qui": "B",
                 "texte": "Leo saa kumi jioni, kama hali ya hewa ni nzuri.",
                 "fr": "Aujourd'hui à seize heures, si le temps est beau.",
-                "aVerifier": true
+                "confirmePar": "Active Introduction to Swahili 1966"
               },
               {
                 "qui": "A",
@@ -23932,7 +23932,7 @@
                 "qui": "B",
                 "texte": "Hapana. Mama anaomba kukopa mpaka mwisho wa mwezi.",
                 "fr": "Non. Maman demande à prendre à crédit jusqu'à la fin du mois.",
-                "aVerifier": true
+                "confirmePar": "Active Introduction to Swahili 1966"
               },
               {
                 "qui": "A",
@@ -26284,7 +26284,7 @@
                 "qui": "A",
                 "texte": "Vizuri. Na uniacie simu hapa usiku.",
                 "fr": "Bien. Et tu me laisses le téléphone ici la nuit.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "B",
@@ -26756,7 +26756,7 @@
             {
               "mot": "cuo ca ufundi",
               "fr": "institut technique",
-              "aVerifier": true
+              "confirmePar": "Swahili Language Handbook 1967"
             }
           ]
         },
@@ -29210,7 +29210,7 @@
       "pluriel": "nyanya",
       "classe": "9/10 (n-)",
       "note": "Au marché, à Lubumbashi comme à Goma, beaucoup disent simplement « tomate ».",
-      "aVerifier": true,
+      "confirmePar": "Swahili Language Handbook 1967",
       "image": "tomate"
     },
     {
@@ -30029,7 +30029,7 @@
       "pluriel": null,
       "classe": null,
       "note": "C'est la partie du corps qui « fait mal à moi » : kicwa kinaniuma, la tête me fait mal. Au Congo, on entend souvent « kicwa inaniuma », avec i- pour toutes les parties du corps.",
-      "aVerifier": true
+      "confirmePar": "Peace Corps 1979"
     },
     {
       "id": "kuumwa",
@@ -30139,7 +30139,7 @@
       "pluriel": "hospitali",
       "classe": "9/10 (n-)",
       "note": "Au Congo, on entend aussi « lopitali », venu de « l'hôpital ».",
-      "aVerifier": true,
+      "confirmePar": "Active Introduction to Swahili 1966",
       "image": "hopital"
     },
     {
@@ -30413,7 +30413,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Au Congo, on dit aussi « juu ya nini ? » ; à Lubumbashi, « parce que » français remplace volontiers « kwa sababu ».",
-      "aVerifier": true
+      "confirmePar": "Swahili Learners Reference Grammar 2001"
     },
     {
       "id": "samahani",
@@ -30440,7 +30440,7 @@
       "pluriel": "pikipiki",
       "classe": "9/10 (n-)",
       "note": "Le mot standard. À Goma et à Bukavu, on dit surtout « moto ».",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bagó 2021",
       "image": "moto"
     },
     {
@@ -30680,7 +30680,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Au présent, on emploie ni (être quelque chose) ou -ko (être quelque part). Kuwa sert pour le passé et le futur : nilikuwa (j'étais), nitakuwa (je serai). Dans le Kivu, le futur s'entend souvent « ndakuwa ».",
-      "aVerifier": true
+      "confirmePar": "Swahili Language Handbook 1967"
     },
     {
       "id": "mpira",
@@ -33235,8 +33235,8 @@
       "note": "Là où le soleil se lève. L'Afrique de l'Est : Afrika Mashariki."
     },
     {
-      "id": "magaribi",
-      "mot": "magaribi",
+      "id": "magharibi",
+      "mot": "magharibi",
       "standard": "magharibi",
       "fr": "ouest",
       "autresFr": [
@@ -33246,7 +33246,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Là où le soleil se couche. Le mot désigne aussi le moment du coucher du soleil.",
-      "aVerifier": true
+      "confirmePar": "Active Introduction to Swahili 1966"
     },
     {
       "id": "ramani",
@@ -35167,7 +35167,7 @@
       "pluriel": "malori",
       "classe": "5/6 (ji-/ma-)",
       "note": "On entend aussi « kamio », du français camion.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kukwama",
@@ -36015,7 +36015,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kukumbatia",
@@ -36386,7 +36386,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Emprunter de l'argent, ou prendre une marchandise qu'on paiera plus tard.",
-      "aVerifier": true
+      "confirmePar": "Swahili Learners Reference Grammar 2001"
     },
     {
       "id": "kukopesha",
@@ -36581,7 +36581,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Peace Corps 1979"
     },
     {
       "id": "kinywaji",
@@ -36629,7 +36629,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kuvuta sigara : fumer une cigarette, mot à mot « tirer sur la cigarette ».",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "sigara",
@@ -36639,7 +36639,7 @@
       "pluriel": "sigara",
       "classe": "9/10 (n-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Active Introduction to Swahili 1966"
     },
     {
       "id": "kunawa",
@@ -36661,7 +36661,7 @@
       "pluriel": "sabuni",
       "classe": "9/10 (n-)",
       "note": null,
-      "aVerifier": true,
+      "confirmePar": "Swahili Language Handbook 1967",
       "image": "savon"
     },
     {
@@ -36710,7 +36710,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Ne change pas : kinywaji bora, maji bora. Ni bora… : il vaut mieux…",
-      "aVerifier": true
+      "confirmePar": "Peace Corps 1979"
     },
     {
       "id": "kuaca",
@@ -36756,7 +36756,7 @@
       "pluriel": null,
       "classe": "9/10 (n-)",
       "note": "Kuomba ruhusa : demander la permission.",
-      "aVerifier": true
+      "confirmePar": "Swahili Language Handbook 1967"
     },
     {
       "id": "kuruhusu",
@@ -36985,7 +36985,7 @@
       "pluriel": "betri",
       "classe": "9/10 (n-)",
       "note": "Betri imeisha : la batterie est à plat.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kucaji",
@@ -37062,7 +37062,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kupoteza",
@@ -37405,7 +37405,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Emprunter un objet qu'on rendra : une marmite, un seau. Pour l'argent, on dit plutôt kukopa (unité 30).",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kusumbua",

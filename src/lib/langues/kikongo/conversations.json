@@ -1198,7 +1198,7 @@
           "qui": "Ntoni",
           "texte": "Mono lenda sadisa yandi?",
           "fr": "Je peux l'aider ?",
-          "aVerifier": true,
+          "confirmePar": "Bahati Michel",
           "reponses": [
             {
               "texte": "Ee, mbote mingi! Nge ta komba ti yandi.",
@@ -1298,7 +1298,7 @@
         "qui": "Ntoni",
         "texte": "Lala mbote, Lukau!",
         "fr": "Bonne nuit, Lukau !",
-        "aVerifier": true
+        "confirmePar": "FSI Kituba 1963"
       }
     },
     {

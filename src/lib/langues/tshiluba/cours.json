@@ -831,7 +831,7 @@
                 "qui": "B",
                 "texte": "Waya bimpe, Kabeya !",
                 "fr": "Au revoir, Kabeya, rentre bien !",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               }
             ]
           },
@@ -1688,7 +1688,7 @@
                 "qui": "B",
                 "texte": "Waya bimpe, Kanku !",
                 "fr": "Au revoir, Kanku !",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               }
             ]
           },
@@ -3110,7 +3110,7 @@
               "variantesFr": [
                 "Ce n'est pas cher !"
               ],
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Ndi mfuta cinunu.",
@@ -3272,7 +3272,7 @@
                 "qui": "Mbuyi",
                 "texte": "Mmushinga mutekete ! Ndi nsumba.",
                 "fr": "C'est bon marché ! J'achète.",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               }
             ]
           },
@@ -3719,9 +3719,9 @@
               "fr": "un haricot (pluriel : nkunde)"
             },
             {
-              "mot": "kukanga",
-              "fr": "frire, griller",
-              "aVerifier": true
+              "mot": "kukalanga",
+              "fr": "frire",
+              "confirmePar": "Sene Mongaba, Bago 2021"
             }
           ]
         },
@@ -3957,7 +3957,7 @@
             {
               "texte": "Tudi basue tumbele.",
               "fr": "Nous voulons des arachides.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Bana badi ne nyota.",
@@ -4208,7 +4208,7 @@
                 "qui": "A",
                 "texte": "Kudi munyinyi anyi ?",
                 "fr": "Il y a de la viande ?",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "B",
@@ -5076,7 +5076,7 @@
                 "qui": "A",
                 "texte": "Pashishe, sunaku mayi ku musulu.",
                 "fr": "Ensuite, va puiser de l'eau à la rivière.",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "B",
@@ -6256,7 +6256,7 @@
             {
               "mot": "buatu",
               "fr": "bateau",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bago 2021"
             }
           ]
         },
@@ -6724,7 +6724,7 @@
                 "qui": "B",
                 "texte": "Ah ! Ki nkule to, mpabuipi.",
                 "fr": "Ah ! Ce n'est pas loin, c'est tout près.",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "B",
@@ -7781,12 +7781,12 @@
             {
               "texte": "Mulongeshi udi ufunda ku cibasa.",
               "fr": "L'enseignant écrit au tableau.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Ndi musue kujikija cilongelu.",
               "fr": "Je veux terminer l'école.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Udi ufunda mu kaye anyi ?",
@@ -8119,7 +8119,7 @@
             {
               "mot": "lukasu",
               "fr": "houe",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "mot": "kuloba",
@@ -8953,7 +8953,7 @@
             {
               "mot": "kuluangana",
               "fr": "se battre",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bago 2021"
             },
             {
               "mot": "mvita",
@@ -9012,7 +9012,7 @@
             {
               "texte": "Ngambuluishaku, mamu !",
               "fr": "Aide-moi, maman, s'il te plaît !",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             }
           ],
           "fiche": "g-objets",
@@ -9174,7 +9174,7 @@
                 "qui": "Kapinga",
                 "texte": "Ngambuluishaku, mamu !",
                 "fr": "Aide-moi, maman, s'il te plaît !",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "Mamu Kanku",
@@ -10646,9 +10646,9 @@
               "fr": "miel"
             },
             {
-              "mot": "mbowo",
+              "mot": "mbowa",
               "fr": "buffle",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bago 2021"
             }
           ]
         },
@@ -11735,7 +11735,7 @@
                 "qui": "A",
                 "texte": "Mvula udi uloka dituku dionso ?",
                 "fr": "Il pleut tous les jours ?",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "B",
@@ -11912,8 +11912,8 @@
             "divoka",
             "dimuma",
             "dikonde",
-            "matamata",
-            "nsapola"
+            "tumata",
+            "ditungulu"
           ],
           "phrases": [
             {
@@ -12901,7 +12901,7 @@
             "kuboba",
             "kukosa",
             "kutua",
-            "kukanga",
+            "kukalanga",
             "kutemesha",
             "kuosha"
           ],
@@ -13882,7 +13882,7 @@
           "type": "grammaire",
           "nouveaux": [
             "lukasu",
-            "cisui",
+            "cisuyi",
             "bua",
             "kunyima"
           ],
@@ -14689,7 +14689,7 @@
             {
               "texte": "Tudi tushala meba asatu mu bisi.",
               "fr": "Nous restons trois heures dans le bus.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Ndi mfuma ku Mbujimayi.",
@@ -15127,9 +15127,9 @@
               "fr": "Papa a cinquante ans."
             },
             {
-              "texte": "Mu kalasa kudi balongi makumi asatu.",
+              "texte": "Mu kalasa mudi balongi makumi asatu.",
               "fr": "Il y a trente élèves dans la classe.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Diampa dia nkama ibidi.",
@@ -15457,7 +15457,7 @@
           "type": "grammaire",
           "nouveaux": [
             "kupingaja",
-            "falanga",
+            "mfwalanga",
             "wa-kumpala",
             "wa-ndekelu"
           ],
@@ -17002,7 +17002,7 @@
                 "qui": "Mamu Ngalula",
                 "texte": "Bantu bonso, jayi !",
                 "fr": "Tout le monde, dansez !",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               }
             ]
           },
@@ -18662,7 +18662,7 @@
             {
               "mot": "kusabisha mayi",
               "fr": "faire bouillir l'eau",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "mot": "kuosha bisonsa",
@@ -19406,7 +19406,7 @@
                 "qui": "Ilunga",
                 "texte": "Kaku, ndongeshaku !",
                 "fr": "Grand-mère, apprends-moi, s'il te plaît !",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               }
             ]
           },
@@ -19470,7 +19470,7 @@
             {
               "mot": "nyingu ya buloba",
               "fr": "les marmites en terre",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bago 2021"
             },
             {
               "mot": "kuluka nsuki",
@@ -21599,7 +21599,7 @@
             {
               "texte": "Muana udi ukosola.",
               "fr": "L'enfant tousse.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bago 2021"
             },
             {
               "texte": "Tudi tulala mu bukondo bua tumue.",
@@ -21630,7 +21630,7 @@
             {
               "texte": "Muana udi ukosola butuku.",
               "fr": "L'enfant tousse la nuit.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bago 2021"
             }
           ],
           "exercices": [],
@@ -21687,7 +21687,7 @@
                 "qui": "Bitota",
                 "texte": "Mamu, Tshimanga udi ukosola.",
                 "fr": "Maman, Tshimanga tousse.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bago 2021"
               },
               {
                 "qui": "Mamu Mulanga",
@@ -22460,7 +22460,7 @@
             {
               "texte": "Mpala wa Kaku udi ne disanka.",
               "fr": "Le visage de grand-mère est joyeux.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Ndi mubungame be.",
@@ -24194,7 +24194,7 @@
             {
               "texte": "Mutanda udi usombesha bantu makuta.",
               "fr": "Mutanda prête de l'argent aux gens.",
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bago 2021"
             },
             {
               "texte": "Ndi ne cia kufuta dibanza.",
@@ -25046,7 +25046,7 @@
                 "qui": "Kalonji",
                 "texte": "Tudi tunaya manaya dinda dionso.",
                 "fr": "Nous faisons du sport chaque matin.",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "Mutombo",
@@ -25787,7 +25787,7 @@
             {
               "texte": "Udi ne cia kupingana kumpala kua butuku.",
               "fr": "Tu dois rentrer avant la nuit.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             }
           ],
           "exercices": [],
@@ -26207,7 +26207,7 @@
                 "qui": "B",
                 "texte": "Bimpe. Kadi pingana kumpala kua butuku.",
                 "fr": "Bien. Mais rentre avant la nuit.",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "A",
@@ -26615,7 +26615,7 @@
                 "qui": "Luiza",
                 "texte": "Udi umona filme butuku ?",
                 "fr": "Tu regardes des films la nuit ?",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "Kasonga",
@@ -26738,7 +26738,7 @@
             {
               "texte": "Kasonga udi uenzela kaku mudimu.",
               "fr": "Kasonga travaille pour grand-mère.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             }
           ],
           "fiche": "g-applicatif",
@@ -27388,7 +27388,7 @@
                 "qui": "Tshiela",
                 "texte": "Mamu, ndi nkeba mudimu.",
                 "fr": "Tante, je cherche du travail.",
-                "aVerifier": true
+                "confirmePar": "Sene Mongaba, Bago 2021"
               },
               {
                 "qui": "Mamu Ntumba",
@@ -27400,7 +27400,7 @@
                 "qui": "Mamu Ntumba",
                 "texte": "Udi ne bena mudimu basatu.",
                 "fr": "Il a trois employés.",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               }
             ]
           },
@@ -28313,12 +28313,12 @@
             {
               "texte": "Cinudi nuenza cidi cimpe.",
               "fr": "Ce que vous faites est bien.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Ndi mumanye cidibu benza.",
               "fr": "Je sais ce qu'ils font.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             }
           ],
           "fiche": "g-relatif",
@@ -28554,9 +28554,9 @@
               },
               {
                 "qui": "A",
-                "texte": "Ciena bimpe to. Mutoyi butuku buonso !",
+                "texte": "Ciena bimpe to. Mutoyi butuku bonso !",
                 "fr": "Je ne vais pas bien. Du bruit toute la nuit !",
-                "aVerifier": true
+                "confirmePar": "Peace Corps, Ciluba 1986"
               },
               {
                 "qui": "B",
@@ -28913,7 +28913,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot à mot « va bien ». C'est la réponse de celui qui reste à « Shala bimpe ».",
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "netumonangane",
@@ -29523,7 +29523,7 @@
       "pluriel": null,
       "classe": null,
       "note": "La sœur de ton père : mot à mot « le père femme ».",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "tatu-mukulu",
@@ -30972,7 +30972,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot à mot « du côté des hommes ».",
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "ku-dia-bakaji",
@@ -30982,7 +30982,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot à mot « du côté des femmes ».",
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "pabuipi",
@@ -31145,7 +31145,7 @@
         "fr": "Va tout droit jusqu'à l'église."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "ndi-mua",
@@ -31476,7 +31476,7 @@
       "pluriel": null,
       "classe": "7 (ci-)",
       "note": "ku cibasa : au tableau.",
-      "aVerifier": true,
+      "confirmePar": "Peace Corps, Ciluba 1986",
       "image": "tableau-noir"
     },
     {
@@ -31490,7 +31490,7 @@
       "pluriel": "bilongelu",
       "classe": "7/8 (ci-/bi-)",
       "note": "Le mot ciluba pour l'établissement scolaire ; dans la conversation, on dit très souvent kalasa.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "ecole"
     },
     {
@@ -32055,7 +32055,7 @@
         "fr": "Mon pagne est blanc."
       },
       "note": "S'accorde avec le nom : cilamba citoke, bilamba bitoke. Veut aussi dire « propre ». On entend aussi la forme -toka : bisabata bitoka.",
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "mufike",
@@ -32073,7 +32073,7 @@
         "fr": "Une chèvre noire."
       },
       "note": "S'accorde : cifike, bifike. Se dit aussi des couleurs sombres et d'un habit sale. On entend aussi -fika.",
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "mukunze",
@@ -32212,7 +32212,7 @@
         "fr": "Mes chaussures sont petites."
       },
       "note": "On parle presque toujours au pluriel : bisabata, les chaussures.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "chaussures"
     },
     {
@@ -32400,7 +32400,7 @@
         "fr": "Le chat dort sur la chaise."
       },
       "note": "On entend aussi mpushi, emprunté à l’anglais « pussy ».",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "chat"
     },
     {
@@ -32633,7 +32633,7 @@
         "fr": "Les moustiques sont dans la maison."
       },
       "note": null,
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "moustique"
     },
     {
@@ -32648,7 +32648,7 @@
       "pluriel": "bishi",
       "classe": "7/8 (ci-/bi-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "mukila",
@@ -33066,8 +33066,8 @@
       "image": "banane-plantain"
     },
     {
-      "id": "matamata",
-      "mot": "matamata",
+      "id": "tumata",
+      "mot": "tumata",
       "fr": "tomate",
       "autresFr": [
         "tomates"
@@ -33076,18 +33076,18 @@
       "pluriel": null,
       "classe": "6 (ma-)",
       "note": "Venu du portugais. La même forme sert pour une ou plusieurs tomates.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "tomate"
     },
     {
-      "id": "nsapola",
-      "mot": "nsapola",
+      "id": "ditungulu",
+      "mot": "ditungulu",
       "fr": "oignon",
       "nature": "nom",
-      "pluriel": "nsapola",
+      "pluriel": "ditungulu",
       "classe": "9/10 (n-/n-)",
       "note": null,
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "oignon"
     },
     {
@@ -33152,7 +33152,7 @@
         "fr": "Le maïs pousse."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "bukula",
@@ -33256,7 +33256,7 @@
         "fr": "Je vends du maïs."
       },
       "note": "De kusumba, acheter : mot à mot « faire acheter ». Tu connais aussi kupana, vendre.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "nyingu",
@@ -33287,7 +33287,7 @@
       "pluriel": "mbabula",
       "classe": "9/10 (n-/n-)",
       "note": "Le réchaud en métal où l’on brûle du charbon de bois. Le mot est le même dans tout le Congo.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "mbabula"
     },
     {
@@ -33312,7 +33312,7 @@
       "pluriel": "nkutu",
       "classe": "9/10 (n-/n-)",
       "note": null,
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "cuillere"
     },
     {
@@ -33445,8 +33445,8 @@
       "note": null
     },
     {
-      "id": "kukanga",
-      "mot": "kukanga",
+      "id": "kukalanga",
+      "mot": "kukalanga",
       "fr": "frire",
       "autresFr": [
         "faire frire",
@@ -33616,7 +33616,7 @@
       "pluriel": "ndobo",
       "classe": "9/10 (n-/n-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "mukinda",
@@ -33673,7 +33673,7 @@
         "fr": "Papa Ilunga chasse dans la forêt."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "cilembi",
@@ -33693,7 +33693,7 @@
       "pluriel": "bingoma",
       "classe": "7/8 (ci-/bi-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "difuma",
@@ -33774,14 +33774,14 @@
       "note": null
     },
     {
-      "id": "cisui",
-      "mot": "cisui",
+      "id": "cisuyi",
+      "mot": "cisuyi",
       "fr": "hache",
       "nature": "nom",
       "pluriel": "bisui",
       "classe": "7/8 (ci-/bi-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "bua",
@@ -33838,7 +33838,7 @@
       "pluriel": null,
       "classe": "6 (ma-)",
       "note": "Un régal au Kasaï : on les ramasse en forêt, puis on les fait sécher ou frire.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "bisi",
@@ -33856,7 +33856,7 @@
         "fr": "Je vais à Kananga en bus."
       },
       "note": "Emprunté au français « bus ».",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "taxi-bus"
     },
     {
@@ -33870,7 +33870,7 @@
       "pluriel": "moto",
       "classe": "9/10 (n-)",
       "note": "Emprunté au français.",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "moto"
     },
     {
@@ -34040,7 +34040,7 @@
         "fr": "Le marché est au milieu de la ville."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "kuinshi",
@@ -34091,7 +34091,7 @@
         "fr": "Regarde à droite."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "munyi",
@@ -34367,20 +34367,20 @@
         "fr": "Rends-moi mon argent, s'il te plaît."
       },
       "note": "De kupingana, revenir : « faire revenir ».",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
-      "id": "falanga",
-      "mot": "falanga",
+      "id": "mfwalanga",
+      "mot": "mfwalanga",
       "fr": "franc",
       "autresFr": [
         "argent"
       ],
       "nature": "nom",
-      "pluriel": "falanga",
+      "pluriel": "mfwalanga",
       "classe": "9/10 (n-)",
       "note": "Le franc congolais. On dit aussi tout simplement makuta.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "wa-kumpala",
@@ -34421,7 +34421,7 @@
         "fr": "L'argent manque."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "ditalala",
@@ -34713,7 +34713,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "luse",
@@ -35033,7 +35033,7 @@
       "pluriel": null,
       "classe": "11 (lu-)",
       "note": "Le programme dit : se marier, c’est une joie pour la famille et un honneur pour les parents.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "mfumu",
@@ -35417,7 +35417,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Kutula bowa : cueillir des champignons.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "dileji",
@@ -35972,7 +35972,7 @@
         "fr": "Papa va au marché à vélo."
       },
       "note": "Dans le programme, dikalu désigne surtout le vélo ; makalu peut aussi dire « les véhicules ».",
-      "aVerifier": true,
+      "confirmePar": "Sene Mongaba, Bago 2021",
       "image": "velo"
     },
     {
@@ -36162,7 +36162,7 @@
         "fr": "Ce que je préfère, c’est le train."
       },
       "note": "Nkuimpe kutamba : c’est vraiment beau.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "mushindu",
@@ -36280,7 +36280,7 @@
         "fr": "Elles frappent dans leurs mains."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kansokomansokoma",
@@ -36517,7 +36517,7 @@
         "fr": "L'enfant tousse."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "bukondo-bua-tumue",
@@ -37344,7 +37344,7 @@
         "fr": "Mutanda prête de l'argent aux gens."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bago 2021"
     },
     {
       "id": "kufuta-dibanza",
@@ -37404,7 +37404,7 @@
         "fr": "Cet argent ne suffit pas."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "Peace Corps, Ciluba 1986"
     },
     {
       "id": "ndambu-wa-makuta",
@@ -39489,7 +39489,7 @@
             {
               "texte": "Ngambuluishaku, mamu !",
               "fr": "Aide-moi, maman, s’il te plaît !",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Ngambuluishayi !",
@@ -40184,7 +40184,7 @@
             {
               "texte": "Tudi tushala meba asatu mu bisi.",
               "fr": "Nous restons trois heures dans le bus.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Moto udi wenda ne lubilu.",
@@ -41634,7 +41634,7 @@
             {
               "texte": "Kasonga udi uenzela kaku mudimu.",
               "fr": "Kasonga travaille pour grand-mère.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             }
           ]
         },
@@ -41815,12 +41815,12 @@
             {
               "texte": "Cinudi nuenza cidi cimpe.",
               "fr": "Ce que vous faites est bien.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             },
             {
               "texte": "Ndi mumanye cidibu benza.",
               "fr": "Je sais ce qu'ils font.",
-              "aVerifier": true
+              "confirmePar": "Peace Corps, Ciluba 1986"
             }
           ]
         },

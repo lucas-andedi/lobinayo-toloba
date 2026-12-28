@@ -6352,11 +6352,11 @@
             },
             {
               "texte": "Motuka etelemi.",
-              "fr": "Le bus s'est arrêté.",
+              "fr": "Le véhicule s'est arrêté.",
               "variantesFr": [
                 "La voiture s'est arrêtée."
               ],
-              "aVerifier": true
+              "confirmePar": "Sene Mongaba, Bagó 2021"
             },
             {
               "texte": "Ndako ya Nzambe ezali mosika te.",
@@ -6429,8 +6429,8 @@
               {
                 "qui": "Le wewa",
                 "texte": "Te, ezali penepene. Kende liboso.",
-                "fr": "Non, c'est tout près. Va tout droit.",
-                "aVerifier": true
+                "fr": "Non, c'est tout près. Avance.",
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               }
             ]
           },
@@ -8499,8 +8499,8 @@
               {
                 "qui": "B",
                 "texte": "Okobeta libanga lokola bilenge mingi ya Kinshasa?",
-                "fr": "Tu vas te débrouiller comme beaucoup de jeunes de Kinshasa ?",
-                "aVerifier": true
+                "fr": "Tu vas bosser dur comme beaucoup de jeunes de Kinshasa ?",
+                "confirmePar": "Sene Mongaba, Bagó 2021"
               },
               {
                 "qui": "A",
@@ -15178,7 +15178,7 @@
                 "qui": "A",
                 "texte": "Ekozwa miniti boni?",
                 "fr": "Ça prend combien de minutes ?",
-                "aVerifier": true
+                "confirmePar": "OIF (Ngalasso-Mwatha)"
               },
               {
                 "qui": "B",
@@ -18040,8 +18040,8 @@
             },
             {
               "mot": "mosenzi",
-              "fr": "villageois (souvent moqueur, en ville)",
-              "aVerifier": true
+              "fr": "rustre, personne sans manières",
+              "confirmePar": "OIF (Ngalasso-Mwatha)"
             }
           ]
         },
@@ -21069,7 +21069,7 @@
             "ekipi",
             "mobeti-ndembo",
             "kolendisa",
-            "mosakani",
+            "mosani",
             "kobunda"
           ],
           "phrases": [
@@ -21985,8 +21985,8 @@
             },
             {
               "mot": "kalati ya mangbele",
-              "fr": "le carnet de vaccination",
-              "aVerifier": true
+              "fr": "la carte de vaccination",
+              "confirmePar": "OIF (Ngalasso-Mwatha)"
             },
             {
               "mot": "kozwa ntonga",
@@ -25269,7 +25269,7 @@
           "type": "dialogue",
           "nouveaux": [
             "nzoto-kolongono",
-            "bokolongono"
+            "bokolongonu"
           ],
           "phrases": [],
           "dialogue": {
@@ -31639,7 +31639,7 @@
     {
       "id": "kobeta-libanga",
       "mot": "kobeta libanga",
-      "fr": "se débrouiller",
+      "fr": "bosser, travailler dur",
       "autresFr": [
         "faire des petits boulots",
         "se battre pour vivre"
@@ -31648,7 +31648,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot à mot « frapper la pierre ». Se dit de ceux qui gagnent leur vie au jour le jour.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kasi",
@@ -32212,7 +32212,7 @@
       "pluriel": "bikoti",
       "classe": "7/8 (e-/bi-)",
       "note": null,
-      "aVerifier": true,
+      "confirmePar": "OIF (Ngalasso-Mwatha)",
       "image": "chapeau"
     },
     {
@@ -33714,7 +33714,7 @@
         "fr": "Nous irons pêcher."
       },
       "note": "Même écriture que koloba, parler, mais pas le même ton. On dit « koloba mbisi » : avec le poisson, aucun doute possible.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "mobomi-mbisi",
@@ -35310,7 +35310,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Le jeu du soir avec le grand-père, dans le livre de lecture de 3e année : il pose une devinette, les enfants cherchent la réponse.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "engumba",
@@ -35546,7 +35546,7 @@
     {
       "id": "fulu",
       "mot": "fulu",
-      "fr": "tas d'ordures",
+      "fr": "poubelle",
       "autresFr": [
         "dépotoir",
         "poubelle"
@@ -35555,7 +35555,7 @@
       "pluriel": "bafulu",
       "classe": null,
       "note": "À Kinshasa, le fulu est l'endroit où l'on jette les déchets, souvent un trou ou un coin au bout de la parcelle.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "kopetola",
@@ -35739,7 +35739,7 @@
       "pluriel": "bakabinda",
       "classe": "1/2 (mo-/ba-)",
       "note": "Le mot du livre de lecture de 3e année ; on entend aussi kabinda, et le mot français menuisier.",
-      "aVerifier": true,
+      "confirmePar": "OIF (Ngalasso-Mwatha)",
       "image": "menuisier"
     },
     {
@@ -35768,7 +35768,7 @@
       "pluriel": "minsete",
       "classe": "3/4 (mo-/mi-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "motuli",
@@ -35860,7 +35860,7 @@
       "pluriel": null,
       "classe": null,
       "note": "La liane de la forêt dont on fait les paniers et les meubles légers. Le mot vient du livre de lecture de 3e année.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "ntonga",
@@ -35974,7 +35974,7 @@
       "pluriel": "bagbagba",
       "classe": null,
       "note": "À Kinshasa, on dit souvent « pont », comme en français.",
-      "aVerifier": true,
+      "confirmePar": "FSI 1964",
       "image": "pont"
     },
     {
@@ -36083,7 +36083,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Même écriture que koluka, chercher, mais un autre mot : on le reconnaît à la pirogue et à la pagaie.",
-      "aVerifier": true
+      "confirmePar": "FSI 1964"
     },
     {
       "id": "motele",
@@ -36133,7 +36133,7 @@
       "pluriel": "bakapiteni",
       "classe": null,
       "note": "Le chef du bateau, et aussi le capitaine d'une équipe de football.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "kosalema",
@@ -36335,14 +36335,14 @@
       "note": null
     },
     {
-      "id": "mosakani",
-      "mot": "mosakani",
+      "id": "mosani",
+      "mot": "mosani",
       "fr": "joueur",
       "nature": "nom",
       "pluriel": "basakani",
       "classe": "1/2 (mo-/ba-)",
       "note": "De kosakana, jouer.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "kobunda",
@@ -36542,7 +36542,7 @@
     {
       "id": "disipasele",
       "mot": "disipasele",
-      "fr": "centre de santé",
+      "fr": "dispensaire",
       "autresFr": [
         "dispensaire"
       ],
@@ -36550,7 +36550,7 @@
       "pluriel": "badisipasele",
       "classe": null,
       "note": "Le mot du livre de lecture de 1re année, du français « dispensaire ». À Kinshasa, on dit aussi simplement « centre » ou « santé ».",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "lifulume",
@@ -36563,7 +36563,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Du français « infirmier ». Le livre de lecture écrit aussi lufulume.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "mangbele",
@@ -36929,7 +36929,7 @@
       "pluriel": null,
       "classe": null,
       "note": "De koseka, rire : la finale -isa fait faire l'action (unité 30).",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "solosolo",
@@ -36998,7 +36998,7 @@
       "pluriel": "basekele",
       "classe": null,
       "note": "Du français. « Kobomba sekele » : garder un secret.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "boyokani",
@@ -37028,7 +37028,7 @@
         "fr": "Ils se sont disputés."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "matata",
@@ -37071,7 +37071,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "koboya",
@@ -37171,8 +37171,8 @@
     },
     {
       "id": "kobimisa",
-      "mot": "kobimisa",
-      "fr": "dépenser",
+      "mot": "kobimisa mbongo",
+      "fr": "dépenser (de l'argent)",
       "autresFr": [
         "faire sortir",
         "sortir (quelque chose)"
@@ -37185,7 +37185,7 @@
         "fr": "Nous avons dépensé beaucoup d'argent."
       },
       "note": "De kobima, sortir : « kobimisa mbongo », faire sortir l'argent, le dépenser. On dit aussi « kobimisa mpisoli », verser des larmes.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "mobola",
@@ -37210,7 +37210,7 @@
       "pluriel": "bazwi",
       "classe": "1/2 (mo-/ba-)",
       "note": "Celui qui a beaucoup obtenu : de kozwa, recevoir, obtenir.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "bozwi",
@@ -37246,12 +37246,12 @@
       "pluriel": "makelemba",
       "classe": "5/6 (li-/ma-)",
       "note": "Le groupe qui cotise chaque mois la même somme ; chacun ramasse tout à son tour. « Kozwa likelemba » : toucher sa part.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "manaka",
       "mot": "manaka",
-      "fr": "plan",
+      "fr": "projets, programme (aussi : agenda)",
       "autresFr": [
         "programme",
         "budget"
@@ -37260,7 +37260,7 @@
       "pluriel": null,
       "classe": null,
       "note": "« Kosala manaka » : faire des plans, prévoir. « Manaka ya mbongo » : le budget.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "eteni",
@@ -37353,7 +37353,7 @@
         "fr": "Donne-lui à boire."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "kosuka",
@@ -37456,7 +37456,7 @@
       "pluriel": null,
       "classe": null,
       "note": null,
-      "aVerifier": true,
+      "confirmePar": "OIF (Ngalasso-Mwatha)",
       "image": "sucre"
     },
     {
@@ -37467,7 +37467,7 @@
       "pluriel": "bakilo",
       "classe": null,
       "note": "« Kozwa kilo » : prendre du poids ; « kokitisa kilo » : en perdre.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "bopeto",
@@ -37489,7 +37489,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Du français ; on le dit surtout au pluriel.",
-      "aVerifier": true
+      "confirmePar": "Sene Mongaba, Bagó 2021"
     },
     {
       "id": "nzoto-kolongono",
@@ -37509,14 +37509,14 @@
       "note": null
     },
     {
-      "id": "bokolongono",
-      "mot": "bokolongono",
+      "id": "bokolongonu",
+      "mot": "bokolongonu",
       "fr": "santé",
       "nature": "nom",
       "pluriel": null,
       "classe": "14 (bo-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "toli",
@@ -37627,7 +37627,7 @@
         "fr": "Explique-moi."
       },
       "note": "« Elimboli nini ? » : qu'est-ce que ça veut dire ?",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "ntina",
@@ -37670,7 +37670,7 @@
       "pluriel": null,
       "classe": "14 (bo-)",
       "note": "De kotosa, obéir.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "kokufa",
@@ -37807,7 +37807,7 @@
       "pluriel": "batelevizyo",
       "classe": null,
       "note": "Beaucoup disent simplement « télé ».",
-      "aVerifier": true,
+      "confirmePar": "OIF (Ngalasso-Mwatha)",
       "image": "television"
     },
     {
@@ -37933,7 +37933,7 @@
       "pluriel": "myango",
       "classe": "3/4 (mo-/mi-)",
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "patro",
@@ -38083,7 +38083,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Mot à mot « le maître de la maison ».",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "miziki",
@@ -38093,7 +38093,7 @@
       "pluriel": null,
       "classe": null,
       "note": "Du français. « Kobeta miziki » : mettre de la musique, ou en jouer.",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "mongongo",
@@ -38120,12 +38120,12 @@
       "pluriel": null,
       "classe": null,
       "note": "De kosilika, se fâcher (unité 20), avec -isa (unité 30).",
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "kofunda",
       "mot": "kofunda",
-      "fr": "se plaindre de",
+      "fr": "accuser, porter plainte contre",
       "autresFr": [
         "accuser",
         "porter plainte contre"
@@ -38138,7 +38138,7 @@
         "fr": "Elle va se plaindre de lui."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "elaka",
@@ -38164,7 +38164,7 @@
         "fr": "Je te le promets."
       },
       "note": null,
-      "aVerifier": true
+      "confirmePar": "OIF (Ngalasso-Mwatha)"
     },
     {
       "id": "likambo-te",

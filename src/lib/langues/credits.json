@@ -1,0 +1,59 @@
+{
+  "intro": "Toloba s’appuie sur le travail de linguistes, d’enseignants et d’auteurs qui ont décrit nos langues avant nous. Leurs ouvrages ont servi à écrire les leçons ou à les vérifier. Nous les remercions et les citons ici.",
+  "groupes": [
+    {
+      "titre": "Auteurs qui nous ont donné leur accord",
+      "ouvrages": [
+        { "auteur": "Lembe Masiala", "titre": "Dictionnaire kikongo ya létà-français", "details": "Publibook, 2011" },
+        { "auteur": "Michel Bahati", "titre": "Kikongo ya leta, cours 21", "details": "Publié sur Scribd" }
+      ]
+    },
+    {
+      "titre": "Plusieurs langues",
+      "ouvrages": [
+        { "auteur": "Bienvenu Sene Mongaba, Daniel Ngandu, François Miteo, Ange Manguanda et Sara Sene Mortoni", "titre": "Bagó, Kimbangula, Kamusi, Nkongamyaku : dictionnaire lingala, kikongo, kiswahili, ciluba, français, anglais", "details": "Édition 2021" },
+        { "auteur": "Google Research", "titre": "GATITOS, jeu de données SMOL", "details": "Licence CC BY 4.0" },
+        { "auteur": "Contributeurs du Wiktionnaire et du Wiktionary", "titre": "Entrées en lingala, kikongo, kiswahili et tshiluba", "details": "Licence CC BY-SA" }
+      ]
+    },
+    {
+      "titre": "Lingala",
+      "ouvrages": [
+        { "auteur": "Musanji Ngalasso-Mwatha (dir.)", "titre": "Dictionnaire français-lingala-sango", "details": "Organisation internationale de la Francophonie, ELAN, Présence Africaine" },
+        { "auteur": "Foreign Service Institute", "titre": "Lingala Basic Course", "details": "Département d’État des États-Unis, 1964" },
+        { "auteur": "Anonyme", "titre": "Dictionnaire lingala-français, suivi d’une grammaire lingala", "details": "1979" },
+        { "auteur": "Anonyme", "titre": "Nouveau dictionnaire illustré lingala-français", "details": "" },
+        { "auteur": "Anonyme", "titre": "Tokoyekola lingala", "details": "" },
+        { "auteur": "Egide de Boeck", "titre": "Grammaire et vocabulaire du lingala ou langue du Haut-Congo ; Notions de lingala", "details": "1904" },
+        { "auteur": "Walter Henry Stapleton", "titre": "Suggestions pour une grammaire du « bangala »", "details": "Baptist Missionary Society, 1903" }
+      ]
+    },
+    {
+      "titre": "Kikongo",
+      "ouvrages": [
+        { "auteur": "Makokila Nanzanza et Mundeke Otom’si, sous la direction de Kazadi Ntole", "titre": "Grammaire pratique du kikongo", "details": "Centre de linguistique théorique et appliquée (CELTA), Kinshasa, avec l’UNESCO, 1988" },
+        { "auteur": "Lloyd B. Swift et Foreign Service Institute", "titre": "Kituba Basic Course", "details": "Département d’État des États-Unis, 1963" },
+        { "auteur": "Léon Dereau", "titre": "Lexique kikongo-français, français-kikongo", "details": "Namur, 1957" },
+        { "auteur": "Karl Edvard Laman", "titre": "Dictionnaire kikongo-français", "details": "Bruxelles, 1936" },
+        { "auteur": "René Butaye", "titre": "Dictionnaire kikongo-français-kikongo ; Grammaire congolaise", "details": "1910" },
+        { "auteur": "Anonyme", "titre": "Leçons de kikongo par des Bakongo (kintandu)", "details": "Eegenhoven-Louvain, 1964" }
+      ]
+    },
+    {
+      "titre": "Tshiluba",
+      "ouvrages": [
+        { "auteur": "Mwisha Rwanika et autres", "titre": "Ciluba, livre du formateur", "details": "Peace Corps, centre de formation de Bukavu, 1986" }
+      ]
+    },
+    {
+      "titre": "Kiswahili",
+      "ouvrages": [
+        { "auteur": "Annie K. Hawkinson", "titre": "Tanzanian Swahili: Grammar Handbook", "details": "Peace Corps, 1979" },
+        { "auteur": "Anonyme", "titre": "An Active Introduction to Swahili ; Swahili Language Handbook", "details": "1966 et 1967" },
+        { "auteur": "National African Language Resource Center", "titre": "Swahili Learners’ Reference Grammar", "details": "2001" },
+        { "auteur": "Arthur Cornwallis Madan", "titre": "Swahili-English Dictionary", "details": "Oxford, Clarendon Press, 1903" },
+        { "auteur": "Edward Steere", "titre": "A Handbook of the Swahili Language", "details": "Londres, 1884" }
+      ]
+    }
+  ]
+}
