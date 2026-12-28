@@ -320,6 +320,20 @@ export default function Accueil() {
         </div>
       </EnVue>
 
+      {/* ------------------------------------------------ Toloba TTS */}
+      <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6" aria-labelledby="titre-tts">
+        <div className="grid gap-6 rounded-[1.75rem] bg-or-50 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wider text-brique-600">Pour les entreprises et les institutions</p>
+            <h2 id="titre-tts" className="mt-2 text-3xl sm:text-4xl">Toloba TTS : faites parler vos messages</h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-nuit-700">
+              Serveurs vocaux, mobile money, prévention santé, campagnes d’ONG, radio, école : notre voix de synthèse dit vos textes en lingala, kiswahili, kikongo ya leta et tshiluba, avec seize voix. L’apprentissage, lui, reste gratuit.
+            </p>
+          </div>
+          <Link href="/voix-de-synthese" className="inline-flex min-h-[48px] items-center gap-2 justify-self-start rounded-full bg-nuit-900 px-6 font-bold text-creme hover:bg-nuit-800">Découvrir Toloba TTS <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+        </div>
+      </section>
+
       {/* ------------------------------------------------ Les proverbes */}
       {proverbes.length ? (
         <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6" aria-label="Proverbes">

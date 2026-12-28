@@ -10,6 +10,7 @@ export default function sitemap() {
     page('/', 1),
     page('/traduire', 0.8),
     page('/voix', 0.7),
+    page('/voix-de-synthese', 0.7),
     page('/credits', 0.4),
     ...languesOuvertes().flatMap((c) => [
       page(`/${c.langue}`, 0.9),
