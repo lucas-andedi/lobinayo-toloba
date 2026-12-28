@@ -248,3 +248,9 @@ export function lireHistoire(cle) {
   const h = lireJson(cle, 'histoire.json');
   return h && Array.isArray(h.sections) && h.sections.length ? h : null;
 }
+
+/** Les ouvrages qui ont servi a verifier les conversations (conversations.json, « sources »). */
+export function lireSourcesConversations(cle) {
+  const s = lireJson(cle, 'conversations.json')?.sources;
+  return Array.isArray(s) ? s : [];
+}

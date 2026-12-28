@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { languesOuvertes, lireConversations, lireCours } from '@/lib/langues';
+import { languesOuvertes, lireConversations, lireCours, lireSourcesConversations } from '@/lib/langues';
 import { metadonnees } from '@/lib/seo';
 import { EnteteLangue } from '@/components/langues/EnteteLangue';
 import { Scene } from '@/components/scenes/Scene';
@@ -20,6 +20,7 @@ export default function PageConversations({ params }) {
   const c = lireCours(params.langue);
   const conv = lireConversations(params.langue);
   if (!c || !conv.length) notFound();
+  const sources = lireSourcesConversations(params.langue);
   return (
     <main className="pb-10">
       <EnteteLangue cours={c} actif="conversations" titre="Les conversations" intro="Tu joues un rôle. L’autre te parle, tu choisis ta réponse : la conversation avance si tu dis ce qu’il faut." />
@@ -40,6 +41,18 @@ export default function PageConversations({ params }) {
           );
         })}
       </ul>
+      {sources.length > 0 && (
+        <section className="mx-auto mt-10 w-full max-w-6xl px-4 sm:px-6">
+          <div className="rounded-3xl bg-or-50 p-5 text-sm text-nuit-700">
+            <h2 className="font-display text-base font-bold text-nuit-900">Ouvrages qui ont servi à vérifier ces conversations</h2>
+            <ul className="mt-2 space-y-1">
+              {sources.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -1,4 +1,5 @@
 {
+  "sources": ["Mwisha Rwanika et autres, « Ciluba. Livre du formateur », Peace Corps, centre de formation de Bukavu, 1986 (ERIC ED294441)."],
   "conversations": [
     {
       "id": "c01",
@@ -72,9 +73,9 @@
           "qui": "Mamu Kabedi",
           "texte": "Shala bimpe, Kabeya. Ndi mbuela mu ekeleziya.",
           "fr": "Reste bien, Kabeya. J'entre dans l'église.",
-          "aVerifier": true,
+          "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)",
           "reponses": [
-            { "texte": "Waya bimpe, mamu! Netumonangane.", "fr": "Va bien, maman ! À bientôt.", "juste": true, "aVerifier": true },
+            { "texte": "Waya bimpe, mamu!", "fr": "Va bien, maman !", "juste": true, "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)" },
             { "texte": "Shala bimpe, mamu!", "fr": "Reste bien, maman !", "juste": false, "pourquoi": "C'est elle qui s'en va, toi tu restes sur le banc. « Shala bimpe », c'est pour celui qui reste ; à celle qui part, on dit « waya bimpe »." },
             { "texte": "Moyo webe, mamu!", "fr": "Bonjour à toi, maman !", "juste": false, "pourquoi": "Vous vous êtes salués tout à l'heure. Elle te quitte : on lui dit au revoir." }
           ]
@@ -371,7 +372,7 @@
           "qui": "Mamu Kabanga",
           "texte": "Moyo wenu, bana! Nudi basue kudia cinyi?",
           "fr": "Bonjour, les enfants ! Vous voulez manger quoi ?",
-          "aVerifier": true,
+          "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)",
           "reponses": [
             { "texte": "Moyo, mamu! Tudi basue bidia ne matamba.", "fr": "Bonjour, maman ! Nous voulons du bidia et des feuilles de manioc.", "juste": true },
             { "texte": "Ndi ne nyota.", "fr": "J'ai soif.", "juste": false, "pourquoi": "Elle te demande ce que vous voulez manger. La boisson viendra juste après." },
@@ -382,7 +383,7 @@
           "qui": "Mamu Kabanga",
           "texte": "Kudi mushipa ne nzolo. Nudi basue cinyi?",
           "fr": "Il y a du poisson et du poulet. Vous voulez quoi ?",
-          "aVerifier": true,
+          "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)",
           "reponses": [
             { "texte": "Meme, nzolo. Kabasele, mushipa.", "fr": "Moi, du poulet. Kabasele, du poisson.", "juste": true },
             { "texte": "Kudi munyinyi anyi?", "fr": "Il y a de la viande ?", "juste": false, "pourquoi": "Elle vient de te dire ce qu'il y a dans ses marmites : du poisson et du poulet. Choisis !" },
@@ -394,7 +395,7 @@
           "texte": "Nudi ne nyota anyi?",
           "fr": "Vous avez soif ?",
           "reponses": [
-            { "texte": "Eyo, mamu. Tudi basue kunua mayi.", "fr": "Oui, maman. Nous voulons boire de l'eau.", "juste": true, "aVerifier": true },
+            { "texte": "Eyo, mamu. Tudi basue kunua mayi.", "fr": "Oui, maman. Nous voulons boire de l'eau.", "juste": true, "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)" },
             { "texte": "Eyo, tudi ne nzala.", "fr": "Oui, nous avons faim.", "juste": false, "pourquoi": "Elle parle de soif (nyota), pas de faim (nzala). Vous avez déjà commandé à manger." },
             { "texte": "Bana badi ne nyota.", "fr": "Les enfants ont soif.", "juste": false, "pourquoi": "On dirait que tu parles d'autres enfants. Pour vous deux, c'est « tudi », nous sommes." }
           ]
@@ -403,7 +404,7 @@
           "qui": "Mamu Kabanga",
           "texte": "Angatayi bidia, matamba ne nzolo.",
           "fr": "Tenez : le bidia, les feuilles de manioc et le poulet.",
-          "aVerifier": true,
+          "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)",
           "reponses": [
             { "texte": "Tuasakidila, mamu!", "fr": "Merci, maman !", "juste": true },
             { "texte": "Ndi musue kudia bidia.", "fr": "Je veux manger du bidia.", "juste": false, "pourquoi": "Tu as déjà commandé, et l'assiette est devant toi ! On dit merci." },
@@ -900,7 +901,7 @@
           ]
         }
       ],
-      "fin": { "qui": "Mamu Kabedi", "texte": "Balongi, angatayi mikanda yenu!", "fr": "Les élèves, prenez vos livres !", "aVerifier": true }
+      "fin": { "qui": "Mamu Kabedi", "texte": "Balongi, angatayi mikanda yenu!", "fr": "Les élèves, prenez vos livres !", "confirmePar": "Ciluba, livre du formateur, Peace Corps Bukavu 1986 (ERIC ED294441)" }
     }
   ]
 }

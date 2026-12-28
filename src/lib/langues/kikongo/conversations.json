@@ -1,4 +1,5 @@
 {
+  "sources": ["Michel Bahati, « Kikongo ya leta », cours 21 (Scribd). Utilisé avec l’accord de l’auteur.", "Makokila Nanzanza et Mundeke Otom’si, sous la direction de Kazadi Ntole, « Grammaire pratique du kikongo », Centre de linguistique théorique et appliquée (CELTA), Kinshasa, 1988."],
   "conversations": [
     {
       "id": "c01",
@@ -141,9 +142,8 @@
         },
         {
           "qui": "Tata Nlandu",
-          "texte": "Nge ke kwenda wapi na suka yai?",
+          "texte": "Nge ke kwenda wapi na suka-suka?",
           "fr": "Où vas-tu de si bon matin ?",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Mono ke kwenda na zandu, tata.",
@@ -162,13 +162,13 @@
               "juste": false,
               "pourquoi": "Personne n'est malade chez vous, et Vuvu t'a donné l'argent du marché. Tata Nlandu va s'inquiéter pour rien !"
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Tata Nlandu",
-          "texte": "Mbote. Pesa mama mbote na mono.",
-          "fr": "Bien. Salue ta maman de ma part.",
-          "aVerifier": true,
+          "texte": "Mbote. Pesa mama mbote.",
+          "fr": "Bien. Salue ta maman.",
           "reponses": [
             {
               "texte": "Ee, tata. Matondo!",
@@ -187,7 +187,8 @@
               "juste": false,
               "pourquoi": "Vous vous êtes déjà salués tout à l'heure. Il te confie un message pour ta mère : accepte-le."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Tata Nlandu",
@@ -314,7 +315,6 @@
           "qui": "Tata Kiala",
           "texte": "Na Matadi! Mpi nge ke zinga wapi awa?",
           "fr": "De Matadi ! Et tu habites où, ici ?",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Mono ke zinga ti mama na nzo yina.",
@@ -333,7 +333,8 @@
               "juste": false,
               "pourquoi": "Tata Kiala habite le quartier depuis toujours. C'est toi qu'il interroge : réponds."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Tata Kiala",
@@ -411,7 +412,6 @@
           "qui": "Tata Kiala",
           "texte": "Kwenda mbote, Makiese! Pesa mama mbote.",
           "fr": "Au revoir, Makiese ! Salue ta maman.",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Ee, tata. Bikala mbote!",
@@ -430,7 +430,8 @@
               "juste": false,
               "pourquoi": "Ça, c'était au début de la conversation. Maintenant, vous vous dites au revoir."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         }
       ],
       "fin": {
@@ -641,9 +642,9 @@
       ],
       "fin": {
         "qui": "Nkaka",
-        "texte": "Mbote mingi! Nge mpi, nge kele ntekolo na mono.",
-        "fr": "Très bien ! Toi aussi, tu es ma petite-fille.",
-        "aVerifier": true
+        "texte": "Mbote mingi! Nge mpi, nge kele mwana na mono.",
+        "fr": "Très bien ! Toi aussi, tu es mon enfant.",
+        "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
       }
     },
     {
@@ -694,7 +695,6 @@
           "qui": "Mama Nkenge",
           "texte": "Mbote, mwana na mono! Nge ke zola inki?",
           "fr": "Bonjour, mon enfant ! Que veux-tu ?",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Mbote, mama. Mono ke zola kusumba nguba.",
@@ -713,7 +713,8 @@
               "juste": false,
               "pourquoi": "Elle ne t'a encore rien donné. Dis-lui ce que tu cherches."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Mama Nkenge",
@@ -741,9 +742,8 @@
         },
         {
           "qui": "Mama Nkenge",
-          "texte": "Kopo mosi, nkama tatu.",
-          "fr": "Un gobelet, trois cents francs.",
-          "aVerifier": true,
+          "texte": "Kopo mosi kele nkama tatu.",
+          "fr": "Un gobelet coûte trois cents francs.",
           "reponses": [
             {
               "texte": "Nkama tatu? Ntalu kele mingi, mama! Kulumusa, pardo.",
@@ -762,7 +762,8 @@
               "juste": false,
               "pourquoi": "Ce n'est pas toi qui vends. Si tu trouves que c'est cher, demande-lui de baisser (kulumusa)."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Mama Nkenge",
@@ -973,9 +974,8 @@
         },
         {
           "qui": "Mama Ndona",
-          "texte": "Ntalu kele nkama tanu. Nge kele ti mbongo?",
-          "fr": "Ça fait cinq cents francs. Tu as l’argent ?",
-          "aVerifier": true,
+          "texte": "Yonso ke sala nkama tanu. Nge kele ti mbongo?",
+          "fr": "Le tout fait cinq cents francs. Tu as l’argent ?",
           "reponses": [
             {
               "texte": "Ee, mama. Nkama tanu yai.",
@@ -994,13 +994,13 @@
               "juste": false,
               "pourquoi": "Elle te demande si tu as l'argent, pas si tu as faim. Ça, elle l'a deviné !"
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Mama Ndona",
-          "texte": "Madia na nge yai. Dia mbote!",
-          "fr": "Voici ton repas. Bon appétit !",
-          "aVerifier": true,
+          "texte": "Yayi kele fufu na nge.",
+          "fr": "Voici ton fufu.",
           "reponses": [
             {
               "texte": "Matondo, mama!",
@@ -1019,7 +1019,8 @@
               "juste": false,
               "pourquoi": "Tu n'as pas encore touché à ton assiette ! « Me dia », c'est quand c'est fini."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Kiala",
@@ -1601,7 +1602,6 @@
           "qui": "Tata Makaya",
           "texte": "Mono ke kwenda na makulu to na bisi?",
           "fr": "J’y vais à pied ou en bus ?",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Na makulu, tata. Yo kele pene-pene.",
@@ -1620,7 +1620,8 @@
               "juste": false,
               "pourquoi": "Il ne demande pas comment toi tu y vas, mais comment lui doit y aller."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Tata Makaya",
@@ -1867,7 +1868,6 @@
           "qui": "Mpemba",
           "texte": "Mbote. Mazono beto nungaka!",
           "fr": "Tant mieux. Hier, on a gagné !",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Kiese mingi! Mono ke sepela.",
@@ -1886,13 +1886,13 @@
               "juste": false,
               "pourquoi": "Encore le futur avec hier ! Le match est fini, et ils ont gagné : félicite-le."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Mpemba",
           "texte": "Mbasi na nkokila beto ta sala diaka. Nge ta kwisa?",
-          "fr": "Demain soir, on s’entraîne encore. Tu viendras ?",
-          "aVerifier": true,
+          "fr": "Demain soir, on remet ça. Tu viendras ?",
           "reponses": [
             {
               "texte": "Ee, mbasi mono ta kwisa.",
@@ -1911,7 +1911,8 @@
               "juste": false,
               "pourquoi": "Promettre d'oublier ? Mpemba va se fâcher pour de bon ! Kuvila, c'est oublier."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Mpemba",
@@ -2015,9 +2016,8 @@
         },
         {
           "qui": "Kiala",
-          "texte": "Mono ke zaba ve mvutu ya ngiufula yai.",
-          "fr": "Je ne connais pas la réponse à cette question.",
-          "aVerifier": true,
+          "texte": "Mu zaba mvutu ve.",
+          "fr": "Je ne connais pas la réponse.",
           "reponses": [
             {
               "texte": "Tanga ngiufula diaka, malembe.",
@@ -2036,13 +2036,13 @@
               "juste": false,
               "pourquoi": "Ce n'est pas l'heure de dormir, c'est l'heure du devoir."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Kiala",
           "texte": "« Sambu na inki bantu ke sala kisalu? »",
           "fr": "« Pourquoi les gens travaillent-ils ? »",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Sambu bo fwete dia, mpi bo fwete sadisa dibuta na bo.",
@@ -2061,7 +2061,8 @@
               "juste": false,
               "pourquoi": "Tu poses une autre question au lieu de répondre. Il faut une réponse qui commence par sambu, parce que."
             }
-          ]
+          ],
+          "confirmePar": "Cours de Bahati Michel (Kikongo ya leta) et grammaire CELTA 1988"
         },
         {
           "qui": "Kiala",
