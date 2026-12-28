@@ -58,7 +58,7 @@ export function lireCours(cle) {
       // l'exercice (le relecteur le corrigera) ; un proverbe, lui, se donne
       // comme une sagesse transmise : s'il n'est pas atteste, ce serait une
       // invention. Ceux qui portent « aVerifier » attendent leur relecture.
-      cours = { ...coursPublie(brut), aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), aConversations: lireConversations(cle).length > 0, aChansons: existsSync(join(DOSSIER, cle, 'chansons.json')), aLecture: existsSync(join(DOSSIER, cle, 'lecture.json')), meta };
+      cours = { ...coursPublie(brut), aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), aConversations: lireConversations(cle).length > 0, aChansons: existsSync(join(DOSSIER, cle, 'chansons.json')), aLecture: existsSync(join(DOSSIER, cle, 'lecture.json')), aHistoire: existsSync(join(DOSSIER, cle, 'histoire.json')), meta };
     } catch {
       cours = null;
     }
@@ -237,4 +237,14 @@ export function lireChansons(cle) {
 export function lireLecture(cle) {
   const l = lecturePubliee(lireJson(cle, 'lecture.json'));
   return l && Array.isArray(l.etapes) && l.etapes.length ? l : null;
+}
+
+/**
+ * L'HISTOIRE d'une langue (histoire.json) : { chapeau, sections: [{ titre,
+ * paragraphes }], reperes: [{ date, texte }], sources: [texte] }, ou null.
+ * N'y entre que ce que les sources etablissent (verifie le 28 decembre 2026).
+ */
+export function lireHistoire(cle) {
+  const h = lireJson(cle, 'histoire.json');
+  return h && Array.isArray(h.sections) && h.sections.length ? h : null;
 }

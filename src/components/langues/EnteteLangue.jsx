@@ -11,6 +11,7 @@ export const ONGLETS = [
   { cle: 'dictionnaire', libelle: 'Dictionnaire', chemin: '/dictionnaire' },
   { cle: 'sons', libelle: 'Sons et tons', chemin: '/sons' },
   { cle: 'proverbes', libelle: 'Proverbes', chemin: '/proverbes' },
+  { cle: 'histoire', libelle: 'Histoire', chemin: '/histoire' },
   { cle: 'revision', libelle: 'Réviser', chemin: '/revision' },
 ];
 
@@ -43,7 +44,7 @@ export function EnteteLangue({ cours, actif = 'chemin', titre, intro, etapes = [
       </div>
       <nav aria-label={`Rubriques du ${l.nom}`} className="bg-black/15">
         <ul className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-2 sm:px-4">
-          {ONGLETS.filter((o) => (o.cle !== 'proverbes' || cours.proverbes.length > 0) && (o.cle !== 'dictionnaire' || cours.aDictionnaire) && (o.cle !== 'conversations' || cours.aConversations) && (o.cle !== 'chansons' || cours.aChansons) && (o.cle !== 'lire' || cours.aLecture)).map((o) => (
+          {ONGLETS.filter((o) => (o.cle !== 'proverbes' || cours.proverbes.length > 0) && (o.cle !== 'dictionnaire' || cours.aDictionnaire) && (o.cle !== 'conversations' || cours.aConversations) && (o.cle !== 'chansons' || cours.aChansons) && (o.cle !== 'lire' || cours.aLecture) && (o.cle !== 'histoire' || cours.aHistoire)).map((o) => (
             <li key={o.cle} className="shrink-0">
               <Link
                 href={`/${l.cle}${o.chemin}`}

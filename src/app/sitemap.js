@@ -19,6 +19,7 @@ export default function sitemap() {
       page(`/${c.langue}/sons`),
       ...(c.aLecture ? [page(`/${c.langue}/lire`, 0.8)] : []),
       ...(c.proverbes.length ? [page(`/${c.langue}/proverbes`)] : []),
+      ...(c.aHistoire ? [page(`/${c.langue}/histoire`, 0.7)] : []),
       ...(c.aDictionnaire
         ? [page(`/${c.langue}/dictionnaire`, 0.8), ...[...new Set(lireDictionnaire(c.langue).entrees.map((e) => lettreDe(e.mot)))].map((l) => page(`/${c.langue}/dictionnaire/${l}`, 0.5))]
         : []),

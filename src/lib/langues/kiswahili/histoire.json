@@ -1,0 +1,66 @@
+{
+  "chapeau": "Une langue bantoue née sur la côte de l’océan Indien, arrivée au Congo avec les caravanes, et parlée aujourd’hui dans tout l’Est du pays.",
+  "sections": [
+    {
+      "titre": "Une langue de la côte",
+      "paragraphes": [
+        "Le kiswahili est né sur la côte de l’Afrique de l’Est et dans ses îles, dans des villes de marchands tournées vers l’océan Indien. Sa grammaire est bantoue, de la même famille que le lingala, le tshiluba et le kikongo.",
+        "Des siècles de commerce avec l’Arabie, la Perse et l’Inde lui ont laissé beaucoup de mots venus de l’arabe : kitabu (livre), saa (heure), habari (nouvelle). Son nom lui-même vient de l’arabe sawāḥil, « les côtes ». Le portugais lui a donné meza (table), et plus tard l’anglais et, au Congo, le français ont ajouté les leurs."
+      ]
+    },
+    {
+      "titre": "Une langue écrite depuis trois siècles",
+      "paragraphes": [
+        "Le kiswahili s’est d’abord écrit en caractères arabes. Les plus anciens écrits datés qu’on connaisse sont des lettres envoyées de Kilwa entre 1711 et 1728, conservées dans les archives de Goa. Le plus ancien poème daté, l’Utendi wa Tambuka, porte la date de 1728, même si elle est discutée.",
+        "L’alphabet latin s’impose ensuite avec la colonisation, et c’est lui qu’on emploie aujourd’hui partout."
+      ]
+    },
+    {
+      "titre": "Arrivé au Congo avec les caravanes",
+      "paragraphes": [
+        "Au XIXe siècle, de grandes caravanes partent de la côte vers l’intérieur du continent, à la recherche d’ivoire et d’esclaves. Elles atteignent Ujiji, au bord du lac Tanganyika, puis traversent le lac et s’installent au Maniema, à Nyangwe et à Kasongo. Le kiswahili s’enracine avec elles dans l’Est du Congo, et ne le quittera plus."
+      ]
+    },
+    {
+      "titre": "Le kiswahili du Congo",
+      "paragraphes": [
+        "Pendant la colonisation, les mines du Katanga attirent des travailleurs de toute la région. Ils se parlent en kiswahili, et la ville de Lubumbashi façonne le sien, plein de mots français. Au Kivu et en Ituri, on parle un kiswahili plus proche de celui de Tanzanie. On appelle parfois « kingwana » le kiswahili parlé au Congo.",
+        "À l’école, en RD Congo, on écrit c là où la Tanzanie écrit ch : cakula plutôt que chakula (la nourriture). Toloba suit cette orthographe scolaire congolaise."
+      ]
+    },
+    {
+      "titre": "Une langue de toute l’Afrique de l’Est",
+      "paragraphes": [
+        "En 1928, une conférence réunie à Mombasa choisit le parler de Zanzibar, le kiunguja, comme base d’un kiswahili commun. Un comité interterritorial en fixe ensuite l’orthographe et publie des dictionnaires.",
+        "Aujourd’hui, le kiswahili est langue officielle en Tanzanie, au Kenya, en Ouganda et au Rwanda, et l’Union africaine l’emploie comme langue de travail depuis 2022. En RD Congo, c’est l’une des quatre langues nationales (Constitution de 2006). Depuis 2022, le monde fête chaque 7 juillet la Journée mondiale de la langue kiswahili, proclamée par l’UNESCO."
+      ]
+    }
+  ],
+  "reperes": [
+    {
+      "date": "1711-1728",
+      "texte": "Lettres envoyées de Kilwa : les plus anciens écrits datés en kiswahili."
+    },
+    {
+      "date": "XIXe siècle",
+      "texte": "Les caravanes portent le kiswahili jusqu’au Maniema."
+    },
+    {
+      "date": "1928",
+      "texte": "À Mombasa, le parler de Zanzibar est choisi comme base du kiswahili standard."
+    },
+    {
+      "date": "2006",
+      "texte": "La Constitution de la RD Congo cite le kiswahili parmi les quatre langues nationales."
+    },
+    {
+      "date": "2022",
+      "texte": "Première Journée mondiale du kiswahili, le 7 juillet ; l’Union africaine en fait une langue de travail."
+    }
+  ],
+  "sources": [
+    "Wilfred Whiteley, Swahili: The Rise of a National Language, Methuen, 1969.",
+    "Ann Biersteker et Clarissa Vierke, sur les manuscrits swahilis, Manuscript Cultures 17, université de Hambourg.",
+    "Constitution de la République démocratique du Congo, 2006, article 1."
+  ]
+}

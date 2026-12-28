@@ -1,0 +1,66 @@
+{
+  "chapeau": "Une langue née au bord de la route des caravanes et du chemin de fer, fille du kikongo des anciens royaumes, devenue la langue commune de l’Ouest.",
+  "sections": [
+    {
+      "titre": "L’ancêtre : le kikongo du royaume",
+      "paragraphes": [
+        "Le kikongo est la langue de l’ancien royaume du Kongo, dont la capitale, Mbanza Kongo, se trouve aujourd’hui en Angola. En 1482 (certaines sources disent 1483), le navigateur portugais Diogo Cão atteint l’embouchure du fleuve Congo, et le royaume entre en relation avec l’Europe.",
+        "Le kikongo est l’une des premières langues bantoues mises par écrit. En 1659, Giacinto Brusciotto publie à Rome une grammaire du kikongo, souvent présentée comme la première grammaire d’une langue bantoue. Aujourd’hui encore, les Bakongo du Kongo-Central parlent plusieurs variétés de kikongo, comme le kintandu, le kimanianga ou le kiyombe."
+      ]
+    },
+    {
+      "titre": "Une langue née sur la route",
+      "paragraphes": [
+        "À la fin du XIXe siècle, tout ce qui entre au Congo ou en sort passe entre la côte et le Pool, où se trouve Léopoldville. Il faut d’abord des milliers de porteurs, puis des ouvriers pour construire le chemin de fer Matadi-Léopoldville, de 1890 à 1898. Ces hommes viennent de régions et de peuples différents, et pour se comprendre, ils parlent un kikongo simplifié.",
+        "Ce kikongo devient celui de l’administration coloniale dans l’Ouest, d’où son nom : kikongo ya leta, « le kikongo de l’État », leta venant du français « l’État ». Les linguistes l’appellent kituba."
+      ]
+    },
+    {
+      "titre": "Plus simple, mais une vraie langue",
+      "paragraphes": [
+        "Le kikongo ya leta a gardé les mots du kikongo, mais il a beaucoup allégé sa grammaire. Le verbe ne change plus selon la personne : de petits mots placés devant lui disent le temps. Ke marque ce qui se fait (mono ke tanga, je lis), me ce qui est fait (nge me zimbisa, tu as perdu), ta ce qui se fera (nge ta zimbala, tu te perdras).",
+        "Ce n’est pas pour autant une langue « cassée » : des milliers d’enfants l’apprennent aujourd’hui à la maison comme première langue, et il a ses règles, ses proverbes et sa musique."
+      ]
+    },
+    {
+      "titre": "Vers l’est, et de l’autre côté du fleuve",
+      "paragraphes": [
+        "L’administration, le commerce et les écoles ont porté le kikongo ya leta vers l’est, jusqu’au Kwango et au Kwilu. À Kikwit et à Bandundu, on l’appelle simplement « kikongo ». De l’autre côté du fleuve, la République du Congo le reconnaît comme langue nationale sous le nom de kituba (on dit aussi munukutuba), à côté du lingala."
+      ]
+    },
+    {
+      "titre": "Kikongo ou kikongo ya leta ?",
+      "paragraphes": [
+        "La Constitution de 2006 cite « le kikongo » parmi les quatre langues nationales de la RD Congo. Dans la pratique, c’est surtout le kikongo ya leta qu’on entend à la radio et à l’école dans l’Ouest du pays, tandis que les Bakongo du Kongo-Central gardent aussi leurs propres parlers. C’est le kikongo ya leta que Toloba enseigne."
+      ]
+    }
+  ],
+  "reperes": [
+    {
+      "date": "1482",
+      "texte": "Diogo Cão atteint l’embouchure du fleuve Congo (parfois daté de 1483)."
+    },
+    {
+      "date": "1659",
+      "texte": "Giacinto Brusciotto publie à Rome une grammaire du kikongo."
+    },
+    {
+      "date": "1890-1898",
+      "texte": "Construction du chemin de fer Matadi-Léopoldville."
+    },
+    {
+      "date": "Fin du XIXe siècle",
+      "texte": "Le kikongo simplifié de la route devient le kikongo ya leta."
+    },
+    {
+      "date": "2006",
+      "texte": "La Constitution de la RD Congo cite le kikongo parmi les quatre langues nationales."
+    }
+  ],
+  "sources": [
+    "Harold W. Fehderau, The Origin and Development of Kituba (Lingua Franca Kikongo), thèse, université Cornell, 1966.",
+    "William J. Samarin, « The origins of Kituba and Lingala », Journal of African Languages and Linguistics 12, 1990.",
+    "Giacinto Brusciotto, Regulae quaedam pro difficillimi Congensium idiomatis, Rome, 1659.",
+    "Constitution de la République démocratique du Congo, 2006, article 1."
+  ]
+}

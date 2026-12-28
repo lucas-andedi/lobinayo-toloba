@@ -1,0 +1,67 @@
+{
+  "chapeau": "Une langue de commerce du fleuve, devenue en un siècle la langue de Kinshasa, de l’armée et de la rumba.",
+  "sections": [
+    {
+      "titre": "Né sur le fleuve",
+      "paragraphes": [
+        "Bien avant la colonisation, le fleuve Congo était une route. Les commerçants riverains y descendaient et y remontaient en pirogue, et pour s’entendre d’un peuple à l’autre, ils se servaient d’une langue de commerce, largement fondée sur le bobangi, la langue d’un grand peuple de marchands du fleuve.",
+        "À la fin du XIXe siècle, les agents de l’État indépendant du Congo s’installent à Nouvelle-Anvers, l’actuelle Mankanza. Ils appellent « Bangala » les gens de la région, et « bangala » la langue qu’on y parle pour commercer. C’est l’ancêtre direct du lingala."
+      ]
+    },
+    {
+      "titre": "Du bangala au lingala",
+      "paragraphes": [
+        "L’armée coloniale, la Force publique, recrute dans toute la colonie des soldats qui ne parlent pas la même langue. Le bangala devient sa langue principale (dans l’Est et au Katanga, on y parle aussi le kiswahili). Les soldats le ramènent chez eux et le portent dans chaque garnison.",
+        "Au tout début du XXe siècle, le missionnaire Egide De Boeck, de la congrégation de Scheut, étudie cette langue et la met par écrit. En 1904, il publie une Grammaire et vocabulaire du lingala ou langue du Haut-Congo. Le nom « lingala » remplace peu à peu « bangala »."
+      ]
+    },
+    {
+      "titre": "Kinshasa et la rumba",
+      "paragraphes": [
+        "Léopoldville, l’actuelle Kinshasa, grandit vite et attire des gens de tout le pays. Le lingala devient la langue de la rue, du marché et du travail, celle que les nouveaux venus apprennent en arrivant.",
+        "La musique fait le reste. En 1948, Wendo Kolosoy enregistre « Marie-Louise », l’un des premiers grands succès de la rumba congolaise. Puis viennent Franco, Tabu Ley et tant d’autres, et le lingala voyage avec leurs disques dans toute l’Afrique. Le 14 décembre 2021, l’UNESCO a inscrit la rumba congolaise au patrimoine culturel immatériel de l’humanité, sur un dossier commun de la RD Congo et du Congo-Brazzaville."
+      ]
+    },
+    {
+      "titre": "Deux façons de parler",
+      "paragraphes": [
+        "Il y a aujourd’hui deux grands registres. Le lingala parlé de Kinshasa change sans cesse : il emprunte au français, invente des mots, et simplifie une partie de la grammaire. Le lingala soigné, celui des livres scolaires et de certaines émissions, garde une grammaire plus complète et s’écrit avec deux lettres de plus, ɛ et ɔ.",
+        "Toloba enseigne le lingala qu’on entend à Kinshasa, et l’écrit avec e et o, comme le font la plupart des Kinois dans leurs messages."
+      ]
+    },
+    {
+      "titre": "Aujourd’hui",
+      "paragraphes": [
+        "Le lingala est l’une des quatre langues nationales de la RD Congo, avec le kikongo, le kiswahili et le tshiluba (Constitution de 2006, article 1). De l’autre côté du fleuve, la République du Congo en fait aussi l’une de ses deux langues nationales, avec le kituba. On l’entend enfin partout où vit la diaspora congolaise, de Bruxelles à Paris et à Johannesburg."
+      ]
+    }
+  ],
+  "reperes": [
+    {
+      "date": "Fin du XIXe siècle",
+      "texte": "Autour de Nouvelle-Anvers (Mankanza), la langue de commerce du fleuve devient le « bangala »."
+    },
+    {
+      "date": "1904",
+      "texte": "Egide De Boeck publie une grammaire et un vocabulaire du lingala."
+    },
+    {
+      "date": "1948",
+      "texte": "Wendo Kolosoy enregistre « Marie-Louise »."
+    },
+    {
+      "date": "2006",
+      "texte": "La Constitution de la RD Congo cite le lingala parmi les quatre langues nationales."
+    },
+    {
+      "date": "2021",
+      "texte": "La rumba congolaise entre au patrimoine immatériel de l’UNESCO."
+    }
+  ],
+  "sources": [
+    "Michael Meeuwis, A Grammatical Overview of Lingála, Lincom, édition revue 2010.",
+    "William J. Samarin, « The origins of Kituba and Lingala », Journal of African Languages and Linguistics 12, 1990.",
+    "Egide De Boeck, Grammaire et vocabulaire du lingala ou langue du Haut-Congo, 1904.",
+    "Constitution de la République démocratique du Congo, 2006, article 1."
+  ]
+}

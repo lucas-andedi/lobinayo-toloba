@@ -1,0 +1,53 @@
+{
+  "chapeau": "La langue des deux Kasaï, proche cousine du kiluba du Katanga, écrite depuis plus d’un siècle.",
+  "sections": [
+    {
+      "titre": "Une langue de la famille luba",
+      "paragraphes": [
+        "Le ciluba est une langue bantoue du groupe luba. Sa plus proche parente est le kiluba, qu’on parle au Katanga : ce sont deux langues distinctes, mais qui se ressemblent beaucoup. Au Kasaï, le ciluba est la langue des Baluba et des Bena Lulua, et beaucoup d’autres peuples l’ont adopté pour se comprendre d’une ville à l’autre.",
+        "Comme ses voisines, c’est une langue à tons : la hauteur de la voix sur une syllabe peut changer le sens d’un mot. La page « Sons et tons » de Toloba t’y prépare."
+      ]
+    },
+    {
+      "titre": "Les premières écoles et les premiers livres",
+      "paragraphes": [
+        "En 1884, l’explorateur Hermann von Wissmann fonde la station de Luluabourg, l’actuelle Kananga. En 1891, deux missionnaires presbytériens américains, William Sheppard et Samuel Lapsley, fondent la mission de Luebo. Leurs successeurs mettent la langue par écrit : en 1906, William Morrison publie une grammaire et un dictionnaire de la langue « buluba-lulua ».",
+        "Les missions protestantes et catholiques ouvrent des écoles où l’on apprend à lire en ciluba. La langue devient ainsi celle de l’école, puis de l’administration et du commerce dans tout le Kasaï."
+      ]
+    },
+    {
+      "titre": "Tshiluba ou ciluba ?",
+      "paragraphes": [
+        "Les deux noms désignent la même langue. « Tshiluba » vient de l’ancienne orthographe, qui écrivait tsh le son qu’on entend au début du mot. L’orthographe moderne écrit ce son avec une seule lettre, c : ciluba, cisalu (le marché). C’est elle que Toloba emploie dans ses leçons, comme les locuteurs quand ils écrivent leur langue. Le nom « tshiluba » reste celui de la Constitution et de beaucoup de documents officiels."
+      ]
+    },
+    {
+      "titre": "Aujourd’hui",
+      "paragraphes": [
+        "Le ciluba se parle à Mbuji-Mayi, à Kananga, à Mwene-Ditu, à Tshikapa et dans une grande partie des deux Kasaï. Les Kasaïens l’ont aussi emporté avec eux à Kinshasa, à Lubumbashi et ailleurs. C’est l’une des quatre langues nationales de la RD Congo (Constitution de 2006, article 1) : on l’enseigne dans les premières années de l’école primaire, et beaucoup d’émissions de radio du Kasaï se font en ciluba."
+      ]
+    }
+  ],
+  "reperes": [
+    {
+      "date": "1884",
+      "texte": "Hermann von Wissmann fonde Luluabourg, l’actuelle Kananga."
+    },
+    {
+      "date": "1891",
+      "texte": "William Sheppard et Samuel Lapsley fondent la mission de Luebo."
+    },
+    {
+      "date": "1906",
+      "texte": "William Morrison publie une grammaire et un dictionnaire de la langue."
+    },
+    {
+      "date": "2006",
+      "texte": "La Constitution de la RD Congo cite le tshiluba parmi les quatre langues nationales."
+    }
+  ],
+  "sources": [
+    "William M. Morrison, Grammar and Dictionary of the Buluba-Lulua Language, American Tract Society, 1906.",
+    "Constitution de la République démocratique du Congo, 2006, article 1."
+  ]
+}
