@@ -306,13 +306,11 @@
             },
             {
               "mot": "nsongalume",
-              "fr": "jeune homme",
-              "aVerifier": true
+              "fr": "jeune homme"
             },
             {
               "mot": "nsongakaji",
-              "fr": "jeune fille",
-              "aVerifier": true
+              "fr": "jeune fille"
             }
           ]
         },
@@ -535,8 +533,7 @@
               "fr": "Au revoir, papa !",
               "variantesFr": [
                 "Bon retour, papa !"
-              ],
-              "aVerifier": true
+              ]
             },
             {
               "texte": "Tuasakidila, netumonangane !",
@@ -2025,13 +2022,11 @@
             },
             {
               "mot": "nkambua",
-              "fr": "ancêtre, aïeul",
-              "aVerifier": true
+              "fr": "ancêtre, aïeul"
             },
             {
               "mot": "muikulu",
-              "fr": "petit-enfant",
-              "aVerifier": true
+              "fr": "petit-enfant"
             }
           ]
         },
@@ -2224,8 +2219,7 @@
             },
             {
               "mot": "muku",
-              "fr": "beau-père, belle-mère, belle-famille (pluriel : baku)",
-              "aVerifier": true
+              "fr": "beau-père, belle-mère, belle-famille (pluriel : baku)"
             },
             {
               "mot": "mukaji wende",
@@ -2871,8 +2865,7 @@
             },
             {
               "mot": "makumi anayi",
-              "fr": "quarante",
-              "aVerifier": true
+              "fr": "quarante"
             },
             {
               "mot": "makumi atanu",
@@ -3057,8 +3050,7 @@
             },
             {
               "mot": "binunu bibidi",
-              "fr": "deux mille",
-              "aVerifier": true
+              "fr": "deux mille"
             },
             {
               "mot": "bisalu",
@@ -3395,8 +3387,7 @@
               {
                 "qui": "B",
                 "texte": "Waya bimpe, muananyi.",
-                "fr": "Au revoir, mon enfant.",
-                "aVerifier": true
+                "fr": "Au revoir, mon enfant."
               }
             ]
           },
@@ -3721,8 +3712,7 @@
             },
             {
               "mot": "nyama",
-              "fr": "animal ; la viande de gibier",
-              "aVerifier": true
+              "fr": "animal ; la viande de gibier"
             },
             {
               "mot": "lukunde",
@@ -3920,13 +3910,11 @@
             },
             {
               "mot": "bunga",
-              "fr": "farine",
-              "aVerifier": true
+              "fr": "farine"
             },
             {
               "mot": "maluvu",
-              "fr": "vin de palme, boisson fermentée",
-              "aVerifier": true
+              "fr": "vin de palme, boisson fermentée"
             },
             {
               "mot": "biomba",
@@ -4580,8 +4568,7 @@
             },
             {
               "mot": "dikala",
-              "fr": "charbon de bois",
-              "aVerifier": true
+              "fr": "charbon de bois"
             },
             {
               "mot": "dibue",
@@ -4785,8 +4772,7 @@
             },
             {
               "mot": "bitala",
-              "fr": "le chant du coq, avant le jour",
-              "aVerifier": true
+              "fr": "le chant du coq, avant le jour"
             }
           ]
         },
@@ -5435,13 +5421,11 @@
             },
             {
               "mot": "nshingu",
-              "fr": "le cou",
-              "aVerifier": true
+              "fr": "le cou"
             },
             {
               "mot": "munu",
-              "fr": "doigt (pluriel : minu)",
-              "aVerifier": true
+              "fr": "doigt (pluriel : minu)"
             }
           ]
         },
@@ -6120,8 +6104,7 @@
             },
             {
               "texte": "Badi balua ku mashinyi.",
-              "fr": "Ils viennent en voiture.",
-              "aVerifier": true
+              "fr": "Ils viennent en voiture."
             },
             {
               "texte": "Ndi mfika ku nzubu.",
@@ -6136,13 +6119,11 @@
               "fr": "Va tout droit !",
               "variantesFr": [
                 "Avance !"
-              ],
-              "aVerifier": true
+              ]
             },
             {
               "texte": "Badi balua ku ndeke.",
-              "fr": "Ils viennent en avion.",
-              "aVerifier": true
+              "fr": "Ils viennent en avion."
             },
             {
               "texte": "Ndi nya ku Mbujimayi.",
@@ -6393,8 +6374,7 @@
               {
                 "qui": "Tatu Kalombo",
                 "texte": "Ku dia bakaji.",
-                "fr": "À gauche.",
-                "aVerifier": true
+                "fr": "À gauche."
               },
               {
                 "qui": "Kabongo",
@@ -6453,13 +6433,11 @@
             },
             {
               "mot": "kuulu",
-              "fr": "en haut",
-              "aVerifier": true
+              "fr": "en haut"
             },
             {
               "mot": "kusambuka",
-              "fr": "traverser (une route, une rivière)",
-              "aVerifier": true
+              "fr": "traverser (une route, une rivière)"
             },
             {
               "mot": "miaba",
@@ -6777,8 +6755,7 @@
               {
                 "qui": "B",
                 "texte": "Waya bimpe !",
-                "fr": "Bonne route !",
-                "aVerifier": true
+                "fr": "Bonne route !"
               }
             ]
           },
@@ -6943,8 +6920,7 @@
               "fr": "Autrefois, j'étais à Kananga.",
               "variantesFr": [
                 "Avant, j'habitais à Kananga."
-              ],
-              "aVerifier": true
+              ]
             },
             {
               "texte": "Lelu ndi mu Mbujimayi.",
@@ -6967,8 +6943,7 @@
               "fr": "Quel âge as-tu ?",
               "variantesFr": [
                 "Tu as quel âge ?"
-              ],
-              "aVerifier": true
+              ]
             },
             {
               "texte": "Ndi ne bidimu dikumi ne itanu.",
@@ -7030,8 +7005,7 @@
               {
                 "qui": "Kaku",
                 "texte": "Udi ne bidimu bungi kayi ?",
-                "fr": "Quel âge as-tu ?",
-                "aVerifier": true
+                "fr": "Quel âge as-tu ?"
               },
               {
                 "qui": "Kalala",
@@ -7041,8 +7015,7 @@
               {
                 "qui": "Kaku",
                 "texte": "Kale mvua mu Kananga.",
-                "fr": "Autrefois, j'étais à Kananga.",
-                "aVerifier": true
+                "fr": "Autrefois, j'étais à Kananga."
               }
             ]
           },
@@ -7108,8 +7081,7 @@
             },
             {
               "mot": "kashidi",
-              "fr": "pour toujours",
-              "aVerifier": true
+              "fr": "pour toujours"
             }
           ]
         },
@@ -7294,8 +7266,7 @@
             },
             {
               "mot": "kusambila",
-              "fr": "prier",
-              "aVerifier": true
+              "fr": "prier"
             },
             {
               "mot": "kutendelela",
@@ -7590,8 +7561,7 @@
               {
                 "qui": "A",
                 "texte": "Pashishe wakenza cinyi ?",
-                "fr": "Et ensuite, qu'est-ce que tu as fait ?",
-                "aVerifier": true
+                "fr": "Et ensuite, qu'est-ce que tu as fait ?"
               },
               {
                 "qui": "B",
@@ -7958,8 +7928,7 @@
             },
             {
               "mot": "kulongolola",
-              "fr": "préparer, mettre en ordre",
-              "aVerifier": true
+              "fr": "préparer, mettre en ordre"
             }
           ]
         },
@@ -8141,8 +8110,7 @@
           "plusLoin": [
             {
               "mot": "mudimi",
-              "fr": "cultivateur (pluriel : badimi)",
-              "aVerifier": true
+              "fr": "cultivateur (pluriel : badimi)"
             },
             {
               "mot": "madimi",
@@ -8462,8 +8430,7 @@
               {
                 "qui": "A",
                 "texte": "Mudimu wonso udi muimpe.",
-                "fr": "Tout travail est bon.",
-                "aVerifier": true
+                "fr": "Tout travail est bon."
               },
               {
                 "qui": "B",
@@ -8783,8 +8750,7 @@
           "plusLoin": [
             {
               "mot": "kapia",
-              "fr": "feu (mot entendu surtout vers Kananga)",
-              "aVerifier": true
+              "fr": "feu (mot entendu surtout vers Kananga)"
             },
             {
               "mot": "kuosha",
@@ -8800,8 +8766,7 @@
             },
             {
               "mot": "muishi",
-              "fr": "fumée",
-              "aVerifier": true
+              "fr": "fumée"
             }
           ]
         },
@@ -8979,8 +8944,7 @@
           "plusLoin": [
             {
               "mot": "buivi",
-              "fr": "le vol (le fait de voler)",
-              "aVerifier": true
+              "fr": "le vol (le fait de voler)"
             },
             {
               "mot": "kusokoka",
@@ -9677,13 +9641,11 @@
             },
             {
               "mot": "kutoka",
-              "fr": "être blanc, être propre",
-              "aVerifier": true
+              "fr": "être blanc, être propre"
             },
             {
               "mot": "dikala",
-              "fr": "couleur (Dikala kayi ? Quelle couleur ?)",
-              "aVerifier": true
+              "fr": "couleur (Dikala kayi ? Quelle couleur ?)"
             }
           ]
         },
@@ -9857,28 +9819,23 @@
           "plusLoin": [
             {
               "mot": "mupanu",
-              "fr": "pantalon",
-              "aVerifier": true
+              "fr": "pantalon"
             },
             {
               "mot": "kusukula",
-              "fr": "rincer, laver la vaisselle",
-              "aVerifier": true
+              "fr": "rincer, laver la vaisselle"
             },
             {
               "mot": "mukuba",
-              "fr": "ceinture",
-              "aVerifier": true
+              "fr": "ceinture"
             },
             {
               "mot": "kashingi",
-              "fr": "aiguille",
-              "aVerifier": true
+              "fr": "aiguille"
             },
             {
               "mot": "buanda",
-              "fr": "fil à coudre",
-              "aVerifier": true
+              "fr": "fil à coudre"
             }
           ]
         },
@@ -10490,13 +10447,11 @@
             },
             {
               "mot": "mpumbu",
-              "fr": "bouc",
-              "aVerifier": true
+              "fr": "bouc"
             },
             {
               "mot": "mpatu",
-              "fr": "canard",
-              "aVerifier": true
+              "fr": "canard"
             },
             {
               "mot": "lusengu",
@@ -11200,8 +11155,7 @@
             },
             {
               "texte": "Munya udi mukole lelu.",
-              "fr": "Le soleil tape fort aujourd'hui.",
-              "aVerifier": true
+              "fr": "Le soleil tape fort aujourd'hui."
             },
             {
               "texte": "Mvula ne lupepele.",
@@ -11311,13 +11265,11 @@
             },
             {
               "mot": "dikubakuba",
-              "fr": "coup de tonnerre",
-              "aVerifier": true
+              "fr": "coup de tonnerre"
             },
             {
               "mot": "dibungi",
-              "fr": "brouillard",
-              "aVerifier": true
+              "fr": "brouillard"
             },
             {
               "mot": "mitoto",
@@ -11380,8 +11332,7 @@
             },
             {
               "texte": "Mpata udi munene be.",
-              "fr": "La savane est immense.",
-              "aVerifier": true
+              "fr": "La savane est immense."
             },
             {
               "texte": "Musulu Kasai udi munene.",
@@ -11507,8 +11458,7 @@
             },
             {
               "mot": "cilongo",
-              "fr": "fleur",
-              "aVerifier": true
+              "fr": "fleur"
             },
             {
               "mot": "mutunda",
@@ -11517,8 +11467,7 @@
             },
             {
               "mot": "lupongo",
-              "fr": "vallée profonde",
-              "aVerifier": true
+              "fr": "vallée profonde"
             }
           ]
         },
@@ -12315,8 +12264,7 @@
             },
             {
               "mot": "mponda",
-              "fr": "millet",
-              "aVerifier": true
+              "fr": "millet"
             },
             {
               "mot": "kudiunda",
@@ -12324,8 +12272,7 @@
             },
             {
               "mot": "mpelu",
-              "fr": "pierre à moudre",
-              "aVerifier": true
+              "fr": "pierre à moudre"
             }
           ]
         },
@@ -12365,8 +12312,7 @@
             },
             {
               "texte": "Bantu bakuabu badi bapele.",
-              "fr": "D'autres gens sont pauvres.",
-              "aVerifier": true
+              "fr": "D'autres gens sont pauvres."
             }
           ],
           "fiche": "g-de",
@@ -12936,13 +12882,11 @@
             },
             {
               "mot": "mulondo",
-              "fr": "cruche à eau",
-              "aVerifier": true
+              "fr": "cruche à eau"
             },
             {
               "mot": "luesu",
-              "fr": "petite marmite en terre",
-              "aVerifier": true
+              "fr": "petite marmite en terre"
             }
           ]
         },
@@ -13114,8 +13058,7 @@
           "plusLoin": [
             {
               "mot": "kusangisha",
-              "fr": "mélanger",
-              "aVerifier": true
+              "fr": "mélanger"
             },
             {
               "mot": "kuubula",
@@ -13124,13 +13067,11 @@
             },
             {
               "mot": "bululu",
-              "fr": "amertume (bidi bululu : c’est amer)",
-              "aVerifier": true
+              "fr": "amertume (bidi bululu : c’est amer)"
             },
             {
               "mot": "kusonsola",
-              "fr": "attiser le feu",
-              "aVerifier": true
+              "fr": "attiser le feu"
             },
             {
               "mot": "kuteka mayi",
@@ -13749,8 +13690,7 @@
             },
             {
               "mot": "kuita",
-              "fr": "ramer, pagayer",
-              "aVerifier": true
+              "fr": "ramer, pagayer"
             },
             {
               "mot": "lukobo",
@@ -13924,18 +13864,15 @@
             },
             {
               "mot": "dijimba",
-              "fr": "fosse pour piéger les animaux",
-              "aVerifier": true
+              "fr": "fosse pour piéger les animaux"
             },
             {
               "mot": "kuasa",
-              "fr": "tirer (à l’arc)",
-              "aVerifier": true
+              "fr": "tirer (à l’arc)"
             },
             {
               "mot": "mpasu",
-              "fr": "sauterelles",
-              "aVerifier": true
+              "fr": "sauterelles"
             }
           ]
         },
@@ -14545,8 +14482,7 @@
             },
             {
               "mot": "velo",
-              "fr": "vélo (emprunt)",
-              "aVerifier": true
+              "fr": "vélo (emprunt)"
             },
             {
               "mot": "luendu lule",
@@ -14708,13 +14644,11 @@
           "plusLoin": [
             {
               "mot": "ku diba dipatuka",
-              "fr": "à l'est (là où sort le soleil)",
-              "aVerifier": true
+              "fr": "à l'est (là où sort le soleil)"
             },
             {
               "mot": "ku diba dibuela",
-              "fr": "à l'ouest (là où le soleil se couche)",
-              "aVerifier": true
+              "fr": "à l'ouest (là où le soleil se couche)"
             },
             {
               "mot": "nord, sud",
@@ -15501,8 +15435,7 @@
             },
             {
               "mot": "kumusha",
-              "fr": "enlever, soustraire",
-              "aVerifier": true
+              "fr": "enlever, soustraire"
             },
             {
               "mot": "kufuanangana",
@@ -15510,13 +15443,11 @@
             },
             {
               "mot": "cituha",
-              "fr": "un morceau",
-              "aVerifier": true
+              "fr": "un morceau"
             },
             {
               "mot": "bungi bumue",
-              "fr": "le même nombre",
-              "aVerifier": true
+              "fr": "le même nombre"
             }
           ]
         },
@@ -15533,8 +15464,7 @@
           "phrases": [
             {
               "texte": "Nkama isatu idi ishala.",
-              "fr": "Il reste trois cents francs.",
-              "aVerifier": true
+              "fr": "Il reste trois cents francs."
             },
             {
               "texte": "Mpingajaku makuta anyi.",
@@ -16137,8 +16067,7 @@
             },
             {
               "mot": "mucima mukole",
-              "fr": "un cœur fort : le courage",
-              "aVerifier": true
+              "fr": "un cœur fort : le courage"
             },
             {
               "mot": "mucima mutekete",
@@ -16183,8 +16112,7 @@
             },
             {
               "texte": "Ndi ne kanyinganyinga.",
-              "fr": "Je suis triste.",
-              "aVerifier": true
+              "fr": "Je suis triste."
             },
             {
               "texte": "Bana badi baseka.",
@@ -16192,8 +16120,7 @@
             },
             {
               "texte": "Ndi ne ditekemena.",
-              "fr": "J'ai de l'espoir.",
-              "aVerifier": true
+              "fr": "J'ai de l'espoir."
             },
             {
               "texte": "Balunda banyi badi ku kalasa.",
@@ -16325,8 +16252,7 @@
             },
             {
               "mot": "kusanka",
-              "fr": "se réjouir",
-              "aVerifier": true
+              "fr": "se réjouir"
             }
           ]
         },
@@ -16359,8 +16285,7 @@
             },
             {
               "texte": "Bua cinyi ? Bualu ndi ne ciji.",
-              "fr": "Pourquoi ? Parce que je suis en colère.",
-              "aVerifier": true
+              "fr": "Pourquoi ? Parce que je suis en colère."
             },
             {
               "texte": "Ndi ngela meji ne Mbelu udi ne ciji.",
@@ -16512,8 +16437,7 @@
               {
                 "qui": "Manseba Mutombo",
                 "texte": "Bulunda budi bualu bunene.",
-                "fr": "L'amitié, c'est quelque chose d'important.",
-                "aVerifier": true
+                "fr": "L'amitié, c'est quelque chose d'important."
               },
               {
                 "qui": "Ngalula",
@@ -16628,8 +16552,7 @@
               {
                 "qui": "A",
                 "texte": "Nengikale ne kanemu. Tudi ne ditalala anyi ?",
-                "fr": "Je te respecterai. On fait la paix ?",
-                "aVerifier": true
+                "fr": "Je te respecterai. On fait la paix ?"
               },
               {
                 "qui": "B",
@@ -16936,8 +16859,7 @@
           "plusLoin": [
             {
               "mot": "musedibua",
-              "fr": "la femme mariée",
-              "aVerifier": true
+              "fr": "la femme mariée"
             },
             {
               "mot": "kusedibua",
@@ -16945,8 +16867,7 @@
             },
             {
               "mot": "muku",
-              "fr": "le beau-père, la belle-mère",
-              "aVerifier": true
+              "fr": "le beau-père, la belle-mère"
             },
             {
               "mot": "kufila biuma",
@@ -17176,8 +17097,7 @@
             },
             {
               "texte": "Nuikale ne disanka !",
-              "fr": "Soyez heureux !",
-              "aVerifier": true
+              "fr": "Soyez heureux !"
             },
             {
               "texte": "Nzambi anupeshe bana !",
@@ -17338,8 +17258,7 @@
               {
                 "qui": "Kanku",
                 "texte": "Nuikale ne disanka !",
-                "fr": "Soyez heureux !",
-                "aVerifier": true
+                "fr": "Soyez heureux !"
               },
               {
                 "qui": "Yaya Kalubi",
@@ -17775,13 +17694,11 @@
             },
             {
               "mot": "mfumu wa cimenga",
-              "fr": "le maire, le chef de la ville",
-              "aVerifier": true
+              "fr": "le maire, le chef de la ville"
             },
             {
               "mot": "mukalenge",
-              "fr": "le chef coutumier, le seigneur",
-              "aVerifier": true
+              "fr": "le chef coutumier, le seigneur"
             }
           ]
         },
@@ -17955,8 +17872,7 @@
             },
             {
               "mot": "bena mutumba",
-              "fr": "les voisins",
-              "aVerifier": true
+              "fr": "les voisins"
             },
             {
               "mot": "cipalu cia ndeka",
@@ -18427,8 +18343,7 @@
             },
             {
               "texte": "Muci udi ne dileji.",
-              "fr": "L'arbre fait de l'ombre.",
-              "aVerifier": true
+              "fr": "L'arbre fait de l'ombre."
             },
             {
               "texte": "Bana badi baya muitu.",
@@ -18582,8 +18497,7 @@
             },
             {
               "mot": "bilongo",
-              "fr": "les plantes qui soignent",
-              "aVerifier": true
+              "fr": "les plantes qui soignent"
             }
           ]
         },
@@ -18743,8 +18657,7 @@
           "plusLoin": [
             {
               "mot": "mayi a mankenda",
-              "fr": "l’eau propre",
-              "aVerifier": true
+              "fr": "l’eau propre"
             },
             {
               "mot": "kusabisha mayi",
@@ -19373,13 +19286,11 @@
             },
             {
               "mot": "tusuyi",
-              "fr": "de petites haches",
-              "aVerifier": true
+              "fr": "de petites haches"
             },
             {
               "mot": "bikasu",
-              "fr": "des houes",
-              "aVerifier": true
+              "fr": "des houes"
             }
           ]
         },
@@ -20030,8 +19941,7 @@
             },
             {
               "texte": "Kajila kadi mu cisuku.",
-              "fr": "Le sentier traverse la brousse.",
-              "aVerifier": true
+              "fr": "Le sentier traverse la brousse."
             },
             {
               "texte": "Njila eu udi wa bulaba.",
@@ -20040,8 +19950,7 @@
             },
             {
               "texte": "Tatu udi uya ku cisalu ne dikalu.",
-              "fr": "Papa va au marché à vélo.",
-              "aVerifier": true
+              "fr": "Papa va au marché à vélo."
             },
             {
               "texte": "Mu njila mudi njiwu.",
@@ -20191,8 +20100,7 @@
             },
             {
               "mot": "makalu",
-              "fr": "les vélos, les véhicules",
-              "aVerifier": true
+              "fr": "les vélos, les véhicules"
             },
             {
               "mot": "budimu",
@@ -20874,8 +20782,7 @@
               "fr": "Elles frappent dans leurs mains.",
               "variantesFr": [
                 "Ils frappent dans leurs mains."
-              ],
-              "aVerifier": true
+              ]
             },
             {
               "texte": "Tudi tunaya kansokomansokoma.",
@@ -21024,8 +20931,7 @@
             },
             {
               "mot": "lungenyi",
-              "fr": "l'intelligence, l'esprit",
-              "aVerifier": true
+              "fr": "l'intelligence, l'esprit"
             },
             {
               "mot": "nzango",
@@ -21982,8 +21888,7 @@
               {
                 "qui": "Mamu Mulanga",
                 "texte": "Muana wanyi udi ne mubidi kapia.",
-                "fr": "Mon enfant a de la fièvre.",
-                "aVerifier": true
+                "fr": "Mon enfant a de la fièvre."
               },
               {
                 "qui": "Munganga Kapinga",
@@ -22092,8 +21997,7 @@
             },
             {
               "texte": "Kuena ne cia kucina to.",
-              "fr": "Tu n'as pas à avoir peur.",
-              "aVerifier": true
+              "fr": "Tu n'as pas à avoir peur."
             },
             {
               "texte": "Ndi ne cia kuya ku ciondopelu.",
@@ -22337,8 +22241,7 @@
               {
                 "qui": "A",
                 "texte": "Matuku bungi kayi ?",
-                "fr": "Depuis combien de jours ?",
-                "aVerifier": true
+                "fr": "Depuis combien de jours ?"
               },
               {
                 "qui": "B",
@@ -22865,13 +22768,11 @@
             },
             {
               "mot": "ditekeshibua mu maboko",
-              "fr": "le découragement",
-              "aVerifier": true
+              "fr": "le découragement"
             },
             {
               "mot": "kukankamija",
-              "fr": "encourager",
-              "aVerifier": true
+              "fr": "encourager"
             },
             {
               "mot": "ciji cikole",
@@ -22879,8 +22780,7 @@
             },
             {
               "mot": "kunyingalaja",
-              "fr": "attrister, faire de la peine",
-              "aVerifier": true
+              "fr": "attrister, faire de la peine"
             }
           ]
         },
@@ -23319,8 +23219,7 @@
             },
             {
               "texte": "Bulunda budi ne dieyemena.",
-              "fr": "L'amitié repose sur la confiance.",
-              "aVerifier": true
+              "fr": "L'amitié repose sur la confiance."
             },
             {
               "texte": "Ntumba udi mulunda wanyi wa pa muoyo.",
@@ -23466,8 +23365,7 @@
             },
             {
               "mot": "kulamata",
-              "fr": "s’attacher à, rester fidèle",
-              "aVerifier": true
+              "fr": "s’attacher à, rester fidèle"
             },
             {
               "mot": "balunda babi",
@@ -23636,13 +23534,11 @@
           "plusLoin": [
             {
               "mot": "dikokangana",
-              "fr": "la dispute, la querelle",
-              "aVerifier": true
+              "fr": "la dispute, la querelle"
             },
             {
               "mot": "kukokangana",
-              "fr": "se disputer, se quereller",
-              "aVerifier": true
+              "fr": "se disputer, se quereller"
             },
             {
               "mot": "dilengejangana",
@@ -24374,8 +24270,7 @@
               {
                 "qui": "Tatu Mutanda",
                 "texte": "Udi ne dibanza dia ngondo mukuabu.",
-                "fr": "Tu as encore une dette du mois dernier.",
-                "aVerifier": true
+                "fr": "Tu as encore une dette du mois dernier."
               },
               {
                 "qui": "Mamu Kapuku",
@@ -24440,8 +24335,7 @@
             },
             {
               "mot": "musombeshanganyi",
-              "fr": "le prêteur",
-              "aVerifier": true
+              "fr": "le prêteur"
             },
             {
               "mot": "kudibueja mu mabanza",
@@ -24488,8 +24382,7 @@
             },
             {
               "texte": "Makuta aa kaena akumbana to.",
-              "fr": "Cet argent ne suffit pas.",
-              "aVerifier": true
+              "fr": "Cet argent ne suffit pas."
             }
           ],
           "fiche": "g-pouvoir",
@@ -24638,8 +24531,7 @@
               {
                 "qui": "Mamu Kapuku",
                 "texte": "Makuta aa kaena akumbana to.",
-                "fr": "Cet argent ne suffit pas.",
-                "aVerifier": true
+                "fr": "Cet argent ne suffit pas."
               }
             ]
           },
@@ -25038,8 +24930,7 @@
             },
             {
               "mot": "bukalanga",
-              "fr": "la bonne santé, la vigueur",
-              "aVerifier": true
+              "fr": "la bonne santé, la vigueur"
             },
             {
               "mot": "bacioke",
@@ -25052,8 +24943,7 @@
             },
             {
               "mot": "kuikishila",
-              "fr": "se reposer (quelque part)",
-              "aVerifier": true
+              "fr": "se reposer (quelque part)"
             }
           ]
         },
@@ -25218,8 +25108,7 @@
             },
             {
               "mot": "bunuavi",
-              "fr": "l'ivrognerie",
-              "aVerifier": true
+              "fr": "l'ivrognerie"
             },
             {
               "mot": "mankenda a mubidi",
@@ -25717,8 +25606,7 @@
             },
             {
               "texte": "Bansonga badi ne meji a bungi.",
-              "fr": "Les jeunes ont beaucoup d’idées.",
-              "aVerifier": true
+              "fr": "Les jeunes ont beaucoup d’idées."
             },
             {
               "texte": "Mamu udi umbela bimpe.",
@@ -25886,8 +25774,7 @@
             },
             {
               "texte": "Tatu udi ukandika.",
-              "fr": "Papa interdit.",
-              "aVerifier": true
+              "fr": "Papa interdit."
             },
             {
               "texte": "Ngoyi udi ujinga budikadidi.",
@@ -25895,8 +25782,7 @@
             },
             {
               "texte": "Mukenji wa nzubu udi mukole.",
-              "fr": "La règle de la maison est sévère.",
-              "aVerifier": true
+              "fr": "La règle de la maison est sévère."
             },
             {
               "texte": "Udi ne cia kupingana kumpala kua butuku.",
@@ -25950,14 +25836,12 @@
               {
                 "qui": "Mamu Mujinga",
                 "texte": "Lomba tatu webe.",
-                "fr": "Demande à ton père.",
-                "aVerifier": true
+                "fr": "Demande à ton père."
               },
               {
                 "qui": "Ngoyi",
                 "texte": "Tatu udi ukandika !",
-                "fr": "Papa interdit !",
-                "aVerifier": true
+                "fr": "Papa interdit !"
               }
             ]
           },
@@ -26012,13 +25896,11 @@
             },
             {
               "mot": "mikenji ya nzubu",
-              "fr": "les règles de la maison",
-              "aVerifier": true
+              "fr": "les règles de la maison"
             },
             {
               "mot": "kudisunguila",
-              "fr": "choisir soi-même",
-              "aVerifier": true
+              "fr": "choisir soi-même"
             },
             {
               "mot": "kulomba dianyisha",
@@ -26330,8 +26212,7 @@
               {
                 "qui": "A",
                 "texte": "Tuasakidila, tatu ! Ndi ntumikila.",
-                "fr": "Merci, papa ! J'obéis.",
-                "aVerifier": true
+                "fr": "Merci, papa ! J'obéis."
               },
               {
                 "qui": "B",
@@ -26814,8 +26695,7 @@
             },
             {
               "mot": "kuambula mu ciamu",
-              "fr": "télécharger sur un appareil",
-              "aVerifier": true
+              "fr": "télécharger sur un appareil"
             },
             {
               "mot": "mesu",
@@ -27335,8 +27215,7 @@
               {
                 "qui": "Kalala",
                 "texte": "Ndi musue kuya ku iniversite.",
-                "fr": "Je veux aller à l'université.",
-                "aVerifier": true
+                "fr": "Je veux aller à l'université."
               },
               {
                 "qui": "Tshiela",
@@ -27347,8 +27226,7 @@
               {
                 "qui": "Tshiela",
                 "texte": "Ndi ne cipacila cimpe.",
-                "fr": "J'ai un bel objectif.",
-                "aVerifier": true
+                "fr": "J'ai un bel objectif."
               }
             ]
           },
@@ -27407,8 +27285,7 @@
             },
             {
               "mot": "dipolome",
-              "fr": "le diplôme",
-              "aVerifier": true
+              "fr": "le diplôme"
             },
             {
               "mot": "kulonga ku iniversite",
@@ -27640,8 +27517,7 @@
             },
             {
               "texte": "Nengikale ne mudimu wanyi.",
-              "fr": "J'aurai mon propre travail.",
-              "aVerifier": true
+              "fr": "J'aurai mon propre travail."
             }
           ],
           "fiche": "g-devenir",
@@ -27801,8 +27677,7 @@
               {
                 "qui": "Tshiela",
                 "texte": "Nengikale ne mudimu wanyi.",
-                "fr": "J'aurai mon propre travail.",
-                "aVerifier": true
+                "fr": "J'aurai mon propre travail."
               }
             ]
           },
@@ -28164,8 +28039,7 @@
               {
                 "qui": "Mamu Mbombo",
                 "texte": "Udi muena mutumba wetu.",
-                "fr": "Tu es notre voisin.",
-                "aVerifier": true
+                "fr": "Tu es notre voisin."
               }
             ]
           },
@@ -28595,8 +28469,7 @@
               {
                 "qui": "Tatu Kayembe",
                 "texte": "Mamu, udi wenza cidiye mua kuenza ?",
-                "fr": "Maman, tu fais tout ce que tu peux ?",
-                "aVerifier": true
+                "fr": "Maman, tu fais tout ce que tu peux ?"
               },
               {
                 "qui": "Mamu Mbombo",
@@ -30723,8 +30596,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "kusuna mayi : puiser de l'eau.",
-      "aVerifier": true
+      "note": "kusuna mayi : puiser de l'eau."
     },
     {
       "id": "mutu",
@@ -31825,7 +31697,6 @@
         "fr": "Au feu ! Au feu !"
       },
       "note": "C'est aussi le cri d'alarme quand quelque chose brûle. Du côté de Kananga, on dit souvent kapia.",
-      "aVerifier": true,
       "image": "feu"
     },
     {
@@ -31943,8 +31814,7 @@
         "texte": "Muivi ! Muivi !",
         "fr": "Au voleur ! Au voleur !"
       },
-      "note": "On dit aussi muibi. C'est le cri qu'on lance pour alerter les passants.",
-      "aVerifier": true
+      "note": "On dit aussi muibi. C'est le cri qu'on lance pour alerter les passants."
     },
     {
       "id": "kuiba",
@@ -31970,7 +31840,6 @@
       "pluriel": null,
       "classe": "9/10 (n-)",
       "note": "Emprunté au français. On l’entend aussi prononcé telefoni.",
-      "aVerifier": true,
       "image": "telephone"
     },
     {
@@ -32220,8 +32089,7 @@
         "texte": "Cilamba cikunze.",
         "fr": "Un pagne rouge."
       },
-      "note": "S'accorde : cikunze, bikunze. On entend aussi -kunza.",
-      "aVerifier": true
+      "note": "S'accorde : cikunze, bikunze. On entend aussi -kunza."
     },
     {
       "id": "cilamba",
@@ -32268,8 +32136,7 @@
         "texte": "Cilamba cidi cilengele.",
         "fr": "Le pagne est beau."
       },
-      "note": "S'accorde : cilengele, bilengele. La beauté se dit bulenga.",
-      "aVerifier": true
+      "note": "S'accorde : cilengele, bilengele. La beauté se dit bulenga."
     },
     {
       "id": "kuleja",
@@ -32317,7 +32184,6 @@
         "fr": "Ta robe est belle."
       },
       "note": null,
-      "aVerifier": true,
       "image": "robe"
     },
     {
@@ -32475,8 +32341,7 @@
       "nature": "adjectif",
       "pluriel": null,
       "classe": null,
-      "note": "Le contraire de mule, long. S'accorde : nkanzu muipi, bilamba bipi.",
-      "aVerifier": true
+      "note": "Le contraire de mule, long. S'accorde : nkanzu muipi, bilamba bipi."
     },
     {
       "id": "diselu",
@@ -32898,8 +32763,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "3 (mu-)",
-      "note": "Diba, c'est l'astre ; munya, sa lumière et sa chaleur.",
-      "aVerifier": true
+      "note": "Diba, c'est l'astre ; munya, sa lumière et sa chaleur."
     },
     {
       "id": "mutoto",
@@ -32918,7 +32782,6 @@
       "pluriel": "matutu",
       "classe": "5/6 (di-/ma-)",
       "note": null,
-      "aVerifier": true,
       "image": "nuage"
     },
     {
@@ -33055,8 +32918,7 @@
         "texte": "Mabeji adi panshi.",
         "fr": "Les feuilles sont par terre."
       },
-      "note": "Les feuilles de manioc qu’on mange ont leur propre nom : matamba.",
-      "aVerifier": true
+      "note": "Les feuilles de manioc qu’on mange ont leur propre nom : matamba."
     },
     {
       "id": "kusabuka",
@@ -33319,8 +33181,7 @@
         "texte": "Mamu udi upela matala.",
         "fr": "Maman moud le maïs."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "mudimi",
@@ -33378,8 +33239,7 @@
       "nature": "nom",
       "pluriel": "bapele",
       "classe": "1/2 (mu-/ba-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kusumbisha",
@@ -33612,8 +33472,7 @@
         "texte": "Temesha mudilu.",
         "fr": "Allume le feu."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kuosha",
@@ -33784,7 +33643,6 @@
         "fr": "Papa Kasonga est pêcheur."
       },
       "note": "De kuloba, pêcher.",
-      "aVerifier": true,
       "image": "pecheur"
     },
     {
@@ -33801,8 +33659,7 @@
         "texte": "Bana badi bowela mu musulu.",
         "fr": "Les enfants nagent dans la rivière."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kuipata",
@@ -33863,8 +33720,7 @@
       "nature": "nom",
       "pluriel": "mikete",
       "classe": "3/4 (mu-/mi-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kuteya",
@@ -33886,8 +33742,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "14 (bu-)",
-      "note": "De kuteya, tendre un piège.",
-      "aVerifier": true
+      "note": "De kuteya, tendre un piège."
     },
     {
       "id": "kulonda",
@@ -34128,8 +33983,7 @@
         "texte": "Bantu badi mu mulongo.",
         "fr": "Les gens font la queue."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kupatuka",
@@ -34294,8 +34148,7 @@
         "texte": "Ciena nkuteleja bimpe to.",
         "fr": "Je ne t'entends pas bien."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "makumi-abidi",
@@ -34379,8 +34232,7 @@
       "nature": "nombre",
       "pluriel": null,
       "classe": null,
-      "note": "Emprunté au français.",
-      "aVerifier": true
+      "note": "Emprunté au français."
     },
     {
       "id": "kubueja",
@@ -34479,8 +34331,7 @@
         "texte": "Ngenda mushinga udi uvudija mushinga.",
         "fr": "Le commerçant augmente le prix."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "ndambu",
@@ -34498,8 +34349,7 @@
         "texte": "Mpeshaku ndambu.",
         "fr": "Donne-m'en une part, s'il te plaît."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kupingaja",
@@ -34644,8 +34494,7 @@
         "texte": "Udi ne dikima be.",
         "fr": "Il a beaucoup de courage."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "lutulu",
@@ -34777,8 +34626,7 @@
         "texte": "Ndi ne kanyinganyinga.",
         "fr": "Je suis triste."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kuseka",
@@ -34878,8 +34726,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": "11 (lu-)",
-      "note": "Nfuilaku luse : aie pitié de moi, pardonne-moi.",
-      "aVerifier": true
+      "note": "Nfuilaku luse : aie pitié de moi, pardonne-moi."
     },
     {
       "id": "dibaka",
@@ -35172,8 +35019,7 @@
       "nature": "nom",
       "pluriel": "basedibua",
       "classe": "1/2 (mu-/ba-)",
-      "note": "De kusedibua, être mariée : Kalubi udi musedibua, Kalubi est mariée, se marie.",
-      "aVerifier": true
+      "note": "De kusedibua, être mariée : Kalubi udi musedibua, Kalubi est mariée, se marie."
     },
     {
       "id": "lumu",
@@ -35584,8 +35430,7 @@
         "texte": "Muci udi ne dileji.",
         "fr": "L'arbre fait de l'ombre."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "muitu",
@@ -35651,8 +35496,7 @@
         "texte": "Bantu badi bimansha bukoya mu musulu.",
         "fr": "Les gens jettent les ordures dans la rivière."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "bikopokopo",
@@ -36093,8 +35937,7 @@
         "texte": "Kajila kadi mu cisuku.",
         "fr": "Le sentier traverse la brousse."
       },
-      "note": "Le diminutif de njila. Le programme dit tujila tua cikosu : les pistes de brousse.",
-      "aVerifier": true
+      "note": "Le diminutif de njila. Le programme dit tujila tua cikosu : les pistes de brousse."
     },
     {
       "id": "bulaba",
@@ -36420,8 +36263,7 @@
         "texte": "Bana badi batumpika mulu.",
         "fr": "Les enfants sautent en l’air."
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kututa-bikashi",
@@ -36601,8 +36443,7 @@
         "texte": "Tuambuluishangane !",
         "fr": "Entraidons-nous !"
       },
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kupeshangana",
@@ -36875,8 +36716,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "di- avant le verbe veut dire « soi-même » : kukuba, protéger ; kudikuba, se protéger.",
-      "aVerifier": true
+      "note": "di- avant le verbe veut dire « soi-même » : kukuba, protéger ; kudikuba, se protéger."
     },
     {
       "id": "kumvua",
@@ -39653,8 +39493,7 @@
             },
             {
               "texte": "Ngambuluishayi !",
-              "fr": "Aidez-moi !",
-              "aVerifier": true
+              "fr": "Aidez-moi !"
             },
             {
               "texte": "Kucinyi, tudi tukuambuluisha.",
@@ -40455,8 +40294,7 @@
             },
             {
               "texte": "Nkama isatu idi ishala.",
-              "fr": "Il reste trois cents francs.",
-              "aVerifier": true
+              "fr": "Il reste trois cents francs."
             },
             {
               "texte": "Isatu misangu inayi : dikumi ne ibidi.",
@@ -40552,8 +40390,7 @@
             },
             {
               "texte": "Bua cinyi ? Bualu ndi ne ciji.",
-              "fr": "Pourquoi ? Parce que je suis en colère.",
-              "aVerifier": true
+              "fr": "Pourquoi ? Parce que je suis en colère."
             },
             {
               "texte": "Ndi ngela meji ne Mbelu udi ne ciji.",
@@ -40663,8 +40500,7 @@
             },
             {
               "texte": "Nuikale ne disanka !",
-              "fr": "Soyez heureux !",
-              "aVerifier": true
+              "fr": "Soyez heureux !"
             },
             {
               "texte": "Nzambi akupeshe moyo mule !",
@@ -41210,8 +41046,7 @@
             },
             {
               "texte": "Kuena ne cia kucina to.",
-              "fr": "Tu n'as pas à avoir peur.",
-              "aVerifier": true
+              "fr": "Tu n'as pas à avoir peur."
             },
             {
               "texte": "Sukula bianza bua kuepuka masama.",
@@ -41891,8 +41726,7 @@
             },
             {
               "texte": "Nengikale ne mudimu wanyi.",
-              "fr": "J'aurai mon propre travail.",
-              "aVerifier": true
+              "fr": "J'aurai mon propre travail."
             }
           ]
         },

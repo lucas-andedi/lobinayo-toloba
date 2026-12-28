@@ -52,9 +52,8 @@
           "qui": "Mamu Kabedi",
           "texte": "Tatu webe ne mamu webe badi bimpe anyi?",
           "fr": "Ton papa et ta maman vont bien ?",
-          "aVerifier": true,
           "reponses": [
-            { "texte": "Eyo, badi bimpe, mamu.", "fr": "Oui, ils vont bien, maman.", "juste": true, "aVerifier": true },
+            { "texte": "Eyo, badi bimpe, mamu.", "fr": "Oui, ils vont bien, maman.", "juste": true },
             { "texte": "Eyo, ndi bimpe.", "fr": "Oui, je vais bien.", "juste": false, "pourquoi": "Elle te parle de tes parents, pas de toi. Pour eux, on dit « badi » (ils sont) ; « ndi », c'est toi." },
             { "texte": "Ndi nkulomba, mamu.", "fr": "S'il te plaît, maman.", "juste": false, "pourquoi": "« Ndi nkulomba », c'est pour demander quelque chose. Elle, elle attend des nouvelles de ta famille." }
           ]
@@ -229,7 +228,7 @@
           "texte": "Yaya webe Mbuyi udi ne bana bungi kayi?",
           "fr": "Ta grande sœur Mbuyi a combien d'enfants ?",
           "reponses": [
-            { "texte": "Udi ne muana umue, muana wa bakaji.", "fr": "Elle a un enfant, une fille.", "juste": true, "aVerifier": true },
+            { "texte": "Udi ne muana umue, muana wa bakaji.", "fr": "Elle a un enfant, une fille.", "juste": true },
             { "texte": "Ndi ne yaya ne muakunyi.", "fr": "J'ai une grande sœur et un cadet.", "juste": false, "pourquoi": "Là, tu parles de toi. Kaku veut savoir combien d'enfants a Mbuyi." },
             { "texte": "Bayende udi Kalala.", "fr": "Son mari, c'est Kalala.", "juste": false, "pourquoi": "C'est vrai, mais elle te demande les enfants de Mbuyi, pas le nom de son mari." }
           ]
@@ -347,7 +346,7 @@
           ]
         }
       ],
-      "fin": { "qui": "Mamu Mbelu", "texte": "Waya bimpe, muananyi!", "fr": "Va bien, mon enfant !", "aVerifier": true }
+      "fin": { "qui": "Mamu Mbelu", "texte": "Waya bimpe, muananyi!", "fr": "Va bien, mon enfant !" }
     },
     {
       "id": "c05",
@@ -394,7 +393,6 @@
           "qui": "Mamu Kabanga",
           "texte": "Nudi ne nyota anyi?",
           "fr": "Vous avez soif ?",
-          "aVerifier": true,
           "reponses": [
             { "texte": "Eyo, mamu. Tudi basue kunua mayi.", "fr": "Oui, maman. Nous voulons boire de l'eau.", "juste": true, "aVerifier": true },
             { "texte": "Eyo, tudi ne nzala.", "fr": "Oui, nous avons faim.", "juste": false, "pourquoi": "Elle parle de soif (nyota), pas de faim (nzala). Vous avez déjà commandé à manger." },
@@ -658,7 +656,7 @@
           "fr": "Je cherche l'église. Elle est loin ?",
           "aVerifier": true,
           "reponses": [
-            { "texte": "To, mamu. Udi pabuipi.", "fr": "Non, maman. Elle est tout près.", "juste": true, "aVerifier": true },
+            { "texte": "To, mamu. Udi pabuipi.", "fr": "Non, maman. Elle est tout près.", "juste": true },
             { "texte": "Kananga udi kule.", "fr": "Kananga est loin.", "juste": false, "pourquoi": "Elle ne va pas à Kananga ! Elle cherche l'église du quartier." },
             { "texte": "Ndi nya ku ekeleziya.", "fr": "Je vais à l'église.", "juste": false, "pourquoi": "Tu parles de toi, mais tu ne bouges pas de ton tabouret. Elle veut savoir si c'est loin." }
           ]
@@ -667,9 +665,8 @@
           "qui": "Mamu Kanyinda",
           "texte": "Njila udi penyi?",
           "fr": "C'est par où ?",
-          "aVerifier": true,
           "reponses": [
-            { "texte": "Ya kumpala too ne ku cisalu.", "fr": "Va tout droit jusqu'au marché.", "juste": true, "aVerifier": true },
+            { "texte": "Ya kumpala too ne ku cisalu.", "fr": "Va tout droit jusqu'au marché.", "juste": true },
             { "texte": "Udi uya kuepi?", "fr": "Où vas-tu ?", "juste": false, "pourquoi": "Elle te l'a déjà dit : à l'église. Montre-lui le chemin." },
             { "texte": "Ndi mfika ku nzubu.", "fr": "J'arrive à la maison.", "juste": false, "pourquoi": "Tu parles de toi qui rentres. Elle attend que tu lui indiques la route." }
           ]
@@ -709,7 +706,7 @@
           "texte": "Tuasakidila be, muananyi!",
           "fr": "Merci beaucoup, mon enfant !",
           "reponses": [
-            { "texte": "Waya bimpe, mamu!", "fr": "Va bien, maman !", "juste": true, "aVerifier": true },
+            { "texte": "Waya bimpe, mamu!", "fr": "Va bien, maman !", "juste": true },
             { "texte": "Shala bimpe, mamu!", "fr": "Reste bien, maman !", "juste": false, "pourquoi": "C'est elle qui s'en va vers l'église ; toi, tu restes sur ton tabouret. « Shala bimpe », c'est pour celui qui reste." },
             { "texte": "Ndi nkulomba, mamu.", "fr": "S'il te plaît, maman.", "juste": false, "pourquoi": "Tu n'as rien à lui demander. Elle te remercie et s'en va : souhaite-lui bonne route." }
           ]
@@ -741,7 +738,7 @@
           "fr": "Kalala ! Tu es arrivé quel jour ?",
           "aVerifier": true,
           "reponses": [
-            { "texte": "Ngakafika mu disambombo.", "fr": "Je suis arrivé samedi.", "juste": true, "aVerifier": true },
+            { "texte": "Ngakafika mu disambombo.", "fr": "Je suis arrivé samedi.", "juste": true },
             { "texte": "Nempingane mu disambombo.", "fr": "Je reviendrai samedi.", "juste": false, "pourquoi": "C'est le futur : « je reviendrai ». Tu es déjà rentré ! Il faut le passé, avec -aka- : ngakafika." },
             { "texte": "Lelu tudi mu dimue.", "fr": "Aujourd'hui, c'est lundi.", "juste": false, "pourquoi": "Il ne te demande pas la date d'aujourd'hui, mais le jour où tu es arrivé." }
           ]
@@ -760,7 +757,6 @@
           "qui": "Mbuyi",
           "texte": "Wakamona cinyi?",
           "fr": "Qu'est-ce que tu as vu ?",
-          "aVerifier": true,
           "reponses": [
             { "texte": "Ngakamona cisalu cinene cia Kananga.", "fr": "J'ai vu le grand marché de Kananga.", "juste": true, "aVerifier": true },
             { "texte": "Tuakamona Kalala ku ekeleziya.", "fr": "Nous avons vu Kalala à l'église.", "juste": false, "pourquoi": "Kalala, c'est toi ! Tu ne t'es pas vu toi-même à l'église. Raconte ce que tu as vu à Kananga." },
@@ -793,10 +789,9 @@
           "qui": "Mbuyi",
           "texte": "Neupingane diba kayi?",
           "fr": "Tu rentreras à quelle heure ?",
-          "aVerifier": true,
           "reponses": [
-            { "texte": "Nempingane mu midi.", "fr": "Je rentrerai à midi.", "juste": true, "aVerifier": true },
-            { "texte": "Ngakapingana mu midi.", "fr": "Je suis rentré à midi.", "juste": false, "pourquoi": "C'est du passé. Mbuyi parle de demain : il faut le futur, nempingane.", "aVerifier": true },
+            { "texte": "Nempingane mu midi.", "fr": "Je rentrerai à midi.", "juste": true },
+            { "texte": "Ngakapingana mu midi.", "fr": "Je suis rentré à midi.", "juste": false, "pourquoi": "C'est du passé. Mbuyi parle de demain : il faut le futur, nempingane." },
             { "texte": "Mu dialumingu tudi tuya ku ekeleziya.", "fr": "Le dimanche, nous allons à l'église.", "juste": false, "pourquoi": "Ça, c'est ton habitude du dimanche. Il te demande à quelle heure tu rentreras demain." }
           ]
         },

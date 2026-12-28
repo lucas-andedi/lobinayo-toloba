@@ -589,8 +589,7 @@
             },
             {
               "texte": "Mbote na nge, mama.",
-              "fr": "Bonjour à toi, maman.",
-              "aVerifier": true
+              "fr": "Bonjour à toi, maman."
             },
             {
               "texte": "Beno kwenda mbote!",
@@ -1258,8 +1257,7 @@
           "plusLoin": [
             {
               "mot": "kuzonza",
-              "fr": "parler, discuter",
-              "aVerifier": true
+              "fr": "parler, discuter"
             },
             {
               "mot": "ludimi",
@@ -2988,8 +2986,7 @@
           "phrases": [
             {
               "texte": "Makumi zole na tanu.",
-              "fr": "Vingt-cinq.",
-              "aVerifier": true
+              "fr": "Vingt-cinq."
             },
             {
               "texte": "Ntalu kele nkama tanu.",
@@ -3523,8 +3520,7 @@
             },
             {
               "mot": "nsatu",
-              "fr": "la faim, la famine",
-              "aVerifier": true
+              "fr": "la faim, la famine"
             },
             {
               "mot": "kopo",
@@ -4239,8 +4235,7 @@
             },
             {
               "texte": "Kiti yina kele ya tata.",
-              "fr": "Cette chaise-là est celle de papa.",
-              "aVerifier": true
+              "fr": "Cette chaise-là est celle de papa."
             },
             {
               "texte": "Mbeto na mono kele fioti.",
@@ -4471,8 +4466,7 @@
           "plusLoin": [
             {
               "mot": "kupedisa",
-              "fr": "allumer (le feu, la lampe)",
-              "aVerifier": true
+              "fr": "allumer (le feu, la lampe)"
             },
             {
               "mot": "kuzima",
@@ -4493,8 +4487,7 @@
             },
             {
               "mot": "kulota",
-              "fr": "rêver",
-              "aVerifier": true
+              "fr": "rêver"
             }
           ]
         },
@@ -5818,8 +5811,7 @@
             },
             {
               "texte": "Beto ke kwenda na bisi.",
-              "fr": "Nous y allons en bus.",
-              "aVerifier": true
+              "fr": "Nous y allons en bus."
             },
             {
               "texte": "Mono ke vutuka na nkokila.",
@@ -5874,8 +5866,7 @@
             },
             {
               "mot": "balabala",
-              "fr": "la rue, l’avenue",
-              "aVerifier": true
+              "fr": "la rue, l’avenue"
             },
             {
               "mot": "mpepo",
@@ -6635,8 +6626,7 @@
             },
             {
               "mot": "dibungi",
-              "fr": "le brouillard, la brume",
-              "aVerifier": true
+              "fr": "le brouillard, la brume"
             }
           ]
         },
@@ -7745,8 +7735,7 @@
               {
                 "qui": "Tata Mukoko",
                 "texte": "Nani lenda pesa mvutu?",
-                "fr": "Qui peut donner la réponse ?",
-                "aVerifier": true
+                "fr": "Qui peut donner la réponse ?"
               },
               {
                 "qui": "Zola",
@@ -8497,8 +8486,7 @@
           "plusLoin": [
             {
               "mot": "kufuka",
-              "fr": "couvrir",
-              "aVerifier": true
+              "fr": "couvrir"
             },
             {
               "mot": "kupela",
@@ -9144,8 +9132,7 @@
             },
             {
               "mot": "ya matiti",
-              "fr": "vert, de la couleur de l'herbe",
-              "aVerifier": true
+              "fr": "vert, de la couleur de l'herbe"
             },
             {
               "mot": "nsuki",
@@ -9926,8 +9913,7 @@
             },
             {
               "mot": "nsusu ya bakala",
-              "fr": "coq",
-              "aVerifier": true
+              "fr": "coq"
             },
             {
               "mot": "mwana ya nkombo",
@@ -10946,8 +10932,7 @@
             },
             {
               "mot": "kumena",
-              "fr": "pousser, germer",
-              "aVerifier": true
+              "fr": "pousser, germer"
             },
             {
               "mot": "lweka ya mubu",
@@ -11059,8 +11044,7 @@
             },
             {
               "texte": "Yandi me kuma ya zole.",
-              "fr": "Il est arrivé deuxième.",
-              "aVerifier": true
+              "fr": "Il est arrivé deuxième."
             },
             {
               "texte": "Yai kele mbala ya ntete.",
@@ -11741,8 +11725,7 @@
           "plusLoin": [
             {
               "mot": "nkuna",
-              "fr": "graine, semence",
-              "aVerifier": true
+              "fr": "graine, semence"
             },
             {
               "mot": "soka",
@@ -11755,8 +11738,7 @@
             },
             {
               "mot": "mbala",
-              "fr": "patate douce (le même mot que « fois »)",
-              "aVerifier": true
+              "fr": "patate douce (le même mot que « fois »)"
             }
           ]
         },
@@ -12378,8 +12360,7 @@
             },
             {
               "mot": "kupedisa",
-              "fr": "allumer (le feu)",
-              "aVerifier": true
+              "fr": "allumer (le feu)"
             }
           ]
         },
@@ -13385,8 +13366,7 @@
           "plusLoin": [
             {
               "mot": "buta",
-              "fr": "fusil",
-              "aVerifier": true
+              "fr": "fusil"
             },
             {
               "mot": "mfumu ya bwala",
@@ -14184,13 +14164,11 @@
           "plusLoin": [
             {
               "mot": "este",
-              "fr": "est (du français)",
-              "aVerifier": true
+              "fr": "est (du français)"
             },
             {
               "mot": "weste",
-              "fr": "ouest (du français)",
-              "aVerifier": true
+              "fr": "ouest (du français)"
             },
             {
               "mot": "pana",
@@ -14199,8 +14177,7 @@
             },
             {
               "mot": "kubaluka",
-              "fr": "faire demi-tour, se retourner",
-              "aVerifier": true
+              "fr": "faire demi-tour, se retourner"
             }
           ]
         },
@@ -14938,8 +14915,7 @@
             },
             {
               "texte": "Mono kele ti mfuka ya mafunda zole.",
-              "fr": "J'ai une dette de deux mille francs.",
-              "aVerifier": true
+              "fr": "J'ai une dette de deux mille francs."
             },
             {
               "texte": "Mono lenda defa mbongo na nge?",
@@ -15628,8 +15604,7 @@
           "plusLoin": [
             {
               "mot": "bumosi",
-              "fr": "l'unité",
-              "aVerifier": true
+              "fr": "l'unité"
             },
             {
               "mot": "lukwikilu",
@@ -15638,13 +15613,11 @@
             },
             {
               "mot": "nzayilu",
-              "fr": "la connaissance, le savoir",
-              "aVerifier": true
+              "fr": "la connaissance, le savoir"
             },
             {
               "mot": "lukumu",
-              "fr": "la gloire, l'honneur",
-              "aVerifier": true
+              "fr": "la gloire, l'honneur"
             }
           ]
         },
@@ -16325,8 +16298,7 @@
               {
                 "qui": "Tata Mfutila",
                 "texte": "Mbote na beno! Beto ke yamba beno na kiese.",
-                "fr": "Bonjour à vous ! Nous vous accueillons avec joie.",
-                "aVerifier": true
+                "fr": "Bonjour à vous ! Nous vous accueillons avec joie."
               },
               {
                 "qui": "Tata Batantu",
@@ -16434,13 +16406,11 @@
           "plusLoin": [
             {
               "mot": "bakala ya makwela",
-              "fr": "le marié",
-              "aVerifier": true
+              "fr": "le marié"
             },
             {
               "mot": "nkento ya makwela",
-              "fr": "la mariée",
-              "aVerifier": true
+              "fr": "la mariée"
             },
             {
               "mot": "mpumpa",
@@ -16449,8 +16419,7 @@
             },
             {
               "mot": "matanga",
-              "fr": "le deuil, la veillée de deuil",
-              "aVerifier": true
+              "fr": "le deuil, la veillée de deuil"
             },
             {
               "mot": "dikanda",
@@ -16531,8 +16500,7 @@
               {
                 "qui": "Yaya Nzolani",
                 "texte": "Beno bula maboko!",
-                "fr": "Applaudissez !",
-                "aVerifier": true
+                "fr": "Applaudissez !"
               }
             ]
           },
@@ -16559,8 +16527,7 @@
             },
             {
               "texte": "Beno bula maboko!",
-              "fr": "Applaudissez !",
-              "aVerifier": true
+              "fr": "Applaudissez !"
             },
             {
               "texte": "Nge ke zaba kukina?",
@@ -16627,8 +16594,7 @@
           "plusLoin": [
             {
               "mot": "makinu",
-              "fr": "la danse",
-              "aVerifier": true
+              "fr": "la danse"
             },
             {
               "mot": "nkunga ya Nzambi",
@@ -16641,8 +16607,7 @@
             },
             {
               "mot": "Noele",
-              "fr": "Noël",
-              "aVerifier": true
+              "fr": "Noël"
             },
             {
               "mot": "feti ya kimpwanza",
@@ -16756,8 +16721,7 @@
               "fr": "Bonne fête !",
               "variantesFr": [
                 "Joyeux anniversaire !"
-              ],
-              "aVerifier": true
+              ]
             }
           ],
           "fiche": "g-complements",
@@ -17267,13 +17231,11 @@
             },
             {
               "mot": "mfumu ya ntoto",
-              "fr": "le chef de terre, gardien des terres du clan",
-              "aVerifier": true
+              "fr": "le chef de terre, gardien des terres du clan"
             },
             {
               "mot": "nganga",
-              "fr": "le guérisseur traditionnel",
-              "aVerifier": true
+              "fr": "le guérisseur traditionnel"
             },
             {
               "mot": "luumbu",
@@ -17439,13 +17401,11 @@
           "plusLoin": [
             {
               "mot": "mbanza-kimfumu",
-              "fr": "la capitale",
-              "aVerifier": true
+              "fr": "la capitale"
             },
             {
               "mot": "balabala",
-              "fr": "la rue, l'avenue (on l'entend aussi en lingala)",
-              "aVerifier": true
+              "fr": "la rue, l'avenue (on l'entend aussi en lingala)"
             },
             {
               "mot": "nimero ya nzo",
@@ -17974,8 +17934,7 @@
             },
             {
               "texte": "Mfinda kele ti mfunu mingi.",
-              "fr": "La forêt est très importante.",
-              "aVerifier": true
+              "fr": "La forêt est très importante."
             },
             {
               "texte": "Tata Wumba ke lunda mfinda ya Luki.",
@@ -18361,8 +18320,7 @@
             },
             {
               "texte": "Kuyoka mfinda kele mbote ve.",
-              "fr": "Brûler la forêt, ce n'est pas bien.",
-              "aVerifier": true
+              "fr": "Brûler la forêt, ce n'est pas bien."
             },
             {
               "texte": "Beto fwete sukula maboko konso ntangu.",
@@ -19172,8 +19130,7 @@
             },
             {
               "texte": "Kisalu ya maboko kele ti mfunu.",
-              "fr": "L'artisanat est important.",
-              "aVerifier": true
+              "fr": "L'artisanat est important."
             },
             {
               "texte": "Bana yina ke longuka kisalu ta nunga.",
@@ -19881,8 +19838,7 @@
             },
             {
               "mot": "bato",
-              "fr": "le bateau (autre mot)",
-              "aVerifier": true
+              "fr": "le bateau (autre mot)"
             }
           ]
         },
@@ -20505,8 +20461,7 @@
             },
             {
               "mot": "mbeni",
-              "fr": "l'adversaire, l'ennemi",
-              "aVerifier": true
+              "fr": "l'adversaire, l'ennemi"
             },
             {
               "mot": "nsinga ya kudumuka",
@@ -20687,8 +20642,7 @@
             },
             {
               "mot": "mbangi",
-              "fr": "l'arbitre (mot à mot « le témoin »)",
-              "aVerifier": true
+              "fr": "l'arbitre (mot à mot « le témoin »)"
             },
             {
               "mot": "basketi",
@@ -22166,8 +22120,7 @@
             },
             {
               "mot": "ntima kiadi",
-              "fr": "la compassion, la pitié",
-              "aVerifier": true
+              "fr": "la compassion, la pitié"
             }
           ]
         },
@@ -23847,8 +23800,7 @@
             },
             {
               "texte": "Bebisa mbongo na nge ve.",
-              "fr": "Ne gaspille pas ton argent.",
-              "aVerifier": true
+              "fr": "Ne gaspille pas ton argent."
             },
             {
               "texte": "Tata ke tula mbongo na banke.",
@@ -24550,8 +24502,7 @@
             },
             {
               "mot": "kulota",
-              "fr": "rêver",
-              "aVerifier": true
+              "fr": "rêver"
             }
           ]
         },
@@ -26306,8 +26257,7 @@
             },
             {
               "mot": "kusepedisa",
-              "fr": "faire plaisir, intéresser",
-              "aVerifier": true
+              "fr": "faire plaisir, intéresser"
             }
           ]
         },
@@ -27597,8 +27547,7 @@
             },
             {
               "texte": "Finangani ya mbote kele mpangi.",
-              "fr": "Un bon voisin est un frère.",
-              "aVerifier": true
+              "fr": "Un bon voisin est un frère."
             },
             {
               "texte": "Bafinangani yonso kwisaka sambu na kusadisa.",
@@ -27958,8 +27907,7 @@
             },
             {
               "texte": "Konso kima kele na kisika na yo.",
-              "fr": "Chaque chose a sa place.",
-              "aVerifier": true
+              "fr": "Chaque chose a sa place."
             },
             {
               "texte": "Beto ke kabila ata fioti ve?",
@@ -29382,8 +29330,7 @@
       "nature": "nombre",
       "pluriel": "mafunda",
       "classe": null,
-      "note": "Mafunda ya bantu : des milliers de gens.",
-      "aVerifier": true
+      "note": "Mafunda ya bantu : des milliers de gens."
     },
     {
       "id": "kulumusa",
@@ -31390,8 +31337,7 @@
         "texte": "Muyibi! Muyibi!",
         "fr": "Au voleur ! Au voleur !"
       },
-      "note": "Crié deux fois, c'est l'alerte qu'on entend au marché. Pour le pluriel, on entend aussi bamuyibi.",
-      "aVerifier": true
+      "note": "Crié deux fois, c'est l'alerte qu'on entend au marché. Pour le pluriel, on entend aussi bamuyibi."
     },
     {
       "id": "kuyiba",
@@ -31432,8 +31378,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Muyibi me tina : le voleur s'est enfui.",
-      "aVerifier": true
+      "note": "Muyibi me tina : le voleur s'est enfui."
     },
     {
       "id": "kusimba",
@@ -31456,7 +31401,6 @@
       "pluriel": "batelefone",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Vient du français ; on l'écrit aussi telefoni. Kubinga na telefone : appeler au téléphone.",
-      "aVerifier": true,
       "image": "telephone"
     },
     {
@@ -31824,8 +31768,7 @@
         "texte": "Tata ke lwata simisi ya mpembe.",
         "fr": "Papa porte une chemise blanche."
       },
-      "note": "Kulwata simisi : mettre une chemise, la porter. Me lwata : être habillé.",
-      "aVerifier": true
+      "note": "Kulwata simisi : mettre une chemise, la porter. Me lwata : être habillé."
     },
     {
       "id": "kukatula",
@@ -31881,8 +31824,7 @@
       "nature": "adjectif",
       "pluriel": null,
       "classe": null,
-      "note": "Après le nom, avec ya : lobe ya mpa, une robe neuve. Le contraire : ya ntama, vieux, d'autrefois.",
-      "aVerifier": true
+      "note": "Après le nom, avec ya : lobe ya mpa, une robe neuve. Le contraire : ya ntama, vieux, d'autrefois."
     },
     {
       "id": "mukaba",
@@ -31891,8 +31833,7 @@
       "nature": "nom",
       "pluriel": "mikaba",
       "classe": "3/4 (mu-/mi-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kitalatala",
@@ -32028,8 +31969,7 @@
       "nature": "nom",
       "pluriel": "mameme",
       "classe": "5/6 (di-/ma-)",
-      "note": "Pluriel en ma-, comme disu, meso.",
-      "aVerifier": true
+      "note": "Pluriel en ma-, comme disu, meso."
     },
     {
       "id": "diaki",
@@ -32142,8 +32082,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "ndeke",
@@ -32215,8 +32154,7 @@
       "nature": "nom",
       "pluriel": "mikila",
       "classe": "3/4 (mu-/mi-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "nkanda",
@@ -32228,8 +32166,7 @@
       "nature": "nom",
       "pluriel": "bankanda",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "La peau des gens et des bêtes. En kikongo, le même mot veut aussi dire « papier, écrit » : c'est lui qu'on retrouve dans nzo-nkanda, l'école.",
-      "aVerifier": true
+      "note": "La peau des gens et des bêtes. En kikongo, le même mot veut aussi dire « papier, écrit » : c'est lui qu'on retrouve dans nzo-nkanda, l'école."
     },
     {
       "id": "nsungi",
@@ -32282,7 +32219,6 @@
       "pluriel": null,
       "classe": null,
       "note": "Surtout employé au pluriel : matuti kele mingi, il y a beaucoup de nuages.",
-      "aVerifier": true,
       "image": "nuage"
     },
     {
@@ -32337,8 +32273,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Fréquent les matins de saison sèche, sur les collines.",
-      "aVerifier": true
+      "note": "Fréquent les matins de saison sèche, sur les collines."
     },
     {
       "id": "nti",
@@ -32392,7 +32327,6 @@
       "pluriel": "bamongo",
       "classe": "1a/2 (Ø/ba-)",
       "note": null,
-      "aVerifier": true,
       "image": "montagne"
     },
     {
@@ -32414,8 +32348,7 @@
       "nature": "nom",
       "pluriel": "bisanga",
       "classe": "7/8 (ki-/bi-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "lweka",
@@ -32428,8 +32361,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Na lweka ya nzadi : au bord du fleuve. Na lweka ya nzo : à côté de la maison.",
-      "aVerifier": true
+      "note": "Na lweka ya nzadi : au bord du fleuve. Na lweka ya nzo : à côté de la maison."
     },
     {
       "id": "kukula",
@@ -32442,8 +32374,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Pour un enfant comme pour une plante : mwana me kula, l'enfant a grandi. On entend aussi kukola.",
-      "aVerifier": true
+      "note": "Pour un enfant comme pour une plante : mwana me kula, l'enfant a grandi. On entend aussi kukola."
     },
     {
       "id": "nseke",
@@ -32479,8 +32410,7 @@
       "nature": "nom",
       "pluriel": "bambwetete",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kupela",
@@ -32583,8 +32513,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Le sens premier est « casser » : on casse le fruit de sa tige. Kubuka bamanga : cueillir des mangues.",
-      "aVerifier": true
+      "note": "Le sens premier est « casser » : on casse le fruit de sa tige. Kubuka bamanga : cueillir des mangues."
     },
     {
       "id": "nguba",
@@ -33047,7 +32976,6 @@
       "pluriel": "babwatu",
       "classe": "1a/2 (Ø/ba-)",
       "note": "La pirogue, et parfois tout bateau.",
-      "aVerifier": true,
       "image": "pirogue"
     },
     {
@@ -33073,8 +33001,7 @@
       "nature": "nom",
       "pluriel": "bafile",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Vient du français « filet » ; c'est ainsi que beaucoup de pêcheurs le disent.",
-      "aVerifier": true
+      "note": "Vient du français « filet » ; c'est ainsi que beaucoup de pêcheurs le disent."
     },
     {
       "id": "dilobo",
@@ -33117,8 +33044,7 @@
       "nature": "nom",
       "pluriel": "bantambu",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Kutula ntambu : poser un piège.",
-      "aVerifier": true
+      "note": "Kutula ntambu : poser un piège."
     },
     {
       "id": "dikonga",
@@ -33130,8 +33056,7 @@
       "nature": "nom",
       "pluriel": "makonga",
       "classe": "5/6 (di-/ma-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "nsengo",
@@ -33280,7 +33205,6 @@
       "pluriel": "bamasuwa",
       "classe": "1a/2 (Ø/ba-)",
       "note": "Le grand bateau, celui qui accoste au port de Matadi. Pour la pirogue, on dit bwatu.",
-      "aVerifier": true,
       "image": "bateau"
     },
     {
@@ -33498,8 +33422,7 @@
       "nature": "nom",
       "pluriel": "banimero",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Vient du français « numéro ». Nimero ya telefone : le numéro de téléphone.",
-      "aVerifier": true
+      "note": "Vient du français « numéro ». Nimero ya telefone : le numéro de téléphone."
     },
     {
       "id": "milio",
@@ -33508,8 +33431,7 @@
       "nature": "nombre",
       "pluriel": null,
       "classe": null,
-      "note": "Vient du français. Milio mosi : un million.",
-      "aVerifier": true
+      "note": "Vient du français. Milio mosi : un million."
     },
     {
       "id": "kuyika",
@@ -33605,8 +33527,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Vient de kudefa avec -isa : faire emprunter, donc prêter. Defisa mono… : prête-moi…",
-      "aVerifier": true
+      "note": "Vient de kudefa avec -isa : faire emprunter, donc prêter. Defisa mono… : prête-moi…"
     },
     {
       "id": "ndonga",
@@ -33695,8 +33616,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Ngemba na beno ! : la paix soit avec vous !",
-      "aVerifier": true
+      "note": "Ngemba na beno ! : la paix soit avec vous !"
     },
     {
       "id": "kieleka",
@@ -33797,8 +33717,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Kuwa boma : avoir peur. Le même mot que le nom de la ville de Boma.",
-      "aVerifier": true
+      "note": "Kuwa boma : avoir peur. Le même mot que le nom de la ville de Boma."
     },
     {
       "id": "kiadi",
@@ -33824,8 +33743,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Banga ve ! : n'aie pas peur !",
-      "aVerifier": true
+      "note": "Banga ve ! : n'aie pas peur !"
     },
     {
       "id": "mbi",
@@ -34004,8 +33922,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Beto ke yamba beno : nous vous accueillons.",
-      "aVerifier": true
+      "note": "Beto ke yamba beno : nous vous accueillons."
     },
     {
       "id": "mpeta",
@@ -34041,8 +33958,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Beto ta kutana na zandu : on se retrouvera au marché.",
-      "aVerifier": true
+      "note": "Beto ta kutana na zandu : on se retrouvera au marché."
     },
     {
       "id": "feti",
@@ -34130,8 +34046,7 @@
       "nature": "nom",
       "pluriel": "bagato",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Du français.",
-      "aVerifier": true
+      "note": "Du français."
     },
     {
       "id": "kutonda",
@@ -34177,8 +34092,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Yo kele lukumu sambu na beto : c'est un honneur pour nous.",
-      "aVerifier": true
+      "note": "Yo kele lukumu sambu na beto : c'est un honneur pour nous."
     },
     {
       "id": "kusakumuna",
@@ -34223,8 +34137,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Nzo ya nyanga : une case au toit de paille.",
-      "aVerifier": true
+      "note": "Nzo ya nyanga : une case au toit de paille."
     },
     {
       "id": "nkulu",
@@ -34233,8 +34146,7 @@
       "nature": "nom",
       "pluriel": "bankulu",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Surtout au pluriel : bankulu na beto, nos ancêtres.",
-      "aVerifier": true
+      "note": "Surtout au pluriel : bankulu na beto, nos ancêtres."
     },
     {
       "id": "kinkulu",
@@ -34318,8 +34230,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Nzo ya luyalu : le bâtiment de l'administration.",
-      "aVerifier": true
+      "note": "Nzo ya luyalu : le bâtiment de l'administration."
     },
     {
       "id": "nzila-ya-nene",
@@ -34456,8 +34367,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Kulunda mfinda : protéger la forêt.",
-      "aVerifier": true
+      "note": "Kulunda mfinda : protéger la forêt."
     },
     {
       "id": "mvindu",
@@ -34521,8 +34431,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Kusukula maboko : se laver les mains.",
-      "aVerifier": true
+      "note": "Kusukula maboko : se laver les mains."
     },
     {
       "id": "nto",
@@ -34586,8 +34495,7 @@
       "nature": "nom",
       "pluriel": "bansiku",
       "classe": "1a/2 (Ø/ba-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kimvuka",
@@ -34601,8 +34509,7 @@
       "nature": "nom",
       "pluriel": "bimvuka",
       "classe": "7/8 (ki-/bi-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kunwisa",
@@ -34847,8 +34754,7 @@
       "nature": "nom",
       "pluriel": "bansadisi",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Celui qui aide, de kusadisa.",
-      "aVerifier": true
+      "note": "Celui qui aide, de kusadisa."
     },
     {
       "id": "nzila-ya-ntoto",
@@ -34969,8 +34875,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Surtout pour une rivière : kusabuka nzadi.",
-      "aVerifier": true
+      "note": "Surtout pour une rivière : kusabuka nzadi."
     },
     {
       "id": "kudinda",
@@ -35049,8 +34954,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Kusoba mbongo : changer de l'argent, faire la monnaie.",
-      "aVerifier": true
+      "note": "Kusoba mbongo : changer de l'argent, faire la monnaie."
     },
     {
       "id": "kusakana",
@@ -35151,8 +35055,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "De kukota, entrer, avec -isa : faire entrer. Kukotisa bale : marquer un but.",
-      "aVerifier": true
+      "note": "De kukota, entrer, avec -isa : faire entrer. Kukotisa bale : marquer un but."
     },
     {
       "id": "kununguka",
@@ -35175,8 +35078,7 @@
       "nature": "nom",
       "pluriel": "basitade",
       "classe": "1a/2 (Ø/ba-)",
-      "note": "Du français.",
-      "aVerifier": true
+      "note": "Du français."
     },
     {
       "id": "kubula-bale",
@@ -35388,8 +35290,7 @@
       "nature": "nom",
       "pluriel": null,
       "classe": null,
-      "note": "Ntulu ke wa mpasi : la poitrine fait mal.",
-      "aVerifier": true
+      "note": "Ntulu ke wa mpasi : la poitrine fait mal."
     },
     {
       "id": "kukangula",
@@ -37261,8 +37162,7 @@
             },
             {
               "texte": "Makumi zole na tanu.",
-              "fr": "Vingt-cinq.",
-              "aVerifier": true
+              "fr": "Vingt-cinq."
             },
             {
               "texte": "Mafunda ya bantu.",
@@ -39074,8 +38974,7 @@
             },
             {
               "texte": "Kuyoka mfinda kele mbote ve.",
-              "fr": "Brûler la forêt, ce n'est pas bien.",
-              "aVerifier": true
+              "fr": "Brûler la forêt, ce n'est pas bien."
             }
           ]
         },

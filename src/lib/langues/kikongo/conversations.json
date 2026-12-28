@@ -792,7 +792,6 @@
           "qui": "Mama Nkenge",
           "texte": "Nkama zole? Ve. Nkama zole na makumi tanu, ntalu ya nsuka.",
           "fr": "Deux cents ? Non. Deux cent cinquante, dernier prix.",
-          "aVerifier": true,
           "reponses": [
             {
               "texte": "Mbote, mama. Kopo zole, nkama tanu.",
@@ -1747,8 +1746,7 @@
       "fin": {
         "qui": "Tata Makaya",
         "texte": "Nzambi kusakumuna nge!",
-        "fr": "Que Dieu te bénisse !",
-        "aVerifier": true
+        "fr": "Que Dieu te bénisse !"
       }
     },
     {

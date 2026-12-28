@@ -18,6 +18,7 @@ import { normaliser } from './exercices';
 import { appliquerCorrections } from './corrections';
 
 export { LANGUES, RACINE_LANGUES } from './langues';
+import { coursPublie, conversationsPubliees, lecturePubliee } from './publication';
 
 // LANGUES_DOSSIER : pour essayer un cours d'ailleurs (tests, brouillons).
 const DOSSIER = process.env.LANGUES_DOSSIER || join(process.cwd(), 'src', 'lib', 'langues');
@@ -53,11 +54,11 @@ export function lireCours(cle) {
   if (meta && existsSync(f)) {
     try {
       const brut = corriger(JSON.parse(readFileSync(f, 'utf8')), cle, 'cours');
-      // UN PROVERBE DOUTEUX NE SE PUBLIE PAS. Un mot incertain sert encore a
+      // NE SE PUBLIE QUE CE DONT ON EST SUR (publication.js). UN PROVERBE DOUTEUX NE SE PUBLIE PAS. Un mot incertain sert encore a
       // l'exercice (le relecteur le corrigera) ; un proverbe, lui, se donne
       // comme une sagesse transmise : s'il n'est pas atteste, ce serait une
       // invention. Ceux qui portent « aVerifier » attendent leur relecture.
-      cours = { ...brut, aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), aConversations: existsSync(join(DOSSIER, cle, 'conversations.json')), aChansons: existsSync(join(DOSSIER, cle, 'chansons.json')), aLecture: existsSync(join(DOSSIER, cle, 'lecture.json')), proverbes: (brut.proverbes ?? []).filter((p) => !p.aVerifier), proverbesEnAttente: (brut.proverbes ?? []).filter((p) => p.aVerifier).length, meta };
+      cours = { ...coursPublie(brut), aDictionnaire: existsSync(join(DOSSIER, cle, 'dictionnaire.json')), aConversations: lireConversations(cle).length > 0, aChansons: existsSync(join(DOSSIER, cle, 'chansons.json')), aLecture: existsSync(join(DOSSIER, cle, 'lecture.json')), meta };
     } catch {
       cours = null;
     }
@@ -172,6 +173,14 @@ export function lireDictionnaire(cle) {
     vus.add(k);
     entrees.push({ mot: m.mot, sens: [m.fr, ...(m.autresFr ?? [])], nature: m.nature, pluriel: m.pluriel ?? null, exemple: m.exemple ?? null, source: 'cours', lecon: ou.get(m.id) ?? null, standard: m.standard ?? null });
   }
+  // Les mots du cours encore incertains : sortis des lecons, gardes ici avec
+  // « sens a confirmer » (ni lecon, ni exemple : l'exemple n'est pas relu non plus).
+  for (const m of cours.motsEnAttente ?? []) {
+    const k = normaliser(m.mot);
+    if (vus.has(k)) continue;
+    vus.add(k);
+    entrees.push({ mot: m.mot, sens: [m.fr, ...(m.autresFr ?? [])], nature: m.nature, pluriel: m.pluriel ?? null, exemple: null, source: 'cours', lecon: null, aVerifier: true, standard: m.standard ?? null });
+  }
   for (const e of dico.entrees ?? []) {
     const k = normaliser(e.mot) + (e.variete && e.variete !== 'les deux' ? `|${e.variete}` : '');
     if (!k || vus.has(k) || !e.sens?.length) continue;
@@ -208,7 +217,7 @@ function lireJson(cle, nom) {
 
 /** Les conversations a jouer d'une langue (conversations.json), ou []. */
 export function lireConversations(cle) {
-  return lireJson(cle, 'conversations.json')?.conversations ?? [];
+  return conversationsPubliees(lireJson(cle, 'conversations.json')?.conversations ?? []);
 }
 
 /**
@@ -226,6 +235,6 @@ export function lireChansons(cle) {
  * LECTURE.md), corrections publiees comprises, ou null.
  */
 export function lireLecture(cle) {
-  const l = lireJson(cle, 'lecture.json');
+  const l = lecturePubliee(lireJson(cle, 'lecture.json'));
   return l && Array.isArray(l.etapes) && l.etapes.length ? l : null;
 }

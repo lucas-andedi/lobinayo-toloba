@@ -21932,8 +21932,7 @@
             },
             {
               "mot": "upweke",
-              "fr": "solitude",
-              "aVerifier": true
+              "fr": "solitude"
             }
           ]
         },
@@ -22683,8 +22682,7 @@
             },
             {
               "mot": "kufunua siri",
-              "fr": "révéler un secret",
-              "aVerifier": true
+              "fr": "révéler un secret"
             }
           ]
         },
@@ -22854,8 +22852,7 @@
           "plusLoin": [
             {
               "mot": "kinyongo",
-              "fr": "rancune",
-              "aVerifier": true
+              "fr": "rancune"
             },
             {
               "mot": "kusameheana",
@@ -24261,13 +24258,11 @@
             },
             {
               "mot": "kusinzia",
-              "fr": "somnoler, s'assoupir",
-              "aVerifier": true
+              "fr": "somnoler, s'assoupir"
             },
             {
               "mot": "mboga za majani",
-              "fr": "légumes verts",
-              "aVerifier": true
+              "fr": "légumes verts"
             }
           ]
         },
@@ -24450,13 +24445,11 @@
             },
             {
               "mot": "tumbaku",
-              "fr": "tabac",
-              "aVerifier": true
+              "fr": "tabac"
             },
             {
               "mot": "bangi",
-              "fr": "chanvre, cannabis",
-              "aVerifier": true
+              "fr": "chanvre, cannabis"
             }
           ]
         },
@@ -25042,8 +25035,7 @@
             },
             {
               "mot": "kuasi",
-              "fr": "désobéir, se rebeller",
-              "aVerifier": true
+              "fr": "désobéir, se rebeller"
             },
             {
               "mot": "ukaidi",
@@ -25052,8 +25044,7 @@
             },
             {
               "mot": "malezi",
-              "fr": "éducation (des enfants)",
-              "aVerifier": true
+              "fr": "éducation (des enfants)"
             },
             {
               "mot": "mtoto mtiifu",
@@ -25218,13 +25209,11 @@
           "plusLoin": [
             {
               "mot": "kuelewana",
-              "fr": "se comprendre l'un l'autre",
-              "aVerifier": true
+              "fr": "se comprendre l'un l'autre"
             },
             {
               "mot": "mazungumuzo",
-              "fr": "conversation, discussion",
-              "aVerifier": true
+              "fr": "conversation, discussion"
             },
             {
               "mot": "kusifu",
@@ -25828,8 +25817,7 @@
             },
             {
               "mot": "caja",
-              "fr": "chargeur",
-              "aVerifier": true
+              "fr": "chargeur"
             }
           ]
         },
@@ -25998,13 +25986,11 @@
             },
             {
               "mot": "mtandao wa kijamii",
-              "fr": "réseau social",
-              "aVerifier": true
+              "fr": "réseau social"
             },
             {
               "mot": "kompyuta",
-              "fr": "ordinateur",
-              "aVerifier": true
+              "fr": "ordinateur"
             },
             {
               "mot": "kupakua",
@@ -26013,8 +25999,7 @@
             },
             {
               "mot": "mtandaoni",
-              "fr": "en ligne",
-              "aVerifier": true
+              "fr": "en ligne"
             }
           ]
         },
@@ -26600,8 +26585,7 @@
             },
             {
               "mot": "malengo",
-              "fr": "buts, objectifs",
-              "aVerifier": true
+              "fr": "buts, objectifs"
             }
           ]
         },
@@ -26754,8 +26738,7 @@
           "plusLoin": [
             {
               "mot": "mwanafunzi wa kazi",
-              "fr": "apprenti",
-              "aVerifier": true
+              "fr": "apprenti"
             },
             {
               "mot": "kibarua",
@@ -27369,8 +27352,7 @@
             },
             {
               "mot": "ukarimu",
-              "fr": "hospitalité, générosité",
-              "aVerifier": true
+              "fr": "hospitalité, générosité"
             },
             {
               "mot": "kusaidiana",
@@ -27542,13 +27524,11 @@
             },
             {
               "mot": "kuvumiliana",
-              "fr": "se supporter, être patients l'un avec l'autre",
-              "aVerifier": true
+              "fr": "se supporter, être patients l'un avec l'autre"
             },
             {
               "mot": "mfereji",
-              "fr": "caniveau, rigole",
-              "aVerifier": true
+              "fr": "caniveau, rigole"
             },
             {
               "mot": "kelele za usiku",
@@ -28415,8 +28395,7 @@
       "nature": "verbe",
       "pluriel": null,
       "classe": null,
-      "note": "Veut dire à la fois s'asseoir, rester et habiter. Dans le Kivu et au Katanga, on entend aussi « kwikala » dans le même sens.",
-      "aVerifier": true
+      "note": "Veut dire à la fois s'asseoir, rester et habiter. Dans le Kivu et au Katanga, on entend aussi « kwikala » dans le même sens."
     },
     {
       "id": "wapi",
@@ -29327,7 +29306,6 @@
       "pluriel": "samaki",
       "classe": "9/10 (n-)",
       "note": "À Goma et Bukavu, le petit poisson du lac Kivu s'appelle « sambaza ». Au Katanga, les petits poissons séchés s'appellent « ndakala ».",
-      "aVerifier": true,
       "image": "poisson"
     },
     {
@@ -29550,8 +29528,7 @@
       "nature": "adverbe",
       "pluriel": null,
       "classe": null,
-      "note": "Dans le Kivu, chez les jeunes, « Sasa ? » sert aussi de salut : ça dit quoi ?",
-      "aVerifier": true
+      "note": "Dans le Kivu, chez les jeunes, « Sasa ? » sert aussi de salut : ça dit quoi ?"
     },
     {
       "id": "nyumba",
@@ -33096,8 +33073,7 @@
       "nature": "nom",
       "pluriel": "zoruba",
       "classe": "9/10 (n-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "kuzama",

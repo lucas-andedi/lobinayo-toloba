@@ -832,8 +832,7 @@
               {
                 "qui": "A",
                 "texte": "Nazali kaka. Mama azali malamu?",
-                "fr": "Je fais aller. Ta maman va bien ?",
-                "aVerifier": true
+                "fr": "Je fais aller. Ta maman va bien ?"
               },
               {
                 "qui": "B",
@@ -6337,8 +6336,7 @@
               "fr": "Va tout droit.",
               "variantesFr": [
                 "Avance."
-              ],
-              "aVerifier": true
+              ]
             },
             {
               "texte": "Zando ezali mosika?",
@@ -6786,8 +6784,7 @@
               {
                 "qui": "B",
                 "texte": "Malamu. Kende liboso na balabala oyo.",
-                "fr": "Bien. Va tout droit sur cette avenue.",
-                "aVerifier": true
+                "fr": "Bien. Va tout droit sur cette avenue."
               },
               {
                 "qui": "A",
@@ -7057,8 +7054,7 @@
               {
                 "qui": "Plamedi",
                 "texte": "Mama, lelo ezali mokolo nini?",
-                "fr": "Maman, on est quel jour aujourd'hui ?",
-                "aVerifier": true
+                "fr": "Maman, on est quel jour aujourd'hui ?"
               },
               {
                 "qui": "Mama Clarisse",
@@ -8498,8 +8494,7 @@
               {
                 "qui": "A",
                 "texte": "Ngai, nalingi kozala mokonzi ya mosala na ngai moko.",
-                "fr": "Moi, je veux être mon propre patron.",
-                "aVerifier": true
+                "fr": "Moi, je veux être mon propre patron."
               },
               {
                 "qui": "B",
@@ -13258,8 +13253,7 @@
             },
             {
               "mot": "thomson",
-              "fr": "chinchard congelé, très courant au marché",
-              "aVerifier": true
+              "fr": "chinchard congelé, très courant au marché"
             }
           ]
         },
@@ -15533,8 +15527,7 @@
           "plusLoin": [
             {
               "mot": "likelemba",
-              "fr": "tontine (épargne tournante entre amis)",
-              "aVerifier": true
+              "fr": "tontine (épargne tournante entre amis)"
             },
             {
               "mot": "mobongoli",
@@ -17194,8 +17187,7 @@
             },
             {
               "mot": "libala ya leta",
-              "fr": "le mariage civil, à la commune",
-              "aVerifier": true
+              "fr": "le mariage civil, à la commune"
             },
             {
               "mot": "libala ya ndako ya Nzambe",
@@ -18219,8 +18211,7 @@
             },
             {
               "mot": "nzela ya monene",
-              "fr": "la grande route",
-              "aVerifier": true
+              "fr": "la grande route"
             }
           ]
         },
@@ -20317,8 +20308,7 @@
             },
             {
               "mot": "putulu",
-              "fr": "la poussière",
-              "aVerifier": true
+              "fr": "la poussière"
             }
           ]
         },
@@ -20486,8 +20476,7 @@
             },
             {
               "mot": "nzela ya mai",
-              "fr": "la voie d’eau",
-              "aVerifier": true
+              "fr": "la voie d’eau"
             },
             {
               "mot": "baleinière",
@@ -21063,8 +21052,7 @@
             },
             {
               "mot": "libanda",
-              "fr": "la lutte (même écriture que libanda, dehors)",
-              "aVerifier": true
+              "fr": "la lutte (même écriture que libanda, dehors)"
             },
             {
               "mot": "kopumbwa silikoti",
@@ -31791,7 +31779,6 @@
       "pluriel": "batelefone",
       "classe": "9/10 (pluriel en ba-)",
       "note": "Venu du français. Beaucoup de Kinois disent aussi « portable ».",
-      "aVerifier": true,
       "image": "telephone"
     },
     {
@@ -32932,8 +32919,7 @@
       "nature": "nom",
       "pluriel": "bilanga",
       "classe": "7/8 (e-/bi-)",
-      "note": "Deux sens : la saison sèche, et le champ qu'on cultive. « Nakei na elanga » : je vais au champ.",
-      "aVerifier": true
+      "note": "Deux sens : la saison sèche, et le champ qu'on cultive. « Nakei na elanga » : je vais au champ."
     },
     {
       "id": "kokauka",
@@ -33206,8 +33192,7 @@
       "nature": "nom",
       "pluriel": "bankongo",
       "classe": "9/10 (pluriel en ba-)",
-      "note": null,
-      "aVerifier": true
+      "note": null
     },
     {
       "id": "ndunda",
@@ -34338,8 +34323,7 @@
       "nature": "nom",
       "pluriel": "bamilio",
       "classe": "9/10 (pluriel en ba-)",
-      "note": "Du français. « Milio moko » : un million.",
-      "aVerifier": true
+      "note": "Du français. « Milio moko » : un million."
     },
     {
       "id": "dolare",
@@ -35236,8 +35220,7 @@
       "nature": "nom",
       "pluriel": "bambano",
       "classe": null,
-      "note": "À l'école, « mbano ya liboso » : le premier prix.",
-      "aVerifier": true
+      "note": "À l'école, « mbano ya liboso » : le premier prix."
     },
     {
       "id": "kapita",

@@ -58,7 +58,7 @@ export default function PageLettre({ params }) {
               {e.source === 'cours' && e.lecon ? <Link href={`/${c.langue}/lecon/${e.lecon}`} className="font-semibold text-teal-700">Dans le cours</Link> : null}
               {e.lien && <a href={e.lien} rel="noopener noreferrer" className="underline">{e.source === 'wiktionnaire' ? 'Wiktionnaire' : e.source === 'wiktionary' ? 'Wiktionary' : e.source === 'gatitos' ? 'GATITOS' : 'Source'}</a>}
               {e.source === 'programme-national' && <span>Manuels du programme national{e.aVerifier ? ' · sens à confirmer' : ''}</span>}
-              {e.source === 'corpus' && e.aVerifier && <span>Sens à confirmer</span>}
+              {(e.source === 'corpus' || e.source === 'cours') && e.aVerifier && <span>Sens à confirmer</span>}
               {e.traduitDe && <span> · sens traduit de l’anglais</span>}
               {e.source === 'gatitos' && e.aVerifier && <span> · sens à confirmer</span>}
             </dd>
