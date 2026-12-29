@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { ArrowRight, Loader2, Play, Square } from 'lucide-react';
 import { Scene, placer } from '@/components/scenes/Scene';
-import { VOIX_HERO } from './voixHero';
+import { VOIX_RUE as VOIX_HERO } from './voixHero';
 import { motsDits, useVoixHero } from './useVoixHero';
 
 const PASSANTS = VOIX_HERO.filter((v) => v.perso);
@@ -28,10 +28,10 @@ export function HeroRue({ studio, balise: Balise = 'h2' }) {
     <section className="relative overflow-hidden bg-nuit-900 text-creme" aria-labelledby="titre-rue">
       <div className="mx-auto w-full max-w-6xl px-4 pt-14 text-center sm:px-6 md:pt-20">
         <Balise id="titre-rue" className="text-creme mx-auto max-w-4xl text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-          Vos textes, dits dans <span className="text-or-300">les langues du Congo</span>.
+          Dans la rue, <span className="text-or-300">chacun sa langue</span>.
         </Balise>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-creme/80">
-          Touchez un passant : il vous répond dans sa langue, avec la voix de Toloba.
+          Au marché, on vend, on marchande, on indique le chemin. Touchez un passant : il vous répond dans sa langue, avec la voix de Toloba.
         </p>
       </div>
 
@@ -39,11 +39,11 @@ export function HeroRue({ studio, balise: Balise = 'h2' }) {
         <div className="relative overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-creme/10">
           <Scene scene={SCENE} className="block h-auto w-full" titre="Une rue de Kinshasa, le soir" parle={l.joue && iPassant >= 0 ? iPassant : null}
             bulles={bulles} onPersonnage={(i) => l.jouer(VOIX_HERO.indexOf(PASSANTS[i]))} />
-          <div className="pointer-events-none absolute inset-x-0 bottom-3 hidden sm:block">
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 hidden h-8 sm:block">
             {PASSANTS.map((p, i) => (
               <button key={p.langue} type="button" onClick={() => l.jouer(VOIX_HERO.indexOf(p))}
                 style={{ left: `${XS[i]}%` }}
-                className={`pointer-events-auto absolute -translate-x-1/2 rounded-full px-3 py-1.5 text-xs font-bold shadow-md transition motion-reduce:transition-none ${
+                className={`pointer-events-auto absolute top-0 -translate-x-1/2 rounded-full px-3 py-1.5 text-xs font-bold shadow-md transition motion-reduce:transition-none ${
                   i === iPassant && l.joue ? 'bg-or-400 text-nuit-900' : 'bg-nuit-900/80 text-creme backdrop-blur hover:bg-nuit-900'}`}>
                 {p.nom}
               </button>

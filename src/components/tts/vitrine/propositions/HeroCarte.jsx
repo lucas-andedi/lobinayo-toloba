@@ -6,7 +6,7 @@
 import Link from 'next/link';
 import { ArrowRight, Loader2, Play, Square } from 'lucide-react';
 import { CARTE, PROVINCES, VILLES } from './carte-rdc';
-import { VOIX_HERO } from './voixHero';
+import { VOIX_CARTE as VOIX_HERO } from './voixHero';
 import { motsDits, useVoixHero } from './useVoixHero';
 
 const TEINTE = { lingala: '#E0A93C', kiswahili: '#2E9C86', kikongo: '#C85A37', tshiluba: '#789AAB' };
@@ -51,7 +51,7 @@ export function HeroCarte({ studio }) {
             </p>
             <p className="mt-3 min-h-[5.5rem] font-display text-2xl leading-snug">
               {v ? mots.map((m, k) => <span key={k} className={k < n ? 'text-creme' : 'text-creme/20'}>{m} </span>)
-                : <span className="text-creme/35">Kinshasa, Lubumbashi, Matadi, Kananga…</span>}
+                : <span className="text-creme/35">Kinshasa, Goma, Matadi, Kananga…</span>}
             </p>
             <p className="min-h-[1.25rem] text-sm text-creme/55">{v?.fr ? `« ${v.fr} »` : '\u00a0'}</p>
             <div className="mt-4 flex flex-wrap gap-2">
