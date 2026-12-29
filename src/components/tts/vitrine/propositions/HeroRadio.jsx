@@ -34,7 +34,7 @@ function souffle(ctxRef) {
   } catch { /* sans Web Audio : pas de souffle */ }
 }
 
-export function HeroRadio({ studio }) {
+export function HeroRadio({ studio, balise: Balise = 'h2' }) {
   const l = useVoixHero(VOIX_HERO, { analyse: true });
   const ctx = useRef(null);
   const v = l.courant !== null ? VOIX_HERO[l.courant] : null;
@@ -50,9 +50,9 @@ export function HeroRadio({ studio }) {
     <section className="relative overflow-hidden bg-nuit-900 text-creme" aria-labelledby="titre-radio">
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 50% at 50% 0%, rgba(224,169,60,0.16), transparent 70%)' }} />
       <div className="relative mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-        <h1 id="titre-radio" className="text-creme mx-auto max-w-4xl text-center text-4xl leading-[1.05] sm:text-6xl lg:text-7xl">
+        <Balise id="titre-radio" className="text-creme mx-auto max-w-4xl text-center text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
           Une voix, <span className="text-or-300">toutes les langues</span> du Congo.
-        </h1>
+        </Balise>
         <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-creme/80">
           Lingala, kiswahili, kikongo ya leta, tshiluba et français. Tournez le bouton : chaque station, c’est une langue dite par Toloba.
         </p>

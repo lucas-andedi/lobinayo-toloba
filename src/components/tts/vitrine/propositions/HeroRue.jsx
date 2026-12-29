@@ -17,7 +17,7 @@ function court(t) {
   return premiere.length <= 30 ? premiere : `${premiere.slice(0, 28)}…`;
 }
 
-export function HeroRue({ studio }) {
+export function HeroRue({ studio, balise: Balise = 'h2' }) {
   const l = useVoixHero(VOIX_HERO);
   const v = l.courant !== null ? VOIX_HERO[l.courant] : null;
   const iPassant = v ? PASSANTS.indexOf(v) : -1;
@@ -27,9 +27,9 @@ export function HeroRue({ studio }) {
   return (
     <section className="relative overflow-hidden bg-nuit-900 text-creme" aria-labelledby="titre-rue">
       <div className="mx-auto w-full max-w-6xl px-4 pt-14 text-center sm:px-6 md:pt-20">
-        <h1 id="titre-rue" className="text-creme mx-auto max-w-4xl text-4xl leading-[1.05] sm:text-6xl lg:text-7xl">
+        <Balise id="titre-rue" className="text-creme mx-auto max-w-4xl text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
           Vos textes, dits dans <span className="text-or-300">les langues du Congo</span>.
-        </h1>
+        </Balise>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-creme/80">
           Touchez un passant : il vous répond dans sa langue, avec la voix de Toloba.
         </p>

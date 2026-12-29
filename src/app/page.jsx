@@ -8,7 +8,10 @@ import { LANGUES, leconsAPlat, lireCours, lireDictionnaire } from '@/lib/langues
 import { FORMULES_VITRINE, RECHARGE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES } from '@/lib/tts/vitrine';
 import { LecteurProvider, BoutonLecture } from '@/components/tts/vitrine/Lecteur';
 import { Demonstration } from '@/components/tts/vitrine/Demonstration';
-import { SceneApprendre, SceneHaut, SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
+import { SceneApprendre, SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
+import { HeroCarte } from '@/components/tts/vitrine/propositions/HeroCarte';
+import { HeroRadio } from '@/components/tts/vitrine/propositions/HeroRadio';
+import { HeroRue } from '@/components/tts/vitrine/propositions/HeroRue';
 import { lireScenesVitrine } from '@/lib/tts/scenes';
 import { Galerie } from '@/components/tts/vitrine/Galerie';
 import { Emotions } from '@/components/tts/vitrine/Emotions';
@@ -29,7 +32,6 @@ export const metadata = {
 const STUDIO = '/voix-de-synthese/studio';
 const API_PUBLIQUE = process.env.NEXT_PUBLIC_API_URL || 'https://api.lobinayo.com';
 const ICONES = { Phone, Landmark, HeartPulse, HandHeart, Building2, GraduationCap, Radio, Store, Ear, Code2 };
-const HALOS = 'radial-gradient(32rem 22rem at 0% 0%, rgba(174,69,39,0.30), transparent 70%), radial-gradient(30rem 24rem at 100% 60%, rgba(19,133,113,0.24), transparent 70%), radial-gradient(26rem 16rem at 45% 110%, rgba(224,169,60,0.18), transparent 70%)';
 
 const EXEMPLE_API = `curl -X POST ${API_PUBLIQUE}/api/tts/generations \\
   -H "Authorization: Bearer tlb_VOTRE_CLE" \\
@@ -67,39 +69,16 @@ export default function AccueilTts() {
   const lecons = cours.reduce((s, x) => s + leconsAPlat(x.c).length, 0);
   const mots = cours.reduce((s, x) => s + (lireDictionnaire(x.l.cle)?.entrees.length ?? x.c.lexique.length), 0);
   const scenes = lireScenesVitrine();
-  // La premiere scene de chaque langue en haut ; une autre scene lingala pour l'ecole des langues.
+  // Une scene lingala pour l'ecole des langues (la premiere de chaque langue reste pour les metiers).
   const haut = scenes.filter((s, i) => scenes.findIndex((x) => x.langue === s.langue) === i);
   const ecole = scenes.find((s) => !haut.includes(s)) || null;
 
   return (
     <LecteurProvider>
       <main id="contenu">
-        {/* ------------------------------------------------ Heros */}
-        <section className="relative overflow-hidden bg-nuit-900 text-creme" aria-labelledby="titre-tts">
-          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: HALOS }} />
-          <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-            <div>
-              <h1 id="titre-tts" className="text-4xl leading-[1.08] text-creme sm:text-5xl lg:text-6xl">
-                Vos textes, dits dans les langues du Congo.
-              </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-creme/85">
-                Lingala, kiswahili, kikongo ya leta, tshiluba : écrivez, choisissez une voix et une émotion, téléchargez le MP3. Pour parler à vos clients, vos patients, vos élèves, vos auditeurs, dans la langue qu’ils comprennent.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={STUDIO} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-7 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300 motion-reduce:transition-none">
-                  Essayer gratuitement <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-                <a href="#voix" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-creme/10 px-7 font-bold text-creme ring-1 ring-creme/20 hover:bg-creme/20">
-                  Écouter les voix
-                </a>
-              </div>
-              <p className="mt-4 text-sm text-creme/65">Deux minutes de voix offertes, sans carte. Paiement par mobile money ou carte.</p>
-            </div>
-            {haut.length ? <SceneHaut scenes={haut} /> : <Demonstration />}
-          </div>
-        </section>
+        {/* ------------------------------------------------ Heros : la carte qui parle */}
+        <HeroCarte studio={STUDIO} />
 
-        {haut.length ? (
           <section className="mx-auto w-full max-w-6xl px-4 pt-16 sm:px-6" aria-labelledby="titre-demo">
             <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
               <div>
@@ -109,7 +88,7 @@ export default function AccueilTts() {
               <div className="rounded-[1.75rem] bg-nuit-900 p-1"><Demonstration /></div>
             </div>
           </section>
-        ) : null}
+        
 
         {/* ------------------------------------------------ Chiffres */}
         <section aria-label="En bref" className="bg-paper">
@@ -161,6 +140,9 @@ export default function AccueilTts() {
             })}
           </ul>
         </section>
+
+        {/* ------------------------------------------------ Le poste radio */}
+        <HeroRadio studio={STUDIO} />
 
         {/* ------------------------------------------------ Les voix */}
         <section id="voix" className="scroll-mt-20 bg-sable/40 py-16" aria-labelledby="titre-galerie">
@@ -233,6 +215,9 @@ export default function AccueilTts() {
           </div>
           <pre className="overflow-x-auto rounded-[1.5rem] bg-nuit-900 p-5 text-[13px] leading-relaxed text-creme/90"><code>{EXEMPLE_API}</code></pre>
         </section>
+
+        {/* ------------------------------------------------ La rue qui parle */}
+        <HeroRue studio={STUDIO} />
 
         {/* ------------------------------------------------ Tarifs */}
         <section id="tarifs" className="scroll-mt-20 bg-paper py-16" aria-labelledby="titre-tarifs">
