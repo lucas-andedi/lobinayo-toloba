@@ -129,11 +129,12 @@ export default function AccueilTts() {
                         <span className="font-bold text-nuit-800">{NOM_LANGUE_TTS[u.langue]}</span>, {NOM_VOIX_TTS[u.voix].toLowerCase()}
                       </span>
                     </div>
-                  ) : (
-                    <a href={u.lien} className="mt-5 inline-flex min-h-[44px] items-center gap-2 self-start rounded-full bg-nuit-900 px-5 text-sm font-bold text-creme hover:bg-nuit-800">
+                  ) : null}
+                  {u.lien ? (
+                    <a href={u.lien} className="mt-3 inline-flex min-h-[44px] items-center gap-2 self-start rounded-full bg-nuit-900 px-5 text-sm font-bold text-creme hover:bg-nuit-800">
                       Voir l’API <ArrowRight className="h-4 w-4" aria-hidden />
                     </a>
-                  )}
+                  ) : null}
                   </div>
                 </li>
               );

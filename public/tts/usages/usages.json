@@ -31,8 +31,7 @@
   "langue": "kiswahili",
   "voix": "animatrice",
   "emotion": "enthousiasme",
-  "texte": "Tulivua dagaa, tukauzisha sokoni.",
-  "duree": 1.8
+  "texte": "Karibu sana, mama! Bei ni rahisi sana."
  },
  "banque": {
   "langue": "kikongo",
@@ -61,5 +60,11 @@
   "emotion": "tendresse",
   "texte": "Nuowe bianza ne mayi ne nsabanga kumpala kua kudia ne kunyima kua kuya ku nkumba.",
   "duree": 3.9
+ },
+ "developpeurs": {
+  "langue": "lingala",
+  "voix": "jeune-femme",
+  "emotion": "neutre",
+  "texte": "Nsima, kende na loboko ya mobali."
  }
 }

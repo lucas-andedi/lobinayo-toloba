@@ -122,13 +122,13 @@ export const USAGES = [
   },
   {
     scene: { decor: 'marche', moment: 'midi', paysage: 'collines-lac', personnages: [{ nom: 'Mama Zawadi', age: 'adulte', genre: 'f', tenue: 'pagne', peau: 'ebene', coiffure: 'foulard', pose: 'montre' }, { nom: 'Bahati', age: 'ado', genre: 'm', tenue: 'tshirt', peau: 'cannelle', coiffure: 'courts', pose: 'ecoute' }], objets: ['poisson', 'bassine'] },
-    bulle: 'Tulivua dagaa!',
+    bulle: 'Karibu sana, mama!',
     cle: 'commerce', icone: 'Store', titre: 'Commerçants et créateurs',
     pour: 'Spots publicitaires, vidéos TikTok et YouTube, statuts WhatsApp.',
     detail: 'Une annonce vivante pour le marché ou les réseaux, avec la voix et l’émotion qui vendent.',
     langue: 'kiswahili', voix: 'animatrice', emotion: 'enthousiasme',
-    texte: 'Tulivua dagaa, tukauzisha sokoni.',
-    fr: 'Nous avons pêché des sardines et nous les avons vendues au marché.',
+    texte: 'Karibu sana, mama! Bei ni rahisi sana.',
+    fr: 'Soyez la bienvenue, maman ! Le prix est très bas.',
   },
   {
     scene: { decor: 'parcelle', moment: 'soir', paysage: 'terre-rouge', personnages: [{ nom: 'Kaku Mutombo', age: 'aine', genre: 'm', tenue: 'boubou', peau: 'ebene', coiffure: 'gris', pose: 'parle' }, { nom: 'Ngalula', age: 'enfant', genre: 'f', tenue: 'robe', peau: 'cacao', coiffure: 'nattes', pose: 'ecoute' }], objets: ['savon', 'seau'] },
@@ -146,6 +146,10 @@ export const USAGES = [
     pour: 'Applications, assistants vocaux, standards automatiques.',
     detail: 'Une API simple : vous envoyez le texte, vous recevez un MP3. Facturation au caractère, sans engagement.',
     lien: '#api',
+    // Un assistant de navigation dans une application (phrase du cours).
+    langue: 'lingala', voix: 'jeune-femme', emotion: 'neutre',
+    texte: 'Nsima, kende na loboko ya mobali.',
+    fr: 'Ensuite, allez à droite.',
   },
 ];
 
