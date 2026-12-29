@@ -52,12 +52,12 @@ export const PHRASES_EMOTIONS = {
 export const USAGES = [
   {
     scene: { decor: 'rue', moment: 'matin', paysage: 'immeubles', personnages: [{ nom: 'Grâce', age: 'adulte', genre: 'f', tenue: 'pagne', peau: 'cacao', coiffure: 'foulard', pose: 'parle', regard: 'face', tient: 'telephone' }], objets: [] },
-    bulle: 'Mbote! Mpo na kredi, fina moko.',
+    bulle: 'Mbote! Mpo na crédit, fina moko.',
     cle: 'telecoms', icone: 'Phone', titre: 'Opérateurs télécoms',
     pour: 'Serveurs vocaux, messages d’attente, alertes de forfait.',
     detail: 'Un serveur vocal qui accueille chaque abonné dans sa langue, sans studio d’enregistrement à chaque changement d’offre.',
     langue: 'lingala', voix: 'conseillere', emotion: 'neutre',
-    texte: 'Mbote! Mpo na kosomba kredi, fina moko. Mpo na internet, fina mibale. Mpo na kosolola na mosali, fina misato.',
+    texte: 'Mbote! Mpo na kosomba crédit, fina moko. Mpo na internet, fina mibale. Mpo na kosolola na mosali, fina misato.',
     fr: 'Bonjour ! Pour acheter du crédit, tapez 1. Pour internet, tapez 2. Pour parler à un conseiller, tapez 3.',
   },
   {

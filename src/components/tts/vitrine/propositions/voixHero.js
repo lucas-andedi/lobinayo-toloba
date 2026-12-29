@@ -6,7 +6,7 @@ const src = (section, langue) => `/tts/hero/${section}-${langue}.mp3`;
 /** La carte : on part d'une ville, on parle de chez soi. */
 export const VOIX_CARTE = [
   { langue: 'lingala', nom: 'Lingala', voix: 'Jeune femme', vox: 'jeune-femme', emotion: 'neutre', src: src('carte', 'lingala'),
-    texte: 'Nafandi na Bandal. Kinshasa eleki Mbandaka na bonene.', fr: 'J’habite à Bandal. Kinshasa est plus grande que Mbandaka.' },
+    texte: 'Mpe ngai, nakobosana Kinshasa te!', fr: 'Et moi, je n’oublierai pas Kinshasa !' },
   { langue: 'kiswahili', nom: 'Kiswahili', voix: 'Animatrice', vox: 'animatrice', emotion: 'joie', src: src('carte', 'kiswahili'),
     texte: 'Karibu Goma! Unasema Kiswahili?', fr: 'Bienvenue à Goma ! Tu parles swahili ?' },
   { langue: 'kikongo', nom: 'Kikongo ya leta', voix: 'Animateur', vox: 'animateur', emotion: 'enthousiasme', src: src('carte', 'kikongo'),
