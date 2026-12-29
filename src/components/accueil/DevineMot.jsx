@@ -4,14 +4,20 @@
 // compte. Un dessin, trois mots, on touche. Les dessins et l'ordre des choix
 // sont prepares cote serveur (meme rendu au serveur et au navigateur).
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
 
 import { suivre } from '@/lib/suivi';
+import { jouerSon, prechargerSons } from '@/lib/langues/sons';
 
 /** compact : dans un cadre etroit (le telephone de l'accueil), toujours sur une colonne. */
 export function DevineMot({ langues, compact = false }) {
+  // Les sons (54 Ko) arrivent pendant que la page se pose, pas au premier clic.
+  useEffect(() => {
+    const t = setTimeout(prechargerSons, 2500);
+    return () => clearTimeout(t);
+  }, []);
   const [li, setLi] = useState(0);
   const [q, setQ] = useState(0);
   const [choix, setChoix] = useState(null);
@@ -30,11 +36,15 @@ export function DevineMot({ langues, compact = false }) {
   const repondre = (m) => {
     if (choix) return;
     setChoix(m);
+    jouerSon(m === x.mot ? 'juste' : 'faux');
     if (m === x.mot) setBons((b) => b + 1);
   };
   const suivant = () => {
     // Fin de partie : le score en pourcentage, pour la mesure d'audience.
-    if (q + 1 >= l.questions.length) suivre('jeu', { l: l.cle, n: (bons / l.questions.length) * 100 });
+    if (q + 1 >= l.questions.length) {
+      suivre('jeu', { l: l.cle, n: (bons / l.questions.length) * 100 });
+      jouerSon('fin');
+    }
     setChoix(null);
     setQ((n) => n + 1);
   };

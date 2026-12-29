@@ -6,7 +6,7 @@ import { BookOpen, Check, Flame, Loader2, Volume2, VolumeX, X } from 'lucide-rea
 
 import { construireLecon, construireRevision, estNote } from '@/lib/langues/exercices';
 import { aujourdhui, points, serie } from '@/lib/langues/progression';
-import { jouerSon, reglerSons, sonsActifs } from '@/lib/langues/sons';
+import { jouerSon, prechargerSons, reglerSons, sonsActifs } from '@/lib/langues/sons';
 import { FournisseurVoix } from './Voix';
 import { Choix, Decouverte, Ecrire, EtapeDialogue, EtapeFiche, EtapeScene, ImageChoix, Paires, Situation, Tuiles, boutonPrincipal } from './Exercices';
 import { Scene } from '@/components/scenes/Scene';
@@ -51,6 +51,7 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
   // Fabriquee apres le montage : le hasard ne doit pas differer entre serveur et navigateur.
   useEffect(() => {
     setSons(sonsActifs());
+    prechargerSons();
     if (revision) setItems(construireRevision(revision.mots, connus, audios));
     else {
       setItems(construireLecon({ lecon: { ...lecon, fiche }, nouveaux, connus, autresPhrases, audios, avance }));
@@ -76,6 +77,8 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
     const avant = serie(lireEtatSur()).jours;
     const etat = enregistrer({ langue: langue.cle, lecon: revision ? null : lecon.id, gagnes, precision, resultats: s.resultats });
     jouerSon('fin');
+    // la serie de jours s'allonge : un second son, une fois le premier fini
+    if (serie(etat).jours > avant) setTimeout(() => jouerSon('serie'), 2100);
     suivre(revision ? 'revision-fin' : 'lecon-fin', { l: langue.cle, k: revision ? undefined : lecon.id, n: precision * 100 });
     setFini({ gagnes, precision, serie: serie(etat), avant, jour: points(etat).jour, objectif: etat.objectif });
   }, [i, items, enregistrer, langue.cle, lecon, nouveaux, revision]);
@@ -102,11 +105,13 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
         setItems((t) => [...t, { ...item, cle: `${item.cle}-encore`, encore: true }]);
         s.rejoues.add(`${item.cle}-encore`);
       }
-      setCombo((c) => (r.juste ? c + 1 : 0));
-      if (sons) jouerSon(r.juste || r.paires ? 'juste' : 'faux');
+      const suite = r.juste ? combo + 1 : 0;
+      setCombo(suite);
+      // 3, 5, 10 bonnes reponses d'affilee : le son de la serie remplace le son simple
+      if (sons) jouerSon(r.juste && [3, 5, 10, 15, 20].includes(suite) ? 'combo' : r.juste || r.paires ? 'juste' : 'faux');
       setRetourEx({ ...r, titre: r.juste ? (r.presque ? 'Presque parfait !' : BRAVO[Math.floor(Math.random() * BRAVO.length)]) : r.paires ? 'Toutes les paires sont reliées' : 'Pas tout à fait' });
     },
-    [item, avancer, sons],
+    [item, avancer, sons, combo],
   );
 
   // Entree : verifier ou continuer, sans la souris.

@@ -8,6 +8,7 @@ import { ecrire, lire } from '@/lib/langues/progression';
 import { basculerFavori, estFavori, grilleMotsMeles, jouable, lettres, tuilesLettres } from '@/lib/langues/pratique';
 import { Dessin } from '@/components/scenes/Dessin';
 import { BoutonVoix, useVoix } from '../Voix';
+import { jouerSon } from '@/lib/langues/sons';
 import { useProgression } from '../useProgression';
 
 // Chaque jeu recoit { mots, langue, lexique, finir } et appelle
@@ -131,6 +132,7 @@ export function Ecoute({ mots, lexique, finir }) {
     if (choix) return;
     setChoix(o.id);
     res.current[m.id] = o.id === m.id;
+    jouerSon(o.id === m.id ? 'juste' : 'faux');
   };
   const suite = () => (i + 1 >= mots.length ? finir(res.current) : setI(i + 1));
   return (
@@ -179,6 +181,7 @@ export function Ecriture({ mots, finir }) {
     const v = corrigerTexte(texte, [m.mot]);
     setVerdict(v);
     res.current[m.id] = v.juste && indices <= 1;
+    jouerSon(v.juste ? 'juste' : 'faux');
     jouer(m.mot);
   };
   const indice = () => {
@@ -343,6 +346,7 @@ export function MotsMeles({ mots, finir }) {
     if (p) {
       const m = choisis.find((x) => x.id === p.id);
       setTrouves((t) => ({ ...t, [p.id]: true }));
+      jouerSon('paire');
       setCarteMot(m);
       jouer(m.mot);
     }
@@ -421,6 +425,7 @@ export function LettresMelees({ mots, finir }) {
     const mot = pris.map((k) => tuiles[k].x).join('');
     if (mot === cible.join('')) {
       setEtat('juste');
+      jouerSon('juste');
       res.current[m.id] = rates === 0;
       jouer(m.mot);
     } else if (rates >= 1) {
@@ -429,6 +434,7 @@ export function LettresMelees({ mots, finir }) {
       jouer(m.mot);
     } else {
       setEtat('faux');
+      jouerSon('faux');
       setRates(1);
       setTimeout(() => { setPris([]); setEtat(null); }, 900);
     }
@@ -490,6 +496,7 @@ export function Paires({ mots, finir }) {
     if (sel.id === m.id) {
       setFaites((f) => ({ ...f, [m.id]: true }));
       if (res.current[m.id] === undefined) res.current[m.id] = true;
+      jouerSon('paire');
       jouer(m.mot);
       setSel(null);
       if (Object.keys(faites).length + 1 === lot.length) setTimeout(() => finir(res.current), 700);

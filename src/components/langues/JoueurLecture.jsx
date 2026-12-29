@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Check, Loader2, Volume2, VolumeX, X } from 'lucide-react';
 
 import { cleLecture, construireEtape, estNoteLecture } from '@/lib/langues/lecture';
-import { jouerSon, reglerSons, sonsActifs } from '@/lib/langues/sons';
+import { jouerSon, prechargerSons, reglerSons, sonsActifs } from '@/lib/langues/sons';
 import { Dessin } from '@/components/scenes/Dessin';
 import { suivre } from '@/lib/suivi';
 import { FournisseurVoix } from './Voix';
@@ -47,6 +47,7 @@ function Joueur({ langue, etape, inv, connues, reserve, suivante, retour }) {
   // Fabriquée après le montage : le hasard ne doit pas différer entre serveur et navigateur.
   useEffect(() => {
     setSons(sonsActifs());
+    prechargerSons();
     setItems(construireEtape({ lecture: { langue: langue.cle, etapes: [etape] }, index: 0, inv, connues: new Set(connues), reserve }));
     suivre('lecon-debut', { l: langue.cle, k: cle });
     // eslint-disable-next-line react-hooks/exhaustive-deps

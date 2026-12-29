@@ -6,6 +6,7 @@ import { Eye, EyeOff, MessageCircle } from 'lucide-react';
 
 import { corrigerTexte, corrigerTuiles, normaliser, syllabes } from '@/lib/langues/exercices';
 import { BoutonVoix, useVoix } from './Voix';
+import { jouerSon } from '@/lib/langues/sons';
 import { FicheGrammaire, Riche } from './Fiche';
 
 // Chaque exercice recoit :
@@ -177,6 +178,7 @@ export function Choix({ item, verrouille, onRepondre, barre, reponseDonnee }) {
               aria-checked={choisi === i}
               disabled={verrouille}
               onClick={() => {
+                jouerSon('tap');
                 setChoisi(i);
                 if (cible) jouer(o);
               }}
@@ -214,9 +216,10 @@ export function Paires({ item, verrouille, onRepondre }) {
       setD(null);
       if (n.size === item.paires.length) {
         onRepondre({ juste: fautifs.current.size === 0, paires: true, motsFaux: [...fautifs.current] });
-      }
+      } else jouerSon('paire');
       return undefined;
     }
+    jouerSon('faux');
     fautifs.current.add(g);
     fautifs.current.add(d);
     setErreur([g, d]);
@@ -347,6 +350,7 @@ export function Tuiles({ item, verrouille, onRepondre, barre, connus }) {
               type="button"
               disabled={utilise || verrouille}
               onClick={() => {
+                jouerSon('tap');
                 setPris([...pris, t.id]);
                 if (!versFr) jouer(t.m);
               }}
@@ -579,6 +583,7 @@ export function Situation({ item, verrouille, onRepondre, barre, reponseDonnee }
               aria-checked={choisi === i}
               disabled={verrouille}
               onClick={() => {
+                jouerSon('tap');
                 setChoisi(i);
                 jouer(o);
               }}
@@ -632,7 +637,10 @@ export function ImageChoix({ item, verrouille, onRepondre, barre, reponseDonnee,
               aria-checked={choisi === i}
               aria-label={verrouille ? o.fr : `Image ${i + 1}`}
               disabled={verrouille}
-              onClick={() => setChoisi(i)}
+              onClick={() => {
+                jouerSon('tap');
+                setChoisi(i);
+              }}
               className={`flex aspect-square w-full flex-col items-center justify-center rounded-3xl p-3 transition motion-reduce:transition-none ${style(i)}`}
             >
               {Dessin && <Dessin cle={o.image} className="h-full max-h-[140px] w-full" />}

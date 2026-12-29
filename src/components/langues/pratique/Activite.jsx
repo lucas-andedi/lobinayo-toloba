@@ -6,6 +6,7 @@ import { ArrowLeft, Check, RotateCcw } from 'lucide-react';
 
 import { choisirMots, jouable, modeDe, SOURCES } from '@/lib/langues/pratique';
 import { suivre } from '@/lib/suivi';
+import { jouerSon, prechargerSons } from '@/lib/langues/sons';
 import { FournisseurVoix } from '../Voix';
 import { useProgression } from '../useProgression';
 import { btnClair, btnVert, Cartes, Ecoute, Ecriture, LettresMelees, MotsMeles, Paires, Parler } from './Jeux';
@@ -27,6 +28,7 @@ export function Activite({ langue, lexique, audios, mode }) {
 
   useEffect(() => {
     setSource(new URLSearchParams(window.location.search).get('mots') || 'jour');
+    prechargerSons();
   }, []);
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export function Activite({ langue, lexique, audios, mode }) {
     const precision = ids.length ? justes / ids.length : 1;
     enregistrer({ langue: langue.cle, lecon: null, gagnes: Math.min(15, 3 + justes), precision, resultats });
     suivre('pratique-fin', { l: langue.cle, k: mode, n: Math.round(precision * 100) });
+    jouerSon('fin');
     setBilan({ resultats, justes, total: ids.length });
   };
   const rejouer = () => { setBilan(null); setMots(null); setPartie((p) => p + 1); };
