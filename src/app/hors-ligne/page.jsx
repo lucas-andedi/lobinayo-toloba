@@ -12,7 +12,7 @@ export default function HorsLigne() {
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <Link href="/moi" className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-teal-500 px-5 font-bold text-white shadow-[0_4px_0_#0E6B5A]">Mon parcours</Link>
-        <Link href="/" className="inline-flex min-h-[48px] items-center justify-center rounded-2xl px-5 font-bold text-nuit-900 ring-2 ring-nuit-900/15">Accueil</Link>
+        <Link href="/apprendre" className="inline-flex min-h-[48px] items-center justify-center rounded-2xl px-5 font-bold text-nuit-900 ring-2 ring-nuit-900/15">Accueil</Link>
       </div>
     </main>
   );

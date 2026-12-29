@@ -7,14 +7,11 @@ import { Scene } from '@/components/scenes/Scene';
 import { Dessin } from '@/components/scenes/Dessin';
 import { SalutsAnimes } from '@/components/accueil/SalutsAnimes';
 import { DevineMot } from '@/components/accueil/DevineMot';
+import { jeuDevineMot } from '@/components/accueil/questionsJeu';
 import { Proverbes } from '@/components/accueil/Proverbes';
 import { Revele } from '@/components/accueil/Revele';
 import { EnVue } from '@/components/accueil/EnVue';
 
-// Les dessins du jeu « devine le mot », dans cet ordre de preference : des
-// choses concretes, qu'on reconnait du premier coup d'oeil.
-const IMAGES_JEU = ['mangue', 'poisson', 'chien', 'moto', 'soleil', 'banane', 'poule', 'ballon', 'pirogue', 'maison', 'eau', 'enfant', 'chat', 'arbre', 'voiture'];
-const PAR_JEU = 5;
 
 // Des halos de couleur peints une fois pour toutes (pas de flou anime : il pesait sur le defilement).
 const HALOS = 'radial-gradient(28rem 20rem at 0% 15%, rgba(174,69,39,0.28), transparent 70%), radial-gradient(30rem 22rem at 100% 45%, rgba(19,133,113,0.22), transparent 70%), radial-gradient(24rem 16rem at 40% 100%, rgba(224,169,60,0.14), transparent 70%)';
@@ -27,24 +24,6 @@ export const metadata = {
 };
 
 const sansSyllabes = (s) => String(s).replace(/·/g, '');
-
-/** Cinq questions par langue, preparees ici pour que serveur et navigateur affichent la meme chose. */
-function questionsDe(cours) {
-  const pool = [];
-  for (const cle of IMAGES_JEU) {
-    const m = cours.lexique.find((x) => x.image === cle && !x.aVerifier && !pool.some((p) => p.mot === x.mot));
-    if (m) pool.push(m);
-  }
-  const retenus = pool.slice(0, PAR_JEU);
-  return retenus.map((m, k) => {
-    const autres = pool.filter((p) => p.mot !== m.mot && p.fr !== m.fr);
-    const leurres = [autres[(k + 1) % autres.length], autres[(k + 3) % autres.length]].filter(Boolean).map((p) => p.mot);
-    const choix = [...new Set([m.mot, ...leurres])];
-    // L'ordre tourne d'une question a l'autre : la bonne reponse n'est jamais toujours en haut.
-    const r = k % choix.length;
-    return { mot: m.mot, fr: m.fr, choix: [...choix.slice(r), ...choix.slice(0, r)], dessin: <Dessin cle={m.image} className="h-full w-full" titre={m.fr} /> };
-  });
-}
 
 export default function Accueil() {
   const langues = LANGUES.map((l) => ({ ...l, cours: lireCours(l.cle) })).filter((l) => l.cours);
@@ -65,7 +44,7 @@ export default function Accueil() {
     })
     .filter(Boolean);
 
-  const jeu = langues.map((l) => ({ cle: l.cle, nom: l.nom, couleur: l.couleur, questions: questionsDe(l.cours) })).filter((l) => l.questions.length >= 3);
+  const jeu = jeuDevineMot(langues);
 
   // Les apercus : une scene de marche, une conversation, une chanson, le dictionnaire.
   const lingala = langues.find((l) => l.cle === 'lingala') ?? langues[0];

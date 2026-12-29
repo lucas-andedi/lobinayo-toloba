@@ -28,7 +28,7 @@ export function EnteteLangue({ cours, actif = 'chemin', titre, intro, etapes = [
         <MotifKuba />
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-6 pt-6 sm:px-6 sm:pt-8">
           <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-1 text-sm text-creme/80">
-            <Link href="/" className="hover:text-creme">Accueil</Link>
+            <Link href="/apprendre" className="hover:text-creme">Accueil</Link>
             <ChevronRight className="h-4 w-4" aria-hidden />
             <Link href={`/${l.cle}`} className="hover:text-creme">{l.nom}</Link>
             {etapes.map((e) => (

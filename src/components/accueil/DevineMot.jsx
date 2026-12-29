@@ -10,7 +10,8 @@ import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
 
 import { suivre } from '@/lib/suivi';
 
-export function DevineMot({ langues }) {
+/** compact : dans un cadre etroit (le telephone de l'accueil), toujours sur une colonne. */
+export function DevineMot({ langues, compact = false }) {
   const [li, setLi] = useState(0);
   const [q, setQ] = useState(0);
   const [choix, setChoix] = useState(null);
@@ -62,8 +63,8 @@ export function DevineMot({ langues }) {
           </div>
         </div>
       ) : (
-        <div className="grid gap-5 p-5 sm:grid-cols-[minmax(0,13rem)_1fr] sm:items-center sm:p-7">
-          <div key={`${l.cle}${q}`} className="pop mx-auto grid aspect-square w-44 place-items-center rounded-[1.75rem] sm:w-full" style={{ background: `${l.couleur}1A` }}>
+        <div className={compact ? 'grid gap-4 p-4' : 'grid gap-5 p-5 sm:grid-cols-[minmax(0,13rem)_1fr] sm:items-center sm:p-7'}>
+          <div key={`${l.cle}${q}`} className={`pop mx-auto grid aspect-square place-items-center rounded-[1.75rem] ${compact ? 'w-36' : 'w-44 sm:w-full'}`} style={{ background: `${l.couleur}1A` }}>
             <div className="dessin-vit h-[78%] w-[78%]">{x.dessin}</div>
           </div>
           <div>

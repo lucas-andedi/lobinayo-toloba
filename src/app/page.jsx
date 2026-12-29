@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import {
-  ArrowRight, BookOpen, Building2, Check, Code2, Ear, GraduationCap, HandHeart, HeartPulse,
+  ArrowRight, Building2, Check, Code2, Ear, GraduationCap, HandHeart, HeartPulse,
   Landmark, Lock, Mic, Phone, Radio, ShieldCheck, Sparkles, Store,
 } from 'lucide-react';
 
-import { LANGUES, leconsAPlat, lireCours, lireDictionnaire } from '@/lib/langues';
+import { LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
+import { jeuDevineMot } from '@/components/accueil/questionsJeu';
+import { EcoleToloba } from '@/components/tts/vitrine/EcoleToloba';
 import { FORMULES_VITRINE, RECHARGE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES } from '@/lib/tts/vitrine';
 import { LecteurProvider, BoutonLecture } from '@/components/tts/vitrine/Lecteur';
 import { Demonstration } from '@/components/tts/vitrine/Demonstration';
-import { SceneApprendre, SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
+import { SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
 import { HeroCarte } from '@/components/tts/vitrine/propositions/HeroCarte';
 import { HeroRadio } from '@/components/tts/vitrine/propositions/HeroRadio';
 import { HeroRue } from '@/components/tts/vitrine/propositions/HeroRue';
@@ -68,6 +70,11 @@ export default function AccueilTts() {
   const cours = LANGUES.map((l) => ({ l, c: lireCours(l.cle) })).filter((x) => x.c);
   const lecons = cours.reduce((s, x) => s + leconsAPlat(x.c).length, 0);
   const mots = cours.reduce((s, x) => s + (lireDictionnaire(x.l.cle)?.entrees.length ?? x.c.lexique.length), 0);
+  const conversations = cours.reduce((s, x) => s + lireConversations(x.l.cle).length, 0);
+  const chansons = cours.reduce((s, x) => s + lireChansons(x.l.cle).length, 0);
+  const jeu = jeuDevineMot(cours.map((x) => ({ ...x.l, cours: x.c })));
+  // Chaque langue se presente par la premiere replique de sa premiere scene (un salut).
+  const ecoleLangues = cours.map((x) => ({ cle: x.l.cle, nom: x.l.nom, couleur: x.l.couleur, ou: x.l.ou, salut: leconsAPlat(x.c).find((y) => y.scene?.echange?.length)?.scene.echange[0].texte ?? null }));
   const scenes = lireScenesVitrine();
   // Une scene lingala pour l'ecole des langues (la premiere de chaque langue reste pour les metiers).
   const haut = scenes.filter((s, i) => scenes.findIndex((x) => x.langue === s.langue) === i);
@@ -249,25 +256,8 @@ export default function AccueilTts() {
           </div>
         </section>
 
-        {/* ------------------------------------------------ Apprendre */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="titre-apprendre">
-          <div className="grid gap-8 rounded-[1.75rem] bg-teal-50 p-6 sm:p-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-teal-700">Toloba, l’application</p>
-              <h2 id="titre-apprendre" className="mt-2 text-3xl sm:text-4xl">Et si vous appreniez ces langues ?</h2>
-              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-nuit-700">
-                Toloba est d’abord une école : {lecons} leçons courtes, {new Intl.NumberFormat('fr-FR').format(mots)} mots, des dialogues de la vie réelle, des chansons et un traducteur, pour apprendre le lingala, le kiswahili, le kikongo ya leta et le tshiluba. Gratuit, et ça le restera.
-              </p>
-              <Link href="/apprendre" className="mt-6 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-teal-700 px-7 font-bold text-creme hover:bg-teal-800">
-                <BookOpen className="h-5 w-5" aria-hidden /> Commencer à apprendre
-              </Link>
-            </div>
-            <div>
-              <SceneApprendre scene={ecole} />
-              <p className={`mt-2 text-xs text-ardoise ${ecole ? '' : 'hidden'}`}>Une scène d’une leçon de lingala : chaque personnage parle quand on le touche.</p>
-            </div>
-          </div>
-        </section>
+        {/* ------------------------------------------------ Apprendre : l'ecole des langues */}
+        <EcoleToloba langues={ecoleLangues} chiffres={{ lecons, mots, conversations, chansons }} jeu={jeu} ecole={ecole} />
 
         {/* ------------------------------------------------ Questions */}
         <section className="mx-auto w-full max-w-3xl px-4 pb-20 sm:px-6" aria-labelledby="titre-faq">

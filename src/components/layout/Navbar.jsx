@@ -11,14 +11,15 @@ import { serie } from '@/lib/langues/progression';
 import { SITE_NOM } from '@/lib/seo';
 import { useProgression } from '@/components/langues/useProgression';
 
-export function Logo({ clair = false }) {
+/** sous : la ligne sous le nom (« Voix de synthèse » ou « Apprendre les langues »). */
+export function Logo({ clair = false, sous = 'par Lobinayo' }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/toloba-icone.svg" alt="" width={36} height={36} className="h-9 w-9" />
       <span className="leading-none">
         <span className={`block font-display text-xl font-bold ${clair ? 'text-creme' : 'text-nuit-900'}`}>{SITE_NOM}</span>
-        <span className={`block text-[11px] font-semibold ${clair ? 'text-creme/70' : 'text-ardoise'}`}>par Lobinayo</span>
+        <span className={`block whitespace-nowrap text-[11px] font-semibold ${clair ? 'text-creme/70' : 'text-ardoise'}`}>{sous}</span>
       </span>
     </span>
   );
@@ -89,10 +90,10 @@ function Compte() {
   if (!user) {
     return (
       <span className="inline-flex items-center gap-2">
-        <Link href="/moi" className="hidden min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-nuit-800 hover:bg-sable/60 lg:inline-flex">
+        <Link href="/moi" className="hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-nuit-800 hover:bg-sable/60 lg:inline-flex">
           <LayoutDashboard className="h-4 w-4" aria-hidden /> Mon parcours
         </Link>
-        <a href={lienConnexion()} className="inline-flex min-h-[40px] items-center rounded-full bg-nuit-900 px-4 text-sm font-bold text-creme hover:bg-nuit-800">
+        <a href={lienConnexion()} className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full bg-nuit-900 px-4 text-sm font-bold text-creme hover:bg-nuit-800">
           Se connecter
         </a>
       </span>
@@ -200,8 +201,9 @@ export function Navbar({ ouvertes = [] }) {
   return (
     <header className="sticky top-0 z-40 border-b border-nuit-900/10 bg-creme">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <Link href="/" className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" aria-label={`${SITE_NOM}, accueil`}>
-          <Logo />
+        {/* Deux applications : le logo ramene a l'accueil de celle ou l'on est. */}
+        <Link href={tts ? '/' : '/apprendre'} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" aria-label={tts ? `${SITE_NOM}, accueil de la voix de synthèse` : `${SITE_NOM}, accueil des cours de langues`}>
+          <Logo sous={tts ? 'Voix de synthèse' : 'Apprendre les langues'} />
         </Link>
         {tts ? (
           <nav aria-label="Toloba TTS" className="ml-4 hidden items-center gap-1 md:flex">
@@ -221,7 +223,7 @@ export function Navbar({ ouvertes = [] }) {
               key={l.cle}
               href={`/${l.cle}`}
               aria-current={active(l.cle) ? 'page' : undefined}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm font-semibold ${active(l.cle) ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}
+              className={`inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold ${active(l.cle) ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}
             >
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: l.couleur }} aria-hidden />
               {l.nom}
@@ -230,12 +232,9 @@ export function Navbar({ ouvertes = [] }) {
           <Link
             href="/traduire"
             aria-current={chemin === '/traduire' ? 'page' : undefined}
-            className={`ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${chemin === '/traduire' ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}
+            className={`ml-1 inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold ${chemin === '/traduire' ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}
           >
             <Languages className="h-4 w-4" aria-hidden /> Traduire
-          </Link>
-          <Link href="/" className="ml-1 hidden min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-nuit-800 hover:bg-sable/60 lg:inline-flex">
-            <AudioLines className="h-4 w-4" aria-hidden /> Voix de synthèse
           </Link>
         </nav>
         )}
