@@ -94,6 +94,11 @@ export function StudioTts() {
 
   return (
     <div className="space-y-8">
+      {etat.machine === false && (
+        <p role="status" className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800">
+          La machine qui fabrique les voix est à l’arrêt pour le moment. Vos demandes attendent dans la file et partiront dès son retour ; les achats sont suspendus d’ici là.
+        </p>
+      )}
       <Solde compte={etat.compte} />
       <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
       <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} />
