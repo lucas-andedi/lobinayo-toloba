@@ -1,0 +1,359 @@
+[
+ {
+  "langue": "lingala",
+  "lecon": "u13-l1",
+  "scene": {
+   "decor": "parcelle",
+   "moment": "matin",
+   "paysage": "fleuve",
+   "personnages": [
+    {
+     "nom": "Koko Bokele",
+     "age": "aine",
+     "genre": "m",
+     "tenue": "chemise",
+     "peau": "ebene",
+     "coiffure": "gris",
+     "pose": "montre",
+     "regard": "droite",
+     "tient": null,
+     "bulle": null
+    },
+    {
+     "nom": "Josué",
+     "age": "ado",
+     "genre": "m",
+     "tenue": "tshirt",
+     "peau": "cacao",
+     "coiffure": "ras",
+     "pose": "rit",
+     "regard": "gauche",
+     "tient": null,
+     "bulle": null
+    },
+    {
+     "nom": "Bolumbu",
+     "age": "ado",
+     "genre": "f",
+     "tenue": "pagne",
+     "peau": "ebene",
+     "coiffure": "nattes",
+     "pose": "porte",
+     "regard": "gauche",
+     "tient": "bassine",
+     "bulle": null
+    }
+   ],
+   "objets": [
+    "chevre",
+    "poule",
+    "chien"
+   ],
+   "recit": "Premier matin de vacances au village, à une heure de pirogue de Mbandaka. Koko Bokele fait le tour de sa parcelle avec son petit-fils Josué, arrivé de Kinshasa la veille ; sa cousine Bolumbu apporte l'eau pour les bêtes."
+  },
+  "repliques": [
+   {
+    "qui": 0,
+    "texte": "Josué, tala bantaba na ngai!",
+    "fr": "Josué, regarde mes chèvres !",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/lingala/u13-l1-0.mp3"
+   },
+   {
+    "qui": 1,
+    "texte": "Koko, obokolaka banyama boni?",
+    "fr": "Grand-père, tu élèves combien d'animaux ?",
+    "voix": "adolescent",
+    "src": "/tts/scenes/lingala/u13-l1-1.mp3"
+   },
+   {
+    "qui": 0,
+    "texte": "Bantaba minei, bangulu mibale, mpe mabata.",
+    "fr": "Quatre chèvres, deux cochons, et des canards.",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/lingala/u13-l1-2.mp3"
+   },
+   {
+    "qui": 1,
+    "texte": "Mpe mbwa oyo? Nkombo na ye nini?",
+    "fr": "Et ce chien ? Comment il s'appelle ?",
+    "voix": "adolescent",
+    "src": "/tts/scenes/lingala/u13-l1-3.mp3"
+   }
+  ]
+ },
+ {
+  "langue": "kiswahili",
+  "lecon": "u13-l1",
+  "scene": {
+   "decor": "parcelle",
+   "moment": "matin",
+   "paysage": "volcan",
+   "personnages": [
+    {
+     "nom": "Babu Paluku",
+     "age": "aine",
+     "genre": "m",
+     "tenue": "chemise",
+     "peau": "noisette",
+     "coiffure": "gris",
+     "pose": "montre",
+     "regard": "droite",
+     "tient": null,
+     "bulle": null
+    },
+    {
+     "nom": "Kambale",
+     "age": "ado",
+     "genre": "m",
+     "tenue": "tshirt",
+     "peau": "brun",
+     "coiffure": "courts",
+     "pose": "parle",
+     "regard": "gauche",
+     "tient": null,
+     "bulle": null
+    }
+   ],
+   "objets": [
+    "poule",
+    "chevre",
+    "chien"
+   ],
+   "recit": "Les vacances. Kambale, venu de Goma, arrive chez son grand-père, dans un village près de Rutshuru. Babu Paluku lui fait faire le tour de la parcelle."
+  },
+  "repliques": [
+   {
+    "qui": 0,
+    "texte": "Karibu, Kambale! Hawa ni wanyama wangu.",
+    "fr": "Bienvenue, Kambale ! Voici mes animaux.",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/kiswahili/u13-l1-0.mp3"
+   },
+   {
+    "qui": 1,
+    "texte": "Babu, una mbuzi wangapi?",
+    "fr": "Grand-père, tu as combien de chèvres ?",
+    "voix": "adolescent",
+    "src": "/tts/scenes/kiswahili/u13-l1-1.mp3"
+   },
+   {
+    "qui": 0,
+    "texte": "Mbuzi kumi, ngombe sita, na kuku makumi mbili.",
+    "fr": "Dix chèvres, six vaches, et vingt poules.",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/kiswahili/u13-l1-2.mp3"
+   }
+  ]
+ },
+ {
+  "langue": "kikongo",
+  "lecon": "u01-l1",
+  "scene": {
+   "decor": "parcelle",
+   "moment": "matin",
+   "paysage": "fleuve",
+   "personnages": [
+    {
+     "nom": "Nsimba",
+     "age": "ado",
+     "genre": "m",
+     "tenue": "tshirt",
+     "peau": "cacao",
+     "coiffure": "courts",
+     "pose": "salue",
+     "regard": "droite",
+     "tient": null,
+     "bulle": null
+    },
+    {
+     "nom": "Tata Nlandu",
+     "age": "aine",
+     "genre": "m",
+     "tenue": "chemise",
+     "peau": "ebene",
+     "coiffure": "gris",
+     "pose": "assis",
+     "regard": "gauche",
+     "tient": null,
+     "bulle": null
+    }
+   ],
+   "objets": [
+    "chaise",
+    "seau"
+   ],
+   "recit": "Sept heures du matin à Matadi, dans un quartier qui descend vers le fleuve. Nsimba sort de la maison pour aller puiser de l'eau. Tata Nlandu, le voisin, est déjà assis devant sa porte."
+  },
+  "repliques": [
+   {
+    "qui": 0,
+    "texte": "Mbote, tata!",
+    "fr": "Bonjour, papa !",
+    "voix": "adolescent",
+    "src": "/tts/scenes/kikongo/u01-l1-0.mp3"
+   },
+   {
+    "qui": 1,
+    "texte": "Mbote, Nsimba! Nge kele mbote?",
+    "fr": "Bonjour, Nsimba ! Tu vas bien ?",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/kikongo/u01-l1-1.mp3"
+   },
+   {
+    "qui": 0,
+    "texte": "Ee, mono kele mbote. Nge, tata?",
+    "fr": "Oui, je vais bien. Et toi, papa ?",
+    "voix": "adolescent",
+    "src": "/tts/scenes/kikongo/u01-l1-2.mp3"
+   },
+   {
+    "qui": 1,
+    "texte": "Mono kele mbote.",
+    "fr": "Je vais bien.",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/kikongo/u01-l1-3.mp3"
+   }
+  ]
+ },
+ {
+  "langue": "tshiluba",
+  "lecon": "u13-l1",
+  "scene": {
+   "decor": "parcelle",
+   "moment": "matin",
+   "paysage": "savane",
+   "personnages": [
+    {
+     "nom": "Kaku Nkongolo",
+     "age": "aine",
+     "genre": "m",
+     "tenue": "chemise",
+     "peau": "ebene",
+     "coiffure": "gris",
+     "pose": "assis",
+     "regard": "droite",
+     "tient": null,
+     "bulle": null
+    },
+    {
+     "nom": "Muamba",
+     "age": "ado",
+     "genre": "m",
+     "tenue": "tshirt",
+     "peau": "cannelle",
+     "coiffure": "courts",
+     "pose": "porte",
+     "regard": "gauche",
+     "tient": "mais",
+     "bulle": null
+    }
+   ],
+   "objets": [
+    "poule",
+    "chien",
+    "chevre"
+   ],
+   "recit": "Sept heures du matin, dans la parcelle de Kaku Nkongolo, au village, à quelques kilomètres de Mwene-Ditu. Muamba, quatorze ans, passe ses vacances chez son grand-père. Il jette des grains de maïs aux poules ; le chien dort à l'ombre et les chèvres tirent sur leur corde."
+  },
+  "repliques": [
+   {
+    "qui": 0,
+    "texte": "Muamba, udi wenza cinyi ?",
+    "fr": "Muamba, qu'est-ce que tu fais ?",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/tshiluba/u13-l1-0.mp3"
+   },
+   {
+    "qui": 1,
+    "texte": "Ndi ndisha nzolo, kaku.",
+    "fr": "Je nourris les poules, grand-père.",
+    "voix": "adolescent",
+    "src": "/tts/scenes/tshiluba/u13-l1-1.mp3"
+   },
+   {
+    "qui": 0,
+    "texte": "Bimpe be, muananyi !",
+    "fr": "C'est très bien, mon enfant !",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/tshiluba/u13-l1-2.mp3"
+   }
+  ]
+ },
+ {
+  "langue": "lingala",
+  "lecon": "u21-l1",
+  "scene": {
+   "decor": "parcelle",
+   "moment": "midi",
+   "paysage": "fleuve",
+   "personnages": [
+    {
+     "nom": "Papa Ngoy",
+     "age": "aine",
+     "genre": "m",
+     "tenue": "boubou",
+     "peau": "ebene",
+     "coiffure": "gris",
+     "pose": "salue",
+     "regard": "droite",
+     "tient": null,
+     "bulle": null
+    },
+    {
+     "nom": "Papa Mbala",
+     "age": "adulte",
+     "genre": "m",
+     "tenue": "costume",
+     "peau": "cacao",
+     "coiffure": "courts",
+     "pose": "serre-main",
+     "regard": "gauche",
+     "tient": null,
+     "bulle": null
+    },
+    {
+     "nom": "Divine",
+     "age": "ado",
+     "genre": "f",
+     "tenue": "robe",
+     "peau": "brun",
+     "coiffure": "tresses",
+     "pose": "porte",
+     "regard": "gauche",
+     "tient": "argent",
+     "bulle": null
+    }
+   ],
+   "objets": [
+    "chevre",
+    "velo",
+    "chaise"
+   ],
+   "recit": "Samedi, une heure de l'après-midi, à Barumbu. Dans la parcelle des parents de Nancy, les chaises sont alignées sous une bâche. La famille de Trésor arrive en cortège : deux chèvres, un vélo, des pagnes, une enveloppe que Divine serre contre elle."
+  },
+  "repliques": [
+   {
+    "qui": 0,
+    "texte": "Boyei malamu! Bofanda.",
+    "fr": "Soyez les bienvenus ! Asseyez-vous.",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/lingala/u21-l1-0.mp3"
+   },
+   {
+    "qui": 1,
+    "texte": "Matondi. Tomemi biloko ya libala.",
+    "fr": "Merci. Nous avons apporté la dot.",
+    "voix": "jeune-homme",
+    "src": "/tts/scenes/lingala/u21-l1-1.mp3"
+   },
+   {
+    "qui": 0,
+    "texte": "Toyambi bino na esengo.",
+    "fr": "Nous vous recevons avec joie.",
+    "voix": "vieil-homme",
+    "src": "/tts/scenes/lingala/u21-l1-2.mp3"
+   }
+  ]
+ }
+]
