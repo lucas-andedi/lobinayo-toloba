@@ -17,20 +17,20 @@ export function Footer({ ouvertes = [] }) {
         <nav aria-label="Toloba TTS">
           <h2 className="text-xs font-bold uppercase tracking-wider text-or-300">Toloba TTS</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/" className="text-creme/85 hover:text-creme">La voix de synthèse</Link></li>
-            <li><Link href="/voix-de-synthese/studio" className="text-creme/85 hover:text-creme">Le studio</Link></li>
-            <li><Link href="/#tarifs" className="text-creme/85 hover:text-creme">Tarifs</Link></li>
-            <li><Link href="/#api" className="text-creme/85 hover:text-creme">API</Link></li>
+            <li><Link prefetch={false} href="/" className="text-creme/85 hover:text-creme">La voix de synthèse</Link></li>
+            <li><Link prefetch={false} href="/voix-de-synthese/studio" className="text-creme/85 hover:text-creme">Le studio</Link></li>
+            <li><Link prefetch={false} href="/#tarifs" className="text-creme/85 hover:text-creme">Tarifs</Link></li>
+            <li><Link prefetch={false} href="/#api" className="text-creme/85 hover:text-creme">API</Link></li>
           </ul>
         </nav>
         <nav aria-label="Les langues">
           <h2 className="text-xs font-bold uppercase tracking-wider text-or-300">Les langues</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/apprendre" className="text-creme/85 hover:text-creme">Apprendre, l’accueil</Link></li>
+            <li><Link prefetch={false} href="/apprendre" className="text-creme/85 hover:text-creme">Apprendre, l’accueil</Link></li>
             {LANGUES.filter((l) => ouvertes.includes(l.cle)).map((l) => (
-              <li key={l.cle}><Link href={`/${l.cle}`} className="text-creme/85 hover:text-creme">{l.nom}</Link></li>
+              <li key={l.cle}><Link prefetch={false} href={`/${l.cle}`} className="text-creme/85 hover:text-creme">{l.nom}</Link></li>
             ))}
-            <li><Link href="/traduire" className="text-creme/85 hover:text-creme">Traduire</Link></li>
+            <li><Link prefetch={false} href="/traduire" className="text-creme/85 hover:text-creme">Traduire</Link></li>
           </ul>
         </nav>
         <nav aria-label="La famille Lobinayo">
@@ -38,9 +38,9 @@ export function Footer({ ouvertes = [] }) {
           <ul className="mt-3 space-y-2 text-sm">
             <li><a href={LOBINAYO_URL} className="text-creme/85 hover:text-creme">Lobinayo, l’orientation</a></li>
             <li><a href={LEARNING_URL} className="text-creme/85 hover:text-creme">Lobinayo Learning, l’encyclopédie</a></li>
-            <li><Link href="/voix" className="text-creme/85 hover:text-creme">Prête ta voix à ta langue</Link></li>
-            <li><Link href="/studio" className="text-creme/85 hover:text-creme">Le studio des voix</Link></li>
-            <li><Link href="/credits" className="text-creme/85 hover:text-creme">Crédits</Link></li>
+            <li><Link prefetch={false} href="/voix" className="text-creme/85 hover:text-creme">Prête ta voix à ta langue</Link></li>
+            <li><Link prefetch={false} href="/studio" className="text-creme/85 hover:text-creme">Le studio des voix</Link></li>
+            <li><Link prefetch={false} href="/credits" className="text-creme/85 hover:text-creme">Crédits</Link></li>
           </ul>
         </nav>
       </div>

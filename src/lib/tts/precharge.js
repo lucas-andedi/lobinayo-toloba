@@ -5,13 +5,17 @@
 //   precharger(srcs, { prioritaire })  met des sons dans la file (deux a la fois)
 //   pret(url)                          l'adresse en memoire si le son est arrive
 //
-// Les donnees mobiles coutent cher : rien n'est precharge en mode « economie de
-// donnees » ou en 2G, sauf le son que l'on montre du doigt (survol, toucher).
-// Le reste de la page ne charge que les sons des sections qui approchent.
+// Les donnees mobiles coutent cher. Sans geste du visiteur, seul le premier son
+// du haut de page part (Precharge immediat). Les autres sons d'une section ne
+// partent que si on la survole a la souris, ou apres un premier toucher dedans.
+// Rien du tout en mode « economie de donnees » ou en 2G, sauf le son montre du doigt.
+// Un son qu'on lance pendant qu'il se telecharge : on coupe le prechargement,
+// le lecteur le prend lui-meme (pas deux telechargements du meme fichier).
 
 const prets = new Map();
 const vus = new Set();
 const file = [];
+const enCours = new Map(); // url -> AbortController
 let actifs = 0;
 const MAX = 2;
 
@@ -26,13 +30,25 @@ export function pret(url) {
 }
 
 async function charger(url) {
+  const ctrl = new AbortController();
+  enCours.set(url, ctrl);
   try {
-    const r = await fetch(url);
+    const r = await fetch(url, { signal: ctrl.signal });
     if (!r.ok) return;
     prets.set(url, URL.createObjectURL(await r.blob()));
   } catch {
-    vus.delete(url); // on retentera au prochain appel
+    if (!ctrl.signal.aborted) vus.delete(url); // on retentera au prochain appel
+  } finally {
+    enCours.delete(url);
   }
+}
+
+/** Le lecteur prend ce son lui-meme : on ne le precharge plus. */
+export function abandonner(url) {
+  vus.add(url);
+  const k = file.indexOf(url);
+  if (k >= 0) file.splice(k, 1);
+  enCours.get(url)?.abort();
 }
 
 function pomper() {

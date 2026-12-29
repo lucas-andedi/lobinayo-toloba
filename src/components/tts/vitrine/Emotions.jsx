@@ -16,7 +16,7 @@ export function Emotions() {
   const [texte, fr] = PHRASES_EMOTIONS[emotion];
   return (
     <div className="rounded-[1.75rem] bg-paper p-5 ring-1 ring-nuit-900/10 sm:p-7">
-      <Precharge sources={VOIX.flatMap(([v]) => EMOTIONS_TTS.map(([e]) => `/tts/emotions/${v}_${e}.mp3`))} />
+      <Precharge sources={EMOTIONS_TTS.map(([e]) => `/tts/emotions/${voix}_${e}.mp3`)} />
       <div className="flex flex-wrap items-center gap-2">
         {VOIX.map(([cle, nom]) => (
           <button

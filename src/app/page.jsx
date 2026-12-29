@@ -243,7 +243,7 @@ export default function AccueilTts() {
                       <li key={p} className="flex gap-2"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${f.phare ? 'text-or-300' : 'text-teal-700'}`} aria-hidden /> {p}</li>
                     ))}
                   </ul>
-                  <Link href={STUDIO} className={`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 font-bold ${f.phare ? 'bg-or-400 text-nuit-900 hover:bg-or-300' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
+                  <Link prefetch={false} href={STUDIO} className={`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 font-bold ${f.phare ? 'bg-or-400 text-nuit-900 hover:bg-or-300' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
                     {f.nom === 'Essai' ? 'Commencer' : 'Choisir'}
                   </Link>
                 </li>
@@ -273,7 +273,7 @@ export default function AccueilTts() {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Link href={STUDIO} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-nuit-900 px-7 font-bold text-creme hover:bg-nuit-800">
+            <Link prefetch={false} href={STUDIO} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-nuit-900 px-7 font-bold text-creme hover:bg-nuit-800">
               Ouvrir le studio <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>

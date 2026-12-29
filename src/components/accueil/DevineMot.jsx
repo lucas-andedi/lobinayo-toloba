@@ -4,7 +4,7 @@
 // compte. Un dessin, trois mots, on touche. Les dessins et l'ordre des choix
 // sont prepares cote serveur (meme rendu au serveur et au navigateur).
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
 
@@ -13,11 +13,7 @@ import { jouerSon, prechargerSons } from '@/lib/langues/sons';
 
 /** compact : dans un cadre etroit (le telephone de l'accueil), toujours sur une colonne. */
 export function DevineMot({ langues, compact = false }) {
-  // Les sons (54 Ko) arrivent pendant que la page se pose, pas au premier clic.
-  useEffect(() => {
-    const t = setTimeout(prechargerSons, 2500);
-    return () => clearTimeout(t);
-  }, []);
+  // Les sons du jeu (54 Ko) ne partent que si le visiteur approche du jeu (souris, doigt).
   const [li, setLi] = useState(0);
   const [q, setQ] = useState(0);
   const [choix, setChoix] = useState(null);
@@ -50,7 +46,7 @@ export function DevineMot({ langues, compact = false }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-[2rem] bg-paper shadow-card ring-1 ring-nuit-900/5">
+    <div onPointerOver={prechargerSons} onTouchStart={prechargerSons} onFocus={prechargerSons} className="overflow-hidden rounded-[2rem] bg-paper shadow-card ring-1 ring-nuit-900/5">
       <div className="flex flex-wrap gap-2 border-b border-nuit-900/5 p-3" role="tablist" aria-label="Langue du jeu">
         {langues.map((x2, k) => (
           <button key={x2.cle} type="button" role="tab" aria-selected={k === li} onClick={() => changer(k)} className={`min-h-[40px] rounded-full px-4 text-sm font-bold transition ${k === li ? 'text-creme' : 'bg-sable/60 text-nuit-700 hover:bg-sable'}`} style={k === li ? { background: x2.couleur } : undefined}>
@@ -64,7 +60,7 @@ export function DevineMot({ langues, compact = false }) {
           <p className="pop font-display text-5xl font-bold" style={{ color: l.couleur }}>{bons}/{l.questions.length}</p>
           <p className="max-w-sm text-lg text-nuit-700">{bons === l.questions.length ? 'Sans faute ! ' : ''}Tu viens de voir {l.questions.length} mots en {l.nom.toLowerCase()}. La première leçon t’en apprend d’autres, avec les phrases qui vont autour.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href={`/${l.cle}`} className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 font-bold text-creme shadow-soft transition hover:-translate-y-0.5" style={{ background: l.couleur }}>
+            <Link prefetch={false} href={`/${l.cle}`} className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 font-bold text-creme shadow-soft transition hover:-translate-y-0.5" style={{ background: l.couleur }}>
               Commencer le {l.nom.toLowerCase()} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <button type="button" onClick={() => changer(li)} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-sable/70 px-5 font-bold text-nuit-800 hover:bg-sable">

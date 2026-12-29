@@ -47,7 +47,7 @@ export function EcoleToloba({ langues, chiffres, jeu, ecole }) {
           <ul className="mt-7 grid grid-cols-2 gap-3">
             {langues.map((l) => (
               <li key={l.cle}>
-                <Link href={`/${l.cle}`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl p-4 text-creme shadow-card transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" style={{ background: l.couleur }}>
+                <Link prefetch={false} href={`/${l.cle}`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl p-4 text-creme shadow-card transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" style={{ background: l.couleur }}>
                   <span aria-hidden className="pointer-events-none absolute -right-5 -top-6 h-20 w-20 rounded-full bg-creme/10 transition-transform duration-500 group-hover:scale-150" />
                   <span className="relative text-[11px] font-bold uppercase tracking-wider text-creme/75">{l.ou}</span>
                   <span className="relative font-display text-xl font-bold">{l.nom}</span>
@@ -73,10 +73,10 @@ export function EcoleToloba({ langues, chiffres, jeu, ecole }) {
           </dl>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/apprendre" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-7 font-bold text-nuit-900 shadow-glow transition hover:-translate-y-0.5 hover:bg-or-300">
+            <Link prefetch={false} href="/apprendre" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-7 font-bold text-nuit-900 shadow-glow transition hover:-translate-y-0.5 hover:bg-or-300">
               <BookOpen className="h-5 w-5" aria-hidden /> Commencer à apprendre
             </Link>
-            <Link href="/traduire" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 transition hover:bg-creme/20">
+            <Link prefetch={false} href="/traduire" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 transition hover:bg-creme/20">
               <Languages className="h-5 w-5" aria-hidden /> Traduire une phrase
             </Link>
           </div>

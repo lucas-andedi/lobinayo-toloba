@@ -87,10 +87,10 @@ export default function Accueil() {
               Toloba t’apprend le lingala, le kiswahili, le kikongo ya leta et le tshiluba, les quatre langues nationales de la RD Congo. Des leçons de quelques minutes sur ton téléphone, du premier bonjour jusqu’aux discussions du marché et de la famille.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="#langues" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 shadow-glow transition hover:-translate-y-0.5 hover:bg-or-300">
+              <Link prefetch={false} href="#langues" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 shadow-glow transition hover:-translate-y-0.5 hover:bg-or-300">
                 Choisir ma langue <ArrowRight className="h-5 w-5" aria-hidden />
               </Link>
-              <Link href="#jouer" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 transition hover:bg-creme/20">
+              <Link prefetch={false} href="#jouer" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 transition hover:bg-creme/20">
                 Essayer en 1 minute
               </Link>
             </div>
@@ -122,7 +122,7 @@ export default function Accueil() {
             return (
               <Revele as="li" key={l.cle} delai={k * 90} className="relative">
                 {premier?.src ? <BoutonDire src={premier.src} texte={salut} className="absolute right-4 top-4 z-10" /> : null}
-                <Link href={`/${l.cle}`} className="carte-langue group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-5 text-creme shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" style={{ background: l.couleur }}>
+                <Link prefetch={false} href={`/${l.cle}`} className="carte-langue group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-5 text-creme shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" style={{ background: l.couleur }}>
                   <span aria-hidden className="pointer-events-none absolute -right-6 -top-8 h-32 w-32 rounded-full bg-creme/10 transition-transform duration-500 group-hover:scale-125" />
                   <span className="relative pr-12 text-xs font-bold uppercase tracking-wider text-creme/75">{l.ou}</span>
                   <span className="relative mt-1 block font-display text-3xl font-bold">{l.nom}</span>
@@ -182,7 +182,7 @@ export default function Accueil() {
             <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-xs">
               {langues.filter((l) => l.cours.aLecture).map((l) => (
                 <li key={l.cle}>
-                  <Link href={`/${l.cle}/lire`} className="inline-flex min-h-[48px] w-full items-center justify-center gap-1 rounded-2xl px-4 text-sm font-bold text-creme hover:opacity-90" style={{ background: l.couleur }}>
+                  <Link prefetch={false} href={`/${l.cle}/lire`} className="inline-flex min-h-[48px] w-full items-center justify-center gap-1 rounded-2xl px-4 text-sm font-bold text-creme hover:opacity-90" style={{ background: l.couleur }}>
                     {l.nom} <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                 </li>
@@ -225,7 +225,7 @@ export default function Accueil() {
                   <ul aria-hidden className="mt-5 grid grid-cols-6 gap-2">
                     {imagier.map((c, k) => <li key={c} className="dessin-vit rounded-2xl bg-sable/60 p-1" style={{ animationDelay: `${-k * 0.7}s` }}><Dessin cle={c} className="h-auto w-full" /></li>)}
                   </ul>
-                  <Link href={`/${lingala.cle}/lecon/${marche.id}`} className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-bold text-teal-700 underline-offset-4 hover:underline">Ouvrir cette leçon <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                  <Link prefetch={false} href={`/${lingala.cle}/lecon/${marche.id}`} className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-bold text-teal-700 underline-offset-4 hover:underline">Ouvrir cette leçon <ArrowRight className="h-4 w-4" aria-hidden /></Link>
                 </div>
               </article>
             </Revele>
@@ -242,7 +242,7 @@ export default function Accueil() {
                   <p className="msg msg-3 ml-auto max-w-[85%] rounded-2xl rounded-tr-sm px-4 py-2.5 font-semibold text-nuit-900" style={{ background: conv.l.couleur === '#2F5A6E' ? '#E8B355' : '#EFCA82' }}>{conv.c.tours[0].reponses.find((r) => r.juste)?.texte}</p>
                   <p className="msg msg-4 max-w-[85%] rounded-2xl rounded-tl-sm bg-creme/10 px-4 py-2.5">{conv.c.tours[1]?.texte}</p>
                 </div>
-                <Link href={`/${conv.l.cle}/conversations/${conv.c.id}`} className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-bold text-or-300 underline-offset-4 hover:underline">Jouer « {conv.c.titre} » <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                <Link prefetch={false} href={`/${conv.l.cle}/conversations/${conv.c.id}`} className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-bold text-or-300 underline-offset-4 hover:underline">Jouer « {conv.c.titre} » <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               </article>
             </Revele>
           ) : null}
@@ -258,7 +258,7 @@ export default function Accueil() {
                   <ol className="karaoke mt-3 space-y-0.5 font-display text-lg font-bold">
                     {chant.c.vers.slice(0, 4).map((v, k) => <li key={k} style={{ animationDelay: `${k * 1.2}s` }}>{sansSyllabes(v.paroles)}</li>)}
                   </ol>
-                  <Link href={`/${chant.l.cle}/chansons/${chant.c.cle}`} className="mt-3 inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:underline">Chanter <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                  <Link prefetch={false} href={`/${chant.l.cle}/chansons/${chant.c.cle}`} className="mt-3 inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:underline">Chanter <ArrowRight className="h-4 w-4" aria-hidden /></Link>
                 </article>
               </Revele>
             ) : null}
@@ -275,7 +275,7 @@ export default function Accueil() {
                       ))}
                     </ul>
                   </div>
-                  <Link href={`/${dico.l.cle}/dictionnaire`} className="mt-2 inline-flex min-h-[44px] items-center gap-2 font-bold text-teal-700 underline-offset-4 hover:underline">Chercher un mot <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                  <Link prefetch={false} href={`/${dico.l.cle}/dictionnaire`} className="mt-2 inline-flex min-h-[44px] items-center gap-2 font-bold text-teal-700 underline-offset-4 hover:underline">Chercher un mot <ArrowRight className="h-4 w-4" aria-hidden /></Link>
                 </article>
               </Revele>
             ) : null}
@@ -311,8 +311,8 @@ export default function Accueil() {
               Aucune machine ne sait encore parler le tshiluba ni le kikongo ya leta. Nous enregistrons des locuteurs natifs, depuis leur téléphone, pour que chaque mot de Toloba s’entende avec la vraie prononciation, et pour construire les premières voix de synthèse de nos langues. Ton nom figurera parmi ceux qui ont donné leur voix.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/voix" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300">Je veux enregistrer <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-              <Link href="/studio" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 hover:bg-creme/20">J’ai un code : le studio</Link>
+              <Link prefetch={false} href="/voix" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300">Je veux enregistrer <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link prefetch={false} href="/studio" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 hover:bg-creme/20">J’ai un code : le studio</Link>
             </div>
           </Revele>
         </div>
@@ -328,7 +328,7 @@ export default function Accueil() {
               Serveurs vocaux, mobile money, prévention santé, campagnes d’ONG, radio, école : notre voix de synthèse dit vos textes en lingala, kiswahili, kikongo ya leta et tshiluba, avec dix-huit voix et huit émotions. L’apprentissage, lui, reste gratuit.
             </p>
           </div>
-          <Link href="/" className="inline-flex min-h-[48px] items-center gap-2 justify-self-start rounded-full bg-nuit-900 px-6 font-bold text-creme hover:bg-nuit-800">Découvrir Toloba TTS <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          <Link prefetch={false} href="/" className="inline-flex min-h-[48px] items-center gap-2 justify-self-start rounded-full bg-nuit-900 px-6 font-bold text-creme hover:bg-nuit-800">Découvrir Toloba TTS <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>
       </section>
 

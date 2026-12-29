@@ -154,7 +154,7 @@ export function SalutsAnimes({ scenes }) {
             {x.nom}
           </button>
         ))}
-        <Link href={`/${s.cle}`} className="ml-auto inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-or-300 underline-offset-4 hover:underline">
+        <Link prefetch={false} href={`/${s.cle}`} className="ml-auto inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-or-300 underline-offset-4 hover:underline">
           Apprendre le {s.nom.toLowerCase()} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>

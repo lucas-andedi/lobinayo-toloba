@@ -90,7 +90,7 @@ function Compte() {
   if (!user) {
     return (
       <span className="inline-flex items-center gap-2">
-        <Link href="/moi" className="hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-nuit-800 hover:bg-sable/60 lg:inline-flex">
+        <Link prefetch={false} href="/moi" className="hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-nuit-800 hover:bg-sable/60 lg:inline-flex">
           <LayoutDashboard className="h-4 w-4" aria-hidden /> Mon parcours
         </Link>
         <a href={lienConnexion()} className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full bg-nuit-900 px-4 text-sm font-bold text-creme hover:bg-nuit-800">
@@ -128,7 +128,7 @@ function Compte() {
           <ul className="p-1.5">
             {entreesCompte(user).map((x) => (
               <li key={x.href}>
-                <Link role="menuitem" href={x.href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-nuit-900 hover:bg-sable/60 focus-visible:bg-sable/60 focus-visible:outline-none">
+                <Link prefetch={false} role="menuitem" href={x.href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-nuit-900 hover:bg-sable/60 focus-visible:bg-sable/60 focus-visible:outline-none">
                   <x.icone className="h-4 w-4 text-teal-700" aria-hidden />
                   <span className="flex-1">{x.libelle}<span className="block text-xs font-normal text-ardoise">{x.detail}</span></span>
                 </Link>
@@ -157,7 +157,7 @@ function CompteMobile() {
       <ul className="grid gap-1">
         {entreesCompte(user).map((x) => (
           <li key={x.href}>
-            <Link href={x.href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+            <Link prefetch={false} href={x.href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
               <x.icone className="h-4 w-4 text-teal-700" aria-hidden />
               <span className="flex-1">{x.libelle}</span>
               <span className="text-xs font-normal text-ardoise">{x.detail}</span>
@@ -202,17 +202,17 @@ export function Navbar({ ouvertes = [] }) {
     <header className="sticky top-0 z-40 border-b border-nuit-900/10 bg-creme">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
         {/* Deux applications : le logo ramene a l'accueil de celle ou l'on est. */}
-        <Link href={tts ? '/' : '/apprendre'} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" aria-label={tts ? `${SITE_NOM}, accueil de la voix de synthèse` : `${SITE_NOM}, accueil des cours de langues`}>
+        <Link prefetch={false} href={tts ? '/' : '/apprendre'} className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" aria-label={tts ? `${SITE_NOM}, accueil de la voix de synthèse` : `${SITE_NOM}, accueil des cours de langues`}>
           <Logo sous={tts ? 'Voix de synthèse' : 'Apprendre les langues'} />
         </Link>
         {tts ? (
           <nav aria-label="Toloba TTS" className="ml-4 hidden items-center gap-1 md:flex">
             {LIENS_TTS.map(([href, libelle]) => (
-              <Link key={href} href={href} aria-current={chemin === href ? 'page' : undefined} className={`inline-flex min-h-[40px] items-center rounded-full px-3 text-sm font-semibold ${chemin === href ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}>
+              <Link prefetch={false} key={href} href={href} aria-current={chemin === href ? 'page' : undefined} className={`inline-flex min-h-[40px] items-center rounded-full px-3 text-sm font-semibold ${chemin === href ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}>
                 {libelle}
               </Link>
             ))}
-            <Link href="/apprendre" className="ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-teal-700 hover:bg-teal-50">
+            <Link prefetch={false} href="/apprendre" className="ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-teal-700 hover:bg-teal-50">
               <BookOpen className="h-4 w-4" aria-hidden /> Apprendre les langues
             </Link>
           </nav>
@@ -258,21 +258,21 @@ export function Navbar({ ouvertes = [] }) {
           <ul className="grid gap-1">
             {tts ? LIENS_TTS.map(([href, libelle]) => (
               <li key={href}>
-                <Link href={href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+                <Link prefetch={false} href={href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                   <AudioLines className="h-4 w-4 text-brique-500" aria-hidden /> {libelle}
                 </Link>
               </li>
             )) : null}
             {tts ? (
               <li>
-                <Link href="/apprendre" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-teal-700 hover:bg-teal-50">
+                <Link prefetch={false} href="/apprendre" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-teal-700 hover:bg-teal-50">
                   <BookOpen className="h-4 w-4" aria-hidden /> Apprendre les langues
                 </Link>
               </li>
             ) : null}
             {!tts && langues.map((l) => (
               <li key={l.cle}>
-                <Link href={`/${l.cle}`} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+                <Link prefetch={false} href={`/${l.cle}`} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                   <span className="h-3 w-3 rounded-full" style={{ background: l.couleur }} aria-hidden />
                   <span className="flex-1">{l.nom}</span>
                   <span className="text-xs font-normal text-ardoise">{l.ou}</span>
@@ -281,21 +281,21 @@ export function Navbar({ ouvertes = [] }) {
             ))}
             {!tts ? (<>
             <li>
-              <Link href="/traduire" aria-current={chemin === '/traduire' ? 'page' : undefined} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+              <Link prefetch={false} href="/traduire" aria-current={chemin === '/traduire' ? 'page' : undefined} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                 <Languages className="h-4 w-4 text-teal-700" aria-hidden />
                 <span className="flex-1">Traduire</span>
                 <span className="text-xs font-normal text-ardoise">une phrase, un mot</span>
               </Link>
             </li>
             <li>
-              <Link href="/voix" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+              <Link prefetch={false} href="/voix" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                 <Mic className="h-4 w-4 text-brique-500" aria-hidden />
                 <span className="flex-1">Prête ta voix</span>
                 <span className="text-xs font-normal text-ardoise">enregistrer ta langue</span>
               </Link>
             </li>
             <li>
-              <Link href="/" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+              <Link prefetch={false} href="/" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                 <AudioLines className="h-4 w-4 text-nuit-700" aria-hidden />
                 <span className="flex-1">Voix de synthèse</span>
                 <span className="text-xs font-normal text-ardoise">Toloba TTS</span>

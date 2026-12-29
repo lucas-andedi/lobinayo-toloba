@@ -39,7 +39,7 @@ export function Proverbes({ proverbes }) {
         <button type="button" onClick={() => aller(-1)} aria-label="Proverbe précédent" className="grid h-11 w-11 place-items-center rounded-full bg-creme/15 hover:bg-creme/25"><ArrowLeft className="h-5 w-5" aria-hidden /></button>
         <button type="button" onClick={() => aller(1)} aria-label="Proverbe suivant" className="grid h-11 w-11 place-items-center rounded-full bg-creme/15 hover:bg-creme/25"><ArrowRight className="h-5 w-5" aria-hidden /></button>
         <span className="text-sm text-creme/80">{i + 1} / {proverbes.length}</span>
-        <Link href={`/${p.cle}/proverbes`} className="ml-auto inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:underline">
+        <Link prefetch={false} href={`/${p.cle}/proverbes`} className="ml-auto inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:underline">
           Tous les proverbes en {p.nom.toLowerCase()} <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
