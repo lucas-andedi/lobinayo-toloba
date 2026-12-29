@@ -1,16 +1,15 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Heart, Languages, Mic, Music, RotateCcw, Timer, WifiOff } from 'lucide-react';
+import { ArrowRight, Baby, BookOpen, Briefcase, Heart, HeartPulse, Languages, Mic, Music, RotateCcw, ShoppingBasket, Timer, Users, WifiOff } from 'lucide-react';
 
 import { audiosPour, LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
 import { lireScenesVitrine } from '@/lib/tts/scenes';
 import { Avancee } from '@/components/langues/Avancee';
 import { Scene } from '@/components/scenes/Scene';
 import { SceneVivante } from '@/components/scenes/SceneVivante';
-import { BoutonDire } from '@/components/accueil/BoutonDire';
 import { Dessin } from '@/components/scenes/Dessin';
 import { SalutsAnimes } from '@/components/accueil/SalutsAnimes';
-import { DevineMot } from '@/components/accueil/DevineMot';
-import { jeuDevineMot } from '@/components/accueil/questionsJeu';
+import { EssaiLecon } from '@/components/accueil/EssaiLecon';
+import { CarteLangues } from '@/components/accueil/CarteLangues';
 import { Proverbes } from '@/components/accueil/Proverbes';
 import { Revele } from '@/components/accueil/Revele';
 import { EnVue } from '@/components/accueil/EnVue';
@@ -27,6 +26,15 @@ export const metadata = {
 };
 
 const sansSyllabes = (s) => String(s).replace(/·/g, '');
+
+const QUESTIONS = [
+  ['C’est vraiment gratuit ?', 'Oui. Les leçons, les dictionnaires, les conversations, les chansons et les jeux sont gratuits, sans publicité.'],
+  ['Faut-il créer un compte ?', 'Non. Tu commences tout de suite, et ta progression reste sur ton téléphone ou ton ordinateur.'],
+  ['Pour quel âge ?', 'Dès qu’on sait lire un peu. Pour les plus petits, la partie « Apprendre à lire » se fait avec un parent : les lettres, les sons, puis les premiers mots.'],
+  ['Quel kikongo apprend-on ?', 'Le kikongo ya leta (on dit aussi kituba), la langue nationale qu’on parle de Matadi à Kikwit et Bandundu.'],
+  ['Qui parle dans les leçons ?', 'Les voix de Toloba, notre voix de synthèse faite pour les langues du Congo. Et tu peux aider à les améliorer en prêtant ta voix.'],
+  ['Ça marche avec peu de réseau ?', 'Oui : pas de vidéo, pas de publicité, et les sons ne se téléchargent que quand tu les demandes. Le site s’installe aussi comme une appli sur ton téléphone.'],
+];
 
 export default function Accueil() {
   const langues = LANGUES.map((l) => ({ ...l, cours: lireCours(l.cle) })).filter((l) => l.cours);
@@ -54,10 +62,51 @@ export default function Accueil() {
     })
     .filter(Boolean);
 
-  const jeu = jeuDevineMot(langues);
+  const lingala = langues.find((l) => l.cle === 'lingala') ?? langues[0];
+
+  // L'essai de lecon : trois repliques avec leur voix, et deux sens voisins pour se tromper.
+  const essai = langues.map((l) => {
+    const lecons = leconsAPlat(l.cours);
+    const premiere = lecons.find((x) => x.scene?.echange?.length);
+    const sources = lecons.slice(0, 8).flatMap((x) => [...(x.scene?.echange ?? []), ...(x.phrases ?? [])]).filter((r) => r.texte && r.fr);
+    const avec = avecSons(l.cle, sources).filter((r, k, t) => r.src && t.findIndex((y) => y.texte === r.texte) === k);
+    const sens = [...new Set(sources.map((r) => r.fr))];
+    const questions = avec.slice(0, 3).map((r, k) => {
+      const autres = sens.filter((f) => f !== r.fr);
+      const faux = [autres[(k * 3 + 1) % autres.length], autres[(k * 3 + 4) % autres.length]].filter((f, j, t) => f && t.indexOf(f) === j);
+      const choix = [...faux];
+      choix.splice(k % (faux.length + 1), 0, r.fr);
+      return { texte: r.texte, fr: r.fr, src: r.src, choix };
+    });
+    return { cle: l.cle, nom: l.nom, couleur: l.couleur, lien: premiere ? `/${l.cle}/lecon/${premiere.id}` : `/${l.cle}`, questions };
+  }).filter((x) => x.questions.length >= 2);
+
+  // La carte : chaque langue, son salut (avec sa voix) et ses chiffres.
+  const carte = langues.map((l) => {
+    const premier = scenes.find((x) => x.cle === l.cle)?.echange[0];
+    return { cle: l.cle, nom: l.nom, couleur: l.couleur, ou: l.ou, accroche: l.cours.accroche, salut: premier?.texte ?? null, salutFr: premier?.fr ?? null, src: premier?.src ?? null, lire: Boolean(l.cours.aLecture), ...stats[l.cle] };
+  });
+
+  // Pour qui : une vraie scene de lecon pour chaque raison d'apprendre.
+  const sceneDe = (cle, unite) => {
+    const l = langues.find((x) => x.cle === cle);
+    const lecon = l && leconsAPlat(l.cours).find((x) => x.unite === unite && x.scene?.echange?.length);
+    if (!lecon) return null;
+    const noms = (lecon.scene.personnages ?? []).map((p) => p.nom);
+    return { l, lecon, repliques: avecSons(cle, lecon.scene.echange).map((r) => ({ qui: Math.max(0, noms.indexOf(r.qui)), texte: r.texte, fr: r.fr, src: r.src })) };
+  };
+  const pourQui = [
+    [Users, 'Pour parler avec les grands-parents', 'Ta grand-mère te parle en tshiluba et tu réponds en français ? Apprends à lui répondre, avec les mots de la famille.', 'tshiluba', 'u03'],
+    [ShoppingBasket, 'Pour le marché', 'Saluer, demander le prix, discuter, remercier : au marché, le lingala ouvre les sourires et fait baisser les prix.', 'lingala', 'u04'],
+    [Briefcase, 'Pour le travail', 'Une mutation à Lubumbashi, Goma ou Bukavu ? Arrive en sachant saluer, te présenter et demander ton chemin en kiswahili.', 'kiswahili', 'u10'],
+    [Heart, 'Pour la belle-famille', 'Se présenter à la famille de son conjoint, à Matadi ou à Kikwit, et la saluer comme il faut en kikongo ya leta.', 'kikongo', 'u01'],
+    [HeartPulse, 'Pour se soigner', 'Dire où l’on a mal, comprendre l’infirmier, expliquer à un parent : les mots qui comptent le jour où l’on en a besoin.', 'kiswahili', 'u27'],
+    [Baby, 'Pour ses enfants', 'Leur transmettre la langue de la maison, avec des chansons, des histoires, et une partie pour apprendre à lire.', 'lingala', 'u32'],
+  ].map(([Icone, titre, texte, cle, unite]) => ({ Icone, titre, texte, ...sceneDe(cle, unite) })).filter((x) => x.lecon);
+
+  const themes = lingala.cours.unites.map((u) => ({ titre: u.titre, objectif: u.objectif }));
 
   // Les apercus : une scene de marche, une conversation, une chanson, le dictionnaire.
-  const lingala = langues.find((l) => l.cle === 'lingala') ?? langues[0];
   const marche = leconsAPlat(lingala.cours).find((x) => x.scene?.decor === 'marche') ?? leconsAPlat(lingala.cours).find((x) => x.scene);
   const conv = langues.map((l) => ({ l, c: lireConversations(l.cle)[0] })).find((x) => x.c);
   const chant = langues.map((l) => ({ l, c: lireChansons(l.cle)[0] })).find((x) => x.c);
@@ -73,6 +122,10 @@ export default function Accueil() {
     const p = l.cours.proverbes?.[k];
     if (p) proverbes.push({ cle: l.cle, nom: l.nom, couleur: l.couleur, texte: p.texte, fr: p.fr, sens: p.sens });
   }
+
+  const totalLecons = Object.values(stats).reduce((s, x) => s + x.lecons, 0);
+  const totalConv = Object.values(stats).reduce((s, x) => s + x.conversations, 0);
+  const totalChansons = Object.values(stats).reduce((s, x) => s + x.chansons, 0);
 
   return (
     <main>
@@ -94,10 +147,7 @@ export default function Accueil() {
                 Essayer en 1 minute
               </Link>
             </div>
-            <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-creme/80">
-              <div><dt className="sr-only">Leçons</dt><dd><b className="font-display text-2xl text-creme">{Object.values(stats).reduce((s, x) => s + x.lecons, 0)}</b> leçons</dd></div>
-              <div><dt className="sr-only">Mots</dt><dd><b className="font-display text-2xl text-creme">{totalMots.toLocaleString('fr-FR')}</b> mots aux dictionnaires</dd></div>
-            </dl>
+            <p className="mt-6 text-sm text-creme/65">Gratuit, sans publicité, sur le téléphone comme sur l’ordinateur.</p>
           </div>
           {scenes.length ? (
             <div className="animate-fade-up [animation-delay:150ms]">
@@ -108,103 +158,73 @@ export default function Accueil() {
 
       </section>
 
-      {/* ------------------------------------------------ Les langues */}
-      <section id="langues" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6" aria-labelledby="titre-langues">
-        <Revele>
-          <h2 id="titre-langues" className="text-3xl sm:text-4xl">Quelle langue veux-tu parler ?</h2>
-          <p className="mt-2 max-w-2xl text-lg text-nuit-700">Chacune a son chemin de leçons, du « bonjour » jusqu’aux discussions du marché et de la famille.</p>
-        </Revele>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {langues.map((l, k) => {
-            const s = stats[l.cle];
-            const premier = scenes.find((x) => x.cle === l.cle)?.echange[0];
-            const salut = premier?.texte;
-            return (
-              <Revele as="li" key={l.cle} delai={k * 90} className="relative">
-                {premier?.src ? <BoutonDire src={premier.src} texte={salut} className="absolute right-4 top-4 z-10" /> : null}
-                <Link prefetch={false} href={`/${l.cle}`} className="carte-langue group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-5 text-creme shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" style={{ background: l.couleur }}>
-                  <span aria-hidden className="pointer-events-none absolute -right-6 -top-8 h-32 w-32 rounded-full bg-creme/10 transition-transform duration-500 group-hover:scale-125" />
-                  <span className="relative pr-12 text-xs font-bold uppercase tracking-wider text-creme/75">{l.ou}</span>
-                  <span className="relative mt-1 block font-display text-3xl font-bold">{l.nom}</span>
-                  {salut ? <span className="relative mt-3 inline-flex w-fit rounded-2xl rounded-bl-sm bg-creme px-3 py-1.5 font-display text-lg font-bold text-nuit-900 shadow-soft transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">{salut}</span> : null}
-                  <span className="relative mt-3 block leading-snug text-creme/90">{l.cours.accroche}</span>
-                  <span className="relative mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold text-creme/85">
-                    <span>{s.lecons} leçons</span>
-                    {s.conversations ? <span>{s.conversations} conversations</span> : null}
-                    {s.chansons ? <span>{s.chansons} chansons</span> : null}
-                  </span>
-                  <span className="relative mt-4 block"><Avancee langue={l.cle} total={s.lecons} /></span>
-                  <span className="relative mt-auto inline-flex items-center gap-2 pt-4 font-bold">
-                    Commencer <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                  </span>
+      {/* ------------------------------------------------ Les chiffres */}
+      <section aria-label="En bref" className="bg-paper">
+        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:grid-cols-6">
+          {[['4', 'langues nationales'], [totalLecons, 'leçons courtes'], [totalMots.toLocaleString('fr-FR'), 'mots aux dictionnaires'], [totalConv, 'conversations à jouer'], [totalChansons, 'chansons'], ['0 $', 'pour toujours']].map(([n, t]) => (
+            <div key={t}>
+              <dt className="sr-only">{t}</dt>
+              <dd className="font-display text-4xl text-nuit-900">{n}</dd>
+              <dd className="mt-1 text-sm text-ardoise">{t}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* ------------------------------------------------ L'essai */}
+      {essai.length ? (
+        <EnVue as="section" id="jouer" className="scroll-mt-20 py-16" aria-labelledby="titre-jeu">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+            <Revele>
+              <p className="text-sm font-bold uppercase tracking-wider text-brique-600">Une minute, sans compte</p>
+              <h2 id="titre-jeu" className="mt-2 text-3xl sm:text-4xl">Ta première leçon commence ici</h2>
+              <p className="mt-3 text-lg leading-relaxed text-nuit-700">Trois phrases d’une vraie leçon : tu les écoutes, tu choisis ce qu’elles veulent dire. C’est comme ça que commence chaque leçon de Toloba, avant les mots, la règle qui les explique et le dialogue.</p>
+              <ul className="mt-5 grid gap-2 text-nuit-800">
+                {['Des phrases dites par des voix de chez nous', 'Une erreur ne coûte rien : elle revient plus tard', 'Cinq minutes suffisent pour une leçon'].map((t) => (
+                  <li key={t} className="flex gap-2"><span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-500" />{t}</li>
+                ))}
+              </ul>
+            </Revele>
+            <Revele delai={120}><EssaiLecon langues={essai} /></Revele>
+          </div>
+        </EnVue>
+      ) : null}
+
+      {/* ------------------------------------------------ Les langues, sur la carte */}
+      <EnVue as="section" id="langues" className="scroll-mt-20 bg-sable/40 py-16" aria-labelledby="titre-langues">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <Revele>
+            <p className="text-sm font-bold uppercase tracking-wider text-brique-600">Quatre langues, tout le pays</p>
+            <h2 id="titre-langues" className="mt-2 text-3xl sm:text-4xl">Quelle langue veux-tu parler ?</h2>
+            <p className="mt-2 max-w-2xl text-lg text-nuit-700">Touche une région : elle te dit bonjour dans sa langue. Chacune a son chemin de leçons, du premier salut jusqu’aux discussions du marché et de la famille.</p>
+          </Revele>
+          <div className="mt-8"><CarteLangues langues={carte} /></div>
+        </div>
+      </EnVue>
+
+      {/* ------------------------------------------------ Pour qui */}
+      {pourQui.length ? (
+        <EnVue as="section" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="titre-pourqui">
+          <Revele>
+            <p className="text-sm font-bold uppercase tracking-wider text-brique-600">Pour qui</p>
+            <h2 id="titre-pourqui" className="mt-2 text-3xl sm:text-4xl">Chacun a sa raison d’apprendre</h2>
+            <p className="mt-2 max-w-2xl text-lg text-nuit-700">Chaque carte est une vraie scène de leçon. Touche-la : les personnages se parlent.</p>
+          </Revele>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {pourQui.map(({ Icone, titre, texte, l, lecon, repliques }, k) => (
+              <Revele as="li" key={titre} delai={(k % 3) * 90} className="flex flex-col rounded-[1.5rem] bg-paper p-4 ring-1 ring-nuit-900/10 transition hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none">
+                <SceneVivante scene={lecon.scene} repliques={repliques} auto={false} titre={lecon.scene.recit} className="overflow-hidden rounded-2xl" />
+                <div className="mt-4 flex items-center gap-3 px-2">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl" style={{ background: l.clair, color: l.couleur }}><Icone className="h-5 w-5" aria-hidden /></span>
+                  <h3 className="text-xl">{titre}</h3>
+                </div>
+                <p className="mt-2 flex-1 px-2 text-sm leading-relaxed text-ardoise">{texte}</p>
+                <Link prefetch={false} href={`/${l.cle}/lecon/${lecon.id}`} className="mt-4 inline-flex min-h-[44px] items-center gap-2 self-start rounded-full px-5 text-sm font-bold text-creme hover:opacity-90" style={{ background: l.couleur }}>
+                  Cette leçon, en {l.nom.toLowerCase()} <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </Revele>
-            );
-          })}
-        </ul>
-      </section>
-
-      {/* ------------------------------------------------ Le traducteur */}
-      <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6" aria-labelledby="titre-traduire">
-        <form action="/traduire" method="get" className="flex flex-col gap-4 rounded-[1.75rem] bg-nuit-900 p-6 text-creme shadow-card sm:p-8 lg:flex-row lg:items-end">
-          <div className="lg:max-w-xs">
-            <h2 id="titre-traduire" className="flex items-center gap-2 text-2xl text-creme sm:text-3xl"><Languages className="h-7 w-7 text-or-300" aria-hidden /> Traduire</h2>
-            <p className="mt-2 text-creme/80">Une phrase, un mot : le cours et le dictionnaire de Toloba d’abord, la machine ensuite.</p>
-          </div>
-          <input type="hidden" name="de" value="francais" />
-          <label className="min-w-0 flex-1">
-            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-or-300">En français</span>
-            <input name="t" maxLength={600} placeholder="Bonjour, comment vas-tu ?" className="min-h-[48px] w-full rounded-2xl border-2 border-creme/20 bg-creme px-4 text-base text-nuit-900 placeholder:text-ardoise focus:border-or-300 focus:outline-none" />
-          </label>
-          <label className="lg:w-48">
-            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-or-300">Vers</span>
-            <select name="vers" defaultValue={langues[0]?.cle} className="min-h-[48px] w-full rounded-2xl border-2 border-creme/20 bg-creme px-3 text-base font-bold text-nuit-900 focus:border-or-300 focus:outline-none">
-              {langues.map((l) => <option key={l.cle} value={l.cle}>{l.nom}</option>)}
-            </select>
-          </label>
-          <button type="submit" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
-            Traduire <ArrowRight className="h-4 w-4" aria-hidden />
-          </button>
-        </form>
-      </section>
-
-      {/* ------------------------------------------------ Lire et ecrire */}
-      {langues.some((l) => l.cours.aLecture) && (
-        <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6" aria-labelledby="titre-lire">
-          <div className="flex flex-col gap-5 rounded-[1.75rem] bg-paper p-6 shadow-card ring-1 ring-nuit-900/5 sm:p-8 lg:flex-row lg:items-center">
-            <div className="flex shrink-0 items-end gap-3 font-display text-6xl font-bold leading-none text-nuit-900" aria-hidden>
-              <span className="text-brique-500">A</span><span>a</span><span className="text-teal-600">ba</span>
-            </div>
-            <div className="min-w-0 flex-1">
-              <h2 id="titre-lire" className="text-2xl sm:text-3xl">Apprendre à lire dans sa langue</h2>
-              <p className="mt-2 max-w-2xl text-nuit-700">Les lettres et leurs sons, les syllabes, puis les mots et les petites phrases, dans l’ordre de l’école primaire. Pour un enfant avec ses parents, ou pour un adulte qui n’a pas appris.</p>
-            </div>
-            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-xs">
-              {langues.filter((l) => l.cours.aLecture).map((l) => (
-                <li key={l.cle}>
-                  <Link prefetch={false} href={`/${l.cle}/lire`} className="inline-flex min-h-[48px] w-full items-center justify-center gap-1 rounded-2xl px-4 text-sm font-bold text-creme hover:opacity-90" style={{ background: l.couleur }}>
-                    {l.nom} <ArrowRight className="h-4 w-4" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* ------------------------------------------------ Le jeu */}
-      {jeu.length ? (
-        <EnVue as="section" id="jouer" className="scroll-mt-20 bg-sable/50 py-14" aria-labelledby="titre-jeu">
-          <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <Revele>
-              <p className="text-sm font-bold uppercase tracking-wider text-brique-500">Une minute, sans compte</p>
-              <h2 id="titre-jeu" className="mt-2 text-3xl sm:text-4xl">Devine le mot</h2>
-              <p className="mt-3 text-lg leading-relaxed text-nuit-700">Un dessin, trois mots : touche le bon. C’est un des exercices des leçons, où l’on apprend aussi la phrase qui va avec, la règle qui l’explique et le moment où on la dit.</p>
-            </Revele>
-            <Revele delai={120}>
-              <DevineMot langues={jeu} />
-            </Revele>
-          </div>
+            ))}
+          </ul>
         </EnVue>
       ) : null}
 
@@ -297,6 +317,81 @@ export default function Accueil() {
         </ul>
       </EnVue>
 
+      {/* ------------------------------------------------ Le chemin */}
+      <EnVue as="section" className="bg-nuit-900 py-16 text-creme" style={{ backgroundImage: HALOS }} aria-labelledby="titre-chemin">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <Revele>
+            <p className="text-sm font-bold uppercase tracking-wider text-or-300">Le chemin</p>
+            <h2 id="titre-chemin" className="mt-2 text-3xl text-creme sm:text-4xl">Du premier bonjour à la vie de tous les jours</h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-creme/80">{themes.length} thèmes, dans le même ordre pour les quatre langues. Chacun a ses leçons, sa règle de grammaire et un mot sur la culture.</p>
+          </Revele>
+          <ol className="mt-10 flex flex-wrap gap-2.5">
+            {themes.map((t, k) => (
+              <Revele as="li" key={t.titre} delai={Math.min(k, 20) * 30}>
+                <span title={t.objectif} className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold ${k < 4 ? 'bg-or-400 text-nuit-900' : 'bg-creme/[0.08] text-creme/90 ring-1 ring-creme/15'}`}>
+                  <b className={`font-mono text-xs ${k < 4 ? 'text-nuit-900/60' : 'text-or-300'}`}>{String(k + 1).padStart(2, '0')}</b>{t.titre}
+                </span>
+              </Revele>
+            ))}
+          </ol>
+          <p className="mt-6 text-sm text-creme/60">En jaune : les quatre premiers thèmes, de quoi saluer, te présenter, parler de ta famille et acheter au marché.</p>
+        </div>
+      </EnVue>
+
+      {/* ------------------------------------------------ Lire et ecrire */}
+      {langues.some((l) => l.cours.aLecture) && (
+        <section className="mx-auto w-full max-w-6xl px-4 pb-6 pt-16 sm:px-6" aria-labelledby="titre-lire">
+          <div className="flex flex-col gap-5 rounded-[1.75rem] bg-paper p-6 shadow-card ring-1 ring-nuit-900/5 sm:p-8 lg:flex-row lg:items-center">
+            <div className="flex shrink-0 items-end gap-3 font-display text-6xl font-bold leading-none text-nuit-900" aria-hidden>
+              <span className="text-brique-500">A</span><span>a</span><span className="text-teal-600">ba</span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 id="titre-lire" className="text-2xl sm:text-3xl">Apprendre à lire dans sa langue</h2>
+              <p className="mt-2 max-w-2xl text-nuit-700">Les lettres et leurs sons, les syllabes, puis les mots et les petites phrases, dans l’ordre de l’école primaire. Pour un enfant avec ses parents, ou pour un adulte qui n’a pas appris.</p>
+            </div>
+            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:max-w-xs">
+              {langues.filter((l) => l.cours.aLecture).map((l) => (
+                <li key={l.cle}>
+                  <Link prefetch={false} href={`/${l.cle}/lire`} className="inline-flex min-h-[48px] w-full items-center justify-center gap-1 rounded-2xl px-4 text-sm font-bold text-creme hover:opacity-90" style={{ background: l.couleur }}>
+                    {l.nom} <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* ------------------------------------------------ Le traducteur */}
+      <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6" aria-labelledby="titre-traduire">
+        <form action="/traduire" method="get" className="flex flex-col gap-4 rounded-[1.75rem] bg-nuit-900 p-6 text-creme shadow-card sm:p-8 lg:flex-row lg:items-end">
+          <div className="lg:max-w-xs">
+            <h2 id="titre-traduire" className="flex items-center gap-2 text-2xl text-creme sm:text-3xl"><Languages className="h-7 w-7 text-or-300" aria-hidden /> Traduire</h2>
+            <p className="mt-2 text-creme/80">Une phrase, un mot : le cours et le dictionnaire de Toloba d’abord, la machine ensuite.</p>
+          </div>
+          <input type="hidden" name="de" value="francais" />
+          <label className="min-w-0 flex-1">
+            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-or-300">En français</span>
+            <input name="t" maxLength={600} placeholder="Bonjour, comment vas-tu ?" className="min-h-[48px] w-full rounded-2xl border-2 border-creme/20 bg-creme px-4 text-base text-nuit-900 placeholder:text-ardoise focus:border-or-300 focus:outline-none" />
+          </label>
+          <label className="lg:w-48">
+            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-or-300">Vers</span>
+            <select name="vers" defaultValue={langues[0]?.cle} className="min-h-[48px] w-full rounded-2xl border-2 border-creme/20 bg-creme px-3 text-base font-bold text-nuit-900 focus:border-or-300 focus:outline-none">
+              {langues.map((l) => <option key={l.cle} value={l.cle}>{l.nom}</option>)}
+            </select>
+          </label>
+          <button type="submit" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
+            Traduire <ArrowRight className="h-4 w-4" aria-hidden />
+          </button>
+        </form>
+      </section>
+
+      {/* ------------------------------------------------ Les proverbes */}
+      {proverbes.length ? (
+        <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6" aria-label="Proverbes">
+          <Revele><Proverbes proverbes={proverbes} /></Revele>
+        </section>
+      ) : null}
       {/* ------------------------------------------------ Les voix */}
       <EnVue as="section" className="bg-nuit-900 py-14 text-creme" aria-labelledby="titre-voix">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[auto_1fr]">
@@ -308,7 +403,7 @@ export default function Accueil() {
             <p className="text-sm font-bold uppercase tracking-wider text-or-300">Appel aux locuteurs</p>
             <h2 id="titre-voix" className="mt-2 text-3xl text-creme sm:text-4xl">Prête ta voix à ta langue</h2>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-creme/85">
-              Aucune machine ne sait encore parler le tshiluba ni le kikongo ya leta. Nous enregistrons des locuteurs natifs, depuis leur téléphone, pour que chaque mot de Toloba s’entende avec la vraie prononciation, et pour construire les premières voix de synthèse de nos langues. Ton nom figurera parmi ceux qui ont donné leur voix.
+              Toloba parle déjà les quatre langues. Pour que chaque mot s’entende avec l’accent de chez toi, nous enregistrons des locuteurs natifs, depuis leur téléphone. Ton nom figurera parmi ceux qui ont donné leur voix.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link prefetch={false} href="/voix" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300">Je veux enregistrer <ArrowRight className="h-4 w-4" aria-hidden /></Link>
@@ -317,6 +412,39 @@ export default function Accueil() {
           </Revele>
         </div>
       </EnVue>
+
+      {/* ------------------------------------------------ Questions */}
+      <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6" aria-labelledby="titre-faq">
+        <p className="text-center text-sm font-bold uppercase tracking-wider text-brique-600">Questions</p>
+        <h2 id="titre-faq" className="mt-2 text-center text-3xl sm:text-4xl">Ce qu’on nous demande</h2>
+        <div className="mt-8 grid gap-3">
+          {QUESTIONS.map(([q, r]) => (
+            <details key={q} className="group rounded-2xl bg-paper p-5 ring-1 ring-nuit-900/10">
+              <summary className="cursor-pointer list-none font-bold marker:hidden">
+                <span className="flex items-center justify-between gap-4">{q}<span aria-hidden className="text-xl text-ardoise transition group-open:rotate-45 motion-reduce:transition-none">+</span></span>
+              </summary>
+              <p className="mt-3 leading-relaxed text-nuit-700">{r}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ Le dernier appel */}
+      <section className="px-4 pb-6 sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 overflow-hidden rounded-[2rem] bg-nuit-900 p-8 text-creme sm:p-12 md:flex-row md:items-center md:justify-between" style={{ backgroundImage: HALOS }}>
+          <div>
+            <h2 className="text-3xl text-creme sm:text-4xl">Ta première leçon prend cinq minutes.</h2>
+            <p className="mt-2 text-lg text-creme/80">Choisis ta langue, et commence par dire bonjour.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {langues.map((l) => (
+              <Link prefetch={false} key={l.cle} href={`/${l.cle}`} className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 font-bold text-creme ring-1 ring-creme/20 transition hover:-translate-y-0.5 motion-reduce:transition-none" style={{ background: l.couleur }}>
+                {l.nom} <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ------------------------------------------------ Toloba TTS */}
       <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6" aria-labelledby="titre-tts">
@@ -332,12 +460,6 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ Les proverbes */}
-      {proverbes.length ? (
-        <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6" aria-label="Proverbes">
-          <Revele><Proverbes proverbes={proverbes} /></Revele>
-        </section>
-      ) : null}
     </main>
   );
 }
