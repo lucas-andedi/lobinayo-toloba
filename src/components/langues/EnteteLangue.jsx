@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 
 export const ONGLETS = [
   { cle: 'chemin', libelle: 'Le chemin', chemin: '' },
+  { cle: 'pratiquer', libelle: 'Pratiquer', chemin: '/pratiquer' },
   { cle: 'lire', libelle: 'Lire et écrire', chemin: '/lire' },
   { cle: 'conversations', libelle: 'Conversations', chemin: '/conversations' },
   { cle: 'chansons', libelle: 'Chansons', chemin: '/chansons' },
@@ -12,7 +13,7 @@ export const ONGLETS = [
   { cle: 'sons', libelle: 'Sons et tons', chemin: '/sons' },
   { cle: 'proverbes', libelle: 'Proverbes', chemin: '/proverbes' },
   { cle: 'histoire', libelle: 'Histoire', chemin: '/histoire' },
-  { cle: 'revision', libelle: 'Réviser', chemin: '/revision' },
+  { cle: 'vocabulaire', libelle: 'Mes mots', chemin: '/vocabulaire' },
 ];
 
 /**

@@ -21,7 +21,7 @@ export default function PageRevision({ params }) {
   const lexique = c.lexique.map(({ id, mot, fr, autresFr, nature }) => ({ id, mot, fr, autresFr, nature }));
   return (
     <main className="pb-10">
-      <EnteteLangue cours={c} actif="revision" titre="Réviser tes mots" intro="Chaque mot revient juste avant que tu l’oublies." />
+      <EnteteLangue cours={c} actif="pratiquer" titre="Réviser tes mots" intro="Chaque mot revient juste avant que tu l’oublies." />
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <Revision langue={{ cle: c.meta.cle, nom: c.meta.nom, couleur: c.meta.couleur }} lexique={lexique} audios={audiosPour(c.langue, c.lexique.map((m) => m.mot))} />
       </div>

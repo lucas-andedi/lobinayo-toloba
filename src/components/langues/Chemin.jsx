@@ -156,6 +156,9 @@ export function Tableau({ langue, etat }) {
         ) : (
           <p className="mt-2 text-sm text-ardoise">{b.appris ? 'Rien à revoir aujourd’hui. Tes mots reviendront juste avant que tu les oublies.' : 'Les mots de tes leçons viendront ici, au bon moment pour les revoir.'}</p>
         )}
+        <Link href={`/${langue.cle}/pratiquer`} className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-2xl px-4 font-bold text-nuit-900 ring-2 ring-nuit-900/15 hover:bg-sable/50">
+          Cartes, écoute et jeux de mots
+        </Link>
       </section>
     </>
   );
