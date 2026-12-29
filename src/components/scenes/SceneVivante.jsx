@@ -13,6 +13,7 @@ import { Hand, Loader2, Play, Square } from 'lucide-react';
 import { son } from '@/lib/tts/version-sons';
 import { unSonJoue } from '@/lib/un-seul-son';
 import { Scene } from './Scene';
+import { Precharge } from '@/components/tts/vitrine/Precharge';
 
 export function SceneVivante({ scene, repliques = [], className = '', auto = true, titre, sombre = false, superpose = false, onReplique }) {
   const [parle, setParle] = useState(null); // indice de la replique en cours
@@ -102,6 +103,7 @@ export function SceneVivante({ scene, repliques = [], className = '', auto = tru
   const bulles = (scene.personnages || []).map((_, i) => (r && r.qui === i ? r.bulle || r.texte : null));
   return (
     <div ref={boite} className="relative">
+      <Precharge sources={repliques.filter((x) => x.src).map((x) => x.src)} />
       <div className={className}>
         <Scene scene={scene} className="block h-auto w-full" titre={titre} parle={r ? r.qui : null} onPersonnage={toucher} bulles={bulles} />
       </div>

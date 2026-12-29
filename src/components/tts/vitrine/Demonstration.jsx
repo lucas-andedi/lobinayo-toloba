@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import { BoutonLecture, Onde } from './Lecteur';
+import { Precharge } from './Precharge';
 import { EMOTIONS_TTS, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES } from '@/lib/tts/vitrine';
 
 const AVEC_SON = USAGES.filter((u) => u.texte);
@@ -15,6 +16,7 @@ export function Demonstration() {
   const src = `/tts/usages/${u.cle}.mp3`;
   return (
     <div className="rounded-[1.75rem] bg-creme/[0.06] p-4 ring-1 ring-creme/15 sm:p-5">
+      <Precharge sources={AVEC_SON.map((x) => `/tts/usages/${x.cle}.mp3`)} />
       <div role="tablist" aria-label="Exemples par métier" className="flex flex-wrap gap-1.5">
         {AVEC_SON.map((x, k) => (
           <button

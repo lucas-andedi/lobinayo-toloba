@@ -3,8 +3,21 @@
 // L'AUGMENTER A CHAQUE FOIS QU'ON REFAIT DES SONS DANS public/tts.
 export const VERSION_SONS = '8';
 
-export function son(src) {
+import { pret, prechargerUrls } from './precharge';
+
+function versionne(src) {
   if (!src || !src.startsWith('/tts/')) return src;
   const nu = src.replace(/[?&]v=[^&]*/, '').replace(/\?$/, '');
   return `${nu}${nu.includes('?') ? '&' : '?'}v=${VERSION_SONS}`;
+}
+
+/** L'adresse a jouer : le son deja en memoire s'il a ete precharge, sinon le fichier. */
+export function son(src) {
+  const u = versionne(src);
+  return pret(u) ?? u;
+}
+
+/** Telecharge des sons en arriere-plan (voir precharge.js). */
+export function precharger(srcs, opts) {
+  prechargerUrls(srcs.map(versionne), opts);
 }

@@ -36,6 +36,13 @@ self.addEventListener('fetch', (e) => {
   if (son) {
     e.respondWith((async () => {
       const c = await caches.open(SONS);
+      // Son versionne (?v=) ou petit son de l'appli : il ne change jamais a cette adresse,
+      // on le sert du cache sans redemander au serveur.
+      const fige = u.origin === location.origin && (u.searchParams.has('v') || u.pathname.startsWith('/sons/'));
+      if (fige) {
+        const deja = await c.match(u.href);
+        if (deja) return deja;
+      }
       try {
         const rep = await fetch(u.href, { mode: 'cors', cache: 'no-cache' });
         if (rep.ok) { c.put(u.href, rep.clone()); rognerSons(); }

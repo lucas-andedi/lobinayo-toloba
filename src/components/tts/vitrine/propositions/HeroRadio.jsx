@@ -8,6 +8,7 @@ import { useRef } from 'react';
 import { ArrowRight, Loader2, Radio, Square } from 'lucide-react';
 import { VOIX_RADIO as VOIX_HERO } from './voixHero';
 import { motsDits, useVoixHero } from './useVoixHero';
+import { Precharge } from '../Precharge';
 
 const MIN = 87.5;
 const MAX = 108;
@@ -48,6 +49,7 @@ export function HeroRadio({ studio, balise: Balise = 'h2' }) {
 
   return (
     <section className="relative overflow-hidden bg-nuit-900 text-creme" aria-labelledby="titre-radio">
+      <Precharge sources={VOIX_HERO.map((v) => v.src)} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 50% at 50% 0%, rgba(224,169,60,0.16), transparent 70%)' }} />
       <div className="relative mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 md:py-20">
         <Balise id="titre-radio" className="text-creme mx-auto max-w-4xl text-center text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">

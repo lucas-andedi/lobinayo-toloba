@@ -8,6 +8,7 @@ import { ArrowRight, Loader2, Play, Square } from 'lucide-react';
 import { CARTE, PROVINCES, VILLES } from './carte-rdc';
 import { VOIX_CARTE as VOIX_HERO } from './voixHero';
 import { motsDits, useVoixHero } from './useVoixHero';
+import { Precharge } from '../Precharge';
 
 const TEINTE = { lingala: '#E0A93C', kiswahili: '#2E9C86', kikongo: '#C85A37', tshiluba: '#789AAB' };
 const ZONES = ['lingala', 'kiswahili', 'kikongo', 'tshiluba'];
@@ -22,6 +23,7 @@ export function HeroCarte({ studio }) {
 
   return (
     <section className="relative overflow-hidden bg-nuit-950 text-creme" aria-labelledby="titre-carte">
+      <Precharge sources={VOIX_HERO.map((v) => v.src)} immediat />
       <style>{`
         @keyframes tracer { from { stroke-dashoffset: 1600 } to { stroke-dashoffset: 0 } }
         @keyframes onde { from { transform: scale(.2); opacity: .9 } to { transform: scale(1); opacity: 0 } }

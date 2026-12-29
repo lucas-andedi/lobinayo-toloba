@@ -7,6 +7,7 @@ import { ArrowRight, Loader2, Play, Square } from 'lucide-react';
 import { Scene, placer } from '@/components/scenes/Scene';
 import { VOIX_RUE as VOIX_HERO } from './voixHero';
 import { motsDits, useVoixHero } from './useVoixHero';
+import { Precharge } from '../Precharge';
 
 const PASSANTS = VOIX_HERO.filter((v) => v.perso);
 const SCENE = { decor: 'rue', moment: 'soir', paysage: 'immeubles', personnages: PASSANTS.map((v) => v.perso), objets: [] };
@@ -26,6 +27,7 @@ export function HeroRue({ studio, balise: Balise = 'h2' }) {
 
   return (
     <section className="relative overflow-hidden bg-nuit-900 text-creme" aria-labelledby="titre-rue">
+      <Precharge sources={VOIX_HERO.map((v) => v.src)} />
       <div className="mx-auto w-full max-w-6xl px-4 pt-14 text-center sm:px-6 md:pt-20">
         <Balise id="titre-rue" className="text-creme mx-auto max-w-4xl text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
           Dans la rue, <span className="text-or-300">chacun sa langue</span>.

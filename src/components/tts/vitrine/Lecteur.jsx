@@ -4,7 +4,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Loader2, Pause, Play } from 'lucide-react';
-import { son } from '@/lib/tts/version-sons';
+import { precharger, son } from '@/lib/tts/version-sons';
 
 const Ctx = createContext(null);
 
@@ -60,6 +60,9 @@ export function BoutonLecture({ src, libelle, taille = 'md', clair = false }) {
   return (
     <button
       type="button"
+      onPointerEnter={() => precharger([src], { prioritaire: true })}
+      onTouchStart={() => precharger([src], { prioritaire: true })}
+      onFocus={() => precharger([src], { prioritaire: true })}
       onClick={() => l?.basculer(src)}
       aria-label={`${attend ? 'Chargement' : actif ? 'Arrêter' : 'Écouter'} : ${libelle}`}
       aria-busy={attend}
