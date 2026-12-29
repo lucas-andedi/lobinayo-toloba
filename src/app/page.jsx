@@ -18,6 +18,7 @@ import { lireScenesVitrine } from '@/lib/tts/scenes';
 import { Galerie } from '@/components/tts/vitrine/Galerie';
 import { Emotions } from '@/components/tts/vitrine/Emotions';
 import { OG_IMAGE, SITE_NOM, SITE_URL } from '@/lib/seo';
+import { VideoSpot } from '@/components/accueil/VideoSpot';
 
 export const metadata = {
   title: { absolute: `${SITE_NOM} TTS · La voix de synthèse du lingala, du kiswahili, du kikongo et du tshiluba` },
@@ -32,6 +33,11 @@ export const metadata = {
 };
 
 const STUDIO = '/voix-de-synthese/studio';
+const VIDEOS = 'https://malewaf-fac.sfo3.cdn.digitaloceanspaces.com/lobinayo/toloba/videos/';
+const SPOT = {
+  large: { src: `${VIDEOS}tts-16x9-61f7fd5f.mp4`, poster: `${VIDEOS}tts-16x9-3aae7086.jpg` },
+  haut: { src: `${VIDEOS}tts-9x16-d0fa5cca.mp4`, poster: `${VIDEOS}tts-9x16-4aae7f4c.jpg` },
+};
 const API_PUBLIQUE = process.env.NEXT_PUBLIC_API_URL || 'https://api.lobinayo.com';
 const ICONES = { Phone, Landmark, HeartPulse, HandHeart, Building2, GraduationCap, Radio, Store, Ear, Code2 };
 
@@ -108,6 +114,16 @@ export default function AccueilTts() {
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* ------------------------------------------------ La video */}
+        <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-16 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center" aria-labelledby="titre-video">
+          <div>
+            <Titre sur="En une minute" id="titre-video">Toloba TTS, en vidéo</Titre>
+            <p className="mt-3 text-lg leading-relaxed text-nuit-700">À Goma, à Matadi, à Kananga, votre message est-il vraiment compris ? Écoutez nos voix parler lingala, kiswahili, kikongo ya leta et tshiluba.</p>
+            <p className="mt-3 text-sm text-ardoise">La vidéo ne se télécharge que si vous appuyez sur lecture.</p>
+          </div>
+          <VideoSpot large={SPOT.large} haut={SPOT.haut} titre="Toloba TTS" duree="1 min" poids="6 Mo" />
         </section>
 
         {/* ------------------------------------------------ Pour qui */}

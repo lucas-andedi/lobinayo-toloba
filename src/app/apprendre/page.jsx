@@ -10,6 +10,7 @@ import { Dessin } from '@/components/scenes/Dessin';
 import { HeroConversation } from '@/components/accueil/HeroConversation';
 import { MurSaluts } from '@/components/accueil/MurSaluts';
 import { RueQuiParle } from '@/components/accueil/RueQuiParle';
+import { VideoSpot } from '@/components/accueil/VideoSpot';
 import { EssaiLecon } from '@/components/accueil/EssaiLecon';
 import { CarteLangues } from '@/components/accueil/CarteLangues';
 import { Proverbes } from '@/components/accueil/Proverbes';
@@ -25,6 +26,12 @@ export const metadata = {
   description:
     'Apprends le lingala, le kiswahili, le kikongo ya leta et le tshiluba, les quatre langues nationales de la RD Congo : leçons courtes, grammaire expliquée, dialogues de la vie réelle, révision des mots et dictionnaires.',
   alternates: { canonical: '/apprendre' },
+};
+
+const VIDEOS = 'https://malewaf-fac.sfo3.cdn.digitaloceanspaces.com/lobinayo/toloba/videos/';
+const SPOT = {
+  large: { src: `${VIDEOS}apprendre-16x9-38c9bdc4.mp4`, poster: `${VIDEOS}apprendre-16x9-8c50e2e3.jpg` },
+  haut: { src: `${VIDEOS}apprendre-9x16-cde725a3.mp4`, poster: `${VIDEOS}apprendre-9x16-51325054.jpg` },
 };
 
 const sansSyllabes = (s) => String(s).replace(/·/g, '');
@@ -174,6 +181,17 @@ export default function Accueil() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* ------------------------------------------------ La video */}
+      <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-16 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center" aria-labelledby="titre-video">
+        <Revele>
+          <p className="text-sm font-bold uppercase tracking-wider text-brique-600">En une minute</p>
+          <h2 id="titre-video" className="mt-2 text-3xl sm:text-4xl">Toloba, en vidéo</h2>
+          <p className="mt-3 text-lg leading-relaxed text-nuit-700">Ton grand-père te parle en tshiluba, ton cousin en lingala. Et toi, tu réponds en français ? Voici comment Toloba t’apprend nos quatre langues.</p>
+          <p className="mt-3 text-sm text-ardoise">La vidéo ne se télécharge que si tu appuies sur lecture.</p>
+        </Revele>
+        <Revele delai={120}><VideoSpot large={SPOT.large} haut={SPOT.haut} titre="Apprendre avec Toloba" duree="1 min" poids="6 Mo" /></Revele>
       </section>
 
       {/* ------------------------------------------------ L'essai */}
