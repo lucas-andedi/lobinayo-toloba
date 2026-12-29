@@ -23,6 +23,7 @@ const LANGUES = [
   ['kiswahili', 'Kiswahili'],
   ['kikongo', 'Kikongo ya leta'],
   ['tshiluba', 'Tshiluba'],
+  ['francais', 'Français'],
 ];
 // Groupes de voix : les 4 des leçons, puis le catalogue élargi.
 const GROUPES_VOIX = [
@@ -442,7 +443,7 @@ curl -o voix.mp3 ${API_PUBLIQUE}/api/tts/generations/IDENTIFIANT/audio -H "Autho
   return (
     <section aria-labelledby="titre-api" className="rounded-[1.75rem] bg-nuit-50 p-6 sm:p-8">
       <h2 id="titre-api" className="flex items-center gap-2 font-display text-2xl font-bold text-nuit-900"><KeyRound className="h-6 w-6 text-brique-600" aria-hidden /> Accès par API</h2>
-      <p className="mt-2 text-nuit-700">Langues : lingala, kiswahili, kikongo, tshiluba. Voix : jeune-femme, jeune-homme, vieille-femme, vieil-homme. Les caractères sont débités sur le même solde que le studio.</p>
+      <p className="mt-2 text-nuit-700">Langues : lingala, kiswahili, kikongo, tshiluba, francais. Voix : jeune-femme, jeune-homme, vieille-femme, vieil-homme. Les caractères sont débités sur le même solde que le studio.</p>
       {cle ? (
         <p className="mt-4 break-all rounded-2xl bg-paper p-4 font-mono text-sm text-nuit-900">{cle}<span className="mt-2 block font-sans text-nuit-700">Copiez-la maintenant : elle ne sera plus affichée.</span></p>
       ) : compte.cleApi ? (

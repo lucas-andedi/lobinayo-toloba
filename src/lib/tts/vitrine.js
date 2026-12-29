@@ -10,6 +10,7 @@ export const LANGUES_TTS = [
   { cle: 'kiswahili', nom: 'Kiswahili' },
   { cle: 'kikongo', nom: 'Kikongo ya leta' },
   { cle: 'tshiluba', nom: 'Tshiluba' },
+  { cle: 'francais', nom: 'Français' },
 ];
 export const NOM_LANGUE_TTS = Object.fromEntries(LANGUES_TTS.map((l) => [l.cle, l.nom]));
 
@@ -155,7 +156,7 @@ export const RECHARGE = { prix: '10 $', caracteres: '20 000', minutes: 20 };
 export const FORMULES_VITRINE = [
   {
     nom: 'Essai', prix: 'Gratuit', detail: '2 000 caractères, environ 2 minutes',
-    points: ['À utiliser comme vous voulez', 'Les 4 langues, les 18 voix, les 8 émotions', 'Sans carte ni engagement'],
+    points: ['À utiliser comme vous voulez', 'Les 4 langues et le français, les 18 voix, les 8 émotions', 'Sans carte ni engagement'],
   },
   {
     nom: 'Créateur', prix: '10 $', periode: '30 jours', detail: '30 000 caractères, environ 30 minutes',

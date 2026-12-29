@@ -6,6 +6,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Suivi } from '@/components/suivi/Suivi';
 import { SynchroProgression } from '@/components/langues/SynchroProgression';
+import { EnregistrerSW } from '@/components/pwa/EnregistrerSW';
 import { languesOuvertes } from '@/lib/langues';
 import { OG_IMAGE, SITE_NOM, SITE_SIGNATURE, SITE_URL } from '@/lib/seo';
 
@@ -17,6 +18,8 @@ export const metadata = {
   title: { default: `${SITE_NOM} · Apprendre les langues du Congo`, template: `%s · ${SITE_NOM}` },
   description: DESCRIPTION,
   applicationName: SITE_SIGNATURE,
+  appleWebApp: { capable: true, title: 'Toloba', statusBarStyle: 'default' },
+  icons: { apple: '/icones/icone-192.png' },
   keywords: ['apprendre le lingala', 'apprendre le swahili', 'kikongo ya leta', 'apprendre le tshiluba', 'langues nationales RDC', 'cours de lingala', 'dictionnaire lingala français'],
   category: 'education',
   formatDetection: { telephone: false },
@@ -39,6 +42,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <Suivi />
           <SynchroProgression />
+          <EnregistrerSW />
           <Navbar ouvertes={ouvertes} />
           <div className="flex-1">{children}</div>
           <Footer ouvertes={ouvertes} />

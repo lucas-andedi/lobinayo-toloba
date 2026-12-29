@@ -44,7 +44,7 @@ curl -o message.mp3 \\
   -H "Authorization: Bearer tlb_VOTRE_CLE"`;
 
 const QUESTIONS = [
-  ['Les voix sont-elles de vraies voix ?', 'Ce sont des voix de synthèse, créées par notre modèle, entraîné sur des heures de parole dans chacune des quatre langues. Aucune n’imite une personne réelle, sauf la vôtre si vous la clonez.'],
+  ['Les voix sont-elles de vraies voix ?', 'Ce sont des voix de synthèse, créées par notre modèle, entraîné sur des heures de parole dans chacune des quatre langues nationales ; elles parlent aussi français. Aucune n’imite une personne réelle, sauf la vôtre si vous la clonez.'],
   ['Combien de temps d’audio représente un abonnement ?', 'Comptez environ 1 000 caractères pour une minute de parole. Créateur donne donc une trentaine de minutes par mois, Pro environ trois heures. Une recharge de 10 $ ajoute 20 000 caractères, une vingtaine de minutes, quand le mois est chargé.'],
   ['Que contient l’essai gratuit ?', '2 000 caractères, environ deux minutes de voix, à répartir comme vous voulez, dans les langues, les voix et les émotions de votre choix. Ensuite, il faut passer à une formule payante.'],
   ['Comment se passe le paiement ?', 'En dollars, par mobile money (M-Pesa, Orange Money, Airtel Money) ou par carte, sans engagement : chaque achat vaut 30 jours, et rien n’est prélevé ensuite.'],
@@ -170,7 +170,7 @@ export default function AccueilTts() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
             <Titre sur="La bibliothèque" id="titre-galerie">Dix-huit voix dans chaque langue</Titre>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-nuit-700">
-              Des enfants pour les leçons, des conseillers pour le service client, des présentateurs pour le journal, des conteurs pour les histoires. Toutes parlent les quatre langues.
+              Des enfants pour les leçons, des conseillers pour le service client, des présentateurs pour le journal, des conteurs pour les histoires. Toutes parlent les quatre langues nationales, et le français.
             </p>
             <div className="mt-8"><Galerie /></div>
           </div>
@@ -192,7 +192,7 @@ export default function AccueilTts() {
         <section className="bg-nuit-900 py-16 text-creme" aria-labelledby="titre-clone">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
             <div>
-              <Titre sur="Votre voix" id="titre-clone" clair>Clonez votre voix, elle parle les quatre langues</Titre>
+              <Titre sur="Votre voix" id="titre-clone" clair>Clonez votre voix, elle parle les quatre langues et le français</Titre>
               <p className="mt-4 text-lg leading-relaxed text-creme/85">
                 Lisez une phrase en français pendant une trentaine de secondes. Votre voix de synthèse est prête quelques minutes plus tard, et elle dit vos textes en lingala, en kiswahili, en kikongo et en tshiluba, même si vous ne les parlez pas.
               </p>

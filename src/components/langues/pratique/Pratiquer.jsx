@@ -11,6 +11,7 @@ import { Dessin } from '@/components/scenes/Dessin';
 import { BoutonVoix, FournisseurVoix } from '../Voix';
 import { useProgression } from '../useProgression';
 import { Etoile } from './Jeux';
+import { DefiSemaine, PortesCommunaute, RappelQuotidien, Tournoi } from '../communaute/Communaute';
 
 const ICONES = { cartes: Layers, ecoute: Headphones, ecriture: PenLine, parler: Mic, meles: Grid3x3, lettres: Shuffle, paires: Link2 };
 const TEINTES = { cartes: 'bg-or-100 text-or-700', ecoute: 'bg-teal-50 text-teal-700', ecriture: 'bg-sable text-nuit-800', parler: 'bg-red-50 text-red-600', meles: 'bg-teal-50 text-teal-700', lettres: 'bg-or-100 text-or-700', paires: 'bg-sable text-nuit-800' };
@@ -65,6 +66,15 @@ export function Pratiquer({ langue, lexique }) {
         </div>
       </section>
 
+      <section aria-label="Ta semaine" className="grid gap-3 md:grid-cols-2">
+        <DefiSemaine />
+        <RappelQuotidien langue={langue.cle} />
+      </section>
+
+      <section aria-label="Parler avec d’autres">
+        <PortesCommunaute langue={langue.cle} />
+      </section>
+
       <section aria-labelledby="t-reviser">
         <h2 id="t-reviser" className="font-display text-2xl font-bold text-nuit-900">Tu choisis comment réviser</h2>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="radiogroup" aria-label="Quels mots">
@@ -83,6 +93,8 @@ export function Pratiquer({ langue, lexique }) {
           {MODES.filter((m) => m.famille === 'jeu').map((m) => <Carte key={m.cle} href={`/${langue.cle}/pratiquer/${m.cle}${q}`} icone={ICONES[m.cle]} teinte={TEINTES[m.cle]} titre={m.nom} detail={m.detail} />)}
         </div>
       </section>
+
+      <Tournoi langue={langue.cle} />
 
       <section aria-labelledby="t-stats" className="rounded-[2rem] bg-nuit-900 p-5 text-creme sm:p-7">
         <div className="flex flex-wrap items-end justify-between gap-3">

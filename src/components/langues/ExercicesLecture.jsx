@@ -1,5 +1,6 @@
 'use client';
 
+import { TexteTouchable } from './TexteTouchable';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -327,7 +328,7 @@ export function Texte({ item, onRepondre, barre }) {
           {t.phrases.map((p) => (
             <li key={p.texte} className="flex items-start gap-3">
               <BoutonVoix texte={p.texte} lent={false} />
-              <span className="font-lecture text-2xl leading-snug text-nuit-900 sm:text-3xl">{p.texte}</span>
+              <span className="font-lecture text-2xl leading-snug text-nuit-900 sm:text-3xl"><TexteTouchable texte={p.texte} /></span>
             </li>
           ))}
         </ol>

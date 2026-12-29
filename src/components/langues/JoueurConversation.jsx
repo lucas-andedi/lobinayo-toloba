@@ -1,5 +1,6 @@
 'use client';
 
+import { TexteTouchable } from './TexteTouchable';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff, RotateCcw } from 'lucide-react';
@@ -34,7 +35,7 @@ function Bulle({ cote, qui, texte, fr, voirFr, couleur }) {
         <p className={`text-xs font-bold uppercase tracking-wide ${moi ? 'text-white/80' : 'text-ardoise'}`}>{qui}</p>
         <div className="mt-0.5 flex items-start gap-2">
           {!moi && <BoutonVoix texte={texte} lent={false} />}
-          <p className="text-lg font-semibold leading-snug">{texte}</p>
+          <p className="text-lg font-semibold leading-snug">{moi ? texte : <TexteTouchable texte={texte} />}</p>
         </div>
         {voirFr && <p className={`mt-0.5 text-sm ${moi ? 'text-white/85' : 'text-ardoise'}`}>{fr}</p>}
       </div>

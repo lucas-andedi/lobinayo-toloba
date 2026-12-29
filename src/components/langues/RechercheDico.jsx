@@ -19,6 +19,8 @@ export function Variete({ v }) {
  */
 export function RechercheDico({ langue }) {
   const [q, setQ] = useState('');
+  // ?q=mot : arrivee depuis la lecture « touche un mot ».
+  useEffect(() => { const d = new URLSearchParams(window.location.search).get('q'); if (d) setQ(d); }, []);
   const [donnees, setDonnees] = useState(null);
   const [etat, setEtat] = useState('repos');
   const demande = useRef(false);
