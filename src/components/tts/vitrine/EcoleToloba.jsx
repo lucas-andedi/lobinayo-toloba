@@ -41,7 +41,7 @@ export function EcoleToloba({ langues, chiffres, jeu, ecole }) {
             Et si vous appreniez <span className="soulignage text-or-300">ces langues</span> ?
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-creme/85">
-            Toloba est d’abord une école, gratuite et qui le restera : des leçons de cinq minutes sur le téléphone, du premier bonjour jusqu’aux discussions du marché et de la famille.
+            Toloba est d’abord une école, gratuite : des leçons de cinq minutes sur le téléphone, du premier bonjour jusqu’aux discussions du marché et de la famille.
           </p>
 
           <ul className="mt-7 grid grid-cols-2 gap-3">
