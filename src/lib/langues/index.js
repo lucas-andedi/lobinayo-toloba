@@ -90,11 +90,31 @@ export function lireAudios(cle) {
 export const BASE_AUDIOS =
   process.env.NEXT_PUBLIC_AUDIOS_URL || 'https://malewaf-fac.sfo3.cdn.digitaloceanspaces.com/lobinayo/';
 
-/** Ne garde du manifeste que les textes demandes, avec leur adresse complete. */
+/** Les textes dont la voix est en preparation (corpus/tts/lecons/integrer.py) : annonces « a venir ». */
+const cacheAVenir = new Map();
+function lireAVenir(cle) {
+  if (!cacheAVenir.has(cle)) {
+    const f = join(DOSSIER, cle, 'a-venir.json');
+    let s = new Set();
+    try { if (existsSync(f)) s = new Set(JSON.parse(readFileSync(f, 'utf8'))); } catch { /* fichier abime : rien a annoncer */ }
+    cacheAVenir.set(cle, s);
+  }
+  return cacheAVenir.get(cle);
+}
+
+/**
+ * Ne garde du manifeste que les textes demandes, avec leur adresse complete.
+ * Un texte dont la voix est en preparation vaut null : le site l'annonce sans bouton.
+ */
 export function audiosPour(cle, textes) {
   const tous = lireAudios(cle);
+  const aVenir = lireAVenir(cle);
   const r = {};
-  for (const t of textes) if (t && tous[t]) r[t] = BASE_AUDIOS + tous[t];
+  for (const t of textes) {
+    if (!t) continue;
+    if (tous[t]) r[t] = BASE_AUDIOS + tous[t];
+    else if (aVenir.has(t)) r[t] = null;
+  }
   return r;
 }
 
