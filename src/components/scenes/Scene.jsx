@@ -112,7 +112,11 @@ function placerObjets(objets, places) {
   return out;
 }
 
-export function Scene({ scene, className, titre }) {
+/**
+ * Scene vivante (facultatif, rendu client) : `onPersonnage(i)` rend chaque personnage touchable,
+ * `parle` (indice) l'anime pendant qu'il parle, `bulles` (tableau par indice) remplace les bulles du contrat.
+ */
+export function Scene({ scene, className, titre, parle = null, onPersonnage = null, bulles = null }) {
   const sid = `s${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const sc = scene || {};
   const decor = DECORS[sc.decor] || DECORS.parcelle;
@@ -126,9 +130,9 @@ export function Scene({ scene, className, titre }) {
   const objets = placerObjets((Array.isArray(sc.objets) ? sc.objets : []).slice(0, 4), places);
   const Fond = decor.Fond;
   const nuit = !!m.nuit;
-  const tetes = places.map(({ p, x, sens, geo }) => ({
+  const tetes = places.map(({ p, x, sens, geo }, i) => ({
     p,
-    texte: p.bulle ? String(p.bulle).slice(0, 60) : null,
+    texte: bulles ? (bulles[i] ? String(bulles[i]).slice(0, 60) : null) : p.bulle ? String(p.bulle).slice(0, 60) : null,
     tete: p.pose === 'allonge' ? [x + geo.bouche[0] * ECHELLE, SOL + geo.bouche[1] * ECHELLE] : [x, SOL + (geo.G.hc + (geo.dz || 0)) * ECHELLE],
     haut: SOL + geo.haut * ECHELLE,
     r: 11.5 * geo.G.k * ECHELLE,
@@ -150,9 +154,28 @@ export function Scene({ scene, className, titre }) {
       {places.map(({ x, geo }, i) => (
         <ellipse key={i} cx={x + m.ombre} cy={SOL + 3} rx={geo.largeur * ECHELLE * (persos[i].pose === 'allonge' ? 1 : 0.85)} ry="7" fill="#1a0c06" opacity={nuit ? 0.14 : 0.18} />
       ))}
-      {places.map(({ p, x, sens, cible }, i) => (
-        <Personnage key={i} p={p} x={x} y={SOL} id={`${sid}p${i}`} sens={sens} cible={cible} echelle={ECHELLE} />
-      ))}
+      {places.map(({ p, x, sens, cible, geo }, i) => {
+        const dessin = <Personnage key={i} p={p} x={x} y={SOL} id={`${sid}p${i}`} sens={sens} cible={cible} echelle={ECHELLE} />;
+        if (!onPersonnage) return dessin;
+        const l = geo.largeur * ECHELLE + 8;
+        const h = SOL + geo.haut * ECHELLE - 12;
+        return (
+          <g
+            key={i}
+            role="button"
+            tabIndex={0}
+            aria-label={`Écouter ${p.nom || 'ce personnage'}`}
+            onClick={() => onPersonnage(i)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPersonnage(i); } }}
+            className={`perso-touche ${parle === i ? 'perso-parle' : ''}`}
+            style={{ cursor: 'pointer', outline: 'none' }}
+          >
+            {parle === i ? <ellipse cx={x} cy={SOL + 4} rx={l + 10} ry="12" fill="#F2C14E" opacity="0.55" className="perso-halo" /> : null}
+            <g className="perso-corps">{dessin}</g>
+            <rect x={x - l} y={h} width={2 * l} height={SOL - h + 10} fill="transparent" />
+          </g>
+        );
+      })}
       {objets.filter((o) => !o.fond).map((o, i) => <Objet key={i} cle={o.cle} x={o.x} y={o.y} taille={o.taille} ancre="base" id={`${sid}o${i}`} />)}
       {m.voilePerso ? <rect width="800" height="450" fill={m.voilePerso[0]} opacity={m.voilePerso[1]} /> : null}
 

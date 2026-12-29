@@ -350,19 +350,29 @@ function Formules({ offres, compte, jetonFrais, apres }) {
     <section id="formules-tts" aria-labelledby="titre-acheter">
       <h2 id="titre-acheter" className="font-display text-2xl font-bold text-nuit-900">Acheter des caractères</h2>
       <p className="mt-1 text-sm text-nuit-700">Un paiement vaut 30 jours, rien n’est prélevé ensuite. En renouvelant avant la fin, vous gardez les caractères qui restent.</p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        {offres.formules.map((f) => {
-          const bloquee = f.recharge && !compte.periodeFin;
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {offres.formules.filter((f) => !f.recharge).map((f) => {
           return (
-            <button key={f.id} type="button" disabled={bloquee} onClick={() => setFormule(f.id)}
+            <button key={f.id} type="button" onClick={() => setFormule(f.id)}
               className={`rounded-3xl p-5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 disabled:opacity-40 ${formule === f.id ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-900 shadow-soft ring-1 ring-nuit-900/5 hover:bg-or-50'}`}>
               <p className="font-bold">{f.libelle}</p>
               <p className="mt-1 font-display text-3xl font-bold">{f.prix} $</p>
-              <p className="mt-1 text-sm opacity-80">{nombre(f.caracteres)} caractères{f.api ? ', accès API' : ''}{f.recharge ? ', sur un abonnement en cours' : ', 30 jours'}</p>
+              <p className="mt-1 text-sm opacity-80">{nombre(f.caracteres)} caractères{f.api ? ', accès API' : ''}, 30 jours</p>
             </button>
           );
         })}
       </div>
+      {/* La recharge n'est pas une formule : un complement, reserve aux abonnes. */}
+      {offres.formules.filter((f) => f.recharge).map((f) => (
+        compte.formule ? (
+          <div key={f.id} className={`mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 ${formule === f.id ? 'bg-nuit-900 text-creme' : 'bg-or-50 text-nuit-900'}`}>
+            <p className="text-sm"><span className="font-bold">Besoin de plus ce mois-ci ?</span> Ajoutez {nombre(f.caracteres)} caractères (environ {Math.round(f.caracteres / 1000)} minutes) pour {f.prix} $, sur votre abonnement en cours : même date de fin.</p>
+            <button type="button" onClick={() => setFormule(f.id)} className={`${bouton} ${formule === f.id ? 'bg-or-400 text-nuit-900' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>Ajouter une recharge</button>
+          </div>
+        ) : (
+          <p key={f.id} className="mt-3 text-sm text-ardoise">Abonnés Créateur et Pro : des recharges de {nombre(f.caracteres)} caractères pour {f.prix} $ s’ajoutent en cours de mois.</p>
+        )
+      ))}
 
       {choisie && !(suivi && !['REUSSI', 'ECHOUE', 'REMBOURSE'].includes(suivi.statut)) && (
         <form onSubmit={payer} className="mt-4 space-y-4 rounded-3xl bg-or-50 p-5 sm:p-6">

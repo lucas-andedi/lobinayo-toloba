@@ -1,17 +1,18 @@
 'use client';
 
-// La meme phrase, la meme voix, huit emotions.
+// Huit emotions, chacune sur une phrase qui la porte, dans la meme voix.
 
 import { useState } from 'react';
 import { BoutonLecture, Onde } from './Lecteur';
-import { EMOTIONS_TTS, PHRASE_EMOTIONS } from '@/lib/tts/vitrine';
+import { EMOTIONS_TTS, PHRASES_EMOTIONS } from '@/lib/tts/vitrine';
 
 const VOIX = [['jeune-femme', 'Jeune femme'], ['jeune-homme', 'Jeune homme']];
 
 export function Emotions() {
   const [voix, setVoix] = useState('jeune-femme');
   const [emotion, setEmotion] = useState('joie');
-  const src = `/tts/emotions/${voix}_${emotion}.mp3`;
+  const src = `/tts/emotions/${voix}_${emotion}.mp3?v=2`;
+  const [texte, fr] = PHRASES_EMOTIONS[emotion];
   return (
     <div className="rounded-[1.75rem] bg-paper p-5 ring-1 ring-nuit-900/10 sm:p-7">
       <div className="flex flex-wrap items-center gap-2">
@@ -27,8 +28,8 @@ export function Emotions() {
           </button>
         ))}
       </div>
-      <p lang="ln" className="mt-5 font-display text-2xl leading-snug">{PHRASE_EMOTIONS.texte}</p>
-      <p className="mt-1 text-sm text-ardoise">{PHRASE_EMOTIONS.fr}</p>
+      <p lang="ln" className="mt-5 min-h-[2.5em] font-display text-2xl leading-snug">{texte}</p>
+      <p className="mt-1 text-sm text-ardoise">{fr}</p>
       <div className="mt-5 flex flex-wrap gap-2">
         {EMOTIONS_TTS.map(([cle, nom]) => (
           <button

@@ -1,0 +1,34 @@
+{
+ "neutre": {
+  "texte": "Mosoni azali kotonga elamba na ntonga.",
+  "fr": "Le tailleur coud un habit avec une aiguille."
+ },
+ "joie": {
+  "texte": "Nazali na esengo mingi!",
+  "fr": "Je suis très heureux !"
+ },
+ "enthousiasme": {
+  "texte": "Plamedi, yaka kobina!",
+  "fr": "Plamedi, viens danser !"
+ },
+ "tendresse": {
+  "texte": "Obanga te, okolonga!",
+  "fr": "N’aie pas peur, tu vas réussir !"
+ },
+ "surprise": {
+  "texte": "Ezéchiel! Bolongi lisano?",
+  "fr": "Ezéchiel ! Vous avez gagné le match ?"
+ },
+ "tristesse": {
+  "texte": "Mwana na ngai abungi.",
+  "fr": "Mon enfant s’est perdu."
+ },
+ "peur": {
+  "texte": "Nazali kobanga nyoka!",
+  "fr": "J’ai peur des serpents !"
+ },
+ "colere": {
+  "texte": "Christian, okosi ngai!",
+  "fr": "Christian, tu m’as menti !"
+ }
+}

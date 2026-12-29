@@ -5,9 +5,11 @@ import {
 } from 'lucide-react';
 
 import { LANGUES, leconsAPlat, lireCours, lireDictionnaire } from '@/lib/langues';
-import { FORMULES_VITRINE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES } from '@/lib/tts/vitrine';
+import { FORMULES_VITRINE, RECHARGE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES } from '@/lib/tts/vitrine';
 import { LecteurProvider, BoutonLecture } from '@/components/tts/vitrine/Lecteur';
 import { Demonstration } from '@/components/tts/vitrine/Demonstration';
+import { SceneApprendre, SceneHaut, SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
+import { lireScenesVitrine } from '@/lib/tts/scenes';
 import { Galerie } from '@/components/tts/vitrine/Galerie';
 import { Emotions } from '@/components/tts/vitrine/Emotions';
 import { OG_IMAGE, SITE_NOM, SITE_URL } from '@/lib/seo';
@@ -64,6 +66,10 @@ export default function AccueilTts() {
   const cours = LANGUES.map((l) => ({ l, c: lireCours(l.cle) })).filter((x) => x.c);
   const lecons = cours.reduce((s, x) => s + leconsAPlat(x.c).length, 0);
   const mots = cours.reduce((s, x) => s + (lireDictionnaire(x.l.cle)?.entrees.length ?? x.c.lexique.length), 0);
+  const scenes = lireScenesVitrine();
+  // La premiere scene de chaque langue en haut ; une autre scene lingala pour l'ecole des langues.
+  const haut = scenes.filter((s, i) => scenes.findIndex((x) => x.langue === s.langue) === i);
+  const ecole = scenes.find((s) => !haut.includes(s)) || null;
 
   return (
     <LecteurProvider>
@@ -92,9 +98,21 @@ export default function AccueilTts() {
               </div>
               <p className="mt-4 text-sm text-creme/65">Deux minutes de voix offertes, sans carte. Paiement par mobile money ou carte.</p>
             </div>
-            <Demonstration />
+            {haut.length ? <SceneHaut scenes={haut} /> : <Demonstration />}
           </div>
         </section>
+
+        {haut.length ? (
+          <section className="mx-auto w-full max-w-6xl px-4 pt-16 sm:px-6" aria-labelledby="titre-demo">
+            <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+              <div>
+                <Titre sur="Au travail" id="titre-demo">Écoutez-la répondre à vos clients</Titre>
+                <p className="mt-3 text-lg leading-relaxed text-nuit-700">Un serveur vocal, un conseil de santé, un spot radio : choisissez un métier, la voix le dit dans la langue de vos clients.</p>
+              </div>
+              <div className="rounded-[1.75rem] bg-nuit-900 p-1"><Demonstration /></div>
+            </div>
+          </section>
+        ) : null}
 
         {/* ------------------------------------------------ Chiffres */}
         <section aria-label="En bref" className="bg-paper">
@@ -113,15 +131,19 @@ export default function AccueilTts() {
         <section id="usages" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6" aria-labelledby="titre-usages">
           <Titre sur="Pour qui" id="titre-usages">Une voix pour chaque métier</Titre>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-nuit-700">
-            En RD Congo, beaucoup comprennent mieux un message qu’on leur dit qu’un message qu’on leur fait lire. Voici ce que nos voix font déjà, écoutez-les.
+            En RD Congo, beaucoup comprennent mieux un message qu’on leur dit qu’un message qu’on leur fait lire. Touchez une scène : elle vous dit son message.
           </p>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {USAGES.map((u) => {
               const Icone = ICONES[u.icone];
               return (
-                <li key={u.cle} className="flex flex-col rounded-[1.5rem] bg-paper p-6 ring-1 ring-nuit-900/10">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-or-50 text-brique-600"><Icone className="h-5 w-5" aria-hidden /></span>
-                  <h3 className="mt-4 text-xl">{u.titre}</h3>
+                <li key={u.cle} className="flex flex-col rounded-[1.5rem] bg-paper p-4 ring-1 ring-nuit-900/10 transition hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none">
+                  <SceneMetier usage={u} />
+                  <div className="mt-4 flex items-center gap-3 px-2">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-or-50 text-brique-600"><Icone className="h-5 w-5" aria-hidden /></span>
+                    <h3 className="text-xl">{u.titre}</h3>
+                  </div>
+                  <div className="flex flex-1 flex-col px-2 pb-2">
                   <p className="mt-1 text-sm font-semibold text-nuit-800">{u.pour}</p>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ardoise">{u.detail}</p>
                   {u.texte ? (
@@ -136,6 +158,7 @@ export default function AccueilTts() {
                       Voir l’API <ArrowRight className="h-4 w-4" aria-hidden />
                     </a>
                   )}
+                  </div>
                 </li>
               );
             })}
@@ -160,7 +183,7 @@ export default function AccueilTts() {
             <p className="mt-3 text-lg leading-relaxed text-nuit-700">
               Joie pour une promotion, tendresse pour un conseil de santé, enthousiasme pour un jingle, gravité pour une alerte. Chaque émotion change la hauteur, la mélodie, le débit et la force de la voix, comme le ferait un comédien.
             </p>
-            <p className="mt-3 text-sm text-ardoise">Choisissez une émotion et écoutez la différence sur la même phrase.</p>
+            <p className="mt-3 text-sm text-ardoise">Choisissez une émotion : chacune est dite sur une phrase qui la porte, par la même voix.</p>
           </div>
           <Emotions />
         </section>
@@ -219,7 +242,7 @@ export default function AccueilTts() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
             <Titre sur="Tarifs" id="titre-tarifs" centre>Payez ce que vous faites parler</Titre>
             <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-nuit-700">Sans engagement : chaque formule vaut 30 jours. Mobile money ou carte.</p>
-            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <ul className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
               {FORMULES_VITRINE.map((f) => (
                 <li key={f.nom} className={`flex flex-col rounded-[1.5rem] p-6 ${f.phare ? 'bg-nuit-900 text-creme' : 'bg-creme ring-1 ring-nuit-900/10'}`}>
                   <p className={`text-sm font-bold uppercase tracking-wider ${f.phare ? 'text-or-300' : 'text-brique-600'}`}>{f.nom}{f.phare ? ' · le plus choisi' : ''}</p>
@@ -231,28 +254,35 @@ export default function AccueilTts() {
                     ))}
                   </ul>
                   <Link href={STUDIO} className={`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 font-bold ${f.phare ? 'bg-or-400 text-nuit-900 hover:bg-or-300' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
-                    {f.nom === 'Essai' ? 'Commencer' : f.nom === 'Recharge' ? 'Recharger' : 'Choisir'}
+                    {f.nom === 'Essai' ? 'Commencer' : 'Choisir'}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-center text-sm text-ardoise">Un projet à grande échelle (opérateur, ministère, campagne nationale) ? Le Pro se cumule : plusieurs achats s’additionnent sur la même période.</p>
+            <p className="mx-auto mt-6 max-w-3xl rounded-2xl bg-creme px-5 py-4 text-center text-sm text-nuit-800">
+              <span className="font-bold">Besoin de plus en cours de mois ?</span> Les abonnés Créateur et Pro ajoutent une recharge de {RECHARGE.caracteres} caractères (environ {RECHARGE.minutes} minutes) pour {RECHARGE.prix}, sans changer leur date de fin.
+            </p>
+            <p className="mt-4 text-center text-sm text-ardoise">Un projet à grande échelle (opérateur, ministère, campagne nationale) ? Le Pro se cumule : plusieurs achats s’additionnent sur la même période.</p>
           </div>
         </section>
 
         {/* ------------------------------------------------ Apprendre */}
         <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="titre-apprendre">
-          <div className="grid gap-8 rounded-[1.75rem] bg-teal-50 p-6 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="grid gap-8 rounded-[1.75rem] bg-teal-50 p-6 sm:p-10 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
               <p className="text-sm font-bold uppercase tracking-wider text-teal-700">Toloba, l’application</p>
               <h2 id="titre-apprendre" className="mt-2 text-3xl sm:text-4xl">Et si vous appreniez ces langues ?</h2>
               <p className="mt-3 max-w-2xl text-lg leading-relaxed text-nuit-700">
                 Toloba est d’abord une école : {lecons} leçons courtes, {new Intl.NumberFormat('fr-FR').format(mots)} mots, des dialogues de la vie réelle, des chansons et un traducteur, pour apprendre le lingala, le kiswahili, le kikongo ya leta et le tshiluba. Gratuit, et ça le restera.
               </p>
+              <Link href="/apprendre" className="mt-6 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-teal-700 px-7 font-bold text-creme hover:bg-teal-800">
+                <BookOpen className="h-5 w-5" aria-hidden /> Commencer à apprendre
+              </Link>
             </div>
-            <Link href="/apprendre" className="inline-flex min-h-[52px] items-center gap-2 justify-self-start rounded-full bg-teal-700 px-7 font-bold text-creme hover:bg-teal-800">
-              <BookOpen className="h-5 w-5" aria-hidden /> Commencer à apprendre
-            </Link>
+            <div>
+              <SceneApprendre scene={ecole} />
+              <p className={`mt-2 text-xs text-ardoise ${ecole ? '' : 'hidden'}`}>Une scène d’une leçon de lingala : chaque personnage parle quand on le touche.</p>
+            </div>
           </div>
         </section>
 

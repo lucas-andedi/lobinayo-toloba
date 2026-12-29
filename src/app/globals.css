@@ -761,3 +761,15 @@ img[data-telechargeable] {
 /* Le micro et ses ondes. */
 .micro .onde { position: absolute; inset: 0; border-radius: 999px; border: 2px solid rgba(232, 179, 85, 0.55); animation: onde 3s ease-out infinite; }
 @keyframes onde { 0% { transform: scale(0.55); opacity: 0.9; } 100% { transform: scale(1.15); opacity: 0; } }
+
+/* Scenes vivantes : le personnage qui parle se balance doucement, celui qu'on peut toucher s'eclaire. */
+.perso-touche .perso-corps { transform-box: fill-box; transform-origin: 50% 100%; transition: filter 0.2s; }
+.perso-touche:hover .perso-corps, .perso-touche:focus-visible .perso-corps { filter: brightness(1.08) drop-shadow(0 0 6px rgba(242, 193, 78, 0.9)); }
+.perso-parle .perso-corps { animation: perso-parle 0.42s ease-in-out infinite alternate; }
+.perso-halo { animation: perso-halo 1.2s ease-in-out infinite alternate; }
+@keyframes perso-parle { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-3px) scaleY(1.012); } }
+@keyframes perso-halo { from { opacity: 0.25; } to { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .perso-parle .perso-corps, .perso-halo { animation: none; } }
+
+@keyframes secousse { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .animate-\[secousse_0\.4s\] { animation: none; } }

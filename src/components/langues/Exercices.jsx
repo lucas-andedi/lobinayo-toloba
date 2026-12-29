@@ -492,17 +492,31 @@ export function EtapeDialogue({ item, onRepondre, barre, scene, Illustration }) 
 export function EtapeScene({ item, onRepondre, barre, Illustration }) {
   const sc = item.scene;
   const [traduites, setTraduites] = useState(new Set());
-  const { jouer } = useVoix();
+  const { jouer, enCours, aVoix } = useVoix();
   const ech = sc.echange ?? [];
   useEffect(() => {
     if (ech[0]) jouer(ech[0].texte);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item.cle]);
+  // La scene parle : toucher un personnage lui fait dire ses repliques, tour a tour ; il bouge en parlant.
+  const noms = (sc.personnages || []).map((p) => p.nom);
+  const tour = useRef({});
+  const quiParle = ech.find((r) => r.texte === enCours);
+  const parle = quiParle ? noms.indexOf(quiParle.qui) : null;
+  const toucher = (i) => {
+    const siennes = ech.filter((r) => r.qui === noms[i] && aVoix(r.texte));
+    if (!siennes.length) return;
+    const n = ((tour.current[i] ?? -1) + 1) % siennes.length;
+    tour.current[i] = n;
+    jouer(siennes[n].texte);
+  };
+  const bulles = quiParle && parle >= 0 ? noms.map((_, i) => (i === parle ? quiParle.texte : null)) : null;
   return (
     <div>
       {Illustration && (
-        <div className="-mx-4 overflow-hidden bg-sable/40 sm:mx-0 sm:rounded-3xl sm:shadow-card">
-          <Illustration scene={sc} className="block h-auto w-full" titre={sc.recit} />
+        <div className="relative -mx-4 overflow-hidden bg-sable/40 sm:mx-0 sm:rounded-3xl sm:shadow-card">
+          <Illustration scene={sc} className="block h-auto w-full" titre={sc.recit} parle={parle >= 0 ? parle : null} onPersonnage={ech.some((r) => aVoix(r.texte)) ? toucher : null} bulles={bulles} />
+          {ech.some((r) => aVoix(r.texte)) ? <p className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-paper/90 px-3 py-1 text-xs font-bold text-nuit-800">Touche un personnage pour l’entendre</p> : null}
         </div>
       )}
       <p className="mt-5 text-lg leading-relaxed text-nuit-800">{sc.recit}</p>
