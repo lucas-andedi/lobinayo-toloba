@@ -1,0 +1,141 @@
+// LA VITRINE DE TOLOBA TTS : les donnees de la page d'accueil (usages, voix, emotions, formules).
+//
+// Les extraits sonores sont dans public/tts/ : ils ont ete produits par nos propres modeles
+// (corpus/tts : catalogue des personnages, profils d'emotion, demonstrations par metier).
+// Les textes des demonstrations viennent des conversations professionnelles de Toloba,
+// relues avant publication.
+
+export const LANGUES_TTS = [
+  { cle: 'lingala', nom: 'Lingala' },
+  { cle: 'kiswahili', nom: 'Kiswahili' },
+  { cle: 'kikongo', nom: 'Kikongo ya leta' },
+  { cle: 'tshiluba', nom: 'Tshiluba' },
+];
+export const NOM_LANGUE_TTS = Object.fromEntries(LANGUES_TTS.map((l) => [l.cle, l.nom]));
+
+export const VOIX_TTS = [
+  { groupe: 'Adultes', voix: [['jeune-femme', 'Jeune femme'], ['jeune-homme', 'Jeune homme'], ['vieille-femme', 'Femme âgée'], ['vieil-homme', 'Homme âgé']] },
+  { groupe: 'Enfants et adolescents', voix: [['fillette', 'Fillette'], ['garconnet', 'Petit garçon'], ['adolescente', 'Adolescente'], ['adolescent', 'Adolescent']] },
+  { groupe: 'Publicité', voix: [['animatrice', 'Animatrice'], ['animateur', 'Animateur'], ['voix-grave', 'Voix grave']] },
+  { groupe: 'Service client', voix: [['conseillere', 'Conseillère'], ['conseiller', 'Conseiller']] },
+  { groupe: 'Journal et formation', voix: [['presentatrice', 'Présentatrice'], ['presentateur', 'Présentateur']] },
+  { groupe: 'Récit', voix: [['conteuse', 'Conteuse'], ['conteur', 'Conteur'], ['murmure', 'Voix chuchotée']] },
+];
+export const NOM_VOIX_TTS = Object.fromEntries(VOIX_TTS.flatMap((g) => g.voix));
+
+// Ce que lit chaque voix de la galerie, par langue.
+export const PHRASES_GALERIE = {
+  lingala: ['Koko alobaka lingala malamu.', 'Pesa ngai buku na yo.'],
+  kiswahili: ['Mseremala ana nyundo mbili.', 'Tulivua dagaa, tukauzisha sokoni.'],
+  kikongo: ['Ekra ya telefone me pasuka.', 'Masuwa me kuma na Matadi.'],
+  tshiluba: ['Makumi abidi ne itanu.', 'Kapinga udi uyukila nende.'],
+};
+
+export const EMOTIONS_TTS = [
+  ['neutre', 'Neutre'], ['joie', 'Joyeux'], ['enthousiasme', 'Enthousiaste'], ['tendresse', 'Tendre'],
+  ['surprise', 'Surpris'], ['tristesse', 'Triste'], ['peur', 'Inquiet'], ['colere', 'En colère'],
+];
+export const PHRASE_EMOTIONS = { texte: 'Mosoni azali kotonga elamba na ntonga.', fr: 'Le tailleur coud un habit avec une aiguille.', langue: 'lingala' };
+
+/** Les metiers, avec un extrait dans la voix et l'emotion qu'ils choisiraient. */
+export const USAGES = [
+  {
+    cle: 'telecoms', icone: 'Phone', titre: 'Opérateurs télécoms',
+    pour: 'Serveurs vocaux, messages d’attente, alertes de forfait.',
+    detail: 'Un serveur vocal qui accueille chaque abonné dans sa langue, sans studio d’enregistrement à chaque changement d’offre.',
+    langue: 'lingala', voix: 'conseillere', emotion: 'neutre',
+    texte: 'Mbote! Mpo na kosomba kredi, fina moko. Mpo na internet, fina mibale. Mpo na kosolola na mosali, fina misato.',
+    fr: 'Bonjour ! Pour acheter du crédit, tapez 1. Pour internet, tapez 2. Pour parler à un conseiller, tapez 3.',
+  },
+  {
+    cle: 'banque', icone: 'Landmark', titre: 'Banques, microfinance, mobile money',
+    pour: 'Guichets vocaux, confirmations de transfert, conseils contre la fraude.',
+    detail: 'Le client qui lit mal le français comprend enfin ce qu’on lui demande, et ce qu’il ne doit jamais communiquer.',
+    langue: 'kikongo', voix: 'conseiller', emotion: 'neutre',
+    texte: 'Mbote, tata. Nge ke zola inki? Monisa mono kalati ya identite na nge.',
+    fr: 'Bonjour, monsieur. Que voulez-vous ? Montrez-moi votre carte d’identité.',
+  },
+  {
+    cle: 'sante', icone: 'HeartPulse', titre: 'Santé publique',
+    pour: 'Prévention du paludisme, vaccination, rappels de rendez-vous.',
+    detail: 'Le même conseil, dit avec douceur dans les quatre langues, diffusé par la radio, le téléphone ou un haut-parleur.',
+    langue: 'kiswahili', voix: 'presentatrice', emotion: 'tendresse',
+    texte: 'Mulale cini ya candarua yenye dawa kila usiku, hasa watoto na wajawazito.',
+    fr: 'Dormez sous une moustiquaire imprégnée chaque nuit, surtout les enfants et les femmes enceintes.',
+  },
+  {
+    cle: 'humanitaire', icone: 'HandHeart', titre: 'ONG et aide humanitaire',
+    pour: 'Annonces de distribution, consignes dans les sites, sensibilisation.',
+    detail: 'Des consignes claires, prêtes en quelques minutes quand la situation change, sans attendre un traducteur sur place.',
+    langue: 'kikongo', voix: 'presentateur', emotion: 'neutre',
+    texte: 'Mbote, mama. Vanda na ndonga! Zina na nge kele na liste.',
+    fr: 'Bonjour, madame. Faites la queue ! Votre nom est sur la liste.',
+  },
+  {
+    cle: 'administration', icone: 'Building2', titre: 'Administrations et communes',
+    pour: 'État civil, recensement, annonces officielles.',
+    detail: 'Les guichets et les campagnes publiques parlent la langue des habitants, partout dans le pays.',
+    langue: 'tshiluba', voix: 'conseillere', emotion: 'neutre',
+    texte: 'Moyo, tatu. Udi musue cinyi? Dina diende nganyi?',
+    fr: 'Bonjour, monsieur. Que voulez-vous ? Quel est son nom ?',
+  },
+  {
+    cle: 'ecole', icone: 'GraduationCap', titre: 'Écoles et enseignants',
+    pour: 'Leçons audio, messages aux parents, révisions à la maison.',
+    detail: 'L’enseignant écrit, la voix lit : chaque élève réécoute la leçon autant qu’il le faut.',
+    langue: 'kiswahili', voix: 'jeune-femme', emotion: 'neutre',
+    texte: 'Amisi ni mwanafunzi mzuri, lakini katika hesabu, hana alama nyingi.',
+    fr: 'Amisi est un bon élève, mais en calcul, il n’a pas de bonnes notes.',
+  },
+  {
+    cle: 'radio', icone: 'Radio', titre: 'Radios, télévisions, médias',
+    pour: 'Flashs d’information, jingles, doublage, podcasts.',
+    detail: 'Un flash dans une langue de plus, sans mobiliser un présentateur, et une voix toujours égale d’un jour à l’autre.',
+    langue: 'lingala', voix: 'presentateur', emotion: 'enthousiasme',
+    texte: 'Mbote, mama! Nazali mopanzi sango ya radio. Tokoki kosolola mwa moke?',
+    fr: 'Bonjour, madame ! Je suis journaliste à la radio. On peut parler un peu ?',
+  },
+  {
+    cle: 'commerce', icone: 'Store', titre: 'Commerçants et créateurs',
+    pour: 'Spots publicitaires, vidéos TikTok et YouTube, statuts WhatsApp.',
+    detail: 'Une annonce vivante pour le marché ou les réseaux, avec la voix et l’émotion qui vendent.',
+    langue: 'kiswahili', voix: 'animatrice', emotion: 'enthousiasme',
+    texte: 'Tulivua dagaa, tukauzisha sokoni.',
+    fr: 'Nous avons pêché des sardines et nous les avons vendues au marché.',
+  },
+  {
+    cle: 'accessibilite', icone: 'Ear', titre: 'Pour ceux qui ne lisent pas',
+    pour: 'Personnes non scolarisées, malvoyantes, âgées.',
+    detail: 'Une affiche, une notice, une consigne de sécurité deviennent un message qu’on écoute.',
+    langue: 'tshiluba', voix: 'vieil-homme', emotion: 'tendresse',
+    texte: 'Nuowe bianza ne mayi ne nsabanga kumpala kua kudia ne kunyima kua kuya ku nkumba.',
+    fr: 'Lavez-vous les mains avec de l’eau et du savon avant de manger et après les toilettes.',
+  },
+  {
+    cle: 'developpeurs', icone: 'Code2', titre: 'Développeurs et startups',
+    pour: 'Applications, assistants vocaux, standards automatiques.',
+    detail: 'Une API simple : vous envoyez le texte, vous recevez un MP3. Facturation au caractère, sans engagement.',
+    lien: '#api',
+  },
+];
+
+// Les formules, telles que l'API les facture (lobinayo-backend/src/config/offres-tts.js).
+export const ESSAI = { caracteres: 2000 };
+export const FORMULES_VITRINE = [
+  {
+    nom: 'Essai', prix: 'Gratuit', detail: '2 000 caractères, environ 2 minutes',
+    points: ['À utiliser comme vous voulez', 'Les 4 langues, les 18 voix, les 8 émotions', 'Sans carte ni engagement'],
+  },
+  {
+    nom: 'Créateur', prix: '10 $', periode: '30 jours', detail: '30 000 caractères, environ 30 minutes',
+    points: ['Usage commercial', 'Jusqu’à 3 voix clonées', 'Téléchargement MP3, historique'],
+  },
+  {
+    nom: 'Pro', prix: '50 $', periode: '30 jours', detail: '180 000 caractères, environ 3 heures', phare: true,
+    points: ['Accès par API, clé personnelle', 'Jusqu’à 10 voix clonées', 'Les achats se cumulent'],
+  },
+  {
+    nom: 'Recharge', prix: '10 $', detail: '20 000 caractères en plus, environ 20 minutes',
+    points: ['S’ajoute à un abonnement en cours', 'Même date de fin', 'Quand le mois est chargé'],
+  },
+];

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Flame, Languages, LayoutDashboard, LogIn, LogOut, Menu, Mic, ShieldCheck, UserRound, X } from 'lucide-react';
+import { AudioLines, BookOpen, ChevronDown, Flame, Languages, LayoutDashboard, LogIn, LogOut, Menu, Mic, ShieldCheck, UserRound, X } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
 import { LANGUES } from '@/lib/langues/langues';
@@ -179,6 +179,14 @@ function CompteMobile() {
   );
 }
 
+const LIENS_TTS = [
+  ['/#voix', 'Voix'],
+  ['/#usages', 'Usages'],
+  ['/#api', 'API'],
+  ['/#tarifs', 'Tarifs'],
+  ['/voix-de-synthese/studio', 'Studio'],
+];
+
 /** ouvertes : les cles des langues dont le cours existe (lues par le serveur). */
 export function Navbar({ ouvertes = [] }) {
   const langues = LANGUES.filter((l) => ouvertes.includes(l.cle));
@@ -186,6 +194,8 @@ export function Navbar({ ouvertes = [] }) {
   const [ouvert, setOuvert] = useState(false);
   useEffect(() => setOuvert(false), [chemin]);
   const active = (cle) => chemin === `/${cle}` || chemin.startsWith(`/${cle}/`);
+  // L'accueil et le studio parlent de la voix de synthese ; le reste du site, des cours.
+  const tts = chemin === '/' || chemin.startsWith('/voix-de-synthese');
 
   return (
     <header className="sticky top-0 z-40 border-b border-nuit-900/10 bg-creme">
@@ -193,6 +203,18 @@ export function Navbar({ ouvertes = [] }) {
         <Link href="/" className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" aria-label={`${SITE_NOM}, accueil`}>
           <Logo />
         </Link>
+        {tts ? (
+          <nav aria-label="Toloba TTS" className="ml-4 hidden items-center gap-1 md:flex">
+            {LIENS_TTS.map(([href, libelle]) => (
+              <Link key={href} href={href} aria-current={chemin === href ? 'page' : undefined} className={`inline-flex min-h-[40px] items-center rounded-full px-3 text-sm font-semibold ${chemin === href ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-sable/60'}`}>
+                {libelle}
+              </Link>
+            ))}
+            <Link href="/apprendre" className="ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-teal-700 hover:bg-teal-50">
+              <BookOpen className="h-4 w-4" aria-hidden /> Apprendre les langues
+            </Link>
+          </nav>
+        ) : (
         <nav aria-label="Les langues" className="ml-4 hidden items-center gap-1 md:flex">
           {langues.map((l) => (
             <Link
@@ -212,7 +234,11 @@ export function Navbar({ ouvertes = [] }) {
           >
             <Languages className="h-4 w-4" aria-hidden /> Traduire
           </Link>
+          <Link href="/" className="ml-1 hidden min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-nuit-800 hover:bg-sable/60 lg:inline-flex">
+            <AudioLines className="h-4 w-4" aria-hidden /> Voix de synthèse
+          </Link>
         </nav>
+        )}
         <div className="ml-auto flex items-center gap-2">
           <Serie />
           <span className="hidden sm:block"><Compte /></span>
@@ -231,7 +257,21 @@ export function Navbar({ ouvertes = [] }) {
       {ouvert && (
         <nav id="menu-mobile" aria-label="Menu" className="border-t border-nuit-900/10 bg-creme px-4 pb-4 pt-2 md:hidden">
           <ul className="grid gap-1">
-            {langues.map((l) => (
+            {tts ? LIENS_TTS.map(([href, libelle]) => (
+              <li key={href}>
+                <Link href={href} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+                  <AudioLines className="h-4 w-4 text-brique-500" aria-hidden /> {libelle}
+                </Link>
+              </li>
+            )) : null}
+            {tts ? (
+              <li>
+                <Link href="/apprendre" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-teal-700 hover:bg-teal-50">
+                  <BookOpen className="h-4 w-4" aria-hidden /> Apprendre les langues
+                </Link>
+              </li>
+            ) : null}
+            {!tts && langues.map((l) => (
               <li key={l.cle}>
                 <Link href={`/${l.cle}`} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                   <span className="h-3 w-3 rounded-full" style={{ background: l.couleur }} aria-hidden />
@@ -240,6 +280,7 @@ export function Navbar({ ouvertes = [] }) {
                 </Link>
               </li>
             ))}
+            {!tts ? (<>
             <li>
               <Link href="/traduire" aria-current={chemin === '/traduire' ? 'page' : undefined} className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
                 <Languages className="h-4 w-4 text-teal-700" aria-hidden />
@@ -254,6 +295,14 @@ export function Navbar({ ouvertes = [] }) {
                 <span className="text-xs font-normal text-ardoise">enregistrer ta langue</span>
               </Link>
             </li>
+            <li>
+              <Link href="/" className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 font-semibold text-nuit-900 hover:bg-sable/60">
+                <AudioLines className="h-4 w-4 text-nuit-700" aria-hidden />
+                <span className="flex-1">Voix de synthèse</span>
+                <span className="text-xs font-normal text-ardoise">Toloba TTS</span>
+              </Link>
+            </li>
+            </>) : null}
           </ul>
           <CompteMobile />
         </nav>

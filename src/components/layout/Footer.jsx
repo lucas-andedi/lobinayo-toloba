@@ -7,16 +7,26 @@ import { Logo } from './Navbar';
 export function Footer({ ouvertes = [] }) {
   return (
     <footer className="mt-16 bg-nuit-900 text-creme">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo clair />
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-creme/75">
-            Les quatre langues nationales de la RD Congo, apprises comme on les parle : à la maison, au marché, dans le taxi.
+            La voix de synthèse et l’école des quatre langues nationales de la RD Congo.
           </p>
         </div>
+        <nav aria-label="Toloba TTS">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-or-300">Toloba TTS</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li><Link href="/" className="text-creme/85 hover:text-creme">La voix de synthèse</Link></li>
+            <li><Link href="/voix-de-synthese/studio" className="text-creme/85 hover:text-creme">Le studio</Link></li>
+            <li><Link href="/#tarifs" className="text-creme/85 hover:text-creme">Tarifs</Link></li>
+            <li><Link href="/#api" className="text-creme/85 hover:text-creme">API</Link></li>
+          </ul>
+        </nav>
         <nav aria-label="Les langues">
           <h2 className="text-xs font-bold uppercase tracking-wider text-or-300">Les langues</h2>
           <ul className="mt-3 space-y-2 text-sm">
+            <li><Link href="/apprendre" className="text-creme/85 hover:text-creme">Apprendre, l’accueil</Link></li>
             {LANGUES.filter((l) => ouvertes.includes(l.cle)).map((l) => (
               <li key={l.cle}><Link href={`/${l.cle}`} className="text-creme/85 hover:text-creme">{l.nom}</Link></li>
             ))}
@@ -30,7 +40,6 @@ export function Footer({ ouvertes = [] }) {
             <li><a href={LEARNING_URL} className="text-creme/85 hover:text-creme">Lobinayo Learning, l’encyclopédie</a></li>
             <li><Link href="/voix" className="text-creme/85 hover:text-creme">Prête ta voix à ta langue</Link></li>
             <li><Link href="/studio" className="text-creme/85 hover:text-creme">Le studio des voix</Link></li>
-            <li><Link href="/voix-de-synthese" className="text-creme/85 hover:text-creme">Toloba TTS, voix de synthèse</Link></li>
             <li><Link href="/credits" className="text-creme/85 hover:text-creme">Crédits</Link></li>
           </ul>
         </nav>

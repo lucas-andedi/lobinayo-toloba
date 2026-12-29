@@ -1,14 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Download, KeyRound, Loader2, Play, Sparkles } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Download, KeyRound, Loader2, Mic, Play, Sparkles, Square, Trash2, Upload } from 'lucide-react';
 
 import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 
 /**
  * LE STUDIO DE TOLOBA TTS. Libre-service complet : on cree son compte
- * Lobinayo, on recoit 2 000 caracteres d'essai, on genere ; au-dela, on paie
+ * Lobinayo, on recoit 2 000 caracteres d'essai (environ 2 min) ; au-dela, on paie
  * une formule par IdoloPay (mobile money ou carte) et l'on continue. Aucun
  * echange avec l'equipe.
  *
@@ -24,11 +24,19 @@ const LANGUES = [
   ['kikongo', 'Kikongo ya leta'],
   ['tshiluba', 'Tshiluba'],
 ];
-const VOIX = [
-  ['jeune-femme', 'Jeune femme'],
-  ['jeune-homme', 'Jeune homme'],
-  ['vieille-femme', 'Femme âgée'],
-  ['vieil-homme', 'Homme âgé'],
+// Groupes de voix : les 4 des leçons, puis le catalogue élargi.
+const GROUPES_VOIX = [
+  ['Adultes', [['jeune-femme', 'Jeune femme'], ['jeune-homme', 'Jeune homme'], ['vieille-femme', 'Femme âgée'], ['vieil-homme', 'Homme âgé']]],
+  ['Enfants et adolescents', [['fillette', 'Fillette'], ['garconnet', 'Petit garçon'], ['adolescente', 'Adolescente'], ['adolescent', 'Adolescent']]],
+  ['Publicité et réseaux sociaux', [['animatrice', 'Animatrice'], ['animateur', 'Animateur'], ['voix-grave', 'Voix grave']]],
+  ['Service client', [['conseillere', 'Conseillère'], ['conseiller', 'Conseiller']]],
+  ['Journal et formation', [['presentatrice', 'Présentatrice'], ['presentateur', 'Présentateur']]],
+  ['Récit', [['conteuse', 'Conteuse'], ['conteur', 'Conteur'], ['murmure', 'Voix chuchotée']]],
+];
+const VOIX = GROUPES_VOIX.flatMap(([, v]) => v);
+const EMOTIONS = [
+  ['neutre', 'Neutre'], ['joie', 'Joyeux'], ['enthousiasme', 'Enthousiaste'], ['tendresse', 'Tendre'],
+  ['surprise', 'Surpris'], ['tristesse', 'Triste'], ['peur', 'Inquiet'], ['colere', 'En colère'],
 ];
 const STATUTS = { EN_ATTENTE: 'En attente', EN_COURS: 'En cours', PRETE: 'Prête', ECHOUEE: 'Échec' };
 const CLE_PAIEMENT = 'toloba-tts-paiement';
@@ -61,7 +69,8 @@ export function StudioTts() {
   }, [user, charger]);
 
   // Tant qu'une demande attend, on relit toutes les 4 secondes.
-  const enCours = etat?.generations?.some((g) => g.statut === 'EN_ATTENTE' || g.statut === 'EN_COURS');
+  const enCours = etat?.generations?.some((g) => g.statut === 'EN_ATTENTE' || g.statut === 'EN_COURS')
+    || etat?.voixClonees?.some((v) => v.statut === 'A_VERIFIER' || v.statut === 'EN_COURS');
   useEffect(() => {
     if (!enCours) return undefined;
     const t = setInterval(charger, 4000);
@@ -86,8 +95,9 @@ export function StudioTts() {
   return (
     <div className="space-y-8">
       <Solde compte={etat.compte} />
-      <Generer jetonFrais={jetonFrais} disponible={etat.compte.disponible} apres={charger} />
-      <Historique generations={etat.generations} jetonFrais={jetonFrais} />
+      <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
+      <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} />
+      <MaVoix clones={etat.voixClonees || []} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />
       <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />
       {etat.compte.api && <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />}
     </div>
@@ -98,30 +108,46 @@ function Solde({ compte }) {
   return (
     <section className="rounded-[1.75rem] bg-nuit-900 p-6 text-creme sm:p-8" aria-label="Votre solde">
       <p className="text-sm font-bold uppercase tracking-wider text-or-300">{compte.formule ? `Formule ${compte.formule === 'pro' ? 'Pro' : 'Créateur'}` : 'Essai gratuit'}</p>
-      <p className="mt-2 font-display text-4xl font-bold">{nombre(compte.disponible)} <span className="text-lg font-normal opacity-80">caractères disponibles</span></p>
-      <p className="mt-2 text-creme/80">
-        Environ {nombre(Math.floor(compte.disponible / 1000))} min de voix.
-        {compte.periodeFin && <> Abonnement : {nombre(compte.periodeRestant)} caractères jusqu’au {new Date(compte.periodeFin).toLocaleDateString('fr-FR')}.</>}
-        {compte.essaiRestant > 0 && <> Essai : {nombre(compte.essaiRestant)} caractères.</>}
-      </p>
+      {compte.formule ? (
+        <>
+          <p className="mt-2 font-display text-4xl font-bold">{nombre(compte.disponible)} <span className="text-lg font-normal opacity-80">caractères disponibles</span></p>
+          <p className="mt-2 text-creme/80">
+            Environ {nombre(Math.floor(compte.disponible / 1000))} min de voix, jusqu’au {new Date(compte.periodeFin).toLocaleDateString('fr-FR')}.
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="mt-2 font-display text-4xl font-bold">{nombre(compte.essaiRestant ?? 0)} <span className="text-lg font-normal opacity-80">caractères d’essai</span></p>
+          <p className="mt-2 text-creme/80">
+            {(compte.essaiRestant ?? 0) > 0
+              ? <>Environ {nombre(Math.max(1, Math.round((compte.essaiRestant ?? 0) / 1000)))} min de voix, à utiliser comme vous voulez. Pour l’usage commercial, le clonage et plus de minutes, <a href="#formules-tts" className="font-bold text-or-200 underline">choisissez une formule</a>.</>
+              : <>Votre essai est terminé. Pour continuer, <a href="#formules-tts" className="font-bold text-or-200 underline">choisissez une formule</a> : à partir de 10 $ pour 30 jours.</>}
+          </p>
+        </>
+      )}
     </section>
   );
 }
 
-function Generer({ jetonFrais, disponible, apres }) {
+function Generer({ jetonFrais, compte, clones, apres }) {
   const [langue, setLangue] = useState('lingala');
   const [voix, setVoix] = useState('jeune-femme');
+  const [emotion, setEmotion] = useState('neutre');
   const [texte, setTexte] = useState('');
   const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState(null);
   const n = [...texte.trim()].length;
+  const limite = Math.min(5000, compte.disponible);
 
   async function envoyer(e) {
     e.preventDefault();
     setEnvoi(true);
     setMessage(null);
     try {
-      await api('/tts/generations', { method: 'POST', token: await jetonFrais(), body: { langue, voix, texte } });
+      const corps = voix.startsWith('clone:')
+        ? { langue, voix: 'clone', voixCloneeId: voix.slice(6), emotion, texte }
+        : { langue, voix, emotion, texte };
+      await api('/tts/generations', { method: 'POST', token: await jetonFrais(), body: corps });
       setTexte('');
       setMessage({ ok: true, texte: 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.' });
       await apres();
@@ -137,7 +163,7 @@ function Generer({ jetonFrais, disponible, apres }) {
     <section aria-labelledby="titre-generer">
       <h2 id="titre-generer" className="font-display text-2xl font-bold text-nuit-900">Écrire un message</h2>
       <form onSubmit={envoyer} className="mt-4 space-y-4 rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5 sm:p-6">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <label className="block text-sm font-bold text-nuit-900">Langue
             <select value={langue} onChange={(e) => setLangue(e.target.value)} className={`${champ} mt-1`}>
               {LANGUES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -145,7 +171,21 @@ function Generer({ jetonFrais, disponible, apres }) {
           </label>
           <label className="block text-sm font-bold text-nuit-900">Voix
             <select value={voix} onChange={(e) => setVoix(e.target.value)} className={`${champ} mt-1`}>
-              {VOIX.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              {clones.some((c) => c.statut === 'PRETE') && (
+                <optgroup label="Mes voix">
+                  {clones.filter((c) => c.statut === 'PRETE').map((c) => <option key={c.id} value={`clone:${c.id}`}>{c.nom}</option>)}
+                </optgroup>
+              )}
+              {GROUPES_VOIX.map(([g, liste]) => (
+                <optgroup key={g} label={g}>
+                  {liste.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <label className="block text-sm font-bold text-nuit-900">Émotion
+            <select value={emotion} onChange={(e) => setEmotion(e.target.value)} className={`${champ} mt-1`}>
+              {EMOTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </label>
         </div>
@@ -153,7 +193,9 @@ function Generer({ jetonFrais, disponible, apres }) {
           <textarea value={texte} onChange={(e) => setTexte(e.target.value)} rows={6} maxLength={5000} className={`${champ} mt-1 font-normal`} placeholder="Mbote na bino. Bozala na moto ya malamu." />
         </label>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className={`text-sm ${n > disponible ? 'font-bold text-brique-600' : 'text-nuit-700'}`}>{nombre(n)} / 5 000 caractères, solde {nombre(disponible)}</p>
+          <p className={`text-sm ${n > limite ? 'font-bold text-brique-600' : 'text-nuit-700'}`}>
+            {nombre(n)} / 5 000 caractères, solde {nombre(compte.disponible)}{compte.formule ? '' : ' (essai)'}
+          </p>
           <button type="submit" disabled={envoi || n < 2} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
             {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />} Faire parler
           </button>
@@ -164,20 +206,20 @@ function Generer({ jetonFrais, disponible, apres }) {
   );
 }
 
-function Historique({ generations, jetonFrais }) {
+function Historique({ generations, clones, jetonFrais }) {
   if (!generations.length) return null;
   return (
     <section aria-labelledby="titre-historique">
       <h2 id="titre-historique" className="font-display text-2xl font-bold text-nuit-900">Vos voix</h2>
       <p className="mt-1 text-sm text-nuit-700">Les fichiers sont gardés 30 jours : téléchargez ceux que vous voulez conserver.</p>
       <ul className="mt-4 space-y-3">
-        {generations.map((g) => <Ligne key={g.id} g={g} jetonFrais={jetonFrais} />)}
+        {generations.map((g) => <Ligne key={g.id} g={g} clones={clones} jetonFrais={jetonFrais} />)}
       </ul>
     </section>
   );
 }
 
-function Ligne({ g, jetonFrais }) {
+function Ligne({ g, clones, jetonFrais }) {
   const [url, setUrl] = useState(null);
   const [charge, setCharge] = useState(false);
   useEffect(() => () => url && URL.revokeObjectURL(url), [url]);
@@ -207,12 +249,15 @@ function Ligne({ g, jetonFrais }) {
   }
 
   const langue = LANGUES.find(([v]) => v === g.langue)?.[1] ?? g.langue;
-  const voix = VOIX.find(([v]) => v === g.voix)?.[1] ?? g.voix;
+  const voix = g.voix === 'clone'
+    ? (clones.find((c) => c.id === g.voixCloneeId)?.nom ?? 'Voix clonée supprimée')
+    : (VOIX.find(([v]) => v === g.voix)?.[1] ?? g.voix);
+  const emotion = g.emotion && g.emotion !== 'neutre' ? ` · ${(EMOTIONS.find(([v]) => v === g.emotion)?.[1] ?? g.emotion).toLowerCase()}` : '';
   return (
     <li className="rounded-3xl bg-paper p-4 shadow-soft ring-1 ring-nuit-900/5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-nuit-900">{langue} · {voix} · {nombre(g.caracteres)} car.{g.duree ? ` · ${g.duree.toFixed(1)} s` : ''}</p>
+          <p className="text-sm font-bold text-nuit-900">{langue} · {voix}{emotion} · {nombre(g.caracteres)} car.{g.duree ? ` · ${g.duree.toFixed(1)} s` : ''}</p>
           <p className="mt-1 line-clamp-2 text-nuit-700">{g.texte}</p>
           {g.erreur && <p className="mt-1 text-sm text-brique-600">{g.erreur}</p>}
         </div>
@@ -374,7 +419,7 @@ function CleApi({ compte, jetonFrais, apres }) {
   const exemple = `curl -X POST ${API_PUBLIQUE}/api/tts/generations \\
   -H "Authorization: Bearer ${cle || 'tlb_VOTRE_CLE'}" \\
   -H "Content-Type: application/json" \\
-  -d '{"langue":"lingala","voix":"jeune-femme","texte":"Mbote na bino."}'
+  -d '{"langue":"lingala","voix":"conteur","emotion":"joie","texte":"Mbote na bino."}'
 
 # puis, avec l'identifiant rendu :
 curl ${API_PUBLIQUE}/api/tts/generations/IDENTIFIANT -H "Authorization: Bearer ${cle || 'tlb_VOTRE_CLE'}"
@@ -409,4 +454,186 @@ function Carte({ titre, children }) {
 
 function Attente() {
   return <p className="flex items-center gap-2 text-nuit-700"><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Chargement…</p>;
+}
+
+// =====================================================================
+//  Ma voix : cloner sa propre voix
+// =====================================================================
+
+const STATUTS_CLONE = { A_VERIFIER: 'Vérification en attente', EN_COURS: 'Vérification en cours', PRETE: 'Prête', REFUSEE: 'Refusée' };
+const DUREE_MAX_S = 30;
+
+/**
+ * La personne lit à voix haute une phrase qui porte son nom et deux mots tirés au hasard. La machine
+ * vérifie la lecture avant d'accepter la voix : un vieil enregistrement de quelqu'un d'autre ne passe pas.
+ * La voix clonée n'est utilisable que par ce compte.
+ */
+function MaVoix({ clones, max, jetonFrais, apres }) {
+  const [phrase, setPhrase] = useState(null);
+  const [nom, setNom] = useState('Ma voix');
+  const [son, setSon] = useState(null); // Blob
+  const [enregistre, setEnregistre] = useState(false);
+  const [secondes, setSecondes] = useState(0);
+  const [atteste, setAtteste] = useState(false);
+  const [envoi, setEnvoi] = useState(false);
+  const [message, setMessage] = useState(null);
+  const rec = useRef(null);
+  const minuteur = useRef(null);
+  const actives = clones.filter((c) => c.statut !== 'REFUSEE').length;
+  const ecoute = useMemo(() => (son ? URL.createObjectURL(son) : null), [son]);
+  useEffect(() => () => { if (ecoute) URL.revokeObjectURL(ecoute); }, [ecoute]);
+
+  async function nouvellePhrase() {
+    setMessage(null);
+    setSon(null);
+    try {
+      setPhrase(await api('/tts/voix-clonees/phrase', { token: await jetonFrais(), cache: 'no-store' }));
+    } catch (e) {
+      setMessage({ ok: false, texte: e.message });
+    }
+  }
+
+  function arreter() {
+    clearInterval(minuteur.current);
+    if (rec.current && rec.current.state !== 'inactive') rec.current.stop();
+  }
+
+  async function commencer() {
+    setMessage(null);
+    setSon(null);
+    try {
+      const flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      const r = new MediaRecorder(flux);
+      const morceaux = [];
+      r.ondataavailable = (e) => e.data.size && morceaux.push(e.data);
+      r.onstop = () => {
+        flux.getTracks().forEach((t) => t.stop());
+        setEnregistre(false);
+        setSon(new Blob(morceaux, { type: r.mimeType || 'audio/webm' }));
+      };
+      rec.current = r;
+      r.start();
+      setEnregistre(true);
+      setSecondes(0);
+      const debut = Date.now();
+      minuteur.current = setInterval(() => {
+        const s = Math.floor((Date.now() - debut) / 1000);
+        setSecondes(s);
+        if (s >= DUREE_MAX_S) arreter();
+      }, 250);
+    } catch {
+      setMessage({ ok: false, texte: 'Le micro est inaccessible. Autorisez-le dans votre navigateur, ou envoyez un fichier.' });
+    }
+  }
+
+  async function envoyer() {
+    setEnvoi(true);
+    setMessage(null);
+    try {
+      const q = new URLSearchParams({ nom: nom.trim() || 'Ma voix', attestation: '1' });
+      const r = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ''}/api/tts/voix-clonees?${q}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${await jetonFrais()}`, 'Content-Type': (son.type || 'audio/webm').split(';')[0] },
+        body: son,
+        credentials: 'include',
+      });
+      const d = await r.json().catch(() => null);
+      if (!r.ok) throw new Error(d?.error || `Erreur ${r.status}`);
+      setPhrase(null);
+      setSon(null);
+      setAtteste(false);
+      setMessage({ ok: true, texte: 'Enregistrement reçu. La vérification prend une minute environ : votre voix apparaîtra ensuite dans la liste des voix.' });
+      await apres();
+    } catch (e) {
+      setMessage({ ok: false, texte: e.message });
+    } finally {
+      setEnvoi(false);
+    }
+  }
+
+  async function supprimer(id) {
+    if (!window.confirm('Supprimer cette voix ? L’enregistrement est effacé et la voix ne pourra plus servir.')) return;
+    try {
+      await api(`/tts/voix-clonees/${id}`, { method: 'DELETE', token: await jetonFrais() });
+      await apres();
+    } catch (e) {
+      setMessage({ ok: false, texte: e.message });
+    }
+  }
+
+  return (
+    <section aria-labelledby="titre-ma-voix">
+      <h2 id="titre-ma-voix" className="font-display text-2xl font-bold text-nuit-900">Ma voix</h2>
+      <div className="mt-4 space-y-5 rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5 sm:p-6">
+        <p className="text-nuit-700">
+          Lisez une phrase à voix haute, et Toloba fera parler votre propre voix en lingala, en kiswahili, en kikongo et en tshiluba, avec les mêmes émotions que les autres voix.
+          {' '}<strong className="text-nuit-900">Votre voix clonée n’est utilisable que par votre compte.</strong> Elle n’est proposée à personne d’autre et ne sert pas à entraîner nos modèles. Vous pouvez la supprimer à tout moment : l’enregistrement est alors effacé.
+        </p>
+
+        {clones.length > 0 && (
+          <ul className="space-y-2">
+            {clones.map((c) => (
+              <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-creme p-3">
+                <div className="min-w-0">
+                  <p className="font-bold text-nuit-900">{c.nom}</p>
+                  <p className={`text-sm ${c.statut === 'REFUSEE' ? 'text-brique-600' : 'text-nuit-700'}`}>
+                    {STATUTS_CLONE[c.statut] || c.statut}{c.erreur ? ` : ${c.erreur}` : ''}
+                  </p>
+                </div>
+                <button type="button" onClick={() => supprimer(c.id)} className={`${bouton} bg-paper text-nuit-900 ring-1 ring-nuit-900/10 hover:bg-or-50`} aria-label={`Supprimer ${c.nom}`}>
+                  <Trash2 className="h-5 w-5" aria-hidden /> Supprimer
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {max === 0 ? (
+          <p className="rounded-2xl bg-or-50 p-4 text-sm text-nuit-800">Le clonage de voix est réservé aux formules Créateur (3 voix) et Pro (10 voix). <a href="#formules-tts" className="font-bold underline">Voir les formules</a></p>
+        ) : actives >= max ? (
+          <p className="text-sm text-nuit-700">Votre formule permet {max} voix clonée{max > 1 ? 's' : ''}. Supprimez-en une, ou passez à une formule supérieure pour en ajouter.</p>
+        ) : !phrase ? (
+          <button type="button" onClick={nouvellePhrase} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-800`}>
+            <Mic className="h-5 w-5" aria-hidden /> Cloner ma voix
+          </button>
+        ) : (
+          <div className="space-y-4">
+            <label className="block text-sm font-bold text-nuit-900">Nom de la voix
+              <input value={nom} onChange={(e) => setNom(e.target.value)} maxLength={40} className={`${champ} mt-1`} />
+            </label>
+            <div className="rounded-2xl bg-or-50 p-4">
+              <p className="text-sm font-bold uppercase tracking-wider text-nuit-700">Lisez cette phrase à voix haute</p>
+              <p className="mt-2 font-display text-xl leading-relaxed text-nuit-900">{phrase.phrase}</p>
+              <p className="mt-2 text-sm text-nuit-700">Au calme, à une main du micro, d’une voix naturelle. Valable 30 minutes.</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {!enregistre ? (
+                <button type="button" onClick={commencer} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
+                  <Mic className="h-5 w-5" aria-hidden /> {son ? 'Recommencer' : 'Enregistrer'}
+                </button>
+              ) : (
+                <button type="button" onClick={arreter} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-800`}>
+                  <Square className="h-5 w-5" aria-hidden /> Arrêter ({secondes} s)
+                </button>
+              )}
+              <label className={`${bouton} cursor-pointer bg-paper text-nuit-900 ring-1 ring-nuit-900/10 hover:bg-or-50`}>
+                <Upload className="h-5 w-5" aria-hidden /> Envoyer un fichier
+                <input type="file" accept="audio/*" className="sr-only" onChange={(e) => e.target.files?.[0] && setSon(e.target.files[0])} />
+              </label>
+              <button type="button" onClick={nouvellePhrase} className="text-sm font-bold text-nuit-700 underline underline-offset-4">Autre phrase</button>
+            </div>
+            {ecoute && <audio controls src={ecoute} className="w-full" />}
+            <label className="flex items-start gap-3 text-sm text-nuit-900">
+              <input type="checkbox" checked={atteste} onChange={(e) => setAtteste(e.target.checked)} className="mt-1 h-5 w-5" />
+              <span>Cette voix est la mienne. Je ne l’utiliserai pas pour me faire passer pour quelqu’un d’autre, ni pour tromper qui que ce soit.</span>
+            </label>
+            <button type="button" onClick={envoyer} disabled={!son || !atteste || envoi} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
+              {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />} Créer ma voix
+            </button>
+          </div>
+        )}
+        {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}</p>}
+      </div>
+    </section>
+  );
 }

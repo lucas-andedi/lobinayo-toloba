@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  AudioLines, BarChart3, BookOpenText, ClipboardList, Flag, Gauge, Headphones, KeyRound, Languages, LogIn, Settings, UserCog, Users,
+  AudioLines, BarChart3, BookOpenText, ClipboardList, Flag, Gauge, Headphones, KeyRound, Languages, LogIn, Mic, Settings, UserCog, Users,
 } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
@@ -28,10 +28,12 @@ import Contenus from './sections/Contenus';
 import Signalements from './sections/Signalements';
 import Traductions from './sections/Traductions';
 import Reglages from './sections/Reglages';
+import VoixSynthese from './sections/VoixSynthese';
 
 export const ONGLETS = [
   { cle: 'tableau', nom: 'Tableau de bord', icone: Gauge, Composant: TableauDeBord },
   { cle: 'stats', nom: 'Statistiques', icone: BarChart3, Composant: Statistiques },
+  { cle: 'tts', nom: 'Toloba TTS', icone: Mic, Composant: VoixSynthese },
   { cle: 'voix', nom: 'Voix et dataset', icone: AudioLines, Composant: Voix },
   { cle: 'enregistrements', nom: 'Enregistrements', icone: Headphones, Composant: Enregistrements },
   { cle: 'participants', nom: 'Locuteurs et paiements', icone: Users, Composant: Participants, compteur: 'aRelire' },

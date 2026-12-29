@@ -1,0 +1,65 @@
+{
+ "telecoms": {
+  "langue": "lingala",
+  "voix": "conseillere",
+  "emotion": "neutre",
+  "texte": "Mbote! Mpo na kosomba kredi, fina moko. Mpo na internet, fina mibale. Mpo na kosolola na mosali, fina misato.",
+  "duree": 8.1
+ },
+ "radio": {
+  "langue": "lingala",
+  "voix": "presentateur",
+  "emotion": "enthousiasme",
+  "texte": "Mbote, mama! Nazali mopanzi sango ya radio. Tokoki kosolola mwa moke?",
+  "duree": 5.8
+ },
+ "sante": {
+  "langue": "kiswahili",
+  "voix": "presentatrice",
+  "emotion": "tendresse",
+  "texte": "Mulale cini ya candarua yenye dawa kila usiku, hasa watoto na wajawazito.",
+  "duree": 4.3
+ },
+ "ecole": {
+  "langue": "kiswahili",
+  "voix": "jeune-femme",
+  "emotion": "neutre",
+  "texte": "Amisi ni mwanafunzi mzuri, lakini katika hesabu, hana alama nyingi.",
+  "duree": 4.2
+ },
+ "commerce": {
+  "langue": "kiswahili",
+  "voix": "animatrice",
+  "emotion": "enthousiasme",
+  "texte": "Tulivua dagaa, tukauzisha sokoni.",
+  "duree": 1.8
+ },
+ "banque": {
+  "langue": "kikongo",
+  "voix": "conseiller",
+  "emotion": "neutre",
+  "texte": "Mbote, tata. Nge ke zola inki? Monisa mono kalati ya identite na nge.",
+  "duree": 5.7
+ },
+ "humanitaire": {
+  "langue": "kikongo",
+  "voix": "presentateur",
+  "emotion": "neutre",
+  "texte": "Mbote, mama. Vanda na ndonga! Zina na nge kele na liste.",
+  "duree": 5.5
+ },
+ "administration": {
+  "langue": "tshiluba",
+  "voix": "conseillere",
+  "emotion": "neutre",
+  "texte": "Moyo, tatu. Udi musue cinyi? Dina diende nganyi?",
+  "duree": 4.6
+ },
+ "accessibilite": {
+  "langue": "tshiluba",
+  "voix": "vieil-homme",
+  "emotion": "tendresse",
+  "texte": "Nuowe bianza ne mayi ne nsabanga kumpala kua kudia ne kunyima kua kuya ku nkumba.",
+  "duree": 3.9
+ }
+}
