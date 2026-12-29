@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Heart, Languages, Mic, Music, RotateCcw, Timer, WifiOff } from 'lucide-react';
 
-import { LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
+import { audiosPour, LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
+import { lireScenesVitrine } from '@/lib/tts/scenes';
 import { Avancee } from '@/components/langues/Avancee';
 import { Scene } from '@/components/scenes/Scene';
+import { SceneVivante } from '@/components/scenes/SceneVivante';
+import { BoutonDire } from '@/components/accueil/BoutonDire';
 import { Dessin } from '@/components/scenes/Dessin';
 import { SalutsAnimes } from '@/components/accueil/SalutsAnimes';
 import { DevineMot } from '@/components/accueil/DevineMot';
@@ -36,11 +39,18 @@ export default function Accueil() {
     }]),
   );
 
-  // Le heros : la premiere scene de chaque langue, des voisins qui se saluent.
+  // Les voix : celles des lecons, et a defaut celles des scenes de la vitrine (memes repliques).
+  const vitrine = Object.fromEntries(lireScenesVitrine().flatMap((x) => x.repliques.map((r) => [`${x.langue}|${r.texte}`, r.src])));
+  const avecSons = (cle, echange) => {
+    const sons = audiosPour(cle, echange.map((r) => r.texte));
+    return echange.map((r) => ({ ...r, src: sons[r.texte] || vitrine[`${cle}|${r.texte}`] || null }));
+  };
+
+  // Le heros : la premiere scene de chaque langue, des voisins qui se saluent. On l'ecoute.
   const scenes = langues
     .map((l) => {
       const lecon = leconsAPlat(l.cours).find((x) => x.scene?.echange?.length);
-      return lecon && { cle: l.cle, nom: l.nom, couleur: l.couleur, ville: l.ou, echange: lecon.scene.echange, dessin: <Scene scene={lecon.scene} className="h-full w-full" /> };
+      return lecon && { cle: l.cle, nom: l.nom, couleur: l.couleur, ville: l.ou, echange: avecSons(l.cle, lecon.scene.echange), dessin: <Scene scene={lecon.scene} className="h-full w-full" /> };
     })
     .filter(Boolean);
 
@@ -107,12 +117,14 @@ export default function Accueil() {
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {langues.map((l, k) => {
             const s = stats[l.cle];
-            const salut = scenes.find((x) => x.cle === l.cle)?.echange[0]?.texte;
+            const premier = scenes.find((x) => x.cle === l.cle)?.echange[0];
+            const salut = premier?.texte;
             return (
-              <Revele as="li" key={l.cle} delai={k * 90}>
+              <Revele as="li" key={l.cle} delai={k * 90} className="relative">
+                {premier?.src ? <BoutonDire src={premier.src} texte={salut} className="absolute right-4 top-4 z-10" /> : null}
                 <Link href={`/${l.cle}`} className="carte-langue group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-5 text-creme shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200" style={{ background: l.couleur }}>
                   <span aria-hidden className="pointer-events-none absolute -right-6 -top-8 h-32 w-32 rounded-full bg-creme/10 transition-transform duration-500 group-hover:scale-125" />
-                  <span className="relative text-xs font-bold uppercase tracking-wider text-creme/75">{l.ou}</span>
+                  <span className="relative pr-12 text-xs font-bold uppercase tracking-wider text-creme/75">{l.ou}</span>
                   <span className="relative mt-1 block font-display text-3xl font-bold">{l.nom}</span>
                   {salut ? <span className="relative mt-3 inline-flex w-fit rounded-2xl rounded-bl-sm bg-creme px-3 py-1.5 font-display text-lg font-bold text-nuit-900 shadow-soft transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105">{salut}</span> : null}
                   <span className="relative mt-3 block leading-snug text-creme/90">{l.cours.accroche}</span>
@@ -206,7 +218,7 @@ export default function Accueil() {
           {marche?.scene ? (
             <Revele className="md:row-span-2">
               <article className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-paper shadow-card ring-1 ring-nuit-900/5">
-                <div className="scene-boucle overflow-hidden bg-sable"><Scene scene={marche.scene} className="h-auto w-full" /></div>
+                <SceneVivante scene={marche.scene} repliques={avecSons(lingala.cle, marche.scene.echange ?? []).map((r) => ({ qui: Math.max(0, (marche.scene.personnages ?? []).findIndex((p) => p.nom === r.qui)), texte: r.texte, fr: r.fr, src: r.src }))} titre={marche.scene.recit} className="overflow-hidden bg-sable" />
                 <div className="p-6">
                   <h3 className="text-2xl">Chaque leçon est une scène</h3>
                   <p className="mt-2 leading-relaxed text-nuit-700">Au marché, dans la cour, à l’école, à l’arrêt de bus : on voit qui parle, à qui, et ce qu’on se dit. {marche.scene.recit ? <span className="italic">« {marche.scene.recit} »</span> : null}</p>
