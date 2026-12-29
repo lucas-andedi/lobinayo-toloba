@@ -10,9 +10,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Hand, Play, Square } from 'lucide-react';
+import { son } from '@/lib/tts/version-sons';
 import { Scene } from './Scene';
 
-export function SceneVivante({ scene, repliques = [], className = '', auto = true, titre, sombre = false, onReplique }) {
+export function SceneVivante({ scene, repliques = [], className = '', auto = true, titre, sombre = false, superpose = false, onReplique }) {
   const [parle, setParle] = useState(null); // indice de la replique en cours
   const [enDialogue, setEnDialogue] = useState(false);
   const [vu, setVu] = useState(false);
@@ -42,7 +43,7 @@ export function SceneVivante({ scene, repliques = [], className = '', auto = tru
     };
     const peutSonner = typeof navigator !== 'undefined' && (navigator.userActivation ? navigator.userActivation.hasBeenActive : true);
     if (r.src && (peutSonner || !enchainer)) {
-      const a = new Audio(r.src);
+      const a = new Audio(son(r.src));
       audio.current = a;
       a.onended = apres;
       // Coupee par un autre son du site : la scene s'arrete la.
@@ -96,10 +97,13 @@ export function SceneVivante({ scene, repliques = [], className = '', auto = tru
   const r = parle !== null ? repliques[parle] : null;
   const bulles = (scene.personnages || []).map((_, i) => (r && r.qui === i ? r.bulle || r.texte : null));
   return (
-    <div ref={boite} className={`relative ${className}`}>
-      <Scene scene={scene} className="block h-auto w-full" titre={titre} parle={r ? r.qui : null} onPersonnage={toucher} bulles={bulles} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 sm:p-4">
-        <p className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm leading-snug transition motion-reduce:transition-none ${r ? 'opacity-100' : 'opacity-0'} ${sombre ? 'bg-nuit-900/80 text-creme' : 'bg-paper/90 text-nuit-800'}`}>
+    <div ref={boite} className="relative">
+      <div className={className}>
+        <Scene scene={scene} className="block h-auto w-full" titre={titre} parle={r ? r.qui : null} onPersonnage={toucher} bulles={bulles} />
+      </div>
+      {/* Sous l'image, pour ne pas cacher les personnages ; posees sur la scene (superpose) seulement si elle est large, a partir de sm. */}
+      <div className={`pointer-events-none flex items-end justify-between gap-2 pt-2 ${superpose ? 'sm:absolute sm:inset-x-0 sm:bottom-0 sm:gap-3 sm:p-4' : ''}`}>
+        <p className={`min-w-0 flex-1 rounded-2xl px-3 py-2 text-sm ${superpose ? 'sm:max-w-[75%] sm:flex-none' : ''} leading-snug transition motion-reduce:transition-none ${r ? 'opacity-100' : 'opacity-0'} ${sombre ? 'bg-nuit-900/80 text-creme' : 'bg-paper/90 text-nuit-800'}`}>
           {r ? r.fr : '\u00a0'}
         </p>
         <button

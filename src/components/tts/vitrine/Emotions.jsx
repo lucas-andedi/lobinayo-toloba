@@ -11,7 +11,7 @@ const VOIX = [['jeune-femme', 'Jeune femme'], ['jeune-homme', 'Jeune homme']];
 export function Emotions() {
   const [voix, setVoix] = useState('jeune-femme');
   const [emotion, setEmotion] = useState('joie');
-  const src = `/tts/emotions/${voix}_${emotion}.mp3?v=2`;
+  const src = `/tts/emotions/${voix}_${emotion}.mp3`;
   const [texte, fr] = PHRASES_EMOTIONS[emotion];
   return (
     <div className="rounded-[1.75rem] bg-paper p-5 ring-1 ring-nuit-900/10 sm:p-7">

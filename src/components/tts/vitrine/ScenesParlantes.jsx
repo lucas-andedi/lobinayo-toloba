@@ -22,7 +22,7 @@ export function SceneHaut({ scenes }) {
           </button>
         ))}
       </div>
-      <SceneVivante key={`${s.langue}-${s.lecon}`} scene={s.scene} repliques={s.repliques} className="overflow-hidden rounded-2xl" titre={s.scene.recit} sombre />
+      <SceneVivante key={`${s.langue}-${s.lecon}`} scene={s.scene} repliques={s.repliques} className="overflow-hidden rounded-2xl" titre={s.scene.recit} sombre superpose />
       <p className="mt-3 px-1 text-xs leading-relaxed text-creme/65">
         {noms.join(' et ')} · {[...new Set(s.repliques.map((r) => NOM_VOIX_TTS[r.voix] || r.voix))].join(', ')} · voix Toloba, sans retouche
       </p>
@@ -40,5 +40,5 @@ export function SceneMetier({ usage }) {
 
 export function SceneApprendre({ scene }) {
   if (!scene) return null;
-  return <SceneVivante scene={scene.scene} repliques={scene.repliques} className="overflow-hidden rounded-2xl shadow-card" titre={scene.scene.recit} />;
+  return <SceneVivante scene={scene.scene} repliques={scene.repliques} className="overflow-hidden rounded-2xl shadow-card" titre={scene.scene.recit} superpose />;
 }

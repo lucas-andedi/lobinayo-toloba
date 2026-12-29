@@ -4,6 +4,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { son } from '@/lib/tts/version-sons';
 
 const Ctx = createContext(null);
 
@@ -30,7 +31,7 @@ export function LecteurProvider({ children }) {
       return;
     }
     if (courant !== src) {
-      a.src = src;
+      a.src = son(src);
       setCourant(src);
     }
     a.currentTime = 0;
