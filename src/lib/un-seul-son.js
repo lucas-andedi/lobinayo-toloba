@@ -20,3 +20,8 @@ export function unSeulSon() {
   };
   document.addEventListener('play', (e) => prendre(e.target), true);
 }
+
+/** Un son joue-t-il deja ? (une scene qui arrive a l'ecran ne coupe pas ce que la personne ecoute) */
+export function unSonJoue() {
+  return !!(courant && !courant.paused && !courant.ended);
+}

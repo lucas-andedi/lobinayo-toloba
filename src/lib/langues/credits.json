@@ -54,6 +54,12 @@
         { "auteur": "Arthur Cornwallis Madan", "titre": "Swahili-English Dictionary", "details": "Oxford, Clarendon Press, 1903" },
         { "auteur": "Edward Steere", "titre": "A Handbook of the Swahili Language", "details": "Londres, 1884" }
       ]
+    },
+    {
+      "titre": "Cartes",
+      "ouvrages": [
+        { "auteur": "geoBoundaries (Runfola et al., William & Mary geoLab)", "titre": "Limites des provinces de la RD Congo (ADM1)", "details": "Licence CC BY 4.0, contours simplifiés pour la carte de la page d’accueil" }
+      ]
     }
   ]
 }

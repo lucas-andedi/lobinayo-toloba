@@ -9,13 +9,15 @@
 //   qui = indice du personnage (de gauche a droite) ; src = adresse du son (absent : bulle seule)
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Hand, Play, Square } from 'lucide-react';
+import { Hand, Loader2, Play, Square } from 'lucide-react';
 import { son } from '@/lib/tts/version-sons';
+import { unSonJoue } from '@/lib/un-seul-son';
 import { Scene } from './Scene';
 
 export function SceneVivante({ scene, repliques = [], className = '', auto = true, titre, sombre = false, superpose = false, onReplique }) {
   const [parle, setParle] = useState(null); // indice de la replique en cours
   const [enDialogue, setEnDialogue] = useState(false);
+  const [charge, setCharge] = useState(false); // la replique est demandee, pas encore audible
   const [vu, setVu] = useState(false);
   const audio = useRef(null);
   const boite = useRef(null);
@@ -45,11 +47,13 @@ export function SceneVivante({ scene, repliques = [], className = '', auto = tru
     if (r.src && (peutSonner || !enchainer)) {
       const a = new Audio(son(r.src));
       audio.current = a;
-      a.onended = apres;
+      setCharge(true);
+      a.onplaying = () => setCharge(false);
+      a.onended = () => { setCharge(false); apres(); };
       // Coupee par un autre son du site : la scene s'arrete la.
-      a.onpause = () => { if (a.ended) return; clearTimeout(minuteur.current); suite.current = false; setParle(null); setEnDialogue(false); };
-      a.onerror = () => { minuteur.current = setTimeout(apres, 1800); };
-      a.play().catch(() => { minuteur.current = setTimeout(apres, 1800); });
+      a.onpause = () => { setCharge(false); if (a.ended) return; clearTimeout(minuteur.current); suite.current = false; setParle(null); setEnDialogue(false); };
+      a.onerror = () => { setCharge(false); minuteur.current = setTimeout(apres, 1800); };
+      a.play().catch(() => { setCharge(false); minuteur.current = setTimeout(apres, 1800); });
     } else {
       // Bulle seule : le temps de la lire.
       minuteur.current = setTimeout(apres, 900 + 55 * r.texte.length);
@@ -81,7 +85,7 @@ export function SceneVivante({ scene, repliques = [], className = '', auto = tru
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && e.intersectionRatio > 0.55) {
         setVu(true);
-        if (auto && !suite.current && parle === null) jouerTout();
+        if (auto && !suite.current && parle === null && !unSonJoue()) jouerTout();
         io.disconnect();
       }
     }, { threshold: [0.55] });
@@ -111,8 +115,8 @@ export function SceneVivante({ scene, repliques = [], className = '', auto = tru
           onClick={enDialogue ? arreter : jouerTout}
           className="pointer-events-auto inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-nuit-900/85 px-4 text-sm font-bold text-creme backdrop-blur hover:bg-nuit-900"
         >
-          {enDialogue ? <Square className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
-          {enDialogue ? 'Arrêter' : 'Écouter la scène'}
+          {charge ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden /> : enDialogue ? <Square className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
+          {charge ? 'Chargement…' : enDialogue ? 'Arrêter' : 'Écouter la scène'}
         </button>
       </div>
       {vu && parle === null && !enDialogue ? (
