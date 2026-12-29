@@ -2,9 +2,10 @@
 //
 //  - Pages : le reseau d'abord ; sans reseau, la derniere copie gardee, sinon /hors-ligne.
 //  - Fichiers du site (_next/static, icones) : la copie gardee d'abord (ils ne changent jamais de nom).
-//  - Sons des lecons (CDN) et de la vitrine : gardes au premier passage, 1 500 au plus.
+//  - Sons des lecons (CDN) et de la vitrine : le reseau d'abord (un son refait garde son nom),
+//    la copie gardee seulement sans connexion ; 1 500 au plus.
 //  - Rappels : un push sans contenu (services/push-web.js de l'API) -> un texte fixe.
-const VERSION = 'toloba-v1';
+const VERSION = 'toloba-v2';
 const PAGES = `${VERSION}-pages`;
 const STATIQUE = `${VERSION}-statique`;
 const SONS = `${VERSION}-sons`;
@@ -35,14 +36,12 @@ self.addEventListener('fetch', (e) => {
   if (son) {
     e.respondWith((async () => {
       const c = await caches.open(SONS);
-      const garde = await c.match(u.href);
-      if (garde) return garde;
       try {
-        const rep = await fetch(u.href, { mode: 'cors' });
+        const rep = await fetch(u.href, { mode: 'cors', cache: 'no-cache' });
         if (rep.ok) { c.put(u.href, rep.clone()); rognerSons(); }
         return rep;
       } catch {
-        return fetch(r);
+        return (await c.match(u.href)) || fetch(r);
       }
     })());
     return;

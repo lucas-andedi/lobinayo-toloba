@@ -164,6 +164,7 @@ function deverrouiller() {
     try {
       audioMuet = new Audio(silenceWav());
       audioMuet.loop = true;
+      audioMuet.tolobaLibre = true; // le silence qui garde le son ouvert : hors du « un seul son »
       audioMuet.setAttribute('playsinline', '');
       audioMuet.play().catch(() => { audioMuet = null; });
     } catch {

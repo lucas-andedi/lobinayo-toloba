@@ -45,6 +45,8 @@ export function SceneVivante({ scene, repliques = [], className = '', auto = tru
       const a = new Audio(r.src);
       audio.current = a;
       a.onended = apres;
+      // Coupee par un autre son du site : la scene s'arrete la.
+      a.onpause = () => { if (a.ended) return; clearTimeout(minuteur.current); suite.current = false; setParle(null); setEnDialogue(false); };
       a.onerror = () => { minuteur.current = setTimeout(apres, 1800); };
       a.play().catch(() => { minuteur.current = setTimeout(apres, 1800); });
     } else {

@@ -29,6 +29,7 @@ export function FournisseurVoix({ audios = {}, children }) {
         a.preservesPitch = true;
         a.onended = () => setEnCours(null);
         a.onerror = () => setEnCours(null);
+        a.onpause = () => setEnCours(null);
         lecteur.current = a;
         setEnCours(texte);
         a.play().catch(() => setEnCours(null));
