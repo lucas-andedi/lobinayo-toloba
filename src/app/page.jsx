@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {
-  ArrowRight, AudioLines, BookOpen, Building2, Check, Code2, Ear, GraduationCap, HandHeart, HeartPulse,
+  ArrowRight, BookOpen, Building2, Check, Code2, Ear, GraduationCap, HandHeart, HeartPulse,
   Landmark, Lock, Mic, Phone, Radio, ShieldCheck, Sparkles, Store,
 } from 'lucide-react';
 
@@ -79,10 +79,7 @@ export default function AccueilTts() {
           <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: HALOS }} />
           <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:items-center">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-creme/10 px-3 py-1 text-sm font-semibold text-or-200">
-                <AudioLines className="h-4 w-4" aria-hidden /> Toloba TTS
-              </p>
-              <h1 id="titre-tts" className="mt-5 text-4xl leading-[1.08] text-creme sm:text-5xl lg:text-6xl">
+              <h1 id="titre-tts" className="text-4xl leading-[1.08] text-creme sm:text-5xl lg:text-6xl">
                 Vos textes, dits dans les langues du Congo.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-creme/85">
