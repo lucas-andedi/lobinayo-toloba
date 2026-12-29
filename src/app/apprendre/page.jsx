@@ -7,7 +7,9 @@ import { Avancee } from '@/components/langues/Avancee';
 import { Scene } from '@/components/scenes/Scene';
 import { SceneVivante } from '@/components/scenes/SceneVivante';
 import { Dessin } from '@/components/scenes/Dessin';
-import { SalutsAnimes } from '@/components/accueil/SalutsAnimes';
+import { HeroConversation } from '@/components/accueil/HeroConversation';
+import { MurSaluts } from '@/components/accueil/MurSaluts';
+import { RueQuiParle } from '@/components/accueil/RueQuiParle';
 import { EssaiLecon } from '@/components/accueil/EssaiLecon';
 import { CarteLangues } from '@/components/accueil/CarteLangues';
 import { Proverbes } from '@/components/accueil/Proverbes';
@@ -63,6 +65,35 @@ export default function Accueil() {
     .filter(Boolean);
 
   const lingala = langues.find((l) => l.cle === 'lingala') ?? langues[0];
+
+  // Le heros : la premiere scene de chaque langue devient une conversation avec le visiteur.
+  const AUTRE_SENS = /merci|revoir|pas bien|nuit|courage|bienvenue/i;
+  const conversation = langues.map((l, k) => {
+    const lecon = leconsAPlat(l.cours).find((x) => x.scene?.echange?.length >= 2);
+    if (!lecon) return null;
+    const noms = (lecon.scene.personnages ?? []).map((p) => p.nom);
+    const ech = avecSons(l.cle, lecon.scene.echange).map((r) => ({ nom: r.qui, qui: Math.max(0, noms.indexOf(r.qui)), texte: r.texte, fr: r.fr, src: r.src }));
+    const [a, b, c] = ech;
+    if (!a?.src || !b) return null;
+    const phrases = leconsAPlat(l.cours).filter((x) => x.unite === lecon.unite).flatMap((x) => x.phrases ?? []).filter((p) => p.texte && p.fr && p.fr !== b.fr && p.texte !== b.texte);
+    const pieges = [...phrases.filter((p) => AUTRE_SENS.test(p.fr)), ...phrases].filter((p, j, t) => t.findIndex((y) => y.fr === p.fr) === j).slice(0, 2);
+    const options = pieges.map((p) => ({ texte: p.texte, fr: p.fr, juste: false }));
+    options.splice((k + 1) % (options.length + 1), 0, { texte: b.texte, fr: b.fr, juste: true });
+    return { cle: l.cle, nom: l.nom, couleur: l.couleur, ville: l.ou.split(',')[0], scene: lecon.scene, a, b, c: c && c.qui === a.qui ? c : null, options, lien: `/${l.cle}/lecon/${lecon.id}` };
+  }).filter(Boolean);
+
+  // Le mur des saluts : les phrases de la premiere unite, avec leur voix quand elle existe.
+  const murs = langues.map((l) => {
+    const lecons = leconsAPlat(l.cours).filter((x) => x.unite === l.cours.unites[0].id);
+    const brut = lecons.flatMap((x) => [...(x.scene?.echange ?? []), ...(x.phrases ?? [])]).filter((r) => r.texte && r.fr && r.texte.length <= 30);
+    const mots = avecSons(l.cle, brut).filter((r, j, t) => t.findIndex((y) => y.texte.replace(/[.!]$/, '') === r.texte.replace(/[.!]$/, '')) === j);
+    const tri = [...mots.filter((m) => m.src), ...mots.filter((m) => !m.src)].slice(0, 12).map((m) => ({ texte: m.texte, fr: m.fr, src: m.src }));
+    return { cle: l.cle, nom: l.nom, couleur: l.couleur, mots: tri };
+  }).filter((x) => x.mots.length >= 4);
+
+  // La rue qui parle : une personne de chaque langue, au meme marche.
+  const rue = conversation.slice(0, 4).map((x) => ({ cle: x.cle, ville: x.ville, langue: x.nom, couleur: x.couleur, perso: x.scene.personnages[x.a.qui], nom: x.a.nom, texte: x.a.texte, fr: x.a.fr, src: x.a.src }));
+  const sceneRue = { decor: 'marche', moment: 'matin', personnages: rue.map((x) => ({ ...x.perso, bulle: null, pose: 'salue' })), objets: (leconsAPlat(lingala.cours).find((x) => x.scene?.decor === 'marche')?.scene.objets ?? []).slice(0, 3), recit: 'Un matin au grand marché : quatre personnes, quatre langues.' };
 
   // L'essai de lecon : trois repliques avec leur voix, et deux sens voisins pour se tromper.
   const essai = langues.map((l) => {
@@ -129,34 +160,8 @@ export default function Accueil() {
 
   return (
     <main>
-      {/* ------------------------------------------------ Le heros */}
-      <section className="relative overflow-hidden bg-nuit-900 text-creme" style={{ backgroundImage: HALOS }}>
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1fr_1.15fr]">
-          <div className="animate-fade-up">
-            <h1 className="font-display text-4xl font-bold leading-[1.08] text-creme sm:text-5xl lg:text-[3.1rem]">
-              Apprends les langues du Congo, comme on les parle <span className="soulignage text-or-300">chez nous</span>.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-creme/85">
-              Toloba t’apprend le lingala, le kiswahili, le kikongo ya leta et le tshiluba, les quatre langues nationales de la RD Congo. Des leçons de quelques minutes sur ton téléphone, du premier bonjour jusqu’aux discussions du marché et de la famille.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link prefetch={false} href="#langues" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 shadow-glow transition hover:-translate-y-0.5 hover:bg-or-300">
-                Choisir ma langue <ArrowRight className="h-5 w-5" aria-hidden />
-              </Link>
-              <Link prefetch={false} href="#jouer" className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-creme/10 px-6 font-bold text-creme ring-1 ring-creme/20 transition hover:bg-creme/20">
-                Essayer en 1 minute
-              </Link>
-            </div>
-            <p className="mt-6 text-sm text-creme/65">Gratuit, sans publicité, sur le téléphone comme sur l’ordinateur.</p>
-          </div>
-          {scenes.length ? (
-            <div className="animate-fade-up [animation-delay:150ms]">
-              <SalutsAnimes scenes={scenes} />
-            </div>
-          ) : null}
-        </div>
-
-      </section>
+      {/* ------------------------------------------------ Le heros : une conversation */}
+      {conversation.length ? <HeroConversation langues={conversation} /> : null}
 
       {/* ------------------------------------------------ Les chiffres */}
       <section aria-label="En bref" className="bg-paper">
@@ -225,6 +230,18 @@ export default function Accueil() {
               </Revele>
             ))}
           </ul>
+        </EnVue>
+      ) : null}
+
+      {/* ------------------------------------------------ Le mur des saluts */}
+      {murs.length ? (
+        <EnVue as="section" className="overflow-hidden bg-nuit-900 py-16 text-creme" style={{ backgroundImage: HALOS }} aria-labelledby="titre-mur">
+          <Revele className="mx-auto w-full max-w-6xl px-4 text-center sm:px-6">
+            <p className="text-sm font-bold uppercase tracking-wider text-or-300">Les saluts</p>
+            <h2 id="titre-mur" className="mt-2 text-3xl text-creme sm:text-5xl">Dis bonjour à tout le Congo</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-lg text-creme/75">Au Congo, on ne passe pas sans saluer. Voici les premières phrases de chaque langue, celles de la toute première leçon.</p>
+          </Revele>
+          <div className="mt-10"><MurSaluts rangees={murs} /></div>
         </EnVue>
       ) : null}
 
@@ -316,6 +333,20 @@ export default function Accueil() {
           ))}
         </ul>
       </EnVue>
+
+      {/* ------------------------------------------------ La rue qui parle */}
+      {rue.length === 4 ? (
+        <EnVue as="section" className="bg-sable/40 py-16" aria-labelledby="titre-rue">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
+            <Revele>
+              <p className="text-sm font-bold uppercase tracking-wider text-brique-600">Au marché</p>
+              <h2 id="titre-rue" className="mt-2 text-3xl sm:text-4xl">Tout le Congo se croise au marché</h2>
+              <p className="mt-3 text-lg leading-relaxed text-nuit-700">{rue.map((x) => `${x.nom} de ${x.ville}`).join(', ').replace(/, ([^,]*)$/, ' et $1')}. Chacun parle sa langue. Avec Toloba, tu les comprends tous.</p>
+            </Revele>
+            <Revele delai={120}><RueQuiParle scene={sceneRue} lignes={rue} /></Revele>
+          </div>
+        </EnVue>
+      ) : null}
 
       {/* ------------------------------------------------ Le chemin */}
       <EnVue as="section" className="bg-nuit-900 py-16 text-creme" style={{ backgroundImage: HALOS }} aria-labelledby="titre-chemin">

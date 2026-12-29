@@ -791,3 +791,10 @@ img[data-telechargeable] {
 @keyframes carte-pouls { 0%,100% { transform: scale(1) } 50% { transform: scale(1.4) } }
 .carte-pouls { transform-box: fill-box; transform-origin: center; animation: carte-pouls 2.2s ease-in-out infinite }
 @media (prefers-reduced-motion: reduce) { .essai-secoue, .carte-trace, .carte-pouls { animation: none } }
+
+/* Le mur des saluts : chaque rangee defile, s'arrete sous la souris. */
+@keyframes mur-defile { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.mur-rangee { animation: mur-defile 60s linear infinite }
+.mur-rangee.mur-inverse { animation-direction: reverse }
+.mur-saluts:hover .mur-rangee, .mur-saluts:focus-within .mur-rangee { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .mur-rangee { animation: none } }
