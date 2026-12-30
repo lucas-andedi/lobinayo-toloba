@@ -356,8 +356,16 @@ function Formules({ offres, compte, jetonFrais, apres }) {
   const sm = offres.surMesure;
   const montantSm = Number(montantLibre);
   const montantSmValide = !!sm && Number.isInteger(montantSm) && montantSm >= sm.min && montantSm <= sm.max;
+  // Le palier (tarif, API) se lit sur le montant ; le serveur refait ce calcul.
+  const palierSm = (m) => (sm?.paliers || [{ aPartirDe: sm?.min || 0, caracteresParDollar: sm?.caracteresParDollar, api: true }])
+    .filter((p) => m >= p.aPartirDe).pop();
+  const caracteresSm = (m) => m * (palierSm(m)?.caracteresParDollar || 0);
+  const dureeSm = (m) => { const min = Math.round(caracteresSm(m) / 1000); return min < 120 ? `${nombre(min)} minutes` : `${nombre(Math.round(min / 60))} heures`; };
+  const exemplesSm = sm?.exemples || [];
+  const autreMontant = montantLibre !== '' && !exemplesSm.includes(montantSm);
+  const seuilApi = sm?.paliers?.find((p) => p.api)?.aPartirDe;
   const choisie = formule === 'sur-mesure'
-    ? (montantSmValide ? { id: 'sur-mesure', prix: montantSm, caracteres: montantSm * sm.caracteresParDollar } : null)
+    ? (montantSmValide ? { id: 'sur-mesure', prix: montantSm, caracteres: caracteresSm(montantSm) } : null)
     : offres.formules.find((f) => f.id === formule);
   return (
     <section id="formules-tts" aria-labelledby="titre-acheter">
@@ -378,16 +386,28 @@ function Formules({ offres, compte, jetonFrais, apres }) {
       {sm && (
         <div className={`mt-3 rounded-2xl p-4 ${formule === 'sur-mesure' ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-900 shadow-soft ring-1 ring-nuit-900/5'}`}>
           <p className="font-bold">{sm.libelle}, à partir de {sm.min} $</p>
-          <p className="mt-1 text-sm opacity-80">Le montant de votre choix, au tarif du Pro : {nombre(sm.caracteresParDollar)} caractères par dollar, l’API comprise, pendant 30 jours.</p>
+          <p className="mt-1 text-sm opacity-80">Le montant de votre choix, en dollars ronds, valable 30 jours.{seuilApi ? ` À partir de ${seuilApi} $, le tarif et les droits du Pro, l’API comprise.` : ''}</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Montant">
+            {exemplesSm.map((m) => {
+              const actif = formule === 'sur-mesure' && montantSm === m && !autreMontant;
+              return (
+                <button key={m} type="button" aria-pressed={actif}
+                  onClick={() => { setMontantLibre(String(m)); setFormule('sur-mesure'); demandeId.current = null; }}
+                  className={`min-h-[44px] rounded-full px-4 font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 ${actif ? 'bg-or-400 text-nuit-900' : formule === 'sur-mesure' ? 'bg-creme/10 text-creme hover:bg-creme/20' : 'bg-or-50 text-nuit-900 hover:bg-or-100'}`}>
+                  {m} $
+                </button>
+              );
+            })}
+          </div>
           <div className="mt-3 flex flex-wrap items-end gap-3">
-            <label className="text-sm font-bold">Montant en dollars
-              <input type="number" inputMode="numeric" min={sm.min} max={sm.max} step="1" value={montantLibre}
+            <label className="text-sm font-bold">Autre montant (plus de {exemplesSm.length ? exemplesSm[exemplesSm.length - 1] : sm.min} $)
+              <input type="number" inputMode="numeric" min={sm.min} max={sm.max} step="1" value={autreMontant ? montantLibre : ''}
                 onFocus={() => setFormule('sur-mesure')}
                 onChange={(e) => { setMontantLibre(e.target.value); setFormule('sur-mesure'); demandeId.current = null; }}
-                placeholder={String(sm.min)} className={`${champ} mt-1 w-40 text-nuit-900`} />
+                placeholder="250" className={`${champ} mt-1 w-40 text-nuit-900`} />
             </label>
             <p className="pb-3 text-sm" aria-live="polite">
-              {montantSmValide ? `${nombre(montantSm * sm.caracteresParDollar)} caractères, environ ${nombre(Math.round(montantSm * sm.caracteresParDollar / 1000 / 60))} heures`
+              {montantSmValide ? `${montantSm} $ : ${nombre(caracteresSm(montantSm))} caractères, environ ${dureeSm(montantSm)} de voix${palierSm(montantSm)?.api ? ', API comprise' : ''}`
                 : montantLibre ? `Un montant entier entre ${sm.min} et ${nombre(sm.max)} $.` : ''}
             </p>
           </div>

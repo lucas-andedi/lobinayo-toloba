@@ -73,7 +73,7 @@ const QUESTIONS = [
   ['Qui peut utiliser ma voix clonée ?', 'Vous seul. Elle est rattachée à votre compte, n’apparaît nulle part ailleurs, et vous pouvez la supprimer d’un clic : l’enregistrement d’origine est effacé avec elle.'],
   ['Puis-je utiliser les audios dans une publicité ou un serveur vocal ?', 'Oui, avec une formule payante : l’usage commercial est compris. L’essai sert à juger la qualité.'],
   ['Mon chatbot peut-il répondre en lingala ou en tshiluba ?', 'Oui, avec la formule Pro. L’API traduit le message de votre client, votre assistant répond, et la réponse repart dans sa langue, en texte et, si vous le voulez, en voix. Chaque caractère traduit ou écrit compte comme un caractère dit ; vos consignes et l’historique comptent pour un dixième.'],
-  ['Peut-on acheter plus que la formule Pro ?', 'Oui. Dans le studio, les crédits sur mesure se paient au montant de votre choix, à partir de 300 $, au tarif du Pro. Pour un contrat, une facture ou un accompagnement, écrivez au service commercial : contact@idolo.com.'],
+  ['Peut-on acheter le montant de son choix ?', 'Oui. Dans le studio, les crédits sur mesure se paient au montant de votre choix, en dollars ronds, dès 5 $ : 5, 10, 20, 50, 100 $ ou davantage. À partir de 50 $, c’est le tarif du Pro, l’API comprise. Pour un contrat, une facture ou un accompagnement, écrivez au service commercial : contact@idolo.com.'],
   ['Pourquoi les audios ne sont-ils pas instantanés ?', 'Chaque demande passe dans une file et notre machine la traite en quelques secondes. Le studio et l’API vous préviennent dès que le fichier est prêt.'],
 ];
 
@@ -319,7 +319,7 @@ export default function AccueilTts() {
               <span className="font-bold">Besoin de plus en cours de mois ?</span> Les abonnés Créateur et Pro ajoutent une recharge de {RECHARGE.caracteres} caractères (environ {RECHARGE.minutes} minutes) pour {RECHARGE.prix}, sans changer leur date de fin.
             </p>
             <p className="mx-auto mt-3 max-w-3xl rounded-2xl bg-creme px-5 py-4 text-center text-sm text-nuit-800">
-              <span className="font-bold">Crédits sur mesure.</span> Achetez le montant de votre choix, à partir de 300 $, au tarif du Pro et avec ses droits, l’API comprise. <Link prefetch={false} href={`${STUDIO}#formules-tts`} className="font-bold underline">Dans le studio</Link>.
+              <span className="font-bold">Crédits sur mesure.</span> Achetez le montant de votre choix, dès 5 $ : 5, 10, 20, 50, 100 $ ou davantage. À partir de 50 $, le tarif et les droits du Pro, l’API comprise. <Link prefetch={false} href={`${STUDIO}#formules-tts`} className="font-bold underline">Dans le studio</Link>.
             </p>
             <p className="mt-4 text-center text-sm text-ardoise">Un projet à grande échelle (opérateur, ministère, campagne nationale) ? <a href={CONTACT_COMMERCIAL} className="font-bold text-nuit-900 underline">Écrivez au service commercial</a>, contact@idolo.com.</p>
           </div>
