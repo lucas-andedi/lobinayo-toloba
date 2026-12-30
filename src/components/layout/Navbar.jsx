@@ -236,6 +236,9 @@ export function Navbar({ ouvertes = [] }) {
           >
             <Languages className="h-4 w-4" aria-hidden /> Traduire
           </Link>
+          <Link prefetch={false} href="/" className="ml-1 hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-brique-600 hover:bg-brique-50 lg:inline-flex">
+            <AudioLines className="h-4 w-4" aria-hidden /> Voix de synthèse
+          </Link>
         </nav>
         )}
         <div className="ml-auto flex items-center gap-2">
