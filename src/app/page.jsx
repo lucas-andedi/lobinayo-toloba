@@ -35,8 +35,8 @@ export const metadata = {
 const STUDIO = '/voix-de-synthese/studio';
 const VIDEOS = 'https://malewaf-fac.sfo3.cdn.digitaloceanspaces.com/lobinayo/toloba/videos/';
 const SPOT = {
-  large: { src: `${VIDEOS}tts-16x9-61f7fd5f.mp4`, poster: `${VIDEOS}tts-16x9-3aae7086.jpg` },
-  haut: { src: `${VIDEOS}tts-9x16-d0fa5cca.mp4`, poster: `${VIDEOS}tts-9x16-4aae7f4c.jpg` },
+  large: { src: `${VIDEOS}tts-16x9-2b769130.mp4`, poster: `${VIDEOS}tts-16x9-407afde2.jpg` },
+  haut: { src: `${VIDEOS}tts-9x16-12fde7d0.mp4`, poster: `${VIDEOS}tts-9x16-bbbb18f1.jpg` },
 };
 const API_PUBLIQUE = process.env.NEXT_PUBLIC_API_URL || 'https://api.lobinayo.com';
 const ICONES = { Phone, Landmark, HeartPulse, HandHeart, Building2, GraduationCap, Radio, Store, Ear, Code2 };
