@@ -12,6 +12,8 @@ import { LecteurProvider, BoutonLecture } from '@/components/tts/vitrine/Lecteur
 import { Demonstration } from '@/components/tts/vitrine/Demonstration';
 import { SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
 import { HeroCarte } from '@/components/tts/vitrine/propositions/HeroCarte';
+import { HeroRadio } from '@/components/tts/vitrine/propositions/HeroRadio';
+import { HeroRue } from '@/components/tts/vitrine/propositions/HeroRue';
 import { lireScenesVitrine } from '@/lib/tts/scenes';
 import { OG_IMAGE, SITE_NOM, SITE_URL } from '@/lib/seo';
 import { VideoSpot } from '@/components/accueil/VideoSpot';
@@ -175,6 +177,11 @@ export default function AccueilTts() {
           </ul>
         </section>
 
+        {/* ------------------------------------------------ Le poste radio */}
+        <div id="voix" className="scroll-mt-20">
+          <HeroRadio studio={STUDIO} />
+        </div>
+
         {/* ------------------------------------------------ Clonage */}
         <section className="bg-nuit-900 py-16 text-creme" aria-labelledby="titre-clone">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
@@ -253,6 +260,9 @@ export default function AccueilTts() {
             <pre className="overflow-x-auto rounded-[1.5rem] bg-nuit-900 p-5 text-[13px] leading-relaxed text-creme/90"><code>{EXEMPLE_CHATBOT}</code></pre>
           </div>
         </section>
+
+        {/* ------------------------------------------------ La rue qui parle */}
+        <HeroRue studio={STUDIO} />
 
         {/* ------------------------------------------------ Tarifs */}
         <section id="tarifs" className="scroll-mt-20 bg-paper py-16" aria-labelledby="titre-tarifs">

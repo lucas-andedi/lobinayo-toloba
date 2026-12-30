@@ -181,6 +181,7 @@ function CompteMobile() {
 }
 
 const LIENS_TTS = [
+  ['/#voix', 'Voix'],
   ['/#usages', 'Usages'],
   ['/#api', 'API'],
   ['/#chatbot', 'Chatbot'],
