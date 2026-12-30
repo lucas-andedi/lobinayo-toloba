@@ -15,8 +15,6 @@ import { HeroCarte } from '@/components/tts/vitrine/propositions/HeroCarte';
 import { HeroRadio } from '@/components/tts/vitrine/propositions/HeroRadio';
 import { HeroRue } from '@/components/tts/vitrine/propositions/HeroRue';
 import { lireScenesVitrine } from '@/lib/tts/scenes';
-import { Galerie } from '@/components/tts/vitrine/Galerie';
-import { Emotions } from '@/components/tts/vitrine/Emotions';
 import { OG_IMAGE, SITE_NOM, SITE_URL } from '@/lib/seo';
 import { VideoSpot } from '@/components/accueil/VideoSpot';
 
@@ -180,30 +178,9 @@ export default function AccueilTts() {
         </section>
 
         {/* ------------------------------------------------ Le poste radio */}
-        <HeroRadio studio={STUDIO} />
-
-        {/* ------------------------------------------------ Les voix */}
-        <section id="voix" className="scroll-mt-20 bg-sable/40 py-16" aria-labelledby="titre-galerie">
-          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-            <Titre sur="La bibliothèque" id="titre-galerie">Dix-huit voix dans chaque langue</Titre>
-            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-nuit-700">
-              Des enfants pour les leçons, des conseillers pour le service client, des présentateurs pour le journal, des conteurs pour les histoires. Toutes parlent les quatre langues nationales, et le français.
-            </p>
-            <div className="mt-8"><Galerie /></div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------ Emotions */}
-        <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:items-center" aria-labelledby="titre-emotions">
-          <div>
-            <Titre sur="L’intention" id="titre-emotions">Le ton juste, d’un clic</Titre>
-            <p className="mt-3 text-lg leading-relaxed text-nuit-700">
-              Joie pour une promotion, tendresse pour un conseil de santé, enthousiasme pour un jingle, gravité pour une alerte. Chaque émotion change la hauteur, la mélodie, le débit et la force de la voix, comme le ferait un comédien.
-            </p>
-            <p className="mt-3 text-sm text-ardoise">Choisissez une émotion : chacune est dite sur une phrase qui la porte, par la même voix.</p>
-          </div>
-          <Emotions />
-        </section>
+        <div id="voix" className="scroll-mt-20">
+          <HeroRadio studio={STUDIO} />
+        </div>
 
         {/* ------------------------------------------------ Clonage */}
         <section className="bg-nuit-900 py-16 text-creme" aria-labelledby="titre-clone">
@@ -329,11 +306,11 @@ export default function AccueilTts() {
         <EcoleToloba langues={ecoleLangues} chiffres={{ lecons, mots, conversations, chansons }} jeu={jeu} ecole={ecole} />
 
         {/* ------------------------------------------------ Questions */}
-        <section className="mx-auto w-full max-w-3xl px-4 pb-20 sm:px-6" aria-labelledby="titre-faq">
+        <section className="mx-auto w-full max-w-3xl px-4 pb-24 pt-20 sm:px-6 sm:pt-24" aria-labelledby="titre-faq">
           <Titre sur="Questions" id="titre-faq" centre>Ce qu’on nous demande</Titre>
-          <div className="mt-8 grid gap-3">
+          <div className="mt-10 grid gap-4">
             {QUESTIONS.map(([q, r]) => (
-              <details key={q} className="group rounded-2xl bg-paper p-5 ring-1 ring-nuit-900/10">
+              <details key={q} className="group rounded-2xl bg-paper px-6 py-5 ring-1 ring-nuit-900/10">
                 <summary className="cursor-pointer list-none font-bold marker:hidden">
                   <span className="flex items-center justify-between gap-4">{q}<span aria-hidden className="text-xl text-ardoise transition group-open:rotate-45 motion-reduce:transition-none">+</span></span>
                 </summary>

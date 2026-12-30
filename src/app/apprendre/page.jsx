@@ -170,19 +170,6 @@ export default function Accueil() {
       {/* ------------------------------------------------ Le heros : une conversation */}
       {conversation.length ? <HeroConversation langues={conversation} /> : null}
 
-      {/* ------------------------------------------------ Les chiffres */}
-      <section aria-label="En bref" className="bg-paper">
-        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:grid-cols-6">
-          {[['4', 'langues nationales'], [totalLecons, 'leçons courtes'], [totalMots.toLocaleString('fr-FR'), 'mots aux dictionnaires'], [totalConv, 'conversations à jouer'], [totalChansons, 'chansons'], ['0 $', 'c’est gratuit']].map(([n, t]) => (
-            <div key={t}>
-              <dt className="sr-only">{t}</dt>
-              <dd className="font-display text-4xl text-nuit-900">{n}</dd>
-              <dd className="mt-1 text-sm text-ardoise">{t}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* ------------------------------------------------ La video */}
       <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-16 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center" aria-labelledby="titre-video">
         <Revele>
