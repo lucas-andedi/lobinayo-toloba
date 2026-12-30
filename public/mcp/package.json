@@ -1,0 +1,11 @@
+{
+  "name": "toloba-mcp",
+  "version": "1.0.0",
+  "description": "Serveur MCP de Toloba : traduction, réponses de chatbot et voix de synthèse en lingala, kiswahili, kikongo ya leta, tshiluba et français.",
+  "type": "module",
+  "bin": { "toloba-mcp": "./toloba-mcp.mjs" },
+  "files": ["toloba-mcp.mjs", "LISEZMOI.md"],
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "author": "Lobinayo (Idolo Technologies)"
+}

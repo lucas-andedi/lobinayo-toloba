@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import {
   ArrowRight, Building2, Check, Code2, Ear, GraduationCap, HandHeart, HeartPulse,
-  Landmark, Lock, Mic, Phone, Radio, ShieldCheck, Sparkles, Store,
+  Landmark, Lock, Mail, MessageCircle, Mic, Phone, Radio, ShieldCheck, Sparkles, Store,
 } from 'lucide-react';
 
 import { LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
 import { jeuDevineMot } from '@/components/accueil/questionsJeu';
 import { EcoleToloba } from '@/components/tts/vitrine/EcoleToloba';
-import { FORMULES_VITRINE, RECHARGE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES } from '@/lib/tts/vitrine';
+import { FORMULES_VITRINE, RECHARGE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES, CONTACT_COMMERCIAL } from '@/lib/tts/vitrine';
 import { LecteurProvider, BoutonLecture } from '@/components/tts/vitrine/Lecteur';
 import { Demonstration } from '@/components/tts/vitrine/Demonstration';
 import { SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
@@ -53,6 +53,18 @@ curl -o message.mp3 \\
   ${API_PUBLIQUE}/api/tts/generations/IDENTIFIANT/audio \\
   -H "Authorization: Bearer tlb_VOTRE_CLE"`;
 
+const EXEMPLE_CHATBOT = `curl -X POST ${API_PUBLIQUE}/api/tts/repondre \\
+  -H "Authorization: Bearer tlb_VOTRE_CLE" \\
+  -H "Content-Type: application/json" \\
+  -d '{"langue":"lingala",
+       "message":"Nalingi koyeba ntango nini boutique efungwamaka",
+       "consignes":"Boutique Mama Ida, Gombe. Ouvert de 8 h à 18 h, sauf dimanche.",
+       "voix":"presentatrice"}'
+
+# réponse :
+# { "reponse": "…en lingala…", "reponseFr": "Nous ouvrons de 8 h à 18 h…",
+#   "confiance": "haute", "generation": { "id": "…" } }`;
+
 const QUESTIONS = [
   ['Les voix sont-elles de vraies voix ?', 'Ce sont des voix de synthèse, créées par notre modèle, entraîné sur des heures de parole dans chacune des quatre langues nationales ; elles parlent aussi français. Aucune n’imite une personne réelle, sauf la vôtre si vous la clonez.'],
   ['Combien de temps d’audio représente un abonnement ?', 'Comptez environ 1 000 caractères pour une minute de parole. Créateur donne donc une trentaine de minutes par mois, Pro environ trois heures. Une recharge de 10 $ ajoute 20 000 caractères, une vingtaine de minutes, quand le mois est chargé.'],
@@ -60,6 +72,8 @@ const QUESTIONS = [
   ['Comment se passe le paiement ?', 'En dollars, par mobile money (M-Pesa, Orange Money, Airtel Money) ou par carte, sans engagement : chaque achat vaut 30 jours, et rien n’est prélevé ensuite.'],
   ['Qui peut utiliser ma voix clonée ?', 'Vous seul. Elle est rattachée à votre compte, n’apparaît nulle part ailleurs, et vous pouvez la supprimer d’un clic : l’enregistrement d’origine est effacé avec elle.'],
   ['Puis-je utiliser les audios dans une publicité ou un serveur vocal ?', 'Oui, avec une formule payante : l’usage commercial est compris. L’essai sert à juger la qualité.'],
+  ['Mon chatbot peut-il répondre en lingala ou en tshiluba ?', 'Oui, avec la formule Pro. L’API traduit le message de votre client, votre assistant répond, et la réponse repart dans sa langue, en texte et, si vous le voulez, en voix. Chaque caractère traduit ou écrit compte comme un caractère dit ; vos consignes et l’historique comptent pour un dixième.'],
+  ['Peut-on acheter plus que la formule Pro ?', 'Oui. Dans le studio, les crédits sur mesure se paient au montant de votre choix, à partir de 300 $, au tarif du Pro. Pour un contrat, une facture ou un accompagnement, écrivez au service commercial : contact@idolo.com.'],
   ['Pourquoi les audios ne sont-ils pas instantanés ?', 'Chaque demande passe dans une file et notre machine la traite en quelques secondes. Le studio et l’API vous préviennent dès que le fichier est prêt.'],
 ];
 
@@ -240,6 +254,36 @@ export default function AccueilTts() {
           <pre className="overflow-x-auto rounded-[1.5rem] bg-nuit-900 p-5 text-[13px] leading-relaxed text-creme/90"><code>{EXEMPLE_API}</code></pre>
         </section>
 
+        {/* ------------------------------------------------ Toloba dans votre chatbot */}
+        <section id="chatbot" className="scroll-mt-20 bg-sable/40 py-16" aria-labelledby="titre-chatbot">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <div>
+              <Titre sur="Chatbots" id="titre-chatbot">Toloba dans votre chatbot</Titre>
+              <p className="mt-3 text-lg leading-relaxed text-nuit-700">
+                Vos clients vous écrivent en lingala, en kiswahili, en kikongo ou en tshiluba. Votre assistant leur répond dans la même langue, par écrit ou à voix haute, sur WhatsApp, sur votre site, dans votre application ou au téléphone.
+              </p>
+              <ol className="mt-6 grid gap-3">
+                {[
+                  ['Le client écrit', 'dans sa langue, comme il parle.'],
+                  ['Toloba comprend', 'et passe le message à votre assistant, avec vos consignes : horaires, produits, ce qu’il ne doit pas dire.'],
+                  ['Votre assistant répond', 'dans la langue du client, et la voix de votre choix peut le dire.'],
+                ].map(([titre, texte], i) => (
+                  <li key={titre} className="flex gap-3 rounded-2xl bg-paper p-4">
+                    <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-nuit-900 font-bold text-creme">{i + 1}</span>
+                    <p className="text-nuit-800"><span className="font-bold">{titre}</span> {texte}</p>
+                  </li>
+                ))}
+              </ol>
+              <ul className="mt-6 grid gap-2 text-nuit-800">
+                <li className="flex gap-2"><MessageCircle className="mt-1 h-4 w-4 shrink-0 text-teal-700" aria-hidden /> <span>Deux appels : <code className="rounded bg-paper px-1.5 text-sm">/tts/traduire</code> si vous avez déjà votre assistant, <code className="rounded bg-paper px-1.5 text-sm">/tts/repondre</code> pour que Toloba réponde.</span></li>
+                <li className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-teal-700" aria-hidden /> Inclus dans la formule Pro, sur le même solde de caractères.</li>
+                <li className="flex gap-2"><Code2 className="mt-1 h-4 w-4 shrink-0 text-teal-700" aria-hidden /> <span>Un serveur MCP pour brancher Toloba sur un agent IA compatible, comme Claude : <a href="/mcp/toloba-mcp.mjs" download className="font-bold underline">le télécharger</a>, <a href="/mcp/LISEZMOI.md" className="font-bold underline">la notice</a>.</span></li>
+              </ul>
+            </div>
+            <pre className="overflow-x-auto rounded-[1.5rem] bg-nuit-900 p-5 text-[13px] leading-relaxed text-creme/90"><code>{EXEMPLE_CHATBOT}</code></pre>
+          </div>
+        </section>
+
         {/* ------------------------------------------------ La rue qui parle */}
         <HeroRue studio={STUDIO} />
 
@@ -248,27 +292,36 @@ export default function AccueilTts() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
             <Titre sur="Tarifs" id="titre-tarifs" centre>Payez ce que vous faites parler</Titre>
             <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-nuit-700">Sans engagement : chaque formule vaut 30 jours. Mobile money ou carte.</p>
-            <ul className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
+            <ul className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 xl:grid-cols-4">
               {FORMULES_VITRINE.map((f) => (
                 <li key={f.nom} className={`flex flex-col rounded-[1.5rem] p-6 ${f.phare ? 'bg-nuit-900 text-creme' : 'bg-creme ring-1 ring-nuit-900/10'}`}>
                   <p className={`text-sm font-bold uppercase tracking-wider ${f.phare ? 'text-or-300' : 'text-brique-600'}`}>{f.nom}{f.phare ? ' · le plus choisi' : ''}</p>
                   <p className="mt-3 font-display text-4xl">{f.prix}{f.periode ? <span className={`ml-1 font-sans text-sm ${f.phare ? 'text-creme/70' : 'text-ardoise'}`}>/ {f.periode}</span> : null}</p>
                   <p className={`mt-2 text-sm font-semibold ${f.phare ? 'text-creme/90' : 'text-nuit-800'}`}>{f.detail}</p>
-                  <ul className="mt-5 grid flex-1 gap-2 text-sm">
+                  <ul className="mt-5 grid flex-1 content-start gap-2 text-sm">
                     {f.points.map((p) => (
                       <li key={p} className="flex gap-2"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${f.phare ? 'text-or-300' : 'text-teal-700'}`} aria-hidden /> {p}</li>
                     ))}
                   </ul>
-                  <Link prefetch={false} href={STUDIO} className={`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 font-bold ${f.phare ? 'bg-or-400 text-nuit-900 hover:bg-or-300' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
-                    {f.nom === 'Essai' ? 'Commencer' : 'Choisir'}
-                  </Link>
+                  {f.entreprise ? (
+                    <a href={CONTACT_COMMERCIAL} className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brique-600 px-5 text-center font-bold text-creme hover:bg-brique-500">
+                      <Mail className="h-4 w-4 shrink-0" aria-hidden /> Contacter le service commercial
+                    </a>
+                  ) : (
+                    <Link prefetch={false} href={STUDIO} className={`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 font-bold ${f.phare ? 'bg-or-400 text-nuit-900 hover:bg-or-300' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
+                      {f.nom === 'Essai' ? 'Commencer' : 'Choisir'}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
             <p className="mx-auto mt-6 max-w-3xl rounded-2xl bg-creme px-5 py-4 text-center text-sm text-nuit-800">
               <span className="font-bold">Besoin de plus en cours de mois ?</span> Les abonnés Créateur et Pro ajoutent une recharge de {RECHARGE.caracteres} caractères (environ {RECHARGE.minutes} minutes) pour {RECHARGE.prix}, sans changer leur date de fin.
             </p>
-            <p className="mt-4 text-center text-sm text-ardoise">Un projet à grande échelle (opérateur, ministère, campagne nationale) ? Le Pro se cumule : plusieurs achats s’additionnent sur la même période.</p>
+            <p className="mx-auto mt-3 max-w-3xl rounded-2xl bg-creme px-5 py-4 text-center text-sm text-nuit-800">
+              <span className="font-bold">Crédits sur mesure.</span> Achetez le montant de votre choix, à partir de 300 $, au tarif du Pro et avec ses droits, l’API comprise. <Link prefetch={false} href={`${STUDIO}#formules-tts`} className="font-bold underline">Dans le studio</Link>.
+            </p>
+            <p className="mt-4 text-center text-sm text-ardoise">Un projet à grande échelle (opérateur, ministère, campagne nationale) ? <a href={CONTACT_COMMERCIAL} className="font-bold text-nuit-900 underline">Écrivez au service commercial</a>, contact@idolo.com.</p>
           </div>
         </section>
 

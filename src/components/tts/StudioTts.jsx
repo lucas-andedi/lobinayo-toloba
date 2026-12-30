@@ -291,6 +291,8 @@ function Formules({ offres, compte, jetonFrais, apres }) {
   const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState(null);
   const demandeId = useRef(null);
+  // Credits sur mesure : un montant entier en dollars, a partir du minimum.
+  const [montantLibre, setMontantLibre] = useState('');
 
   // Reprise apres le paiement par carte : le prestataire ne ramene pas ici.
   useEffect(() => {
@@ -332,7 +334,12 @@ function Formules({ offres, compte, jetonFrais, apres }) {
       const r = await api('/tts/abonnement/payer', {
         method: 'POST',
         token: await jetonFrais(),
-        body: { formuleId: formule, methode, ...(methode === 'MOBILE_MONEY' ? { telephone } : {}), demandeId: demandeId.current },
+        body: {
+          formuleId: formule, methode,
+          ...(formule === 'sur-mesure' ? { montant: Number(montantLibre) } : {}),
+          ...(methode === 'MOBILE_MONEY' ? { telephone } : {}),
+          demandeId: demandeId.current,
+        },
       });
       try { localStorage.setItem(CLE_PAIEMENT, r.reference); } catch { /* rien */ }
       setSuivi(r);
@@ -346,7 +353,12 @@ function Formules({ offres, compte, jetonFrais, apres }) {
     }
   }
 
-  const choisie = offres.formules.find((f) => f.id === formule);
+  const sm = offres.surMesure;
+  const montantSm = Number(montantLibre);
+  const montantSmValide = !!sm && Number.isInteger(montantSm) && montantSm >= sm.min && montantSm <= sm.max;
+  const choisie = formule === 'sur-mesure'
+    ? (montantSmValide ? { id: 'sur-mesure', prix: montantSm, caracteres: montantSm * sm.caracteresParDollar } : null)
+    : offres.formules.find((f) => f.id === formule);
   return (
     <section id="formules-tts" aria-labelledby="titre-acheter">
       <h2 id="titre-acheter" className="font-display text-2xl font-bold text-nuit-900">Acheter des caractères</h2>
@@ -363,6 +375,24 @@ function Formules({ offres, compte, jetonFrais, apres }) {
           );
         })}
       </div>
+      {sm && (
+        <div className={`mt-3 rounded-2xl p-4 ${formule === 'sur-mesure' ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-900 shadow-soft ring-1 ring-nuit-900/5'}`}>
+          <p className="font-bold">{sm.libelle}, à partir de {sm.min} $</p>
+          <p className="mt-1 text-sm opacity-80">Le montant de votre choix, au tarif du Pro : {nombre(sm.caracteresParDollar)} caractères par dollar, l’API comprise, pendant 30 jours.</p>
+          <div className="mt-3 flex flex-wrap items-end gap-3">
+            <label className="text-sm font-bold">Montant en dollars
+              <input type="number" inputMode="numeric" min={sm.min} max={sm.max} step="1" value={montantLibre}
+                onFocus={() => setFormule('sur-mesure')}
+                onChange={(e) => { setMontantLibre(e.target.value); setFormule('sur-mesure'); demandeId.current = null; }}
+                placeholder={String(sm.min)} className={`${champ} mt-1 w-40 text-nuit-900`} />
+            </label>
+            <p className="pb-3 text-sm" aria-live="polite">
+              {montantSmValide ? `${nombre(montantSm * sm.caracteresParDollar)} caractères, environ ${nombre(Math.round(montantSm * sm.caracteresParDollar / 1000 / 60))} heures`
+                : montantLibre ? `Un montant entier entre ${sm.min} et ${nombre(sm.max)} $.` : ''}
+            </p>
+          </div>
+        </div>
+      )}
       {/* La recharge n'est pas une formule : un complement, reserve aux abonnes. */}
       {offres.formules.filter((f) => f.recharge).map((f) => (
         compte.formule ? (

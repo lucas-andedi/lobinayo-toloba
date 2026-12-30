@@ -168,6 +168,24 @@ export const FORMULES_VITRINE = [
   },
   {
     nom: 'Pro', prix: '50 $', periode: '30 jours', detail: '180 000 caractères, environ 3 heures', phare: true,
-    points: ['Accès par API, clé personnelle', 'Jusqu’à 10 voix clonées', 'Les achats se cumulent'],
+    points: ['Accès par API, clé personnelle', 'API chatbot : traduction et réponses dans les 4 langues', 'Jusqu’à 10 voix clonées', 'Les achats se cumulent'],
+  },
+  {
+    nom: 'Entreprise', prix: 'Sur devis', detail: 'Pour les opérateurs, banques, ministères et grandes ONG', entreprise: true,
+    points: [
+      'Tout ce que comprend Pro',
+      'Volumes de caractères à la mesure de votre trafic',
+      'Chatbot en langues nationales sur WhatsApp, votre site ou votre serveur vocal',
+      'Vocabulaire de votre métier ajouté au traducteur',
+      'Voix de marque créée pour vous, voix clonées en nombre',
+      'Plusieurs comptes et clés d’API pour vos équipes',
+      'Intégration accompagnée par nos ingénieurs',
+      'Facture, bon de commande, paiement par virement',
+      'Assistance prioritaire',
+    ],
   },
 ];
+
+/** Le service commercial : un simple courriel. */
+export const CONTACT_COMMERCIAL = 'mailto:contact@idolo.com?subject=' + encodeURIComponent('Toloba TTS : offre Entreprise')
+  + '&body=' + encodeURIComponent('Bonjour,\n\nNous souhaitons en savoir plus sur l’offre Entreprise de Toloba TTS.\n\nOrganisation :\nUsage prévu (serveur vocal, chatbot, campagne...) :\nLangues :\nVolume estimé par mois :\nTéléphone :\n\nMerci.');

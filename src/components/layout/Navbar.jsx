@@ -184,6 +184,7 @@ const LIENS_TTS = [
   ['/#voix', 'Voix'],
   ['/#usages', 'Usages'],
   ['/#api', 'API'],
+  ['/#chatbot', 'Chatbot'],
   ['/#tarifs', 'Tarifs'],
   ['/voix-de-synthese/studio', 'Studio'],
 ];
