@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Download, KeyRound, Loader2, Mic, Play, Sparkles, Square, Trash2, Upload } from 'lucide-react';
+import { Download, KeyRound, Loader2, Mic, PenLine, Play, Sparkles, Square, Trash2, Upload } from 'lucide-react';
 
 import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
@@ -135,6 +135,57 @@ function Solde({ compte }) {
   );
 }
 
+// La personne decrit sa situation, on lui propose un texte a dire dans la langue
+// choisie. Elle le relit et le corrige dans le champ Texte, puis lance la voix.
+function Rediger({ jetonFrais, langue, auTexte }) {
+  const [demande, setDemande] = useState('');
+  const [longueur, setLongueur] = useState('moyen');
+  const [envoi, setEnvoi] = useState(false);
+  const [reponse, setReponse] = useState(null);
+  const [erreur, setErreur] = useState(null);
+
+  async function rediger() {
+    setEnvoi(true);
+    setErreur(null);
+    try {
+      const r = await api('/tts/rediger', { method: 'POST', token: await jetonFrais(), body: { langue, demande, longueur } });
+      setReponse(r);
+      auTexte(r.texte);
+    } catch (err) {
+      setErreur(err.message);
+    } finally {
+      setEnvoi(false);
+    }
+  }
+
+  return (
+    <div className="rounded-2xl bg-or-50 p-4">
+      <label className="block text-sm font-bold text-nuit-900">Pas encore de texte ? Décrivez votre situation
+        <textarea value={demande} onChange={(e) => setDemande(e.target.value)} rows={2} maxLength={800} className={`${champ} mt-1 font-normal`}
+          placeholder="J'ouvre un salon de coiffure à Matete samedi, je veux une annonce joyeuse pour la radio." />
+      </label>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <select value={longueur} onChange={(e) => setLongueur(e.target.value)} aria-label="Longueur du texte" className={`${champ} w-auto`}>
+          <option value="court">Court, 20 secondes</option>
+          <option value="moyen">Moyen, 45 secondes</option>
+          <option value="long">Long, 1 min 30</option>
+        </select>
+        <button type="button" onClick={rediger} disabled={envoi || demande.trim().length < 8} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-700`}>
+          {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <PenLine className="h-5 w-5" aria-hidden />} Écrire le texte pour moi
+        </button>
+      </div>
+      <p className="mt-2 text-xs text-nuit-700">Le texte proposé ne coûte rien : seule la voix se paie. Relisez-le et corrigez-le avant de le faire dire.</p>
+      {erreur && <p role="alert" className="mt-2 rounded-2xl bg-brique-50 p-3 text-sm text-brique-600">{erreur}</p>}
+      {reponse && langue !== 'francais' && (
+        <details className="mt-3 text-sm text-nuit-700">
+          <summary className="cursor-pointer font-bold text-nuit-900">Le même texte en français{reponse.confiance !== 'haute' ? ' (traduction à relire)' : ''}</summary>
+          <p className="mt-2">{reponse.texteFr}</p>
+        </details>
+      )}
+    </div>
+  );
+}
+
 function Generer({ jetonFrais, compte, clones, apres }) {
   const [langue, setLangue] = useState('lingala');
   const [voix, setVoix] = useState('jeune-femme');
@@ -195,6 +246,7 @@ function Generer({ jetonFrais, compte, clones, apres }) {
             </select>
           </label>
         </div>
+        <Rediger jetonFrais={jetonFrais} langue={langue} auTexte={setTexte} />
         <label className="block text-sm font-bold text-nuit-900">Texte, écrit dans la langue choisie
           <textarea value={texte} onChange={(e) => setTexte(e.target.value)} rows={6} maxLength={5000} className={`${champ} mt-1 font-normal`} placeholder="Mbote na bino. Bozala na moto ya malamu." />
         </label>
