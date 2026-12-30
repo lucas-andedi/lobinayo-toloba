@@ -11,6 +11,12 @@
 // mot du dictionnaire et les phrases du cours les plus proches.
 //
 // L'adresse reprend la demande (?de=&vers=&t=) : on peut partager un lien.
+//
+// COMPTE PRO : le modele est reserve au compte Pro, avec 3 essais offerts par
+// mois (fonction 'traducteur-toloba'). Pour ne pas bruler ces essais a chaque
+// pause de frappe, la traduction automatique ne part, hors Pro, que sur un
+// geste (bouton Traduire, Ctrl+Entree) ; les phrases du cours et le mot a mot
+// restent instantanes et gratuits. Un refus 402 affiche AvisPro.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -19,6 +25,7 @@ import { ArrowLeftRight, BookOpen, Check, Copy, History, Loader2, PenLine, Rotat
 
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
+import { AvisPro, EssaisRestants, essaisDe, estRefusPro } from '@/components/pro/AvisPro';
 import { LANGUES } from '@/lib/langues/langues';
 import { normaliser } from '@/lib/langues/exercices';
 import { analyser, indexerDictionnaire, indexerPhrases, lienMot, MAX_TEXTE, nationalesDe } from '@/lib/langues/traducteur';
@@ -350,6 +357,16 @@ export function Traducteur({ ouvertes = [] }) {
   const [texte, setTexte] = useState(() => String(params.get('t') || '').slice(0, MAX_TEXTE));
   const [etat, setEtat] = useState({ phase: 'vide' });
   const [historique, setHistorique] = useState([]);
+  const { jetonFrais, licencesActives, pro, essaisIA } = useAuth();
+  // Essais offerts restants (en-tete X-Essais-Restants), sinon ceux lus par
+  // /acces/moi au chargement.
+  const [essais, setEssais] = useState(null);
+  const essaisAffiches = essais ?? essaisIA?.['traducteur-toloba'] ?? null;
+  // Hors Pro, licences ouvertes : pas d'appel au modele sans geste. Une
+  // reference, pour ne pas recreer lancer (et relancer l'effet) a chaque
+  // lecture du niveau.
+  const surGeste = useRef(false);
+  surGeste.current = licencesActives && !pro;
 
   const derniere = useRef(null);
   const numero = useRef(0);
@@ -365,7 +382,7 @@ export function Traducteur({ ouvertes = [] }) {
     });
   }, []);
 
-  const lancer = useCallback(async (d, { force = false } = {}) => {
+  const lancer = useCallback(async (d, { force = false, auto = false } = {}) => {
     clearTimeout(minuteur.current);
     const t = d.texte.trim();
     const cle = `${d.de}|${d.vers}|${t}`;
@@ -410,9 +427,21 @@ export function Traducteur({ ouvertes = [] }) {
       return;
     }
 
+    if (auto && surGeste.current) {
+      // Rien n'est parti : le prochain geste doit pouvoir lancer cette demande.
+      derniere.current = null;
+      setEtat({ phase: 'a-lancer', demande, analyse });
+      return;
+    }
+
     try {
       const r = await api('/langues/traduire', {
         method: 'POST',
+        token: await jetonFrais(),
+        surReponse: (res) => {
+          const k = essaisDe(res);
+          if (k !== null) setEssais(k);
+        },
         body: {
           ...demande,
           ...(analyse.glossaire.length ? { glossaire: analyse.glossaire } : {}),
@@ -427,7 +456,10 @@ export function Traducteur({ ouvertes = [] }) {
       if (n !== numero.current) return;
       // Une demande qui a echoue peut se refaire telle quelle.
       derniere.current = null;
-      if (e?.code === 'MODELE_INDISPONIBLE' || e?.status === 503) {
+      if (estRefusPro(e)) {
+        if (e.code === 'PRO_REQUIS') setEssais(0);
+        setEtat({ phase: 'pro', demande, analyse, refus: e });
+      } else if (e?.code === 'MODELE_INDISPONIBLE' || e?.status === 503) {
         setEtat({ phase: 'indisponible', demande, analyse });
       } else {
         const message = e?.status === 429
@@ -438,12 +470,12 @@ export function Traducteur({ ouvertes = [] }) {
         setEtat({ phase: 'erreur', demande, analyse, message });
       }
     }
-  }, [memoriser]);
+  }, [memoriser, jetonFrais]);
 
   // La traduction part apres une pause de frappe.
   useEffect(() => {
     clearTimeout(minuteur.current);
-    minuteur.current = setTimeout(() => lancer({ de, vers, texte }), texte.trim() ? PAUSE_FRAPPE : 0);
+    minuteur.current = setTimeout(() => lancer({ de, vers, texte }, { auto: true }), texte.trim() ? PAUSE_FRAPPE : 0);
     return () => clearTimeout(minuteur.current);
   }, [de, vers, texte, lancer]);
 
@@ -600,6 +632,16 @@ export function Traducteur({ ouvertes = [] }) {
               </button>
             </div>
           )}
+          {phase === 'a-lancer' && (
+            <div className="mt-4">
+              <p className="text-lg text-ardoise">Appuie sur Traduire pour lancer la traduction automatique.</p>
+              <EssaisRestants n={essaisAffiches} className="mt-2" />
+            </div>
+          )}
+          {phase === 'pro' && (
+            <AvisPro className="mt-3" retour="/traduire" message={etat.refus?.code === 'CONNEXION_REQUISE' ? etat.refus.message : undefined} />
+          )}
+          {phase === 'pret' && resultat?.source === 'api' && essais !== null && <EssaisRestants n={essais} className="mt-4" />}
           {phase === 'erreur' && (
             <div className="mt-3">
               <p role="alert" className="font-semibold text-brique-600">{etat.message}</p>

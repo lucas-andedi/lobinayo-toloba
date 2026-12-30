@@ -42,10 +42,12 @@ export class ApiError extends Error {
 /**
  * Appel API générique.
  * @param {string} path  ex: "/filieres"
- * @param {object} opts  { method, body, token, next, cache }
+ * @param {object} opts  { method, body, token, next, cache, surReponse }
+ *   surReponse(res) : appelee avec la reponse brute, succes ou refus, pour
+ *   lire un en-tete (X-Essais-Restants des essais offerts du compte Pro).
  */
 export async function api(path, opts = {}) {
-  const { method = 'GET', body, token, next, cache, headers = {} } = opts;
+  const { method = 'GET', body, token, next, cache, headers = {}, surReponse } = opts;
   const res = await fetch(`${BASE}/api${path}`, {
     method,
     headers: {
@@ -59,6 +61,13 @@ export async function api(path, opts = {}) {
     ...(cache ? { cache } : {}),
   });
 
+  if (typeof surReponse === 'function') {
+    try {
+      surReponse(res);
+    } catch {
+      // un lecteur d'en-tete ne doit jamais casser l'appel
+    }
+  }
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     if (res.status === 401 && token) signalerSessionExpiree(path);

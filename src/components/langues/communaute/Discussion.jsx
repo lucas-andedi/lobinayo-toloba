@@ -5,6 +5,7 @@ import { Send } from 'lucide-react';
 
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
+import { AvisPro, EssaisRestants, essaisDe, estRefusPro } from '@/components/pro/AvisPro';
 
 export const SCENARIOS = [
   { cle: 'presentation', nom: 'Faire connaissance', debut: 'Présente-toi : ton prénom, d’où tu viens.' },
@@ -29,6 +30,10 @@ export function Discussion({ langue, nom, glossaire }) {
   const [texte, setTexte] = useState('');
   const [attente, setAttente] = useState(false);
   const [erreur, setErreur] = useState('');
+  // Compte Pro : le refus (402) remplace l'erreur ; les essais offerts
+  // restants viennent de l'en-tete X-Essais-Restants.
+  const [refusPro, setRefusPro] = useState(null);
+  const [essais, setEssais] = useState(null);
   const [voirFr, setVoirFr] = useState({});
   const bas = useRef(null);
   useEffect(() => { bas.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [fil, attente]);
@@ -65,10 +70,15 @@ export function Discussion({ langue, nom, glossaire }) {
     setTexte('');
     setAttente(true);
     setErreur('');
+    setRefusPro(null);
     try {
       const { data } = await api('/langues/discussion', {
         method: 'POST',
         token: await jetonFrais(),
+        surReponse: (res) => {
+          const n = essaisDe(res);
+          if (n !== null) setEssais(n);
+        },
         body: { langue, scenario: scenario.cle, glossaire, messages: nouveau.slice(-20).map(({ role, content }) => ({ role, content })) },
       });
       setFil((f) => {
@@ -78,7 +88,10 @@ export function Discussion({ langue, nom, glossaire }) {
         return [...g, { role: 'assistant', content: data.reponse, traduction: data.traduction }];
       });
     } catch (e) {
-      setErreur(e.message);
+      if (estRefusPro(e)) {
+        setRefusPro(e);
+        if (e.code === 'PRO_REQUIS') setEssais(null);
+      } else setErreur(e.message);
     }
     setAttente(false);
   };
@@ -109,10 +122,12 @@ export function Discussion({ langue, nom, glossaire }) {
         <div ref={bas} />
       </div>
       {erreur && <p className="mt-2 rounded-2xl bg-or-50 px-4 py-2 text-sm text-nuit-800" role="alert">{erreur}</p>}
+      {refusPro && <AvisPro className="mt-2" retour={`/${langue}/discuter`} message={refusPro.code === 'CONNEXION_REQUISE' ? refusPro.message : undefined} />}
       <form onSubmit={envoyer} className="sticky bottom-3 mt-3 flex gap-2 rounded-3xl bg-paper p-2 shadow-card ring-1 ring-nuit-900/10">
         <input value={texte} onChange={(e) => setTexte(e.target.value)} maxLength={500} lang="x-cible" placeholder={`Écris en ${nom.toLowerCase()}…`} className="min-h-[48px] flex-1 bg-transparent px-3 text-lg focus:outline-none" autoComplete="off" />
         <button type="submit" disabled={attente || !texte.trim()} className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500 text-white disabled:opacity-40" aria-label="Envoyer"><Send className="h-5 w-5" aria-hidden /></button>
       </form>
+      <EssaisRestants n={essais} className="mt-2 text-center" />
       <p className="mt-2 text-center text-xs text-ardoise">Les réponses viennent d’un modèle automatique : elles peuvent contenir des erreurs.</p>
     </div>
   );

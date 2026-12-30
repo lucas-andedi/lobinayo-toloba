@@ -236,6 +236,15 @@ export function AuthProvider({ children }) {
       jetonFrais,
       acces,
       accesPret: acces !== null,
+      /*
+       * COMPTE PRO (licence individuelle). Tant que licencesActives est faux,
+       * rien de ce qui touche au Pro ne s'affiche. essaisIA : les essais
+       * offerts restants ce mois-ci, par fonction ({ 'tuteur-toloba': 2 }),
+       * ou null (Pro, ou interrupteur ferme).
+       */
+      licencesActives: acces?.licencesActives === true,
+      pro: acces?.pro === true,
+      essaisIA: acces?.essaisIA ?? null,
       /**
        * Relit le niveau (apres un paiement, par exemple).
        *
