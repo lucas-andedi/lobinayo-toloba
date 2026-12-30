@@ -42,9 +42,14 @@ function contexte() {
 /** Charge les sons en memoire (une fois). A appeler a l'ouverture d'une lecon ou d'un jeu. */
 export function prechargerSons() {
   if (typeof window === 'undefined' || charge) return charge;
+  // Decodage dans un contexte HORS LIGNE : creer le vrai AudioContext avant
+  // tout geste du visiteur fait avertir le navigateur (lecture automatique
+  // bloquee). Un AudioBuffer ne depend pas du contexte qui l'a decode : celui
+  // du premier son joue, cree pendant le clic, le lira tel quel.
   let c;
   try {
-    c = contexte();
+    const Hors = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    c = Hors ? new Hors(1, 1, 44100) : contexte();
   } catch {
     return null;
   }
