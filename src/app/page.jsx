@@ -234,36 +234,62 @@ export default function AccueilTts() {
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
             <Titre sur="Tarifs" id="titre-tarifs" centre>Payez ce que vous faites parler</Titre>
             <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-nuit-700">Sans engagement : chaque formule vaut 30 jours. Mobile money ou carte.</p>
-            <ul className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {FORMULES_VITRINE.map((f) => (
-                <li key={f.nom} className={`flex flex-col rounded-[1.5rem] p-6 ${f.phare ? 'bg-nuit-900 text-creme' : 'bg-creme ring-1 ring-nuit-900/10'}`}>
-                  <p className={`text-sm font-bold uppercase tracking-wider ${f.phare ? 'text-or-300' : 'text-brique-600'}`}>{f.nom}{f.phare ? ' · le plus choisi' : ''}</p>
-                  <p className="mt-3 font-display text-4xl">{f.prix}{f.periode ? <span className={`ml-1 font-sans text-sm ${f.phare ? 'text-creme/70' : 'text-ardoise'}`}>/ {f.periode}</span> : null}</p>
-                  <p className={`mt-2 text-sm font-semibold ${f.phare ? 'text-creme/90' : 'text-nuit-800'}`}>{f.detail}</p>
-                  <ul className="mt-5 grid flex-1 content-start gap-2 text-sm">
-                    {f.points.map((p) => (
-                      <li key={p} className="flex gap-2"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${f.phare ? 'text-or-300' : 'text-teal-700'}`} aria-hidden /> {p}</li>
-                    ))}
-                  </ul>
-                  {f.entreprise ? (
-                    <a href={CONTACT_COMMERCIAL} className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brique-600 px-5 text-center font-bold text-creme hover:bg-brique-500">
-                      <Mail className="h-4 w-4 shrink-0" aria-hidden /> Contacter le service commercial
-                    </a>
-                  ) : (
-                    <Link prefetch={false} href={STUDIO} className={`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 font-bold ${f.phare ? 'bg-or-400 text-nuit-900 hover:bg-or-300' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
-                      {f.nom === 'Essai' ? 'Commencer' : 'Choisir'}
-                    </Link>
+
+            <ul className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3 md:items-stretch">
+              {FORMULES_VITRINE.filter((f) => !f.entreprise).map((f) => (
+                <li key={f.nom} className={`relative flex flex-col rounded-[1.75rem] p-7 ${f.phare ? 'bg-nuit-900 text-creme shadow-card ring-2 ring-or-400 md:-my-3 md:py-10' : 'bg-creme ring-1 ring-nuit-900/10'}`}>
+                  {f.phare && (
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-or-400 px-4 py-1 text-xs font-bold uppercase tracking-wider text-nuit-900">Le plus choisi</span>
                   )}
+                  <h3 className={`text-2xl ${f.phare ? 'text-creme' : ''}`}>{f.nom}</h3>
+                  <p className={`mt-1 min-h-[2.5rem] text-sm leading-snug ${f.phare ? 'text-creme/75' : 'text-ardoise'}`}>{f.accroche}</p>
+                  <p className="mt-5 flex items-baseline gap-1.5">
+                    <span className="font-display text-5xl leading-none">{f.prix}</span>
+                    {f.periode ? <span className={`text-sm ${f.phare ? 'text-creme/70' : 'text-ardoise'}`}>/ {f.periode}</span> : null}
+                  </p>
+                  <p className={`mt-4 rounded-xl px-3 py-2 text-sm font-semibold ${f.phare ? 'bg-creme/10 text-creme' : 'bg-sable/60 text-nuit-800'}`}>{f.detail}</p>
+                  <Link prefetch={false} href={STUDIO} className={`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 font-bold transition ${f.phare ? 'bg-or-400 text-nuit-900 hover:bg-or-300' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
+                    {f.nom === 'Essai' ? 'Commencer gratuitement' : `Choisir ${f.nom}`}
+                  </Link>
+                  <div className={`mt-7 border-t pt-6 ${f.phare ? 'border-creme/15' : 'border-nuit-900/10'}`}>
+                    {f.plus && <p className={`text-xs font-bold uppercase tracking-wider ${f.phare ? 'text-or-300' : 'text-brique-600'}`}>{f.plus}</p>}
+                    <ul className={`grid gap-3 text-sm ${f.plus ? 'mt-3' : ''}`}>
+                      {f.points.map((p) => (
+                        <li key={p} className="flex gap-2.5"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${f.phare ? 'text-or-300' : 'text-teal-700'}`} aria-hidden /> {p}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </li>
               ))}
             </ul>
-            <p className="mx-auto mt-6 max-w-3xl rounded-2xl bg-creme px-5 py-4 text-center text-sm text-nuit-800">
-              <span className="font-bold">Besoin de plus en cours de mois ?</span> Les abonnés Créateur et Pro ajoutent une recharge de {RECHARGE.caracteres} caractères (environ {RECHARGE.minutes} minutes) pour {RECHARGE.prix}, sans changer leur date de fin.
-            </p>
-            <p className="mx-auto mt-3 max-w-3xl rounded-2xl bg-creme px-5 py-4 text-center text-sm text-nuit-800">
-              <span className="font-bold">Crédits sur mesure.</span> Achetez le montant de votre choix, dès 5 $ : 5, 10, 20, 50, 100 $ ou davantage. À partir de 50 $, le tarif et les droits du Pro, l’API comprise. <Link prefetch={false} href={`${STUDIO}#formules-tts`} className="font-bold underline">Dans le studio</Link>.
-            </p>
-            <p className="mt-4 text-center text-sm text-ardoise">Un projet à grande échelle (opérateur, ministère, campagne nationale) ? <a href={CONTACT_COMMERCIAL} className="font-bold text-nuit-900 underline">Écrivez au service commercial</a>, contact@idolo.com.</p>
+
+            {FORMULES_VITRINE.filter((f) => f.entreprise).map((f) => (
+              <div key={f.nom} className="mx-auto mt-10 grid max-w-5xl gap-8 rounded-[1.75rem] bg-sable/50 p-7 sm:p-9 lg:grid-cols-[0.9fr_1.4fr] lg:items-center">
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-wider text-brique-600">{f.nom}</p>
+                  <h3 className="mt-2 text-3xl">{f.prix}</h3>
+                  <p className="mt-3 text-nuit-800">{f.accroche}</p>
+                  <p className="mt-2 text-sm text-ardoise">{f.detail}.</p>
+                  <a href={CONTACT_COMMERCIAL} className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brique-600 px-6 font-bold text-creme hover:bg-brique-500">
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden /> Parler à notre équipe
+                  </a>
+                </div>
+                <ul className="grid gap-x-6 gap-y-3 text-sm text-nuit-800 sm:grid-cols-2">
+                  {f.points.map((p) => (
+                    <li key={p} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" aria-hidden /> {p}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <div className="mx-auto mt-6 grid max-w-5xl gap-4 sm:grid-cols-2">
+              <p className="rounded-2xl bg-creme px-5 py-4 text-sm leading-relaxed text-nuit-800">
+                <span className="font-bold">Besoin de plus en cours de mois ?</span> Les abonnés Créateur et Pro ajoutent une recharge de {RECHARGE.caracteres} caractères (environ {RECHARGE.minutes} minutes) pour {RECHARGE.prix}, sans changer leur date de fin.
+              </p>
+              <p className="rounded-2xl bg-creme px-5 py-4 text-sm leading-relaxed text-nuit-800">
+                <span className="font-bold">Crédits sur mesure.</span> Le montant de votre choix, dès 5 $. À partir de 50 $, le tarif et les droits du Pro, l’API comprise. <Link prefetch={false} href={`${STUDIO}#formules-tts`} className="font-bold underline">Dans le studio</Link>.
+              </p>
+            </div>
           </div>
         </section>
 

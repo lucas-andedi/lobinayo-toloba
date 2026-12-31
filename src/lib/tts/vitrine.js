@@ -161,21 +161,23 @@ export const ESSAI = { caracteres: 2000 };
 export const RECHARGE = { prix: '10 $', caracteres: '20 000', minutes: 20 };
 export const FORMULES_VITRINE = [
   {
-    nom: 'Essai', prix: 'Gratuit', detail: '2 000 caractères, environ 2 minutes',
+    nom: 'Essai', prix: 'Gratuit', detail: '2 000 caractères, environ 2 minutes', accroche: 'Pour découvrir les voix',
     points: ['À utiliser comme vous voulez', 'Les 4 langues et le français, les 18 voix, les 8 émotions', 'Sans carte ni engagement'],
   },
   {
-    nom: 'Créateur', prix: '10 $', periode: '30 jours', detail: '30 000 caractères, environ 30 minutes',
+    nom: 'Créateur', prix: '10 $', periode: '30 jours', detail: '30 000 caractères, environ 30 minutes', accroche: 'Pour les créateurs et les petites structures',
+    plus: 'Tout l’essai, et :',
     points: ['Usage commercial', 'Jusqu’à 3 voix clonées', 'Téléchargement MP3, historique'],
   },
   {
-    nom: 'Pro', prix: '50 $', periode: '30 jours', detail: '180 000 caractères, environ 3 heures', phare: true,
+    nom: 'Pro', prix: '50 $', periode: '30 jours', detail: '180 000 caractères, environ 3 heures', phare: true, accroche: 'Pour intégrer Toloba à vos services',
+    plus: 'Tout Créateur, et :',
     points: ['Accès par API, clé personnelle', 'API chatbot : traduction et réponses dans les 4 langues', 'Jusqu’à 10 voix clonées', 'Les achats se cumulent'],
   },
   {
     nom: 'Entreprise', prix: 'Sur devis', detail: 'Pour les opérateurs, banques, ministères et grandes ONG', entreprise: true,
+    accroche: 'Toloba à l’échelle de votre organisation : tout ce que comprend Pro, et un accompagnement sur mesure.',
     points: [
-      'Tout ce que comprend Pro',
       'Volumes de caractères à la mesure de votre trafic',
       'Chatbot en langues nationales sur WhatsApp, votre site ou votre serveur vocal',
       'Vocabulaire de votre métier ajouté au traducteur',
