@@ -115,19 +115,6 @@ export default function AccueilTts() {
           </section>
         
 
-        {/* ------------------------------------------------ Chiffres */}
-        <section aria-label="En bref" className="bg-paper">
-          <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
-            {[['4', 'langues nationales'], ['18', 'voix, de l’enfant à l’aîné'], ['8', 'émotions'], ['30 s', 'pour cloner votre voix']].map(([n, t]) => (
-              <div key={t}>
-                <dt className="sr-only">{t}</dt>
-                <dd className="font-display text-4xl text-nuit-900">{n}</dd>
-                <dd className="mt-1 text-sm text-ardoise">{t}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
         {/* ------------------------------------------------ La video */}
         <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-16 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center" aria-labelledby="titre-video">
           <div>
