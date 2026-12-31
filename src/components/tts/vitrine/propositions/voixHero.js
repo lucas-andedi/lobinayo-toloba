@@ -34,7 +34,7 @@ export const VOIX_RADIO = [
 /** La rue : le marche, le prix, le chemin. */
 export const VOIX_RUE = [
   { langue: 'lingala', nom: 'Lingala', voix: 'Vendeuse', vox: 'jeune-femme', emotion: 'joie', src: src('rue', 'lingala'),
-    texte: 'Malamu! Nakotekela yo masangu mpe?', fr: 'Très bien ! Je te vends du maïs aussi ?',
+    texte: 'Nkama minei. Ezali ntalo malamu.', fr: 'Quatre cents. C’est un bon prix.',
     perso: { nom: 'Mama Bolingo', age: 'adulte', genre: 'f', tenue: 'pagne', peau: 'ebene', coiffure: 'foulard', pose: 'parle', regard: 'droite' } },
   { langue: 'kiswahili', nom: 'Kiswahili', voix: 'Client', vox: 'jeune-homme', emotion: 'surprise', src: src('rue', 'kiswahili'),
     texte: 'Bei yake ni ngapi? Ni gali mno!', fr: 'Combien coûte-t-elle ? C’est trop cher !',
