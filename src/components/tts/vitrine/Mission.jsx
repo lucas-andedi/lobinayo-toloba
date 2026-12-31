@@ -22,7 +22,7 @@ const MISSION = [
   {
     icone: Mic,
     titre: 'Des données faites ici',
-    texte: 'Les voix et les phrases viennent de locuteurs congolais, payés pour chaque heure enregistrée, pour que la machine parle comme on parle vraiment.',
+    texte: 'Les voix et les phrases viennent de locuteurs congolais, rémunérés pour leur travail, pour que la machine parle comme on parle vraiment.',
   },
 ];
 

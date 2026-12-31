@@ -7,6 +7,8 @@ import { LecteurProvider, Onde, useLecteur } from '@/components/tts/vitrine/Lect
 import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { PHRASES_GALERIE } from '@/lib/tts/vitrine';
+import { TraduireDocument } from '@/components/tts/TraduireDocument';
+import { Transcrire } from '@/components/tts/Transcrire';
 
 /**
  * LE STUDIO DE TOLOBA TTS. Libre-service complet : on cree son compte
@@ -118,6 +120,8 @@ export function StudioTts() {
         )}
         <Solde compte={etat.compte} />
         <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
+        <TraduireDocument jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />
+        <Transcrire jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />
         <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} />
         <MaVoix clones={etat.voixClonees || []} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />
         <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />

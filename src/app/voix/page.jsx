@@ -47,6 +47,9 @@ export default function PageVoix() {
             <a href="#formulaire" className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300">
               <Mic className="h-4 w-4" aria-hidden /> Je me propose
             </a>
+            <p className="mt-4 text-sm text-creme/75">
+              Quelques minutes seulement ? <Link prefetch={false} href="/voix/donner" className="font-bold text-or-300 underline">Donnez votre voix bénévolement</Link> : lisez quelques phrases, ou validez celles des autres.
+            </p>
           </div>
           <div className="self-center rounded-3xl bg-creme/[0.06] p-5 ring-1 ring-creme/10">
             <p className="text-xs font-bold uppercase tracking-wider text-or-300">Dans chaque langue, nous cherchons</p>
