@@ -71,14 +71,27 @@ export function StudioTts() {
     if (user) charger();
   }, [user, charger]);
 
-  // Tant qu'une demande attend, on relit toutes les 4 secondes.
-  const enCours = etat?.generations?.some((g) => g.statut === 'EN_ATTENTE' || g.statut === 'EN_COURS')
-    || etat?.voixClonees?.some((v) => v.statut === 'A_VERIFIER' || v.statut === 'EN_COURS');
+  // Tant qu'une demande attend, on relit l'etat : toutes les 3 secondes, 5 si la machine est
+  // eteinte, et rien quand l'onglet est cache (on relit des son retour). React ne remplace que ce
+  // qui change : ni rechargement visible, ni saut de defilement.
+  const enPreparation = (etat?.generations || []).filter((g) => g.statut === 'EN_ATTENTE' || g.statut === 'EN_COURS').length;
+  const enCours = enPreparation > 0 || etat?.voixClonees?.some((v) => v.statut === 'A_VERIFIER' || v.statut === 'EN_COURS');
+  const delaiRelecture = etat?.machine === false ? 5000 : 3000;
   useEffect(() => {
     if (!enCours) return undefined;
-    const t = setInterval(charger, 4000);
-    return () => clearInterval(t);
-  }, [enCours, charger]);
+    const t = setInterval(() => { if (!document.hidden) charger(); }, delaiRelecture);
+    const auRetour = () => { if (!document.hidden) charger(); };
+    document.addEventListener('visibilitychange', auRetour);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', auRetour); };
+  }, [enCours, delaiRelecture, charger]);
+
+  // Le titre de l'onglet compte les voix en preparation : « (2) Studio… ».
+  const titreOrigine = useRef(null);
+  useEffect(() => {
+    if (titreOrigine.current === null) titreOrigine.current = document.title.replace(/^\(\d+\) /, '');
+    document.title = enPreparation ? `(${enPreparation}) ${titreOrigine.current}` : titreOrigine.current;
+  }, [enPreparation]);
+  useEffect(() => () => { if (titreOrigine.current !== null) document.title = titreOrigine.current; }, []);
 
   if (loading) return <Attente />;
   if (!user) {
@@ -98,14 +111,14 @@ export function StudioTts() {
   return (
     <LecteurProvider>
       <div className="space-y-8">
-        {etat.machine === false && (
+        {etat.machine === false && !etat.veilleur && (
           <p role="status" className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800">
             La machine qui fabrique les voix est à l’arrêt pour le moment. Vos demandes attendent dans la file et partiront dès son retour ; les achats sont suspendus d’ici là.
           </p>
         )}
         <Solde compte={etat.compte} />
         <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
-        <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} />
+        <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} />
         <MaVoix clones={etat.voixClonees || []} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />
         <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />
         {etat.compte.api && <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />}
@@ -526,8 +539,9 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
       if (t.analyse !== tons) setTons(t.analyse);
       await api('/tts/generations', { method: 'POST', token: await jetonFrais(), body: corpsGeneration({ langue, voix, emotion, texte, texteVoix: t.texteVoix }) });
       setTexte('');
-      setMessage({ ok: true, texte: 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.' });
+      setMessage({ ok: true, texte: 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.', suivre: true });
       await apres();
+      allerAuxVoix();
     } catch (err) {
       setMessage({ ok: false, texte: err.message });
       if (err instanceof ApiError && err.code === 'SOLDE_INSUFFISANT') document.getElementById('formules-tts')?.scrollIntoView({ behavior: 'smooth' });
@@ -564,7 +578,7 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
           {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />} Faire parler
         </button>
       </div>
-      {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}</p>}
+      {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}{message.suivre && <> <a href="#titre-historique" className="font-bold underline underline-offset-4">Suivre mes voix</a></>}</p>}
     </form>
   );
 }
@@ -682,8 +696,9 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
       setEnvoi(false);
     }
     if (envoyees) {
-      setMessage({ ok: true, texte: envoyees > 1 ? `${envoyees} demandes envoyées : les voix apparaissent ci-dessous dès qu’elles sont prêtes.` : 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.' });
+      setMessage({ ok: true, texte: envoyees > 1 ? `${envoyees} demandes envoyées : les voix apparaissent ci-dessous dès qu’elles sont prêtes.` : 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.', suivre: true });
       await apres();
+      allerAuxVoix();
     }
   }
 
@@ -843,30 +858,145 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
               {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />} {libelleGenerer}
             </button>
           </div>
-          {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}</p>}
+          {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}{message.suivre && <> <a href="#titre-historique" className="font-bold underline underline-offset-4">Suivre mes voix</a></>}</p>}
         </div>
       )}
     </div>
   );
 }
 
-function Historique({ generations, clones, jetonFrais }) {
+// =====================================================================
+//  Vos voix : l'historique, avec le suivi des demandes en cours
+// =====================================================================
+
+const enPrepa = (g) => g.statut === 'EN_ATTENTE' || g.statut === 'EN_COURS';
+const reduitMouvement = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Une duree dite simplement : « quelques secondes », « environ 40 s », « environ 2 min ». */
+function dureeSimple(s) {
+  const n = Math.max(0, Math.round(Number(s) || 0));
+  if (n < 10) return 'quelques secondes';
+  if (n < 55) return `environ ${Math.round(n / 5) * 5} s`;
+  if (n < 90) return 'environ 1 min';
+  return `environ ${Math.round(n / 60)} min`;
+}
+const rang = (p) => (p === 1 ? '1re' : `${p}e`);
+
+/** Apres « Générer » : on descend doucement jusqu'aux voix, une fois la liste a jour. */
+function allerAuxVoix() {
+  requestAnimationFrame(() => document.getElementById('titre-historique')?.scrollIntoView({ behavior: reduitMouvement() ? 'auto' : 'smooth', block: 'start' }));
+}
+
+function Historique({ generations, clones, jetonFrais, machine, demarrage = false }) {
   if (!generations.length) return null;
+  const ouvertes = generations.filter(enPrepa);
+  const fabrication = ouvertes.filter((g) => g.statut === 'EN_COURS').length;
+  const file = ouvertes.length - fabrication;
   return (
-    <section aria-labelledby="titre-historique">
-      <h2 id="titre-historique" className="font-display text-2xl font-bold text-nuit-900">Vos voix</h2>
+    <section aria-labelledby="titre-historique" className="scroll-mt-24">
+      <h2 id="titre-historique" className="scroll-mt-24 font-display text-2xl font-bold text-nuit-900">Vos voix</h2>
       <p className="mt-1 text-sm text-nuit-700">Les fichiers sont gardés 30 jours : téléchargez ceux que vous voulez conserver.</p>
+      {ouvertes.length > 1 && (
+        <p className="mt-3 rounded-2xl bg-nuit-50 p-3 text-sm font-bold text-nuit-900">
+          {ouvertes.length} voix en préparation
+          {machine
+            ? ` : ${[fabrication ? `${fabrication} en fabrication` : '', file ? `${file} dans la file` : ''].filter(Boolean).join(', ')}`
+            : ' : elles partiront dès le retour de la machine des voix'}
+        </p>
+      )}
       <ul className="mt-4 space-y-3">
-        {generations.map((g) => <Ligne key={g.id} g={g} clones={clones} jetonFrais={jetonFrais} />)}
+        {generations.map((g) => <Ligne key={g.id} g={g} clones={clones} jetonFrais={jetonFrais} machine={machine} demarrage={demarrage} />)}
       </ul>
     </section>
   );
 }
 
-function Ligne({ g, clones, jetonFrais }) {
+/**
+ * Pendant la fabrication, la barre avance doucement entre deux relectures :
+ * de la progression donnee par l'API vers la fin, au rythme du temps restant
+ * estime, sans jamais depasser 95 % ni reculer.
+ */
+function useProgression(g) {
+  const [maintenant, setMaintenant] = useState(() => Date.now());
+  const repere = useRef({ cle: null, depart: 0, p0: 0, reste: 0 });
+  const affiche = useRef(0);
+  const actif = g.statut === 'EN_COURS';
+  const cle = `${g.progression}|${g.resteSecondes}`;
+  if (actif && repere.current.cle !== cle) {
+    repere.current = { cle, depart: Date.now(), p0: Math.max(Number(g.progression) || 0.03, affiche.current), reste: Math.max(2, Number(g.resteSecondes) || 10) };
+  }
+  useEffect(() => {
+    if (!actif) return undefined;
+    const t = setInterval(() => setMaintenant(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [actif]);
+  if (!actif) return { p: 0, reste: 0 };
+  const r = repere.current;
+  const ecoule = Math.max(0, (maintenant - r.depart) / 1000);
+  const p = Math.min(0.95, Math.max(affiche.current, r.p0 + (0.95 - r.p0) * Math.min(1, ecoule / r.reste)));
+  affiche.current = p;
+  return { p, reste: Math.max(0, r.reste - ecoule) };
+}
+
+function Suivi({ g, machine, demarrage = false }) {
+  const { p, reste } = useProgression(g);
+  if (!machine && demarrage) {
+    return (
+      <p className="mt-3 rounded-2xl bg-or-50 px-4 py-3 text-sm text-nuit-800">
+        La machine des voix démarre : votre voix sera prête dans une à deux minutes.
+      </p>
+    );
+  }
+  if (!machine) {
+    return (
+      <p className="mt-3 rounded-2xl bg-or-50 p-3 text-sm text-nuit-800">
+        La machine des voix est éteinte pour le moment. Votre demande est gardée et partira dès son retour ; rien n’est perdu.
+      </p>
+    );
+  }
+  if (g.statut === 'EN_COURS') {
+    const pct = Math.round(p * 100);
+    return (
+      <div className="mt-3">
+        <p className="text-sm text-nuit-800"><span className="font-bold text-nuit-900">Fabrication de la voix…</span> {dureeSimple(reste)}</p>
+        <div role="progressbar" aria-label="Fabrication de la voix" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={`${pct} %, ${dureeSimple(reste)}`}
+          className="mt-2 h-1.5 overflow-hidden rounded-full bg-nuit-900/10">
+          <div className="h-full rounded-full bg-brique-600 transition-[width] duration-300 ease-linear motion-reduce:transition-none" style={{ width: `${pct}%` }} />
+        </div>
+      </div>
+    );
+  }
+  const position = Number(g.position) || 0;
+  return (
+    <div className="mt-3">
+      <p className="text-sm text-nuit-800">
+        {position === 1
+          ? <><span className="font-bold text-nuit-900">C’est la prochaine.</span>{g.attenteSecondes ? ` Prête dans ${dureeSimple(g.attenteSecondes)}.` : ''}</>
+          : <><span className="font-bold text-nuit-900">Dans la file{position ? ` : ${rang(position)}` : ''}</span>{g.attenteSecondes ? `, ${dureeSimple(g.attenteSecondes)}` : ''}</>}
+      </p>
+      <div role="progressbar" aria-label="En attente dans la file" aria-valuetext="En attente" className="mt-2 h-1.5 overflow-hidden rounded-full bg-nuit-900/10">
+        <div className="h-full w-1/3 rounded-full bg-nuit-900/40 animate-file motion-reduce:animate-none motion-reduce:w-full motion-reduce:bg-nuit-900/15" />
+      </div>
+    </div>
+  );
+}
+
+function Ligne({ g, clones, jetonFrais, machine, demarrage = false }) {
   const [url, setUrl] = useState(null);
   const [charge, setCharge] = useState(false);
+  const [annonce, setAnnonce] = useState('');
+  const statutAvant = useRef(g.statut);
   useEffect(() => () => url && URL.revokeObjectURL(url), [url]);
+
+  const langue = LANGUES.find(([v]) => v === g.langue)?.[1] ?? g.langue;
+  // La voix vient d'etre prete sous nos yeux : on le dit (et les lecteurs d'ecran l'entendent).
+  useEffect(() => {
+    const avant = statutAvant.current;
+    statutAvant.current = g.statut;
+    if (avant === g.statut || !(avant === 'EN_ATTENTE' || avant === 'EN_COURS')) return;
+    if (g.statut === 'PRETE') setAnnonce(`Votre voix ${enLangue(g.langue)} est prête.`);
+    else if (g.statut === 'ECHOUEE') setAnnonce(`La voix ${enLangue(g.langue)} n’a pas pu être fabriquée.`);
+  }, [g.statut, g.langue]);
 
   async function fichier() {
     if (url) return url;
@@ -892,13 +1022,13 @@ function Ligne({ g, clones, jetonFrais }) {
     a.click();
   }
 
-  const langue = LANGUES.find(([v]) => v === g.langue)?.[1] ?? g.langue;
   const voix = g.voix === 'clone'
     ? (clones.find((c) => c.id === g.voixCloneeId)?.nom ?? 'Voix clonée supprimée')
     : (VOIX.find(([v]) => v === g.voix)?.[1] ?? g.voix);
   const emotion = g.emotion && g.emotion !== 'neutre' ? ` · ${(EMOTIONS.find(([v]) => v === g.emotion)?.[1] ?? g.emotion).toLowerCase()}` : '';
+  const pret = annonce && g.statut === 'PRETE';
   return (
-    <li className="rounded-3xl bg-paper p-4 shadow-soft ring-1 ring-nuit-900/5">
+    <li className={`rounded-3xl p-4 shadow-soft ring-1 ring-nuit-900/5 transition-colors duration-500 motion-reduce:transition-none ${pret ? 'bg-teal-50' : 'bg-paper'}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-nuit-900">{langue} · {voix}{emotion} · {nombre(g.caracteres)} car.{g.duree ? ` · ${g.duree.toFixed(1)} s` : ''}</p>
@@ -907,15 +1037,20 @@ function Ligne({ g, clones, jetonFrais }) {
         </div>
         {g.statut === 'PRETE' ? (
           <div className="flex gap-2">
-            <button type="button" onClick={fichier} disabled={charge} className={`${bouton} bg-or-50 text-nuit-900 hover:bg-or-100`} aria-label="Écouter">
+            <button type="button" onClick={fichier} disabled={charge} className={`${bouton} bg-or-50 text-nuit-900 hover:bg-or-100`} aria-label={`Écouter la voix ${enLangue(g.langue)}`}>
               {charge ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />}
             </button>
-            <button type="button" onClick={telecharger} className={`${bouton} bg-or-50 text-nuit-900 hover:bg-or-100`} aria-label="Télécharger"><Download className="h-5 w-5" aria-hidden /></button>
+            <button type="button" onClick={telecharger} className={`${bouton} bg-or-50 text-nuit-900 hover:bg-or-100`} aria-label={`Télécharger la voix ${enLangue(g.langue)}`}><Download className="h-5 w-5" aria-hidden /></button>
           </div>
         ) : (
-          <span className="rounded-full bg-nuit-50 px-3 py-1 text-sm font-bold text-nuit-700">{STATUTS[g.statut]}</span>
+          <span className={`rounded-full px-3 py-1 text-sm font-bold ${g.statut === 'ECHOUEE' ? 'bg-brique-50 text-brique-600' : 'bg-nuit-50 text-nuit-700'}`}>
+            {!machine && enPrepa(g) ? (demarrage ? 'Démarrage' : 'Gardée') : STATUTS[g.statut]}
+          </span>
         )}
       </div>
+      {enPrepa(g) && <Suivi g={g} machine={machine} demarrage={demarrage} />}
+      {/* Toujours presente, pour que l'annonce soit lue quand elle arrive. */}
+      <p aria-live="polite" className={annonce ? `mt-2 text-sm font-bold ${g.statut === 'ECHOUEE' ? 'text-brique-600' : 'text-teal-900'}` : 'sr-only'}>{annonce}</p>
       {url && <audio src={url} controls autoPlay className="mt-3 w-full" />}
     </li>
   );
@@ -1336,7 +1471,7 @@ function MaVoix({ clones, max, jetonFrais, apres }) {
             </button>
           </div>
         )}
-        {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}</p>}
+        {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}{message.suivre && <> <a href="#titre-historique" className="font-bold underline underline-offset-4">Suivre mes voix</a></>}</p>}
       </div>
     </section>
   );
