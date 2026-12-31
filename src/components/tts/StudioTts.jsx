@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Download, KeyRound, Languages, Loader2, Mic, Pause, PenLine, Play, RotateCcw, Sparkles, Square, Trash2, Upload } from 'lucide-react';
+import { Check, Download, KeyRound, Languages, Loader2, Mic, Pause, PenLine, Play, RotateCcw, Sparkles, Square, Trash2 } from 'lucide-react';
 
 import { LecteurProvider, Onde, useLecteur } from '@/components/tts/vitrine/Lecteur';
 import { api, ApiError } from '@/lib/api';
@@ -519,6 +519,65 @@ function Generer({ jetonFrais, compte, clones, apres }) {
   );
 }
 
+/**
+ * La correction avant de traduire ou de faire parler (Lucas, 31/12/2026) : une faute
+ * embrouille le traducteur et la voix. Rend { texte, corrections } ou null : le
+ * correcteur ne bloque jamais, en cas d'echec on continue avec le texte tel quel.
+ */
+async function verifierOrthographe(jetonFrais, langue, texte) {
+  try {
+    const r = await api('/tts/corriger', { method: 'POST', token: await jetonFrais(), body: { langue, texte: texte.trim() } });
+    const d = r?.data;
+    return d?.corrections?.length ? d : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Le texte corrige, mots changes soulignes ; la personne verifie, puis lance. */
+function Correction({ c, action, onUtiliser, onGarder, occupe }) {
+  const morceaux = [];
+  let pos = 0;
+  c.corrections.forEach((x, i) => {
+    if (x.debut > pos) morceaux.push(c.texte.slice(pos, x.debut));
+    morceaux.push(
+      <span key={i} title={`Avant : ${x.avant || '(rien)'}`} className="font-bold text-teal-900 underline decoration-teal-600 decoration-2 underline-offset-4">
+        {c.texte.slice(x.debut, x.fin)}<span className="sr-only"> (corrigé, avant : {x.avant || 'rien'})</span>
+      </span>,
+    );
+    pos = x.fin;
+  });
+  morceaux.push(c.texte.slice(pos));
+  const n = c.corrections.length;
+  return (
+    <div role="region" aria-label="Correction proposée" className="rounded-2xl bg-teal-50 p-4" tabIndex={-1} id="correction-proposee">
+      <p className="text-sm font-bold text-nuit-900">
+        {n > 1 ? `${n} corrections proposées` : 'Une correction proposée'} : vérifiez le texte, les mots soulignés ont changé.
+      </p>
+      <p className="mt-2 whitespace-pre-wrap rounded-xl bg-paper p-3 leading-relaxed text-nuit-900">{morceaux}</p>
+      <ul className="mt-2 flex flex-wrap gap-2 text-sm text-nuit-800">
+        {c.corrections.map((x, i) => (
+          <li key={i} className="rounded-full bg-paper px-3 py-1"><span className="line-through decoration-nuit-500">{x.avant || '(rien)'}</span> → <span className="font-bold">{x.apres}</span></li>
+        ))}
+      </ul>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={onUtiliser} disabled={occupe} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-800`}>
+          <Check className="h-5 w-5" aria-hidden /> Corriger et {action}
+        </button>
+        <button type="button" onClick={onGarder} disabled={occupe} className={`${bouton} bg-paper text-nuit-900 ring-1 ring-nuit-900/10 hover:bg-or-50`}>
+          Garder mon texte et {action}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const montrerCorrection = () => setTimeout(() => {
+  const el = document.getElementById('correction-proposee');
+  el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el?.focus({ preventScroll: true });
+}, 50);
+
 function EcrireDirect({ jetonFrais, compte, clones, apres }) {
   const [langue, setLangue] = useState('lingala');
   const [voix, setVoix] = useState('jeune-femme');
@@ -527,13 +586,39 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
   const [tons, setTons] = useState(null);
   const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState(null);
+  const [correction, setCorrection] = useState(null);
+  const verifie = useRef(''); // le dernier texte relu : on ne redemande pas pour le meme
   const n = [...texte.trim()].length;
   const limite = Math.min(5000, compte.disponible);
 
   async function envoyer(e) {
     e.preventDefault();
-    setEnvoi(true);
     setMessage(null);
+    const cle = `${langue}|${texte.trim()}`;
+    if (verifie.current !== cle) {
+      setEnvoi(true);
+      const c = await verifierOrthographe(jetonFrais, langue, texte);
+      setEnvoi(false);
+      if (c) {
+        setCorrection(c);
+        montrerCorrection();
+        return;
+      }
+      verifie.current = cle;
+    }
+    await lancer(texte);
+  }
+
+  async function choisir(corriger) {
+    const t = corriger ? correction.texte : texte;
+    if (corriger) setTexte(t);
+    verifie.current = `${langue}|${t.trim()}`;
+    setCorrection(null);
+    await lancer(t);
+  }
+
+  async function lancer(texte) {
+    setEnvoi(true);
     try {
       const t = await assurerTons(jetonFrais, langue, texte, '', tons);
       if (t.analyse !== tons) setTons(t.analyse);
@@ -567,9 +652,10 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
       <ChoixVoix langue={langue} valeur={voix} onChange={setVoix} clones={clones} titre="Personnage : écoutez, puis choisissez" />
       <Rediger jetonFrais={jetonFrais} langue={langue} auTexte={setTexte} />
       <label className="block text-sm font-bold text-nuit-900">Texte, écrit dans la langue choisie
-        <textarea value={texte} onChange={(e) => setTexte(e.target.value)} rows={6} maxLength={5000} lang={CODES_LANGUE[langue]} className={`${champ} mt-1 font-normal`} placeholder="Mbote na bino. Bozala na moto ya malamu." />
+        <textarea value={texte} onChange={(e) => { setTexte(e.target.value); setCorrection(null); }} rows={6} maxLength={5000} lang={CODES_LANGUE[langue]} className={`${champ} mt-1 font-normal`} placeholder="Mbote na bino. Bozala na moto ya malamu." />
       </label>
       <Prononciation langue={langue} texte={texte} jetonFrais={jetonFrais} analyse={tons} onAnalyse={setTons} />
+      {correction && <Correction c={correction} action="faire parler" occupe={envoi} onUtiliser={() => choisir(true)} onGarder={() => choisir(false)} />}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className={`text-sm ${n > limite ? 'font-bold text-brique-600' : 'text-nuit-700'}`}>
           {nombre(n)} / 5 000 caractères, solde {nombre(compte.disponible)}{compte.formule ? '' : ' (essai)'}
@@ -612,6 +698,8 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
   const [traduction, setTraduction] = useState(false);
   const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState(null);
+  const [correction, setCorrection] = useState(null);
+  const verifie = useRef('');
 
   const n = [...texteFr.trim()].length;
   const coutTraduction = n * cibles.length;
@@ -633,6 +721,29 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
     const texte = texteFr.trim();
     if (langues.some((l) => cartes[l].modifie) && !window.confirm('Traduire à nouveau remplacera les corrections que vous avez faites. Continuer ?')) return;
     setMessage(null);
+    if (verifie.current !== texte) {
+      setTraduction(true);
+      const c = await verifierOrthographe(jetonFrais, 'francais', texte);
+      setTraduction(false);
+      if (c) {
+        setCorrection(c);
+        montrerCorrection();
+        return;
+      }
+      verifie.current = texte;
+    }
+    await lancerTraduction(texte);
+  }
+
+  async function choisirCorrection(corriger) {
+    const t = (corriger ? correction.texte : texteFr).trim();
+    if (corriger) setTexteFr(correction.texte);
+    verifie.current = t;
+    setCorrection(null);
+    await lancerTraduction(t);
+  }
+
+  async function lancerTraduction(texte) {
     setTraduction(true);
     setSource(texte);
     // Le personnage et l'emotion deja choisis pour une langue sont gardes.
@@ -706,7 +817,7 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
   return (
     <div className="mt-4 space-y-5 rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5 sm:p-6">
       <label className="block text-sm font-bold text-nuit-900">Votre texte en français
-        <textarea value={texteFr} onChange={(e) => setTexteFr(e.target.value)} rows={5} maxLength={TRADUCTION_MAX} lang="fr" className={`${champ} mt-1 font-normal`}
+        <textarea value={texteFr} onChange={(e) => { setTexteFr(e.target.value); setCorrection(null); }} rows={5} maxLength={TRADUCTION_MAX} lang="fr" className={`${champ} mt-1 font-normal`}
           placeholder="Bonjour à tous. Notre boutique de Matete ouvre samedi à 9 heures : venez nombreux !" />
         <span className={`mt-1 block text-right font-normal ${n >= TRADUCTION_MAX ? 'text-brique-600' : 'text-nuit-700'}`}>{nombre(n)} / {nombre(TRADUCTION_MAX)}</span>
       </label>
@@ -739,10 +850,11 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
           {traduction ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Languages className="h-5 w-5" aria-hidden />}
           {langues.length ? 'Traduire à nouveau' : 'Traduire'}
         </button>
-        {langues.length > 0 && source && texteFr.trim() !== source && (
+        {langues.length > 0 && source && texteFr.trim() !== source && !correction && (
           <p className="text-sm text-nuit-700">Le texte français a changé depuis la dernière traduction.</p>
         )}
       </div>
+      {correction && <Correction c={correction} action="traduire" occupe={traduction} onUtiliser={() => choisirCorrection(true)} onGarder={() => choisirCorrection(false)} />}
 
       {langues.length > 0 && (
         <div className="space-y-5" aria-live="polite" aria-busy={traduction}>
@@ -1300,7 +1412,7 @@ function Attente() {
 // =====================================================================
 
 const STATUTS_CLONE = { A_VERIFIER: 'Vérification en attente', EN_COURS: 'Vérification en cours', PRETE: 'Prête', REFUSEE: 'Refusée' };
-const DUREE_MAX_S = 30;
+const DUREE_MAX_S = 170; // deux paragraphes lus calmement : 45 a 90 s ; le serveur refuse au-dela de 180 s
 
 /**
  * La personne lit à voix haute une phrase qui porte son nom et deux mots tirés au hasard. La machine
@@ -1361,7 +1473,7 @@ function MaVoix({ clones, max, jetonFrais, apres }) {
         if (s >= DUREE_MAX_S) arreter();
       }, 250);
     } catch {
-      setMessage({ ok: false, texte: 'Le micro est inaccessible. Autorisez-le dans votre navigateur, ou envoyez un fichier.' });
+      setMessage({ ok: false, texte: 'Le micro est inaccessible. Autorisez-le dans votre navigateur (l’icône près de l’adresse du site), puis réessayez.' });
     }
   }
 
@@ -1405,7 +1517,7 @@ function MaVoix({ clones, max, jetonFrais, apres }) {
       <h2 id="titre-ma-voix" className="font-display text-2xl font-bold text-nuit-900">Ma voix</h2>
       <div className="mt-4 space-y-5 rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5 sm:p-6">
         <p className="text-nuit-700">
-          Lisez une phrase à voix haute, et Toloba fera parler votre propre voix en lingala, en kiswahili, en kikongo et en tshiluba, avec les mêmes émotions que les autres voix.
+          Lisez deux courts paragraphes à voix haute, et Toloba fera parler votre propre voix en lingala, en kiswahili, en kikongo et en tshiluba, avec les mêmes émotions que les autres voix.
           {' '}<strong className="text-nuit-900">Votre voix clonée n’est utilisable que par votre compte.</strong> Elle n’est proposée à personne d’autre et ne sert pas à entraîner nos modèles. Vous pouvez la supprimer à tout moment : l’enregistrement est alors effacé.
         </p>
 
@@ -1441,9 +1553,14 @@ function MaVoix({ clones, max, jetonFrais, apres }) {
               <input value={nom} onChange={(e) => setNom(e.target.value)} maxLength={40} className={`${champ} mt-1`} />
             </label>
             <div className="rounded-2xl bg-or-50 p-4">
-              <p className="text-sm font-bold uppercase tracking-wider text-nuit-700">Lisez cette phrase à voix haute</p>
-              <p className="mt-2 font-display text-xl leading-relaxed text-nuit-900">{phrase.phrase}</p>
-              <p className="mt-2 text-sm text-nuit-700">Au calme, à une main du micro, d’une voix naturelle. Valable 30 minutes.</p>
+              <p className="text-sm font-bold uppercase tracking-wider text-nuit-700">Lisez ce texte à voix haute, en entier</p>
+              <div className="mt-2 space-y-3 font-display text-xl leading-relaxed text-nuit-900">
+                {phrase.phrase.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+              <p className="mt-2 text-sm text-nuit-700">
+                Au calme, à une main du micro, d’une voix naturelle, sans vous presser : une à deux minutes. Valable 30 minutes.
+                {' '}Pour votre sécurité, la voix s’enregistre ici, au micro : on ne peut pas envoyer un fichier.
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               {!enregistre ? (
@@ -1455,11 +1572,7 @@ function MaVoix({ clones, max, jetonFrais, apres }) {
                   <Square className="h-5 w-5" aria-hidden /> Arrêter ({secondes} s)
                 </button>
               )}
-              <label className={`${bouton} cursor-pointer bg-paper text-nuit-900 ring-1 ring-nuit-900/10 hover:bg-or-50`}>
-                <Upload className="h-5 w-5" aria-hidden /> Envoyer un fichier
-                <input type="file" accept="audio/*" className="sr-only" onChange={(e) => e.target.files?.[0] && setSon(e.target.files[0])} />
-              </label>
-              <button type="button" onClick={nouvellePhrase} className="text-sm font-bold text-nuit-700 underline underline-offset-4">Autre phrase</button>
+              <button type="button" onClick={nouvellePhrase} className="text-sm font-bold text-nuit-700 underline underline-offset-4">Autre texte</button>
             </div>
             {ecoute && <audio controls src={ecoute} className="w-full" />}
             <label className="flex items-start gap-3 text-sm text-nuit-900">
