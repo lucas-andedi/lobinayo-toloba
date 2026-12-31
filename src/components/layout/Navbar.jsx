@@ -198,6 +198,7 @@ const LIENS_TTS = [
   ['/#chatbot', 'Chatbot'],
   ['/#tarifs', 'Tarifs'],
   ['/voix-de-synthese/studio', 'Studio'],
+  ['/a-propos', 'À propos'],
 ];
 
 /** ouvertes : les cles des langues dont le cours existe (lues par le serveur). */
@@ -208,7 +209,7 @@ export function Navbar({ ouvertes = [] }) {
   useEffect(() => setOuvert(false), [chemin]);
   const active = (cle) => chemin === `/${cle}` || chemin.startsWith(`/${cle}/`);
   // L'accueil et le studio parlent de la voix de synthese ; le reste du site, des cours.
-  const tts = chemin === '/' || chemin.startsWith('/voix-de-synthese');
+  const tts = chemin === '/' || chemin.startsWith('/voix-de-synthese') || chemin === '/a-propos';
 
   return (
     <header className="sticky top-0 z-40 border-b border-nuit-900/10 bg-creme">

@@ -21,6 +21,7 @@ export function Footer({ ouvertes = [] }) {
             <li><Link prefetch={false} href="/voix-de-synthese/studio" className="text-creme/85 hover:text-creme">Le studio</Link></li>
             <li><Link prefetch={false} href="/#tarifs" className="text-creme/85 hover:text-creme">Tarifs</Link></li>
             <li><Link prefetch={false} href="/#api" className="text-creme/85 hover:text-creme">API</Link></li>
+            <li><Link prefetch={false} href="/a-propos" className="text-creme/85 hover:text-creme">À propos de Toloba</Link></li>
           </ul>
         </nav>
         <nav aria-label="Les langues">
