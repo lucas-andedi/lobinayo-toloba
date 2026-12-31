@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { BookMarked, ChevronRight, Flame, Grid3x3, Headphones, Layers, Link2, Mic, PenLine, RotateCcw, Search, Shuffle, Target } from 'lucide-react';
+import { BookMarked, ChevronRight, Flame, Grid3x3, Headphones, Layers, Link2, Mic, PenLine, RotateCcw, Search, ListChecks, Shuffle, Target } from 'lucide-react';
 
 import { motsDuJour, serie } from '@/lib/langues/progression';
 import { ajouterMot, bilanNiveaux, difficiles, favoris, force, mesMots, MODES, SOURCES } from '@/lib/langues/pratique';
@@ -63,6 +63,7 @@ export function Pratiquer({ langue, lexique }) {
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           <Carte href={`/${langue.cle}/revision`} icone={RotateCcw} teinte="bg-or-100 text-or-700" titre="Révision du jour" detail="Les mots qui allaient s’effacer, au bon moment." compte={dus} />
           <Carte href={`/${langue.cle}/pratiquer/cartes?mots=difficiles`} icone={Target} teinte="bg-red-50 text-red-600" titre="Mes mots difficiles" detail="Ceux que tu rates le plus, rien qu’eux." compte={diff} />
+          <Carte href={`/${langue.cle}/revision/seance`} icone={ListChecks} teinte="bg-teal-50 text-teal-700" titre="Séance sur mesure" detail="Des exercices tirés de tes leçons, qui reprennent tes erreurs." />
         </div>
       </section>
 

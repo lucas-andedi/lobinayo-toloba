@@ -26,7 +26,10 @@ const BRAVO = ['Bien joué !', 'Exact !', 'Bravo !', 'C’est ça !', 'Parfait !
  * les bonnes reponses du premier coup.
  *
  * d : { langue: {cle, nom, couleur}, lecon, nouveaux, connus, autresPhrases,
- *       fiche, audios, avance, suivante, retour, culture, revision }
+ *       fiche, audios, avance, suivante, retour, culture, revision, seance }
+ *
+ * `seance` : des exercices deja prets (la seance preparee par le serveur,
+ * RevisionIA.jsx). Elle se joue et s'enregistre comme une revision.
  */
 export function JoueurLecon(d) {
   return (
@@ -36,7 +39,7 @@ export function JoueurLecon(d) {
   );
 }
 
-function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios, avance, suivante, retour, culture, revision, plusLoin, acquis }) {
+function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios, avance, suivante, retour, culture, revision, seance, plusLoin, acquis }) {
   const { enregistrer } = useProgression();
   const [items, setItems] = useState(null);
   const [i, setI] = useState(0);
@@ -52,7 +55,8 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
   useEffect(() => {
     setSons(sonsActifs());
     prechargerSons();
-    if (revision) setItems(construireRevision(revision.mots, connus, audios));
+    if (seance) setItems(seance);
+    else if (revision) setItems(construireRevision(revision.mots, connus, audios));
     else {
       setItems(construireLecon({ lecon: { ...lecon, fiche }, nouveaux, connus, autresPhrases, audios, avance }));
       suivre('lecon-debut', { l: langue.cle, k: lecon.id });

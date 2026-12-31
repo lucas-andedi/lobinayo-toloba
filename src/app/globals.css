@@ -798,3 +798,9 @@ img[data-telechargeable] {
 .mur-rangee.mur-inverse { animation-direction: reverse }
 .mur-saluts:hover .mur-rangee, .mur-saluts:focus-within .mur-rangee { animation-play-state: paused }
 @media (prefers-reduced-motion: reduce) { .mur-rangee { animation: none } }
+
+/* La bienvenue du membre Pro (components/pro/MarquePro.jsx) : une entree
+   douce, sans rebond ni confettis. */
+@keyframes bienvenue-pro { from { opacity: 0; transform: translateY(12px) scale(0.98) } to { opacity: 1; transform: none } }
+.bienvenue-pro { animation: bienvenue-pro 320ms ease-out both }
+@media (prefers-reduced-motion: reduce) { .bienvenue-pro { animation: none } }

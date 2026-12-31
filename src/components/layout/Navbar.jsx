@@ -10,6 +10,7 @@ import { LANGUES } from '@/lib/langues/langues';
 import { serie } from '@/lib/langues/progression';
 import { SITE_NOM } from '@/lib/seo';
 import { useProgression } from '@/components/langues/useProgression';
+import { CarteMembrePro, EtoilePro, useMembrePro } from '@/components/pro/MarquePro';
 
 /** sous : la ligne sous le nom (« Voix de synthèse » ou « Apprendre les langues »). */
 export function Logo({ clair = false, sous = 'par Lobinayo' }) {
@@ -59,6 +60,9 @@ function entreesCompte(user) {
  */
 function Compte() {
   const { user, loading, lienConnexion, deconnecter } = useAuth();
+  // Membre Pro : anneau or et etoile sur le bouton, carte dans le menu. Pour
+  // lui seul (components/pro/MarquePro.jsx) ; les autres ne voient rien changer.
+  const membrePro = useMembrePro();
   const [ouvert, setOuvert] = useState(false);
   const [sortie, setSortie] = useState(false);
   const boite = useRef(null);
@@ -113,11 +117,15 @@ function Compte() {
         aria-expanded={ouvert}
         aria-haspopup="menu"
         aria-controls="menu-compte"
-        className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-paper px-3 text-sm font-semibold text-nuit-800 ring-1 ring-nuit-900/10 hover:bg-sable/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200"
+        title={membrePro ? 'Compte Pro' : undefined}
+        className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-nuit-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 ${
+          membrePro ? 'bg-or-50 ring-2 ring-or-400 hover:bg-or-100' : 'bg-paper ring-1 ring-nuit-900/10 hover:bg-sable/40'
+        }`}
       >
         <UserRound className="h-4 w-4" aria-hidden /> {prenom}
+        {membrePro ? <EtoilePro className="h-4 w-4" /> : null}
         <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${ouvert ? 'rotate-180' : ''}`} aria-hidden />
-        <span className="sr-only">, menu du compte</span>
+        <span className="sr-only">{membrePro ? ', Compte Pro' : ''}, menu du compte</span>
       </button>
       {ouvert && (
         <div id="menu-compte" role="menu" aria-label="Mon compte" className="absolute right-0 top-[calc(100%+8px)] z-50 w-72 overflow-hidden rounded-2xl bg-paper shadow-lift ring-1 ring-nuit-900/10">
@@ -125,6 +133,7 @@ function Compte() {
             <p className="font-semibold text-nuit-900">{[user.prenom, user.nom].filter(Boolean).join(' ')}</p>
             {user.email && <p className="truncate text-xs text-ardoise">{user.email}</p>}
           </div>
+          {membrePro ? <CarteMembrePro compacte className="mx-1.5 mt-1.5" /> : null}
           <ul className="p-1.5">
             {entreesCompte(user).map((x) => (
               <li key={x.href}>
@@ -149,11 +158,13 @@ function Compte() {
 /** Le compte dans le menu mobile : les memes entrees, en liste. */
 function CompteMobile() {
   const { user, loading, lienConnexion, deconnecter } = useAuth();
+  const membrePro = useMembrePro();
   const [sortie, setSortie] = useState(false);
   if (loading) return null;
   return (
     <div className="mt-3 border-t border-nuit-900/10 pt-3">
       {user && <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-ardoise">{String(user.prenom || 'Mon compte').split(/\s+/)[0]}</p>}
+      {user && membrePro ? <CarteMembrePro compacte className="mb-2" /> : null}
       <ul className="grid gap-1">
         {entreesCompte(user).map((x) => (
           <li key={x.href}>

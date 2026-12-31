@@ -26,6 +26,7 @@ import { ArrowLeftRight, BookOpen, Check, Copy, History, Loader2, PenLine, Rotat
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { AvisPro, EssaisRestants, essaisDe, estRefusPro } from '@/components/pro/AvisPro';
+import { InclusPro } from '@/components/pro/MarquePro';
 import { LANGUES } from '@/lib/langues/langues';
 import { normaliser } from '@/lib/langues/exercices';
 import { analyser, indexerDictionnaire, indexerPhrases, lienMot, MAX_TEXTE, nationalesDe } from '@/lib/langues/traducteur';
@@ -642,6 +643,7 @@ export function Traducteur({ ouvertes = [] }) {
             <AvisPro className="mt-3" retour="/traduire" message={etat.refus?.code === 'CONNEXION_REQUISE' ? etat.refus.message : undefined} />
           )}
           {phase === 'pret' && resultat?.source === 'api' && essais !== null && <EssaisRestants n={essais} className="mt-4" />}
+          {phase === 'pret' && resultat?.source === 'api' && <InclusPro className="mt-4">Traduction incluse dans ton compte Pro</InclusPro>}
           {phase === 'erreur' && (
             <div className="mt-3">
               <p role="alert" className="font-semibold text-brique-600">{etat.message}</p>

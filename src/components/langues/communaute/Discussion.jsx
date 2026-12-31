@@ -6,6 +6,7 @@ import { Send } from 'lucide-react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { AvisPro, EssaisRestants, essaisDe, estRefusPro } from '@/components/pro/AvisPro';
+import { InclusPro } from '@/components/pro/MarquePro';
 
 export const SCENARIOS = [
   { cle: 'presentation', nom: 'Faire connaissance', debut: 'Présente-toi : ton prénom, d’où tu viens.' },
@@ -128,6 +129,8 @@ export function Discussion({ langue, nom, glossaire }) {
         <button type="submit" disabled={attente || !texte.trim()} className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500 text-white disabled:opacity-40" aria-label="Envoyer"><Send className="h-5 w-5" aria-hidden /></button>
       </form>
       <EssaisRestants n={essais} className="mt-2 text-center" />
+      {/* Membre Pro : pas de compteur, la mention (rien pour les autres comptes). */}
+      <InclusPro className="mx-auto mt-2">Le tuteur est inclus dans ton compte Pro</InclusPro>
       <p className="mt-2 text-center text-xs text-ardoise">Les réponses viennent d’un modèle automatique : elles peuvent contenir des erreurs.</p>
     </div>
   );

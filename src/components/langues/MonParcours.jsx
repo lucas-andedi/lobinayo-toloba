@@ -15,6 +15,8 @@ import { OBJECTIFS, PLAFOND_REVISION } from '@/lib/langues/progression';
 import { useDerniereSynchro } from '@/lib/langues/synchro';
 import { chiffresTableau } from '@/lib/langues/tableau';
 import { useProgression } from './useProgression';
+import { Attestations } from './Attestations';
+import { CarteMembrePro } from '@/components/pro/MarquePro';
 
 const nf = new Intl.NumberFormat('fr-FR');
 const jourLisible = (j) => {
@@ -66,15 +68,19 @@ export function MonParcours({ langues }) {
               </section>
               <Activite activite={c.activite} objectif={c.objectif} />
               <Dernieres dernieres={c.dernieres} langues={langues} />
+              <Attestations />
             </div>
             <aside className="space-y-4 lg:sticky lg:top-24">
               <Objectif c={c} changerObjectif={changerObjectif} />
+              {/* Membre Pro seulement ; rien pour un compte gratuit. */}
+              <CarteMembrePro />
               <EncartCompte connecte={Boolean(user)} chargement={loading} />
             </aside>
           </div>
         </>
       )}
       {c.vide && <EncartCompte connecte={Boolean(user)} chargement={loading} />}
+      {c.vide && <CarteMembrePro />}
     </div>
   );
 }

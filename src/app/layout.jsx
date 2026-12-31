@@ -4,6 +4,7 @@ import { fontDisplay, fontSans } from '@/lib/fonts';
 import { AuthProvider } from '@/lib/auth-context';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { BienvenuePro } from '@/components/pro/MarquePro';
 import { Suivi } from '@/components/suivi/Suivi';
 import { SynchroProgression } from '@/components/langues/SynchroProgression';
 import { EnregistrerSW } from '@/components/pwa/EnregistrerSW';
@@ -46,6 +47,7 @@ export default function RootLayout({ children }) {
           <Navbar ouvertes={ouvertes} />
           <div className="flex-1">{children}</div>
           <Footer ouvertes={ouvertes} />
+          <BienvenuePro />
         </AuthProvider>
       </body>
     </html>
