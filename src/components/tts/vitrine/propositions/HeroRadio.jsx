@@ -38,7 +38,7 @@ function souffle(ctxRef) {
 export function HeroRadio({ studio, balise: Balise = 'h2' }) {
   const l = useVoixHero(VOIX_HERO, { analyse: true });
   const ctx = useRef(null);
-  const v = l.courant !== null ? VOIX_HERO[l.courant] : null;
+  const v = l.voixCourante;
   const aiguille = v ? pos(v.freq) : 3;
   const { mots, n } = v ? motsDits(v.texte, l.progres) : { mots: [], n: 0 };
 

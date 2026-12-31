@@ -17,6 +17,9 @@ export function useVoixHero(voix, { analyse = false } = {}) {
   const ctx = useRef(null);
   const analyseur = useRef(null);
   const tampon = useRef(null);
+  // Chaque voix a plusieurs phrases (voix[i].autres) : on avance d'une a chaque ecoute.
+  const tours = useRef({});
+  const [phrase, setPhrase] = useState(null);
 
   const suivre = useCallback(() => {
     const a = audio.current;
@@ -45,7 +48,12 @@ export function useVoixHero(voix, { analyse = false } = {}) {
     audio.current?.pause();
     cancelAnimationFrame(raf.current);
     suite.current = enchainer;
-    const a = new Audio(son(voix[i].src));
+    const choix = [voix[i], ...(voix[i].autres || [])];
+    const k = (tours.current[i] || 0) % choix.length;
+    tours.current[i] = k + 1;
+    const p = choix[k];
+    setPhrase({ texte: p.texte, fr: p.fr, src: p.src });
+    const a = new Audio(son(p.src));
     audio.current = a;
     analyseur.current = null;
     if (analyse) {
@@ -79,7 +87,8 @@ export function useVoixHero(voix, { analyse = false } = {}) {
   }, [voix, suivre]);
 
   useEffect(() => () => { audio.current?.pause(); cancelAnimationFrame(raf.current); }, []);
-  return { courant, charge, progres, joue, niveau, jouer, arreter, enSuite: () => suite.current };
+  const voixCourante = courant !== null ? { ...voix[courant], ...(phrase || {}) } : null;
+  return { courant, voixCourante, charge, progres, joue, niveau, jouer, arreter, enSuite: () => suite.current };
 }
 
 /** Les mots deja dits, au prorata du temps ecoule (assez juste pour suivre la voix des yeux). */

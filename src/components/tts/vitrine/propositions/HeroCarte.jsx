@@ -15,7 +15,7 @@ const ZONES = ['lingala', 'kiswahili', 'kikongo', 'tshiluba'];
 
 export function HeroCarte({ studio }) {
   const l = useVoixHero(VOIX_HERO, { analyse: true });
-  const v = l.courant !== null ? VOIX_HERO[l.courant] : null;
+  const v = l.voixCourante;
   const zone = v && TEINTE[v.langue] ? v.langue : v ? 'lingala' : null; // le francais part de Kinshasa
   const parle = l.joue && !l.charge;
   const { mots, n } = v ? motsDits(v.texte, l.progres) : { mots: [], n: 0 };

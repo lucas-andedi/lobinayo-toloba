@@ -46,3 +46,34 @@ export const VOIX_RUE = [
     texte: 'Cisalu cidi pabuipi. Ya kumpala too ne ku ekeleziya.', fr: 'Le marché est tout près. Va tout droit jusqu’à l’église.',
     perso: { nom: 'Ngalula', age: 'ado', genre: 'f', tenue: 'robe', peau: 'cacao', coiffure: 'tresses', pose: 'montre', regard: 'gauche' } },
 ];
+
+// D'autres phrases pour chaque voix, prises elles aussi dans les cours (relues) sauf le francais :
+// on ne reentend pas la meme phrase en touchant deux fois. Sons : <section>-<langue>-2.mp3, -3.mp3.
+const AUTRES = {
+  carte: {
+    lingala: [['Nafandi na Matete.', 'J’habite à Matete.'], ['Wenze ezali pembeni ya ndako na biso.', 'Le marché est à côté de chez nous.']],
+    kiswahili: [['Ninatoka Kalemie, ninakaa Goma.', 'Je viens de Kalemie, j’habite à Goma.'], ['Karibu! Huyu ni mke wangu.', 'Bienvenue ! Voici ma femme.']],
+    kikongo: [['Mono ke zinga na Matadi.', 'J’habite à Matadi.'], ['Mbote, nkaka! Dibuta na nge kele mbote?', 'Bonjour, grand-mère ! Ta famille va bien ?']],
+    tshiluba: [['Diku dietu didi mu Kananga.', 'Notre famille est à Kananga.'], ['Kaku wetu udi mu musoko.', 'Notre grand-mère est au village.']],
+    francais: [['Écrivez votre texte, choisissez une voix : Toloba le dit pour vous, dans la langue de vos clients.', null], ['Une annonce, un message vocal, une leçon : en lingala, en kiswahili, en kikongo, en tshiluba et en français.', null]],
+  },
+  radio: {
+    lingala: [['Eleko ya mbula ebandi. Lobi mbula ekonoka.', 'La saison des pluies a commencé. Demain, il pleuvra.'], ['Ezali molunge mingi lelo. Mopepe ezali makasi.', 'Il fait très chaud aujourd’hui. Le vent souffle fort.']],
+    kiswahili: [['Leo ni Jumatatu. Kesho ni Jumanne.', 'Aujourd’hui, c’est lundi. Demain, c’est mardi.'], ['Kesho tutasafiri. Barabara ni nzuri.', 'Demain, nous partirons en voyage. La route est belle.']],
+    kikongo: [['Mbote, bana! Mvula yai ke mana nswalu.', 'Bonjour, les enfants ! Cette pluie va vite s’arrêter.'], ['Bubu kele lumingu. Ntangu kele makasi.', 'Aujourd’hui, c’est dimanche. Le soleil tape fort.']],
+    tshiluba: [['Lelu tudi mu dimue. Balongi badi ku kalasa.', 'Aujourd’hui, c’est lundi. Les élèves sont en classe.'], ['Munganga udi wondopa babedi.', 'Le médecin soigne les malades.']],
+    francais: [['La pluie est attendue cet après-midi sur Kinshasa. Prenez vos précautions sur la route.', null], ['Bonne nouvelle pour les élèves : les inscriptions restent ouvertes jusqu’à vendredi.', null]],
+  },
+  rue: {
+    lingala: [['Ntalo ezali nkoto moko.', 'Le prix est de mille francs.'], ['Savoka ezali na zando lelo.', 'Il y a des avocats au marché aujourd’hui.']],
+    kiswahili: [['Bei gani, kaka?', 'C’est combien, grand frère ?'], ['Ni gali sana! Nina dola mbili.', 'C’est trop cher ! J’ai deux dollars.']],
+    kikongo: [['Ntalu ikwa, mama?', 'Ça coûte combien, maman ?'], ['Kulumusa ntalu, pardo! Mono kele ti mbongo nkama zole.', 'Baisse le prix, s’il te plaît ! J’ai deux cents francs.']],
+    tshiluba: [['Ndi nsumba bibote bisatu.', 'J’achète trois bananes.'], ['Mmushinga mutekete !', 'C’est bon marché !']],
+  },
+};
+
+for (const [section, liste] of [['carte', VOIX_CARTE], ['radio', VOIX_RADIO], ['rue', VOIX_RUE]]) {
+  for (const v of liste) {
+    v.autres = (AUTRES[section][v.langue] || []).map(([texte, fr], k) => ({ texte, fr, src: `/tts/hero/${section}-${v.langue}-${k + 2}.mp3` }));
+  }
+}

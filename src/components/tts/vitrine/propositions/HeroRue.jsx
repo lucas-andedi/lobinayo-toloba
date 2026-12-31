@@ -20,9 +20,9 @@ function court(t) {
 
 export function HeroRue({ studio, balise: Balise = 'h2' }) {
   const l = useVoixHero(VOIX_HERO);
-  const v = l.courant !== null ? VOIX_HERO[l.courant] : null;
-  const iPassant = v ? PASSANTS.indexOf(v) : -1;
-  const bulles = PASSANTS.map((p, i) => (l.joue && i === iPassant ? court(p.texte) : null));
+  const v = l.voixCourante;
+  const iPassant = v ? PASSANTS.findIndex((p) => p.langue === v.langue) : -1;
+  const bulles = PASSANTS.map((p, i) => (l.joue && i === iPassant ? court(v?.texte || p.texte) : null));
   const { mots, n } = v ? motsDits(v.texte, l.progres) : { mots: [], n: 0 };
 
   return (
