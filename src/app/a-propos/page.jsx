@@ -322,7 +322,6 @@ export default function PageAPropos() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link prefetch={false} href="/apprendre" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-nuit-900 px-6 font-bold text-creme hover:bg-nuit-800">Apprendre une langue</Link>
-            <Link prefetch={false} href="/credits" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-sable/60 px-6 font-bold text-nuit-900 hover:bg-sable">Nos sources et crédits</Link>
           </div>
         </div>
       </section>

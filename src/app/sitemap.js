@@ -13,7 +13,6 @@ export default function sitemap() {
     page('/apprendre', 0.9),
     page('/voix-de-synthese/studio', 0.6),
     page('/a-propos', 0.8),
-    page('/credits', 0.4),
     ...languesOuvertes().flatMap((c) => [
       page(`/${c.langue}`, 0.9),
       ...c.unites.map((u) => page(`/${c.langue}/unite/${u.id}`, 0.7)),

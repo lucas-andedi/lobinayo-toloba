@@ -72,6 +72,7 @@ export function CarteLangues({ langues }) {
             );
           })}
         </svg>
+        <p className="mt-2 text-center text-[11px] text-ardoise/70">Contours des provinces : geoBoundaries, CC BY 4.0</p>
         <p className="mt-2 text-center text-xs text-ardoise">Zones indicatives : la langue nationale la plus parlée dans chaque province.</p>
       </div>
 

@@ -41,7 +41,6 @@ export function Footer({ ouvertes = [] }) {
             <li><a href={LEARNING_URL} className="text-creme/85 hover:text-creme">Lobinayo Learning, l’encyclopédie</a></li>
             <li><Link prefetch={false} href="/voix" className="text-creme/85 hover:text-creme">Prête ta voix à ta langue</Link></li>
             <li><Link prefetch={false} href="/studio" className="text-creme/85 hover:text-creme">Le studio des voix</Link></li>
-            <li><Link prefetch={false} href="/credits" className="text-creme/85 hover:text-creme">Crédits</Link></li>
           </ul>
         </nav>
       </div>

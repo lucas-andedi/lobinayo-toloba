@@ -118,6 +118,7 @@ export function HeroCarte({ studio }) {
               );
             })}
           </svg>
+          <p className="mt-2 text-center text-[11px] text-creme/50">Contours des provinces : geoBoundaries, CC BY 4.0</p>
         </div>
       </div>
     </section>

@@ -1,12 +1,19 @@
+import { notFound } from 'next/navigation';
+
 import credits from '@/lib/langues/credits.json';
+
+// Masquee (Lucas, 01/01/2027) : les sources sont envoyees personnellement a qui les demande.
+const MASQUEE = true;
 
 export const metadata = {
   title: 'Crédits',
   description: 'Les auteurs, linguistes et ouvrages sur lesquels s’appuient les cours de Toloba.',
   alternates: { canonical: '/credits' },
+  robots: { index: false, follow: false },
 };
 
 export default function PageCredits() {
+  if (MASQUEE) notFound();
   return (
     <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-10 sm:px-6">
       <h1 className="font-display text-4xl font-bold text-nuit-900">Crédits</h1>
