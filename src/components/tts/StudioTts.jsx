@@ -1,10 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Download, KeyRound, Loader2, Mic, PenLine, Play, Sparkles, Square, Trash2, Upload } from 'lucide-react';
+import { Check, Download, KeyRound, Languages, Loader2, Mic, Pause, PenLine, Play, RotateCcw, Sparkles, Square, Trash2, Upload } from 'lucide-react';
 
+import { LecteurProvider, Onde, useLecteur } from '@/components/tts/vitrine/Lecteur';
 import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
+import { PHRASES_GALERIE } from '@/lib/tts/vitrine';
 
 /**
  * LE STUDIO DE TOLOBA TTS. Libre-service complet : on cree son compte
@@ -94,19 +96,21 @@ export function StudioTts() {
   if (!etat) return <Attente />;
 
   return (
-    <div className="space-y-8">
-      {etat.machine === false && (
-        <p role="status" className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800">
-          La machine qui fabrique les voix est à l’arrêt pour le moment. Vos demandes attendent dans la file et partiront dès son retour ; les achats sont suspendus d’ici là.
-        </p>
-      )}
-      <Solde compte={etat.compte} />
-      <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
-      <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} />
-      <MaVoix clones={etat.voixClonees || []} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />
-      <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />
-      {etat.compte.api && <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />}
-    </div>
+    <LecteurProvider>
+      <div className="space-y-8">
+        {etat.machine === false && (
+          <p role="status" className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800">
+            La machine qui fabrique les voix est à l’arrêt pour le moment. Vos demandes attendent dans la file et partiront dès son retour ; les achats sont suspendus d’ici là.
+          </p>
+        )}
+        <Solde compte={etat.compte} />
+        <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
+        <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} />
+        <MaVoix clones={etat.voixClonees || []} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />
+        <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />
+        {etat.compte.api && <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />}
+      </div>
+    </LecteurProvider>
   );
 }
 
@@ -186,11 +190,328 @@ function Rediger({ jetonFrais, langue, auTexte }) {
   );
 }
 
+// =====================================================================
+//  Choisir un personnage en l'écoutant
+// =====================================================================
+
+// L'extrait de chaque personnage, dans chaque langue (public/tts/voix). Le
+// lecteur partage ajoute ?v=VERSION_SONS et ne telecharge rien avant le clic.
+const extrait = (langue, voix) => `/tts/voix/${langue}/${voix}.mp3`;
+const nomLangue = (l) => LANGUES.find(([v]) => v === l)?.[1] ?? l;
+const enLangue = (l) => `en ${nomLangue(l).toLowerCase()}`;
+const nomVoix = (v, clones) => (v.startsWith('clone:')
+  ? (clones.find((c) => `clone:${c.id}` === v)?.nom ?? 'Voix clonée')
+  : (VOIX.find(([k]) => k === v)?.[1] ?? v));
+const CODES_LANGUE = { lingala: 'ln', kiswahili: 'sw', kikongo: 'kg', tshiluba: 'lua', francais: 'fr' };
+
+function Ecouter({ src, libelle, clair = false }) {
+  const l = useLecteur();
+  const actif = l?.courant === src && l?.joue;
+  const attend = l?.courant === src && l?.charge;
+  return (
+    <button type="button" onClick={() => l?.basculer(src)} aria-label={`${actif ? 'Arrêter' : 'Écouter'} ${libelle}`} aria-busy={attend || undefined}
+      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 motion-reduce:transition-none ${clair ? 'bg-creme text-nuit-900 hover:bg-or-100' : 'bg-nuit-900 text-creme hover:bg-nuit-800'}`}>
+      {attend ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden />
+        : actif ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-[1px]" aria-hidden />}
+    </button>
+  );
+}
+
+function CarteVoix({ valeur, nom, langue, choisi, onChoisir, sous, fond = 'bg-creme' }) {
+  const l = useLecteur();
+  const src = langue ? extrait(langue, valeur) : null;
+  const parle = src && l?.courant === src && l?.joue && !l?.charge;
+  return (
+    <li className={`flex items-center gap-2 rounded-2xl p-2 transition motion-reduce:transition-none ${choisi ? 'bg-nuit-900 text-creme' : `${fond} text-nuit-900`}`}>
+      {src ? <Ecouter src={src} libelle={`${nom} ${enLangue(langue)}`} clair={choisi} />
+        : <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${choisi ? 'bg-creme/15' : 'bg-or-50'}`}><Mic className="h-4 w-4" aria-hidden /></span>}
+      <button type="button" aria-pressed={choisi} onClick={() => onChoisir(valeur)}
+        className={`flex min-h-[44px] min-w-0 flex-1 items-center justify-between gap-2 rounded-xl px-2 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 ${choisi ? '' : 'hover:bg-or-50'}`}>
+        <span className="min-w-0">
+          <span className="block truncate font-bold">{nom}</span>
+          {sous && <span className="block text-xs opacity-80">{sous}</span>}
+        </span>
+        {parle ? <Onde clair={choisi} src={src} />
+          : choisi ? <Check className="h-5 w-5 shrink-0 text-or-300" aria-hidden />
+            : <span aria-hidden className="shrink-0 text-xs font-bold text-ardoise">Choisir</span>}
+      </button>
+    </li>
+  );
+}
+
+/**
+ * Les personnages, groupes par usage. Chaque carte fait entendre l'extrait du
+ * personnage dans la langue donnee ; les voix clonees du compte se choisissent
+ * aussi, sans extrait. replie : on ne montre que le personnage choisi, avec un
+ * bouton pour ouvrir la liste (cartes de traduction).
+ */
+function ChoixVoix({ langue, valeur, onChange, clones, titre = 'Personnage', replie = false, fond = 'bg-creme' }) {
+  const [ouvert, setOuvert] = useState(!replie);
+  const l = useLecteur();
+  const prets = clones.filter((c) => c.statut === 'PRETE');
+  const precedente = useRef(langue);
+  // Changer de langue coupe l'extrait en cours : il etait dans l'ancienne langue.
+  useEffect(() => {
+    if (precedente.current !== langue) l?.arreter?.();
+    precedente.current = langue;
+  }, [langue, l]);
+
+  const choisir = (v) => { onChange(v); if (replie) setOuvert(false); };
+  const clone = valeur.startsWith('clone:');
+
+  if (replie && !ouvert) {
+    return (
+      <div>
+        <p className="text-sm font-bold text-nuit-900">{titre}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-3 rounded-2xl bg-paper p-2">
+          {!clone ? <Ecouter src={extrait(langue, valeur)} libelle={`${nomVoix(valeur, clones)} ${enLangue(langue)}`} />
+            : <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-or-50"><Mic className="h-4 w-4" aria-hidden /></span>}
+          <span className="min-w-0 flex-1 font-bold text-nuit-900">{nomVoix(valeur, clones)}</span>
+          <button type="button" aria-expanded={false} onClick={() => setOuvert(true)} className="min-h-[44px] rounded-xl px-3 text-sm font-bold text-nuit-800 underline underline-offset-4 hover:bg-or-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
+            Changer de personnage
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <fieldset>
+      <legend className="text-sm font-bold text-nuit-900">{titre}</legend>
+      {PHRASES_GALERIE[langue] && (
+        <p className="mt-1 text-xs text-nuit-700">Chaque extrait lit, {enLangue(langue)} : <span className="italic">{PHRASES_GALERIE[langue].join(' ')}</span></p>
+      )}
+      {prets.length > 0 && (
+        <div className="mt-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-ardoise">Mes voix</p>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {prets.map((c) => (
+              <CarteVoix key={c.id} valeur={`clone:${c.id}`} nom={c.nom} sous="Votre voix, sans extrait" fond={fond} choisi={valeur === `clone:${c.id}`} onChoisir={choisir} />
+            ))}
+          </ul>
+        </div>
+      )}
+      {GROUPES_VOIX.map(([g, liste]) => (
+        <div key={g} className="mt-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-ardoise">{g}</p>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {liste.map(([v, nom]) => (
+              <CarteVoix key={v} valeur={v} nom={nom} langue={langue} fond={fond} choisi={valeur === v} onChoisir={choisir} />
+            ))}
+          </ul>
+        </div>
+      ))}
+      {replie && (
+        <button type="button" aria-expanded onClick={() => setOuvert(false)} className="mt-3 min-h-[44px] rounded-xl px-3 text-sm font-bold text-nuit-800 underline underline-offset-4 hover:bg-or-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
+          Refermer la liste
+        </button>
+      )}
+    </fieldset>
+  );
+}
+
+// =====================================================================
+//  Les tons selon le sens (lingala)
+// =====================================================================
+//
+// En lingala, un meme mot ecrit se dit selon son sens (« moto » : moto = la
+// personne, la tete ; mɔ̌tɔ = le feu). L'API repere ces mots et propose une
+// forme ; la personne la verifie ici, et la machine dit exactement la version
+// retenue (texteVoix). Le texte affiche ne change pas. Si l'analyse echoue, on
+// n'affiche rien et la machine choisit seule, comme avant.
+
+const LANGUES_TONS = ['lingala'];
+const DELAI_TONS_MS = 800;
+// Le texte tel que l'API le lit (trim + NFC) : debut et fin s'y rapportent.
+const texteTons = (t) => String(t ?? '').trim().normalize('NFC');
+// Le sens en clair, court : les deux premieres acceptions du dictionnaire.
+const sensCourt = (s) => {
+  const t = String(s || '').split(';').map((x) => x.trim()).filter(Boolean).slice(0, 2).join(', ');
+  return t.length > 60 ? `${t.slice(0, 57).trimEnd()}…` : t;
+};
+
+/** Demande les mots ambigus a l'API. Rend { texte, mots, choix } ou null (erreur, ou rien a dire). */
+async function demanderTons(jetonFrais, langue, texte, sens) {
+  const t = texteTons(texte);
+  if (!LANGUES_TONS.includes(langue) || [...t].length < 2) return null;
+  try {
+    const r = await api('/tts/tons', { method: 'POST', token: await jetonFrais(), body: { langue, texte: t, ...(sens && sens.trim() ? { sens: sens.trim().slice(0, 2000) } : {}) } });
+    const mots = Array.isArray(r?.data?.mots) ? r.data.mots : [];
+    return { texte: t, mots, choix: mots.map((m) => m.retenu), perso: mots.map(() => false) };
+  } catch {
+    return null;
+  }
+}
+
+// Une occurrence se reconnait a son mot et a son rang parmi les memes mots :
+// un choix fait a la main survit a une nouvelle analyse du texte retouche.
+function clesTons(mots) {
+  const vus = {};
+  return mots.map((m) => {
+    const k = String(m.mot).toLowerCase();
+    vus[k] = (vus[k] || 0) + 1;
+    return `${k}#${vus[k]}`;
+  });
+}
+function garderChoix(nouvelle, ancienne) {
+  if (!nouvelle || !ancienne?.mots?.length) return nouvelle;
+  const avant = {};
+  clesTons(ancienne.mots).forEach((k, i) => { if (ancienne.perso[i]) avant[k] = ancienne.choix[i]; });
+  const cles = clesTons(nouvelle.mots);
+  return {
+    ...nouvelle,
+    choix: nouvelle.choix.map((c, i) => (cles[i] in avant && avant[cles[i]] < nouvelle.mots[i].choix.length ? avant[cles[i]] : c)),
+    perso: nouvelle.perso.map((p, i) => p || cles[i] in avant),
+  };
+}
+
+/** Le texte a dire, avec la forme choisie de chaque mot ambigu ; null si rien ne change. */
+function texteVoixDe(a) {
+  if (!a?.mots?.length) return null;
+  let sortie = '';
+  let curseur = 0;
+  let change = false;
+  a.mots.forEach((m, i) => {
+    const c = m.choix[a.choix[i]];
+    sortie += a.texte.slice(curseur, m.debut);
+    if (c) {
+      const f = c.forme;
+      sortie += m.mot[0] === m.mot[0].toUpperCase() && m.mot[0] !== m.mot[0].toLowerCase() ? f[0].toUpperCase() + f.slice(1) : f;
+      change = true;
+    } else sortie += m.mot;
+    curseur = m.fin;
+  });
+  sortie += a.texte.slice(curseur);
+  return change ? sortie : null;
+}
+
+/**
+ * Juste avant d'envoyer : le texte a dire pour la machine. Si le texte a change
+ * depuis la derniere analyse, on la refait (sinon le serveur refuserait).
+ * Rend { analyse, texteVoix }.
+ */
+async function assurerTons(jetonFrais, langue, texte, sens, analyse) {
+  if (!LANGUES_TONS.includes(langue)) return { analyse: null, texteVoix: null };
+  if (analyse && analyse.texte === texteTons(texte)) return { analyse, texteVoix: texteVoixDe(analyse) };
+  const a = garderChoix(await demanderTons(jetonFrais, langue, texte, sens), analyse);
+  return { analyse: a, texteVoix: texteVoixDe(a) };
+}
+
+/**
+ * Le bloc « Prononciation », sous le texte. Analyse 800 ms apres la derniere
+ * frappe, ou tout de suite quand le texte arrive d'un coup (une traduction).
+ * L'analyse est gardee par le parent (analyse / onAnalyse) : c'est lui qui
+ * construit texteVoix au moment de generer.
+ */
+function Prononciation({ langue, texte, sens, jetonFrais, analyse, onAnalyse, fond = 'bg-creme' }) {
+  const suivi = useRef({ onAnalyse, analyse, jetonFrais, precedent: '', tour: 0 });
+  suivi.current.onAnalyse = onAnalyse;
+  suivi.current.analyse = analyse;
+  suivi.current.jetonFrais = jetonFrais;
+
+  useEffect(() => {
+    const s = suivi.current;
+    const vide = !texteTons(s.precedent);
+    s.precedent = texte;
+    const tour = ++s.tour;
+    if (!LANGUES_TONS.includes(langue) || [...texteTons(texte)].length < 2) {
+      if (s.analyse) s.onAnalyse(null);
+      return undefined;
+    }
+    if (s.analyse && s.analyse.texte === texteTons(texte)) return undefined;
+    const minuteur = setTimeout(async () => {
+      const a = await demanderTons(s.jetonFrais, langue, texte, sens);
+      // Une reponse arrivee apres une nouvelle frappe est perimee.
+      if (tour === s.tour) s.onAnalyse(garderChoix(a, s.analyse));
+    }, vide ? 0 : DELAI_TONS_MS);
+    return () => clearTimeout(minuteur);
+  }, [langue, texte, sens]);
+
+  if (!LANGUES_TONS.includes(langue) || !analyse?.mots?.length) return null;
+  const perime = analyse.texte !== texteTons(texte);
+  const choisir = (i, j) => onAnalyse({
+    ...analyse,
+    choix: analyse.choix.map((c, k) => (k === i ? j : c)),
+    perso: analyse.perso.map((p, k) => (k === i ? true : p)),
+  });
+
+  return (
+    <div className={`rounded-2xl p-4 ${fond} ${perime ? 'opacity-70' : ''}`} aria-busy={perime || undefined}>
+      <p className="text-sm font-bold text-nuit-900">Prononciation</p>
+      <p className="mt-1 text-sm text-nuit-700">En lingala, certains mots changent de ton selon leur sens. Vérifiez le sens retenu : la voix le prononcera ainsi.</p>
+      <ul className="mt-3 space-y-3">
+        {analyse.mots.map((m, i) => {
+          const j = analyse.choix[i];
+          const retenu = m.choix[j];
+          // Un peu de la phrase autour du mot, coupe aux espaces : on voit de quelle occurrence il s'agit.
+          const avant = m.debut > 24 ? analyse.texte.slice(m.debut - 24, m.debut).replace(/^\S*\s/, '') : analyse.texte.slice(0, m.debut);
+          const apres = m.fin + 24 < analyse.texte.length ? analyse.texte.slice(m.fin, m.fin + 24).replace(/\s\S*$/, '') : analyse.texte.slice(m.fin);
+          return (
+            <li key={`${m.debut}-${m.mot}`} className="text-sm">
+              <p className="text-nuit-900">
+                <span lang="ln" className="font-bold">{m.mot}</span>
+                {retenu ? <> : se dit comme dans « {sensCourt(retenu.sens)} »</>
+                  : <span className="font-bold text-brique-600"> : choisissez le sens pour la bonne prononciation.</span>}
+              </p>
+              <p lang="ln" className="text-xs italic text-nuit-700">{m.debut > 24 ? '…' : ''}{avant}<span className="font-bold not-italic">{m.mot}</span>{apres}{m.fin + 24 < analyse.texte.length ? '…' : ''}</p>
+              <div role="group" aria-label={`Sens de « ${m.mot} »`} className="mt-2 flex flex-wrap gap-2">
+                {m.choix.map((c, k) => (
+                  <button key={c.forme} type="button" aria-pressed={j === k} onClick={() => choisir(i, k)}
+                    className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-left text-sm transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 motion-reduce:transition-none ${j === k ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-900 ring-1 ring-nuit-900/10 hover:bg-or-50'}`}>
+                    <span className="font-bold">{sensCourt(c.sens)}</span>
+                    <span lang="ln" className={`text-xs ${j === k ? 'text-or-200' : 'text-ardoise'}`}>{c.forme}</span>
+                  </button>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+const corpsGeneration = ({ langue, voix, emotion, texte, texteVoix }) => ({
+  ...(voix.startsWith('clone:') ? { langue, voix: 'clone', voixCloneeId: voix.slice(6), emotion, texte } : { langue, voix, emotion, texte }),
+  // La version a dire, avec les tons choisis (lingala) ; absente, la machine choisit seule.
+  ...(texteVoix ? { texteVoix } : {}),
+});
+
+// =====================================================================
+//  Écrire un message : dans la langue, ou en français puis traduire
+// =====================================================================
+
 function Generer({ jetonFrais, compte, clones, apres }) {
+  const [mode, setMode] = useState('direct');
+  const onglets = [['direct', 'Écrire dans la langue'], ['traduire', 'Écrire en français et traduire']];
+  return (
+    <section aria-labelledby="titre-generer">
+      <h2 id="titre-generer" className="font-display text-2xl font-bold text-nuit-900">Écrire un message</h2>
+      <div role="tablist" aria-label="Façon d’écrire le message" className="mt-4 flex flex-wrap gap-2">
+        {onglets.map(([v, l]) => (
+          <button key={v} type="button" role="tab" id={`onglet-${v}`} aria-controls={`panneau-${v}`} aria-selected={mode === v} onClick={() => setMode(v)}
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 motion-reduce:transition-none ${mode === v ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-800 ring-1 ring-nuit-900/10 hover:bg-sable/60'}`}>
+            {v === 'traduire' ? <Languages className="h-4 w-4" aria-hidden /> : <PenLine className="h-4 w-4" aria-hidden />}{l}
+          </button>
+        ))}
+      </div>
+      {/* Les deux panneaux restent montes : changer d'onglet ne perd pas le texte. */}
+      <div role="tabpanel" id="panneau-direct" aria-labelledby="onglet-direct" hidden={mode !== 'direct'}>
+        <EcrireDirect jetonFrais={jetonFrais} compte={compte} clones={clones} apres={apres} />
+      </div>
+      <div role="tabpanel" id="panneau-traduire" aria-labelledby="onglet-traduire" hidden={mode !== 'traduire'}>
+        <EcrireTraduire jetonFrais={jetonFrais} compte={compte} clones={clones} apres={apres} />
+      </div>
+    </section>
+  );
+}
+
+function EcrireDirect({ jetonFrais, compte, clones, apres }) {
   const [langue, setLangue] = useState('lingala');
   const [voix, setVoix] = useState('jeune-femme');
   const [emotion, setEmotion] = useState('neutre');
   const [texte, setTexte] = useState('');
+  const [tons, setTons] = useState(null);
   const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState(null);
   const n = [...texte.trim()].length;
@@ -201,10 +522,9 @@ function Generer({ jetonFrais, compte, clones, apres }) {
     setEnvoi(true);
     setMessage(null);
     try {
-      const corps = voix.startsWith('clone:')
-        ? { langue, voix: 'clone', voixCloneeId: voix.slice(6), emotion, texte }
-        : { langue, voix, emotion, texte };
-      await api('/tts/generations', { method: 'POST', token: await jetonFrais(), body: corps });
+      const t = await assurerTons(jetonFrais, langue, texte, '', tons);
+      if (t.analyse !== tons) setTons(t.analyse);
+      await api('/tts/generations', { method: 'POST', token: await jetonFrais(), body: corpsGeneration({ langue, voix, emotion, texte, texteVoix: t.texteVoix }) });
       setTexte('');
       setMessage({ ok: true, texte: 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.' });
       await apres();
@@ -217,50 +537,316 @@ function Generer({ jetonFrais, compte, clones, apres }) {
   }
 
   return (
-    <section aria-labelledby="titre-generer">
-      <h2 id="titre-generer" className="font-display text-2xl font-bold text-nuit-900">Écrire un message</h2>
-      <form onSubmit={envoyer} className="mt-4 space-y-4 rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5 sm:p-6">
-        <div className="grid gap-4 sm:grid-cols-3">
-          <label className="block text-sm font-bold text-nuit-900">Langue
-            <select value={langue} onChange={(e) => setLangue(e.target.value)} className={`${champ} mt-1`}>
-              {LANGUES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </label>
-          <label className="block text-sm font-bold text-nuit-900">Voix
-            <select value={voix} onChange={(e) => setVoix(e.target.value)} className={`${champ} mt-1`}>
-              {clones.some((c) => c.statut === 'PRETE') && (
-                <optgroup label="Mes voix">
-                  {clones.filter((c) => c.statut === 'PRETE').map((c) => <option key={c.id} value={`clone:${c.id}`}>{c.nom}</option>)}
-                </optgroup>
-              )}
-              {GROUPES_VOIX.map(([g, liste]) => (
-                <optgroup key={g} label={g}>
-                  {liste.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          <label className="block text-sm font-bold text-nuit-900">Émotion
-            <select value={emotion} onChange={(e) => setEmotion(e.target.value)} className={`${champ} mt-1`}>
-              {EMOTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </label>
-        </div>
-        <Rediger jetonFrais={jetonFrais} langue={langue} auTexte={setTexte} />
-        <label className="block text-sm font-bold text-nuit-900">Texte, écrit dans la langue choisie
-          <textarea value={texte} onChange={(e) => setTexte(e.target.value)} rows={6} maxLength={5000} className={`${champ} mt-1 font-normal`} placeholder="Mbote na bino. Bozala na moto ya malamu." />
+    <form onSubmit={envoyer} className="mt-4 space-y-5 rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5 sm:p-6">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-sm font-bold text-nuit-900">Langue
+          <select value={langue} onChange={(e) => setLangue(e.target.value)} className={`${champ} mt-1`}>
+            {LANGUES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
         </label>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className={`text-sm ${n > limite ? 'font-bold text-brique-600' : 'text-nuit-700'}`}>
-            {nombre(n)} / 5 000 caractères, solde {nombre(compte.disponible)}{compte.formule ? '' : ' (essai)'}
-          </p>
-          <button type="submit" disabled={envoi || n < 2} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
-            {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />} Faire parler
-          </button>
+        <label className="block text-sm font-bold text-nuit-900">Émotion
+          <select value={emotion} onChange={(e) => setEmotion(e.target.value)} className={`${champ} mt-1`}>
+            {EMOTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </label>
+      </div>
+      <ChoixVoix langue={langue} valeur={voix} onChange={setVoix} clones={clones} titre="Personnage : écoutez, puis choisissez" />
+      <Rediger jetonFrais={jetonFrais} langue={langue} auTexte={setTexte} />
+      <label className="block text-sm font-bold text-nuit-900">Texte, écrit dans la langue choisie
+        <textarea value={texte} onChange={(e) => setTexte(e.target.value)} rows={6} maxLength={5000} lang={CODES_LANGUE[langue]} className={`${champ} mt-1 font-normal`} placeholder="Mbote na bino. Bozala na moto ya malamu." />
+      </label>
+      <Prononciation langue={langue} texte={texte} jetonFrais={jetonFrais} analyse={tons} onAnalyse={setTons} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className={`text-sm ${n > limite ? 'font-bold text-brique-600' : 'text-nuit-700'}`}>
+          {nombre(n)} / 5 000 caractères, solde {nombre(compte.disponible)}{compte.formule ? '' : ' (essai)'}
+        </p>
+        <button type="submit" disabled={envoi || n < 2} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
+          {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />} Faire parler
+        </button>
+      </div>
+      {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}</p>}
+    </form>
+  );
+}
+
+const TRADUCTION_MAX = 2000;
+const CIBLES = LANGUES.filter(([v]) => v !== 'francais');
+const ORDRE = LANGUES.map(([v]) => v);
+const CONFIANCES = { haute: 'Traduction sûre', moyenne: 'Traduction à relire', faible: 'Traduction incertaine' };
+
+/** Ce que l'on dit quand la traduction vers une langue echoue. Rien n'est debite sur un echec. */
+function erreurTraduction(e, langue, n) {
+  const nom = nomLangue(langue).toLowerCase();
+  if (!(e instanceof ApiError)) return { texte: `Pas de connexion avec le serveur : la traduction ${enLangue(langue)} n’est pas partie. Vérifiez votre connexion, puis réessayez.` };
+  if (e.status === 402 || e.code === 'SOLDE_INSUFFISANT') return { texte: `Solde insuffisant pour traduire en ${nom} : il faut ${nombre(n)} caractères.`, solde: true };
+  if (e.status === 401) return { texte: 'Votre session a expiré : reconnectez-vous, puis réessayez.' };
+  if (e.status === 403) return { texte: e.message || `La traduction ${enLangue(langue)} n’est pas ouverte à ce compte.`, solde: true };
+  if (e.status === 429) return { texte: 'Beaucoup de demandes en peu de temps : patientez un moment, puis réessayez.' };
+  if (e.status >= 500) return { texte: `La traduction ${enLangue(langue)} n’a pas abouti : le service est momentanément indisponible. Rien n’a été débité ; réessayez dans un instant.` };
+  return { texte: e.message };
+}
+
+function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
+  const [texteFr, setTexteFr] = useState('');
+  const [cibles, setCibles] = useState(['lingala']);
+  const [garderFr, setGarderFr] = useState(false);
+  const [cartes, setCartes] = useState({}); // langue -> { statut, texte, confiance, verifiee, note, variantes, voix, emotion, inclure, modifie, erreur, envoi, erreurEnvoi }
+  const [source, setSource] = useState(''); // le texte francais tel qu'il a ete traduit
+  const [memeVoix, setMemeVoix] = useState(true);
+  const [voixCommune, setVoixCommune] = useState('jeune-femme');
+  const [langueEcoute, setLangueEcoute] = useState('lingala');
+  const [traduction, setTraduction] = useState(false);
+  const [envoi, setEnvoi] = useState(false);
+  const [message, setMessage] = useState(null);
+
+  const n = [...texteFr.trim()].length;
+  const coutTraduction = n * cibles.length;
+  const langues = ORDRE.filter((l) => cartes[l]);
+  const maj = (l, champs) => setCartes((c) => (c[l] ? { ...c, [l]: { ...c[l], ...champs } } : c));
+  const basculerCible = (l) => setCibles((c) => (c.includes(l) ? c.filter((x) => x !== l) : ORDRE.filter((x) => x === l || c.includes(x))));
+
+  async function traduireVers(l, texte, jeton) {
+    try {
+      const r = await api('/tts/traduire', { method: 'POST', token: jeton, body: { de: 'francais', vers: l, texte } });
+      const d = r?.data || {};
+      maj(l, { statut: 'ok', texte: d.traduction || '', confiance: d.confiance, verifiee: !!d.verifiee, note: d.note || '', variantes: d.variantes || [], erreur: null, modifie: false });
+    } catch (e) {
+      maj(l, { statut: 'erreur', erreur: erreurTraduction(e, l, [...texte].length) });
+    }
+  }
+
+  async function traduire() {
+    const texte = texteFr.trim();
+    if (langues.some((l) => cartes[l].modifie) && !window.confirm('Traduire à nouveau remplacera les corrections que vous avez faites. Continuer ?')) return;
+    setMessage(null);
+    setTraduction(true);
+    setSource(texte);
+    // Le personnage et l'emotion deja choisis pour une langue sont gardes.
+    const voisins = (l) => ({ voix: cartes[l]?.voix ?? voixCommune, emotion: cartes[l]?.emotion ?? 'neutre', inclure: true, envoi: null, erreurEnvoi: null });
+    const suivantes = {};
+    for (const l of ORDRE) {
+      if (l === 'francais' && garderFr) suivantes.francais = { ...voisins('francais'), statut: 'ok', texte, confiance: 'haute', source: true };
+      else if (cibles.includes(l)) suivantes[l] = { ...voisins(l), statut: 'attente', texte: '' };
+    }
+    setCartes(suivantes);
+    if (!suivantes[langueEcoute]) setLangueEcoute(ORDRE.find((l) => suivantes[l]) || 'lingala');
+    try {
+      const jeton = await jetonFrais();
+      // Quatre langues au plus : les appels partent ensemble, chacun rend sa carte.
+      await Promise.all(cibles.map((l) => traduireVers(l, texte, jeton)));
+    } finally {
+      setTraduction(false);
+      apres(); // le solde a bouge
+    }
+  }
+
+  async function reessayer(l) {
+    maj(l, { statut: 'attente', erreur: null });
+    await traduireVers(l, source, await jetonFrais());
+    apres();
+  }
+
+  const voixDe = (l) => (memeVoix ? voixCommune : cartes[l].voix);
+  const aDire = langues.filter((l) => {
+    const c = cartes[l];
+    return c.statut === 'ok' && c.inclure && c.envoi !== 'ok' && [...c.texte.trim()].length >= 2;
+  });
+  const total = aDire.reduce((s, l) => s + [...cartes[l].texte.trim()].length, 0);
+  const tropLong = aDire.some((l) => [...cartes[l].texte.trim()].length > 5000);
+  const depasse = total > compte.disponible;
+
+  async function generer() {
+    setEnvoi(true);
+    setMessage(null);
+    let envoyees = 0;
+    try {
+      const jeton = await jetonFrais();
+      // Une langue apres l'autre : la file garde l'ordre, et un solde epuise arrete la suite proprement.
+      for (const l of aDire) {
+        const c = cartes[l];
+        try {
+          const t = await assurerTons(jetonFrais, l, c.texte, source, c.tons);
+          if (t.analyse !== c.tons) maj(l, { tons: t.analyse });
+          await api('/tts/generations', { method: 'POST', token: jeton, body: corpsGeneration({ langue: l, voix: voixDe(l), emotion: c.emotion, texte: c.texte, texteVoix: t.texteVoix }) });
+          maj(l, { envoi: 'ok', erreurEnvoi: null });
+          envoyees += 1;
+        } catch (e) {
+          maj(l, { envoi: 'erreur', erreurEnvoi: e.message });
+          if (e instanceof ApiError && e.code === 'SOLDE_INSUFFISANT') {
+            document.getElementById('formules-tts')?.scrollIntoView({ behavior: 'smooth' });
+            break;
+          }
+        }
+      }
+    } finally {
+      setEnvoi(false);
+    }
+    if (envoyees) {
+      setMessage({ ok: true, texte: envoyees > 1 ? `${envoyees} demandes envoyées : les voix apparaissent ci-dessous dès qu’elles sont prêtes.` : 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.' });
+      await apres();
+    }
+  }
+
+  const libelleGenerer = aDire.length > 1 ? `Générer les ${aDire.length} voix` : 'Générer la voix';
+  return (
+    <div className="mt-4 space-y-5 rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5 sm:p-6">
+      <label className="block text-sm font-bold text-nuit-900">Votre texte en français
+        <textarea value={texteFr} onChange={(e) => setTexteFr(e.target.value)} rows={5} maxLength={TRADUCTION_MAX} lang="fr" className={`${champ} mt-1 font-normal`}
+          placeholder="Bonjour à tous. Notre boutique de Matete ouvre samedi à 9 heures : venez nombreux !" />
+        <span className={`mt-1 block text-right font-normal ${n >= TRADUCTION_MAX ? 'text-brique-600' : 'text-nuit-700'}`}>{nombre(n)} / {nombre(TRADUCTION_MAX)}</span>
+      </label>
+
+      <fieldset>
+        <legend className="text-sm font-bold text-nuit-900">Traduire vers</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {CIBLES.map(([v, l]) => (
+            <label key={v} className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-bold transition focus-within:ring-4 focus-within:ring-or-200 motion-reduce:transition-none ${cibles.includes(v) ? 'bg-nuit-900 text-creme' : 'bg-creme text-nuit-900 hover:bg-or-50'}`}>
+              <input type="checkbox" checked={cibles.includes(v)} onChange={() => basculerCible(v)} className="h-4 w-4 accent-or-400" />{l}
+            </label>
+          ))}
+          <label className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-bold transition focus-within:ring-4 focus-within:ring-or-200 motion-reduce:transition-none ${garderFr ? 'bg-nuit-900 text-creme' : 'bg-creme text-nuit-900 hover:bg-or-50'}`}>
+            <input type="checkbox" checked={garderFr} onChange={(e) => setGarderFr(e.target.checked)} className="h-4 w-4 accent-or-400" />Garder aussi le français
+          </label>
         </div>
-        {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}</p>}
-      </form>
-    </section>
+      </fieldset>
+
+      <div className="rounded-2xl bg-or-50 p-4 text-sm text-nuit-800">
+        <p>
+          <span className="font-bold text-nuit-900">La traduction compte comme la voix : {nombre(n)} caractère{n > 1 ? 's' : ''} par langue</span>
+          {cibles.length > 1 ? `, soit ${nombre(coutTraduction)} pour ${cibles.length} langues` : ''}, pris sur votre solde ({nombre(compte.disponible)}).
+          {' '}Faire dire chaque version se compte ensuite à part, sur sa longueur. Le français gardé tel quel ne coûte rien à traduire.
+        </p>
+        {coutTraduction > compte.disponible && <p className="mt-2 font-bold text-brique-600">Votre solde ne suffit pas pour toutes ces traductions. <a href="#formules-tts" className="underline">Ajouter des caractères</a></p>}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="button" onClick={traduire} disabled={traduction || envoi || n < 2 || (!cibles.length && !garderFr)} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-800`}>
+          {traduction ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Languages className="h-5 w-5" aria-hidden />}
+          {langues.length ? 'Traduire à nouveau' : 'Traduire'}
+        </button>
+        {langues.length > 0 && source && texteFr.trim() !== source && (
+          <p className="text-sm text-nuit-700">Le texte français a changé depuis la dernière traduction.</p>
+        )}
+      </div>
+
+      {langues.length > 0 && (
+        <div className="space-y-5" aria-live="polite" aria-busy={traduction}>
+          <div className="space-y-4 rounded-2xl bg-creme p-4">
+            <label className="flex items-start gap-3 text-sm font-bold text-nuit-900">
+              <input type="checkbox" checked={memeVoix} onChange={(e) => {
+                setMemeVoix(e.target.checked);
+                if (!e.target.checked) setCartes((c) => Object.fromEntries(Object.entries(c).map(([l, v]) => [l, { ...v, voix: voixCommune }])));
+              }} className="mt-0.5 h-5 w-5" />
+              Même personnage pour toutes les langues
+            </label>
+            {memeVoix && (
+              <>
+                {langues.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Langue des extraits">
+                    <span className="text-sm text-nuit-700">Écouter les extraits</span>
+                    {langues.map((l) => (
+                      <button key={l} type="button" aria-pressed={langueEcoute === l} onClick={() => setLangueEcoute(l)}
+                        className={`min-h-[40px] rounded-full px-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 ${langueEcoute === l ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-800 ring-1 ring-nuit-900/10 hover:bg-or-50'}`}>
+                        {enLangue(l)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <ChoixVoix langue={cartes[langueEcoute] ? langueEcoute : langues[0]} valeur={voixCommune} onChange={setVoixCommune} clones={clones} titre="Personnage pour toutes les langues" fond="bg-paper" />
+              </>
+            )}
+          </div>
+
+          {langues.map((l) => {
+            const c = cartes[l];
+            const nbc = [...(c.texte || '').trim()].length;
+            return (
+              <article key={l} aria-labelledby={`trad-${l}`} className="space-y-3 rounded-2xl bg-creme p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 id={`trad-${l}`} className="font-display text-lg font-bold text-nuit-900">{nomLangue(l)}</h3>
+                  {c.statut === 'ok' && (
+                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${c.source ? 'bg-nuit-50 text-nuit-700' : c.verifiee || c.confiance === 'haute' ? 'bg-teal-50 text-teal-900' : 'bg-or-100 text-nuit-900'}`}>
+                      {c.source ? 'Votre texte' : c.verifiee ? 'Vérifiée par l’équipe' : CONFIANCES[c.confiance] || 'Traduction à relire'}
+                    </span>
+                  )}
+                </div>
+
+                {c.statut === 'attente' && <p className="flex items-center gap-2 text-sm text-nuit-700"><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Traduction {enLangue(l)}…</p>}
+
+                {c.statut === 'erreur' && (
+                  <div role="alert" className="rounded-2xl bg-brique-50 p-3 text-sm text-brique-600">
+                    <p>{c.erreur?.texte}{c.erreur?.solde && <> <a href="#formules-tts" className="font-bold underline">Voir les formules</a></>}</p>
+                    <button type="button" onClick={() => reessayer(l)} className="mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-paper px-3 font-bold text-nuit-900 hover:bg-or-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
+                      <RotateCcw className="h-4 w-4" aria-hidden /> Réessayer
+                    </button>
+                  </div>
+                )}
+
+                {c.statut === 'ok' && (
+                  <>
+                    {!c.source && !c.verifiee && c.confiance !== 'haute' && (
+                      <p className="rounded-2xl bg-or-50 p-3 text-sm text-nuit-800">
+                        <span className="font-bold text-nuit-900">Relisez et corrigez avant de faire dire.</span>{c.note ? ` ${c.note}` : ''}
+                      </p>
+                    )}
+                    <label className="block text-sm font-bold text-nuit-900">Texte à dire {enLangue(l)}
+                      <textarea value={c.texte} onChange={(e) => maj(l, { texte: e.target.value, modifie: true, envoi: null })} rows={4} maxLength={5000} lang={CODES_LANGUE[l]} className={`${champ} mt-1 font-normal`} />
+                      <span className={`mt-1 block text-right font-normal ${nbc > 5000 ? 'text-brique-600' : 'text-nuit-700'}`}>{nombre(nbc)} caractère{nbc > 1 ? 's' : ''}</span>
+                    </label>
+                    <Prononciation langue={l} texte={c.texte} sens={c.source ? '' : source} jetonFrais={jetonFrais} analyse={c.tons || null} onAnalyse={(a) => maj(l, { tons: a })} fond="bg-paper" />
+                    {c.variantes?.length > 0 && (
+                      <div className="text-sm">
+                        <p className="font-bold text-nuit-900">Autres façons de le dire</p>
+                        <ul className="mt-1 space-y-1">
+                          {c.variantes.map((v) => (
+                            <li key={v} className="flex flex-wrap items-center gap-2">
+                              <span lang={CODES_LANGUE[l]} className="text-nuit-800">{v}</span>
+                              <button type="button" onClick={() => maj(l, { texte: v, modifie: true, envoi: null })} className="min-h-[36px] rounded-lg px-2 font-bold text-nuit-800 underline underline-offset-4 hover:bg-or-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">Utiliser</button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    <div className="space-y-4">
+                      {!memeVoix && (
+                        <ChoixVoix langue={l} valeur={c.voix} onChange={(v) => maj(l, { voix: v })} clones={clones} titre={`Personnage ${enLangue(l)}`} replie fond="bg-paper" />
+                      )}
+                      <label className="block text-sm font-bold text-nuit-900">Émotion
+                        <select value={c.emotion} onChange={(e) => maj(l, { emotion: e.target.value })} className={`${champ} mt-1 block sm:w-56`}>
+                          {EMOTIONS.map(([v, lib]) => <option key={v} value={v}>{lib}</option>)}
+                        </select>
+                      </label>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <label className="flex items-center gap-2 text-sm text-nuit-900">
+                        <input type="checkbox" checked={c.inclure} onChange={(e) => maj(l, { inclure: e.target.checked })} className="h-5 w-5" />
+                        Faire dire cette version
+                      </label>
+                      {c.envoi === 'ok' && <p className="text-sm font-bold text-teal-900">Demande envoyée</p>}
+                    </div>
+                    {c.envoi === 'erreur' && <p role="alert" className="rounded-2xl bg-brique-50 p-3 text-sm text-brique-600">{c.erreurEnvoi}</p>}
+                  </>
+                )}
+              </article>
+            );
+          })}
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className={`text-sm ${depasse || tropLong ? 'font-bold text-brique-600' : 'text-nuit-700'}`}>
+              {aDire.length
+                ? `${nombre(total)} caractères pour ${aDire.length} voix, solde ${nombre(compte.disponible)}${compte.formule ? '' : ' (essai)'}`
+                : 'Aucune version prête à dire.'}
+              {depasse && ' : le solde ne suffit pas.'}
+              {tropLong && ' Une version dépasse 5 000 caractères.'}
+            </p>
+            <button type="button" onClick={generer} disabled={envoi || traduction || !aDire.length || depasse || tropLong} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
+              {envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />} {libelleGenerer}
+            </button>
+          </div>
+          {message && <p role="status" className={`rounded-2xl p-3 text-sm ${message.ok ? 'bg-teal-50 text-teal-900' : 'bg-brique-50 text-brique-600'}`}>{message.texte}</p>}
+        </div>
+      )}
+    </div>
   );
 }
 

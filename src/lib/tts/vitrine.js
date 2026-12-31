@@ -30,6 +30,7 @@ export const PHRASES_GALERIE = {
   kiswahili: ['Mseremala ana nyundo mbili.', 'Tulivua dagaa, tukauzisha sokoni.'],
   kikongo: ['Ekra ya telefone me pasuka.', 'Masuwa me kuma na Matadi.'],
   tshiluba: ['Makumi abidi ne itanu.', 'Kapinga udi uyukila nende.'],
+  francais: ['Bonjour, et bienvenue sur Toloba. Votre message sera prêt dans quelques secondes.', 'Pour protéger votre famille du paludisme, dormez chaque nuit sous une moustiquaire imprégnée.', 'Il était une fois, au bord du fleuve, un vieux pêcheur qui parlait aux oiseaux.'],
 };
 
 export const EMOTIONS_TTS = [

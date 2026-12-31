@@ -43,7 +43,13 @@ export function LecteurProvider({ children }) {
     a.play().catch(() => { setJoue(false); setCharge(false); });
   }, [courant]);
 
-  return <Ctx.Provider value={{ basculer, courant, joue, charge }}>{children}</Ctx.Provider>;
+  // Couper le son en cours (le studio l'appelle quand on change de langue).
+  const arreter = useCallback(() => {
+    const a = audio.current;
+    if (a && !a.paused) a.pause();
+  }, []);
+
+  return <Ctx.Provider value={{ basculer, arreter, courant, joue, charge }}>{children}</Ctx.Provider>;
 }
 
 export function useLecteur() {
