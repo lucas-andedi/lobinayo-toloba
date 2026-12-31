@@ -640,7 +640,7 @@ export function Traducteur({ ouvertes = [] }) {
             </div>
           )}
           {phase === 'pro' && (
-            <AvisPro className="mt-3" retour="/traduire" message={etat.refus?.code === 'CONNEXION_REQUISE' ? etat.refus.message : undefined} />
+            <AvisPro className="mt-3" retour="/traduire" message={etat.refus?.code === 'CONNEXION_REQUISE' ? etat.refus.message : undefined} pub={etat.refus?.corps?.pub} fonction={etat.refus?.corps?.fonction} />
           )}
           {phase === 'pret' && resultat?.source === 'api' && essais !== null && <EssaisRestants n={essais} className="mt-4" />}
           {phase === 'pret' && resultat?.source === 'api' && <InclusPro className="mt-4">Traduction incluse dans ton compte Pro</InclusPro>}

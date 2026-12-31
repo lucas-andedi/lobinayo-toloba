@@ -40,7 +40,7 @@ export function RevisionIA({ langue, lexique, audios }) {
       setEtat('seance');
     } catch (e) {
       if (estRefusPro(e)) {
-        setRefus({ message: e.message });
+        setRefus({ message: e.message, pub: e.corps?.pub ?? null, fonction: e.corps?.fonction ?? null });
         setEtat('accueil');
         return;
       }
@@ -74,7 +74,7 @@ export function RevisionIA({ langue, lexique, audios }) {
         Six à dix exercices tirés de tes leçons de {langue.nom.toLowerCase()}. Ils reviennent d’abord sur les mots que tu as ratés, avec seulement des mots et des phrases que tu as déjà vus.
       </p>
 
-      {refus ? <AvisPro retour={`/${langue.cle}/revision/seance`} message={refus.message} className="mt-5" /> : <InclusPro className="mt-4" />}
+      {refus ? <AvisPro retour={`/${langue.cle}/revision/seance`} message={refus.message} className="mt-5" pub={refus.pub} fonction={refus.fonction} onRecompense={() => setRefus((r) => (r ? { ...r, recompense: true } : r))} /> : <InclusPro className="mt-4" />}
       {message ? <p role="alert" className="mt-4 rounded-2xl bg-sable/60 px-4 py-3 text-sm text-nuit-800">{message}</p> : null}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -86,7 +86,7 @@ export function RevisionIA({ langue, lexique, audios }) {
           <button
             type="button"
             onClick={preparer}
-            disabled={etat === 'chargement' || loading || Boolean(refus)}
+            disabled={etat === 'chargement' || loading || (Boolean(refus) && !refus.recompense)}
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-teal-500 px-5 font-bold text-white shadow-[0_4px_0_#0E6B5A] disabled:opacity-60"
           >
             {etat === 'chargement' ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Préparation…</> : 'Préparer ma séance'}

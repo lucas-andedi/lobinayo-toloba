@@ -1,6 +1,7 @@
 'use client';
 
 import { useAuth } from '@/lib/auth-context';
+import { PubRecompense } from './PubRecompense';
 
 /*
  * LE COMPTE PRO, DIT SANS INSISTER.
@@ -39,7 +40,7 @@ export function essaisDe(res) {
  * (ou 401 CONNEXION_REQUISE). `retour` : le chemin ou revenir apres la
  * connexion ; `message` : le texte du serveur, s'il en donne un autre.
  */
-export function AvisPro({ retour, message, className = '' }) {
+export function AvisPro({ retour, message, className = '', pub = null, fonction = null, onRecompense }) {
   const { user, loading, lienConnexion } = useAuth();
   return (
     <div className={`rounded-2xl bg-sable/60 px-4 py-3 text-sm leading-relaxed text-nuit-800 ${className}`} role="status">
@@ -50,6 +51,7 @@ export function AvisPro({ retour, message, className = '' }) {
           <a href={lienConnexion(retour)} className="font-semibold text-nuit-800 underline underline-offset-2 hover:text-nuit-900">Se connecter</a>
         )}
       </p>
+      {pub ? <PubRecompense pub={pub} fonction={fonction} onRecompense={onRecompense} /> : null}
     </div>
   );
 }

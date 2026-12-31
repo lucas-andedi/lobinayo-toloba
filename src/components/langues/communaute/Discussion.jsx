@@ -141,7 +141,7 @@ export function Discussion({ langue, nom, glossaire }) {
         <div ref={bas} />
       </div>
       {erreur && <p className="mt-2 rounded-2xl bg-or-50 px-4 py-2 text-sm text-nuit-800" role="alert">{erreur}</p>}
-      {refusPro && <AvisPro className="mt-2" retour={`/${langue}/discuter`} message={refusPro.code === 'CONNEXION_REQUISE' ? refusPro.message : undefined} />}
+      {refusPro && <AvisPro className="mt-2" retour={`/${langue}/discuter`} message={refusPro.code === 'CONNEXION_REQUISE' ? refusPro.message : undefined} pub={refusPro.corps?.pub} fonction={refusPro.corps?.fonction} />}
       <form onSubmit={envoyer} className="sticky bottom-3 mt-3 flex gap-2 rounded-3xl bg-paper p-2 shadow-card ring-1 ring-nuit-900/10">
         <input value={texte} onChange={(e) => setTexte(e.target.value)} maxLength={500} lang="x-cible" placeholder={`Écris en ${nom.toLowerCase()}…`} className="min-h-[48px] flex-1 bg-transparent px-3 text-lg focus:outline-none" autoComplete="off" />
         <button type="submit" disabled={attente || !texte.trim()} className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500 text-white disabled:opacity-40" aria-label="Envoyer"><Send className="h-5 w-5" aria-hidden /></button>
