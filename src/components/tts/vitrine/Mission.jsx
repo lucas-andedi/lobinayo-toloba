@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { ArrowRight, BookOpen, Cpu, Ear, HeartPulse, Languages, Mail, Mic, Users } from 'lucide-react';
+import { BookOpen, Cpu, Ear, HeartPulse, Languages, Mail, Mic, Users } from 'lucide-react';
 
 // Objet social de Toloba (inclusion numerique) et appel aux subventions.
 // Lucas, 31/12/2026 : parler de nous, pas des autres initiatives.
@@ -47,7 +46,7 @@ const FINANCE = [
 
 const ACQUIS = [
   'Une voix de synthèse en lingala, kiswahili, kikongo ya leta, tshiluba et français, déjà en service.',
-  'Un traducteur entraîné chez nous, dont les progrès sont publiés version après version.',
+  'Un traducteur entraîné chez nous, mesuré à chaque nouvelle version.',
   'Une école des langues gratuite, des voix clonées, une API pour les entreprises.',
   'Une équipe à Kinshasa, Idolo Technologies, qui vit dans ces langues tous les jours.',
 ];
@@ -107,9 +106,6 @@ export function Mission() {
                   <li key={r} className="rounded-2xl bg-sable/50 px-4 py-3 text-sm leading-relaxed text-nuit-800">{r}</li>
                 ))}
               </ul>
-              <Link prefetch={false} href="/traduire/progres" className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-brique-600 underline-offset-4 hover:underline">
-                Voir les progrès du traducteur <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
             </div>
             <div>
               <p className="text-lg leading-relaxed text-creme/85">

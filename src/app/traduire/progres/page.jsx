@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 
 import { metadonnees } from '@/lib/seo';
@@ -7,11 +8,11 @@ import progres from '@/lib/traducteur-progres.json';
 // Les scores du traducteur, version apres version. Le fichier JSON est produit par
 // corpus/traduction/publier_progres.py a partir du journal d'entrainement.
 
-export const metadata = metadonnees({
+export const metadata = { ...metadonnees({
   titre: 'Les progrès du traducteur Toloba',
   description: 'Les scores du traducteur de Toloba en lingala, kiswahili, kikongo ya leta et tshiluba, mesurés sur les mêmes phrases à chaque nouvelle version.',
   chemin: '/traduire/progres',
-});
+}), robots: { index: false, follow: false } };
 
 const NOMS = { lingala: 'Lingala', kiswahili: 'Kiswahili', kikongo: 'Kikongo ya leta', tshiluba: 'Tshiluba' };
 const fr1 = (n) => n.toFixed(1).replace('.', ',');
@@ -79,7 +80,11 @@ function Courbe({ points }) {
   );
 }
 
+// Masquee a la demande de Lucas (31/12/2026) : passer MASQUEE a false pour la rouvrir.
+const MASQUEE = true;
+
 export default function PageProgres() {
+  if (MASQUEE) notFound();
   const [v1, v2] = progres.versions;
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
