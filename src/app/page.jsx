@@ -18,6 +18,7 @@ import { HeroRue } from '@/components/tts/vitrine/propositions/HeroRue';
 import { lireScenesVitrine } from '@/lib/tts/scenes';
 import { OG_IMAGE, SITE_NOM, SITE_URL } from '@/lib/seo';
 import { VideoSpot } from '@/components/accueil/VideoSpot';
+import { Mission } from '@/components/tts/vitrine/Mission';
 
 export const metadata = {
   title: { absolute: `${SITE_NOM} TTS · La voix de synthèse du lingala, du kiswahili, du kikongo et du tshiluba` },
@@ -268,6 +269,9 @@ export default function AccueilTts() {
 
         {/* ------------------------------------------------ Apprendre : l'ecole des langues */}
         <EcoleToloba langues={ecoleLangues} chiffres={{ lecons, mots, conversations, chansons }} jeu={jeu} ecole={ecole} />
+
+        {/* ------------------------------------------------ Mission (inclusion numerique) et soutiens */}
+        <Mission />
 
         {/* ------------------------------------------------ Questions */}
         <section className="mx-auto w-full max-w-3xl px-4 pb-24 pt-20 sm:px-6 sm:pt-24" aria-labelledby="titre-faq">
