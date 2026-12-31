@@ -1,0 +1,135 @@
+{
+ "maj": "2026-12-31",
+ "versions": [
+  {
+   "nom": "Version 1",
+   "detail": "Cours de Toloba, textes officiels et Bible",
+   "date": "2026-12-31",
+   "scores": {
+    "lingala": {
+     "cours": [
+      73.4,
+      69.3
+     ],
+     "moderne": [
+      58.6,
+      72.9
+     ]
+    },
+    "kiswahili": {
+     "cours": [
+      72.2,
+      72.0
+     ],
+     "moderne": [
+      51.7,
+      77.3
+     ]
+    },
+    "kikongo": {
+     "cours": [
+      85.0,
+      74.5
+     ],
+     "moderne": [
+      59.2,
+      71.2
+     ]
+    },
+    "tshiluba": {
+     "cours": [
+      78.5,
+      74.5
+     ],
+     "moderne": [
+      49.3,
+      65.7
+     ]
+    }
+   },
+   "score": 69.1
+  },
+  {
+   "nom": "Version 2",
+   "detail": "Plus de 55 000 paires de phrases de la vie courante ajoutées",
+   "date": "2026-12-31",
+   "scores": {
+    "lingala": {
+     "cours": [
+      72.7,
+      69.8
+     ],
+     "moderne": [
+      75.8,
+      81.1
+     ]
+    },
+    "kiswahili": {
+     "cours": [
+      73.3,
+      72.0
+     ],
+     "moderne": [
+      68.4,
+      80.4
+     ]
+    },
+    "kikongo": {
+     "cours": [
+      82.0,
+      74.6
+     ],
+     "moderne": [
+      73.8,
+      77.9
+     ]
+    },
+    "tshiluba": {
+     "cours": [
+      75.8,
+      77.0
+     ],
+     "moderne": [
+      61.2,
+      70.8
+     ]
+    }
+   },
+   "score": 74.2,
+   "enCours": true
+  }
+ ],
+ "courbe": [
+  {
+   "pas": 0,
+   "score": 69.1
+  },
+  {
+   "pas": 1000,
+   "score": 72.1
+  },
+  {
+   "pas": 2000,
+   "score": 72.8
+  },
+  {
+   "pas": 3000,
+   "score": 72.9
+  },
+  {
+   "pas": 4000,
+   "score": 74.2
+  },
+  {
+   "pas": 5000,
+   "score": 74.2
+  }
+ ],
+ "testModerne": 60,
+ "langues": [
+  "lingala",
+  "kiswahili",
+  "kikongo",
+  "tshiluba"
+ ]
+}
