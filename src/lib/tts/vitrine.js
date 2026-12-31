@@ -142,14 +142,15 @@ export const USAGES = [
   },
   {
     scene: { decor: 'bureau', moment: 'nuit', paysage: 'aucun', personnages: [{ nom: 'Héritier', age: 'adulte', genre: 'm', tenue: 'tshirt', peau: 'brun', coiffure: 'afro', pose: 'ecrit' }], objets: [] },
+    bulle: 'Usiogope, tutakusaidia.',
     cle: 'developpeurs', icone: 'Code2', titre: 'Développeurs et startups',
     pour: 'Applications, assistants vocaux, standards automatiques.',
     detail: 'Une API simple : vous envoyez le texte, vous recevez un MP3. Facturation au caractère, sans engagement.',
     lien: '#api',
-    // Un assistant de navigation dans une application (phrase du cours).
-    langue: 'lingala', voix: 'jeune-femme', emotion: 'neutre',
-    texte: 'Nsima, kende na loboko ya mobali.',
-    fr: 'Ensuite, allez à droite.',
+    // L'accueil d'un assistant ou d'un standard automatique (phrase du cours), voix du service client.
+    langue: 'kiswahili', voix: 'conseillere', emotion: 'tendresse',
+    texte: 'Usiogope, tutakusaidia.',
+    fr: 'N’ayez pas peur, nous allons vous aider.',
   },
 ];
 

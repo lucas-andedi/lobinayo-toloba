@@ -10,6 +10,7 @@ import { EcoleToloba } from '@/components/tts/vitrine/EcoleToloba';
 import { FORMULES_VITRINE, RECHARGE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES, CONTACT_COMMERCIAL } from '@/lib/tts/vitrine';
 import { LecteurProvider, BoutonLecture } from '@/components/tts/vitrine/Lecteur';
 import { Demonstration } from '@/components/tts/vitrine/Demonstration';
+import { DemoApi, DemoChatbot } from '@/components/tts/vitrine/DemosApi';
 import { SceneMetier } from '@/components/tts/vitrine/ScenesParlantes';
 import { HeroCarte } from '@/components/tts/vitrine/propositions/HeroCarte';
 import { HeroRadio } from '@/components/tts/vitrine/propositions/HeroRadio';
@@ -36,32 +37,7 @@ const SPOT = {
   large: { src: `${VIDEOS}tts-16x9-b5016d8a.mp4`, poster: `${VIDEOS}tts-16x9-407afde2.jpg` },
   haut: { src: `${VIDEOS}tts-9x16-d3809e12.mp4`, poster: `${VIDEOS}tts-9x16-bbbb18f1.jpg` },
 };
-const API_PUBLIQUE = process.env.NEXT_PUBLIC_API_URL || 'https://api.lobinayo.com';
 const ICONES = { Phone, Landmark, HeartPulse, HandHeart, Building2, GraduationCap, Radio, Store, Ear, Code2 };
-
-const EXEMPLE_API = `curl -X POST ${API_PUBLIQUE}/api/tts/generations \\
-  -H "Authorization: Bearer tlb_VOTRE_CLE" \\
-  -H "Content-Type: application/json" \\
-  -d '{"langue":"kiswahili","voix":"presentatrice",
-       "emotion":"tendresse",
-       "texte":"Mulale cini ya candarua kila usiku."}'
-
-# la réponse donne un identifiant ; quelques secondes plus tard :
-curl -o message.mp3 \\
-  ${API_PUBLIQUE}/api/tts/generations/IDENTIFIANT/audio \\
-  -H "Authorization: Bearer tlb_VOTRE_CLE"`;
-
-const EXEMPLE_CHATBOT = `curl -X POST ${API_PUBLIQUE}/api/tts/repondre \\
-  -H "Authorization: Bearer tlb_VOTRE_CLE" \\
-  -H "Content-Type: application/json" \\
-  -d '{"langue":"lingala",
-       "message":"Nalingi koyeba ntango nini boutique efungwamaka",
-       "consignes":"Boutique Mama Ida, Gombe. Ouvert de 8 h à 18 h, sauf dimanche.",
-       "voix":"presentatrice"}'
-
-# réponse :
-# { "reponse": "…en lingala…", "reponseFr": "Nous ouvrons de 8 h à 18 h…",
-#   "confiance": "haute", "generation": { "id": "…" } }`;
 
 const QUESTIONS = [
   ['Les voix sont-elles de vraies voix ?', 'Ce sont des voix de synthèse, créées par notre modèle, entraîné sur des heures de parole dans chacune des quatre langues nationales ; elles parlent aussi français. Aucune n’imite une personne réelle, sauf la vôtre si vous la clonez.'],
@@ -214,8 +190,9 @@ export default function AccueilTts() {
               <li className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-teal-700" aria-hidden /> Les mêmes voix, émotions et voix clonées que dans le studio.</li>
               <li className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-teal-700" aria-hidden /> Jusqu’à 5 000 caractères par demande.</li>
             </ul>
+            <p className="mt-5 text-nuit-700">Les exemples de code, prêts avec votre clé, vous attendent dans le <Link href={STUDIO} className="font-bold underline">studio</Link>.</p>
           </div>
-          <pre className="overflow-x-auto rounded-[1.5rem] bg-nuit-900 p-5 text-[13px] leading-relaxed text-creme/90"><code>{EXEMPLE_API}</code></pre>
+          <DemoApi />
         </section>
 
         {/* ------------------------------------------------ Toloba dans votre chatbot */}
@@ -244,7 +221,7 @@ export default function AccueilTts() {
                 <li className="flex gap-2"><Code2 className="mt-1 h-4 w-4 shrink-0 text-teal-700" aria-hidden /> <span>Un serveur MCP pour brancher Toloba sur un agent IA compatible, comme Claude : <a href="/mcp/toloba-mcp.mjs" download className="font-bold underline">le télécharger</a>, <a href="/mcp/LISEZMOI.md" className="font-bold underline">la notice</a>.</span></li>
               </ul>
             </div>
-            <pre className="overflow-x-auto rounded-[1.5rem] bg-nuit-900 p-5 text-[13px] leading-relaxed text-creme/90"><code>{EXEMPLE_CHATBOT}</code></pre>
+            <DemoChatbot />
           </div>
         </section>
 
