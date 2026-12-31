@@ -682,6 +682,7 @@ function erreurTraduction(e, langue, n) {
   if (e.status === 401) return { texte: 'Votre session a expiré : reconnectez-vous, puis réessayez.' };
   if (e.status === 403) return { texte: e.message || `La traduction ${enLangue(langue)} n’est pas ouverte à ce compte.`, solde: true };
   if (e.status === 429) return { texte: 'Beaucoup de demandes en peu de temps : patientez un moment, puis réessayez.' };
+  if ((e.code === 'MODELE_INDISPONIBLE' || e.code === 'IA_INDISPONIBLE') && e.message) return { texte: `${e.message} Rien n’a été débité.` };
   if (e.status >= 500) return { texte: `La traduction ${enLangue(langue)} n’a pas abouti : le service est momentanément indisponible. Rien n’a été débité ; réessayez dans un instant.` };
   return { texte: e.message };
 }
