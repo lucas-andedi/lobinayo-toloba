@@ -8,6 +8,7 @@ import { EnteteLangue } from '@/components/langues/EnteteLangue';
 import { Chemin } from '@/components/langues/Chemin';
 import { Scene } from '@/components/scenes/Scene';
 import { Paragraphes } from '@/components/langues/Fiche';
+import { AccueilZola } from '@/components/mascotte/AccueilZola';
 
 export const dynamicParams = false;
 
@@ -50,6 +51,7 @@ export default function PageLangue({ params }) {
         }
       />
       <div className="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-6">
+        <AccueilZola langue={c.langue} nom={c.meta.nom} />
         <p className="mb-8 flex max-w-3xl items-start gap-3 rounded-2xl bg-or-50 px-4 py-3 text-nuit-800 ring-1 ring-or-200">
           <Flag className="mt-0.5 h-5 w-5 shrink-0 text-or-600" aria-hidden />
           <span>

@@ -8,6 +8,7 @@ import { Scene } from '@/components/scenes/Scene';
 import { SceneVivante } from '@/components/scenes/SceneVivante';
 import { Dessin } from '@/components/scenes/Dessin';
 import { HeroConversation } from '@/components/accueil/HeroConversation';
+import { ZolaBulle } from '@/components/mascotte/Zola';
 import { MurSaluts } from '@/components/accueil/MurSaluts';
 import { RueQuiParle } from '@/components/accueil/RueQuiParle';
 import { VideoSpot } from '@/components/accueil/VideoSpot';
@@ -194,6 +195,9 @@ export default function Accueil() {
                   <li key={t} className="flex gap-2"><span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-teal-500" />{t}</li>
                 ))}
               </ul>
+              <ZolaBulle humeur="salut" taille="h-24 w-24" className="mt-6" fond="bg-or-50" vivant={false}>
+                <p className="leading-snug">Moi, c’est <strong>Zola</strong>, le perroquet de Toloba. Répéter, c’est mon métier : je t’accompagne dans chaque leçon, et je fête chacune de tes réussites.</p>
+              </ZolaBulle>
             </Revele>
             <Revele delai={120}><EssaiLecon langues={essai} /></Revele>
           </div>

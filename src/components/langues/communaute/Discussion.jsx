@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
 import { AvisPro, EssaisRestants, essaisDe, estRefusPro } from '@/components/pro/AvisPro';
 import { InclusPro } from '@/components/pro/MarquePro';
+import { Zola, ZolaBulle } from '@/components/mascotte/Zola';
 
 export const SCENARIOS = [
   { cle: 'presentation', nom: 'Faire connaissance', debut: 'Présente-toi : ton prénom, d’où tu viens.' },
@@ -51,6 +52,10 @@ export function Discussion({ langue, nom, glossaire }) {
   }
   if (!scenario) {
     return (
+      <>
+      <ZolaBulle humeur="salut" taille="h-24 w-24" className="zola-arrive mt-6 max-w-2xl">
+        <p className="text-lg leading-snug">Choisis une situation : je joue l’autre personne, je te réponds en {nom.toLowerCase()} et je corrige tes phrases, gentiment.</p>
+      </ZolaBulle>
       <div className="grid gap-3 py-6 sm:grid-cols-2 lg:grid-cols-3">
         {SCENARIOS.map((s) => (
           <button key={s.cle} type="button" onClick={() => { setScenario(s); setFil([]); }} className="rounded-3xl bg-paper p-5 text-left shadow-soft ring-1 ring-nuit-900/5 transition hover:-translate-y-0.5 hover:shadow-card">
@@ -59,6 +64,7 @@ export function Discussion({ langue, nom, glossaire }) {
           </button>
         ))}
       </div>
+      </>
     );
   }
 
@@ -107,9 +113,16 @@ export function Discussion({ langue, nom, glossaire }) {
       <div className="mt-4 min-h-[45vh] space-y-3 rounded-[2rem] bg-sable/40 p-4">
         {fil.map((m, i) => (
           <div key={i} className={m.role === 'user' ? 'flex flex-col items-end' : 'flex flex-col items-start'}>
-            <div lang="x-cible" className={`${bulle} ${m.role === 'user' ? 'bg-teal-500 text-white' : 'bg-paper text-nuit-900 shadow-soft'}`}>{m.content}</div>
+            {m.role === 'assistant' ? (
+              <div className="flex max-w-full items-end gap-2">
+                <Zola humeur="content" className="h-11 w-11 shrink-0" anime={false} />
+                <div lang="x-cible" className={`${bulle} bg-paper text-nuit-900 shadow-soft`}><span className="sr-only">Zola : </span>{m.content}</div>
+              </div>
+            ) : (
+              <div lang="x-cible" className={`${bulle} bg-teal-500 text-white`}>{m.content}</div>
+            )}
             {m.role === 'assistant' && m.traduction && (
-              <button type="button" onClick={() => setVoirFr((v) => ({ ...v, [i]: !v[i] }))} className="mt-1 px-2 text-xs font-semibold text-teal-800">{voirFr[i] ? m.traduction : 'Voir en français'}</button>
+              <button type="button" onClick={() => setVoirFr((v) => ({ ...v, [i]: !v[i] }))} className="ml-12 mt-1 px-2 text-xs font-semibold text-teal-800">{voirFr[i] ? m.traduction : 'Voir en français'}</button>
             )}
             {m.correction && (
               <div className="mt-1 max-w-[85%] rounded-2xl bg-or-100 px-3 py-2 text-sm text-nuit-900">
@@ -119,7 +132,12 @@ export function Discussion({ langue, nom, glossaire }) {
             )}
           </div>
         ))}
-        {attente && <div className={`${bulle} w-20 bg-paper text-center text-ardoise shadow-soft`} aria-label="Réponse en cours">…</div>}
+        {attente && (
+          <div className="flex items-end gap-2" aria-label="Zola réfléchit">
+            <Zola humeur="pense" className="h-11 w-11 shrink-0" />
+            <div className={`${bulle} w-20 bg-paper text-center text-ardoise shadow-soft`}>…</div>
+          </div>
+        )}
         <div ref={bas} />
       </div>
       {erreur && <p className="mt-2 rounded-2xl bg-or-50 px-4 py-2 text-sm text-nuit-800" role="alert">{erreur}</p>}

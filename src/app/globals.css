@@ -804,3 +804,23 @@ img[data-telechargeable] {
 @keyframes bienvenue-pro { from { opacity: 0; transform: translateY(12px) scale(0.98) } to { opacity: 1; transform: none } }
 .bienvenue-pro { animation: bienvenue-pro 320ms ease-out both }
 @media (prefers-reduced-motion: reduce) { .bienvenue-pro { animation: none } }
+
+/* Zola, la mascotte (components/mascotte/Zola.jsx). Mouvements doux, coupes si l'on demande moins d'animations. */
+@keyframes zola-respire { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-2.5px) } }
+@keyframes zola-saute { 0%, 100% { transform: translateY(0) scale(1) } 30% { transform: translateY(-14px) scale(1.03, 0.97) } 55% { transform: translateY(0) scale(1.04, 0.95) } 70% { transform: translateY(-5px) } }
+@keyframes zola-cligne { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(0.1) } }
+@keyframes zola-aile { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-16deg) } }
+@keyframes zola-parle { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(3px) } }
+@keyframes zola-etincelle { 0%, 100% { opacity: 1; transform: scale(1) } 50% { opacity: 0.4; transform: scale(0.8) } }
+@keyframes zola-arrive { 0% { opacity: 0; transform: translateY(12px) scale(0.9) } 100% { opacity: 1; transform: translateY(0) scale(1) } }
+.zola-respire { animation: zola-respire 3.2s ease-in-out infinite; }
+.zola-respire-lent { animation: zola-respire 5s ease-in-out infinite; }
+.zola-saute { animation: zola-saute 0.9s ease-out 2; }
+.zola-cligne { transform-box: fill-box; transform-origin: center; animation: zola-cligne 4.5s infinite; }
+.zola-aile-salut { animation: zola-aile 0.7s ease-in-out 4; }
+.zola-parle { animation: zola-parle 0.32s ease-in-out 6; }
+.zola-etincelle { transform-box: fill-box; transform-origin: center; animation: zola-etincelle 1.2s ease-in-out infinite; }
+.zola-arrive { animation: zola-arrive 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .zola-respire, .zola-respire-lent, .zola-saute, .zola-cligne, .zola-aile-salut, .zola-parle, .zola-etincelle, .zola-arrive { animation: none; }
+}

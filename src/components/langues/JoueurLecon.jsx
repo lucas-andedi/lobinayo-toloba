@@ -15,8 +15,9 @@ import { FicheGrammaire, Paragraphes } from './Fiche';
 import { Signaler } from './Signaler';
 import { useProgression } from './useProgression';
 import { suivre } from '@/lib/suivi';
+import { Zola, ZolaBulle } from '@/components/mascotte/Zola';
+import { bonneReponse, erreur as zolaErreur, finDeLecon } from '@/lib/zola';
 
-const BRAVO = ['Bien joué !', 'Exact !', 'Bravo !', 'C’est ça !', 'Parfait !', 'Tu l’as !'];
 
 /**
  * LE LECTEUR D'UNE LECON (ou d'une seance de revision), en plein ecran.
@@ -113,9 +114,14 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
       setCombo(suite);
       // 3, 5, 10 bonnes reponses d'affilee : le son de la serie remplace le son simple
       if (sons) jouerSon(r.juste && [3, 5, 10, 15, 20].includes(suite) ? 'combo' : r.juste || r.paires ? 'juste' : 'faux');
-      setRetourEx({ ...r, titre: r.juste ? (r.presque ? 'Presque parfait !' : BRAVO[Math.floor(Math.random() * BRAVO.length)]) : r.paires ? 'Toutes les paires sont reliées' : 'Pas tout à fait' });
+      // Zola reagit : fier sur une bonne reponse, encourageant sur une erreur (jamais de reproche).
+      setRetourEx({
+        ...r,
+        titre: r.juste ? (r.presque ? 'Presque parfait !' : bonneReponse(langue.cle, suite)) : r.paires ? 'Toutes les paires sont reliées' : 'Pas tout à fait',
+        zola: !r.juste && !r.paires ? zolaErreur(langue.cle) : null,
+      });
     },
-    [item, avancer, sons, combo],
+    [item, avancer, sons, combo, langue.cle],
   );
 
   // Entree : verifier ou continuer, sans la souris.
@@ -201,11 +207,14 @@ function Joueur({ langue, lecon, nouveaux, connus, autresPhrases, fiche, audios,
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
           {retourEx ? (
             <>
+              <Zola humeur={retourEx.juste || retourEx.paires ? 'fier' : 'encourage'} className="zola-arrive hidden h-20 w-20 shrink-0 self-start sm:block" />
               <div className="min-w-0 flex-1" aria-live="assertive">
                 <p className={`flex items-center gap-2 font-display text-xl font-bold ${retourEx.juste || retourEx.paires ? 'text-teal-800' : 'text-brique-600'}`}>
-                  {retourEx.juste || retourEx.paires ? <Check className="h-6 w-6" aria-hidden /> : <X className="h-6 w-6" aria-hidden />}
+                  <Zola humeur={retourEx.juste || retourEx.paires ? 'fier' : 'encourage'} className="zola-arrive h-12 w-12 shrink-0 sm:hidden" anime={false} />
+                  {retourEx.juste || retourEx.paires ? <Check className="hidden h-6 w-6 sm:block" aria-hidden /> : <X className="hidden h-6 w-6 sm:block" aria-hidden />}
                   {retourEx.titre}
                 </p>
+                {retourEx.zola && <p className="mt-1 text-nuit-700"><span className="sr-only">Zola : </span>{retourEx.zola}</p>}
                 {!retourEx.juste && retourEx.bonne && (
                   <p className="mt-1 text-nuit-800">La bonne réponse : <strong className="text-nuit-900">{retourEx.bonne}</strong></p>
                 )}
@@ -257,6 +266,9 @@ function Bilan({ fini, langue, lecon, suivante, retour, culture, revision, plusL
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-creme" role="dialog" aria-modal="true" aria-label="Leçon terminée">
       <div className="mx-auto flex min-h-full w-full max-w-xl flex-col items-center px-5 py-10 text-center">
+        <ZolaBulle humeur="fier" taille="h-28 w-28" className="zola-arrive mb-6 text-left" fond="bg-or-50">
+          <p className="font-semibold">{finDeLecon({ precision: fini.precision, serieAllongee: allonge, jours: fini.serie.jours, revision })}</p>
+        </ZolaBulle>
         <p className="font-display text-4xl font-bold text-nuit-900">{revision ? 'Révision faite !' : 'Leçon terminée !'}</p>
         <p className="mt-2 text-lg text-nuit-700">{revision ? 'Ces mots tiendront plus longtemps.' : lecon.titre}</p>
         <dl className="mt-8 grid w-full grid-cols-3 gap-3">
