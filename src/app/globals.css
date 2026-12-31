@@ -824,3 +824,8 @@ img[data-telechargeable] {
 @media (prefers-reduced-motion: reduce) {
   .zola-respire, .zola-respire-lent, .zola-saute, .zola-cligne, .zola-aile-salut, .zola-parle, .zola-etincelle, .zola-arrive { animation: none; }
 }
+@keyframes zola-bat { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(38deg) scaleY(0.8) } }
+@keyframes zola-bat-arriere { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-30deg) scaleY(0.8) } }
+.zola-bat { animation: zola-bat 0.28s ease-in-out infinite; }
+.zola-bat-arriere { animation: zola-bat-arriere 0.28s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .zola-bat, .zola-bat-arriere { animation: none; } }

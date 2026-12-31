@@ -9,6 +9,8 @@ import { Suivi } from '@/components/suivi/Suivi';
 import { SynchroProgression } from '@/components/langues/SynchroProgression';
 import { EnregistrerSW } from '@/components/pwa/EnregistrerSW';
 import { languesOuvertes } from '@/lib/langues';
+import { phrasesZola } from '@/lib/zola-phrases';
+import { ZolaCompagnon } from '@/components/mascotte/ZolaCompagnon';
 import { OG_IMAGE, SITE_NOM, SITE_SIGNATURE, SITE_URL } from '@/lib/seo';
 
 const DESCRIPTION =
@@ -48,6 +50,7 @@ export default function RootLayout({ children }) {
           <div className="flex-1">{children}</div>
           <Footer ouvertes={ouvertes} />
           <BienvenuePro />
+          <ZolaCompagnon phrases={phrasesZola()} />
         </AuthProvider>
       </body>
     </html>

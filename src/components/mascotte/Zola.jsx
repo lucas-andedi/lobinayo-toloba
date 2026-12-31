@@ -14,7 +14,9 @@
  * navigateur. Les mouvements sont en CSS (globals.css, classes zola-*) et
  * s'arretent quand le systeme demande moins d'animations.
  *
- * humeur : 'content' (par defaut) | 'fier' | 'encourage' | 'salut' | 'parle' | 'pense' | 'dort'
+ * humeur : 'content' (par defaut) | 'fier' | 'encourage' | 'salut' | 'parle' | 'pense' | 'dort' | 'vole'
+ * branche : false pour le poser ailleurs (le bord d'une carte) ; ses pattes sont en (115, 164).
+ * regard : [dx, dy] pour faire bouger les yeux (le compagnon le change de temps en temps).
  */
 const C = {
   dos: '#8A949C',
@@ -40,6 +42,16 @@ const C = {
 
 /** L'aile de devant, selon l'humeur. */
 function Aile({ humeur, anime }) {
+  if (humeur === 'vole') {
+    // grande ouverte, elle bat
+    return (
+      <g className={anime ? 'zola-bat' : ''} style={{ transformOrigin: '112px 96px', transformBox: 'view-box' }}>
+        <path d="M100 98 C84 70 76 40 86 10 C106 30 118 60 122 94 Z" fill={C.aile} />
+        <path d="M86 10 C84 28 86 44 92 58 C98 42 96 26 86 10 Z" fill={C.pointe} />
+        <path d="M92 36 C100 50 108 66 112 86 M102 26 C110 44 116 62 118 84" stroke={C.aileClair} strokeWidth="2" fill="none" strokeLinecap="round" />
+      </g>
+    );
+  }
   if (humeur === 'fier' || humeur === 'salut') {
     // levee : on salue, ou on fete
     return (
@@ -70,10 +82,10 @@ function Aile({ humeur, anime }) {
   );
 }
 
-function Oeil({ humeur }) {
+function Oeil({ humeur, regard }) {
   if (humeur === 'fier') return <path d="M131 60 Q139 50 147 60" fill="none" stroke={C.bec} strokeWidth="3.4" strokeLinecap="round" />;
   if (humeur === 'dort') return <path d="M131 58 Q139 65 147 58" fill="none" stroke={C.bec} strokeWidth="3" strokeLinecap="round" />;
-  const [dx, dy] = humeur === 'pense' ? [-1.5, -3.5] : humeur === 'encourage' ? [1, 1.5] : [1.5, 0];
+  const [dx, dy] = regard || (humeur === 'pense' ? [-1.5, -3.5] : humeur === 'encourage' ? [1, 1.5] : [1.5, 0]);
   return (
     <g className="zola-cligne">
       <circle cx="139" cy="58" r="10" fill={C.iris} />
@@ -83,28 +95,31 @@ function Oeil({ humeur }) {
   );
 }
 
-export function Zola({ humeur = 'content', className = '', titre, anime = true }) {
+export function Zola({ humeur = 'content', className = '', titre, anime = true, branche = true, regard }) {
   const fier = humeur === 'fier';
+  const vole = humeur === 'vole';
   const ouvert = humeur === 'parle' || humeur === 'salut' || fier;
   const tete = humeur === 'encourage' ? 'rotate(-9 128 66)' : humeur === 'pense' ? 'rotate(6 128 66)' : humeur === 'dort' ? 'translate(0 4) rotate(10 128 66)' : undefined;
-  const corps = anime ? (fier ? 'zola-saute' : humeur === 'dort' ? 'zola-respire-lent' : 'zola-respire') : '';
+  const corps = anime ? (fier ? 'zola-saute' : vole ? '' : humeur === 'dort' ? 'zola-respire-lent' : 'zola-respire') : '';
   return (
     <svg viewBox="0 0 200 200" className={className} role={titre ? 'img' : undefined} aria-label={titre} aria-hidden={titre ? undefined : true}>
+      {branche && !vole && (<>
       {/* la branche, qui ne bouge pas */}
       <path d="M6 172 C60 160 130 156 196 146 L196 156 C130 166 60 172 6 182 Z" fill={C.branche} />
       <path d="M20 174 C70 166 130 160 186 152" stroke={C.brancheFonce} strokeWidth="1.6" fill="none" opacity="0.6" />
       <path d="M30 172 C22 158 26 146 40 140 C42 154 38 164 30 172 Z" fill={C.feuille} />
       <path d="M30 172 C36 160 38 150 40 140" stroke={C.feuilleFonce} strokeWidth="1.4" fill="none" />
       <path d="M44 170 C50 156 62 152 74 156 C66 166 56 170 44 170 Z" fill={C.feuilleFonce} />
+      </>)}
 
-      <g className={corps}>
+      <g className={corps} transform={vole ? 'rotate(-12 110 110)' : undefined}>
         {/* la queue rouge, qui pend sous la branche */}
         <path d="M96 150 L66 198 Q76 202 84 196 L110 156 Z" fill={C.queueFonce} />
         <path d="M102 150 L80 200 Q92 202 98 194 L114 156 Z" fill={C.queue} />
 
         {/* l'aile de derriere quand il fete : les deux ailes en l'air */}
-        {fier && (
-          <g>
+        {(fier || vole) && (
+          <g className={vole && anime ? 'zola-bat-arriere' : ''} style={{ transformOrigin: '106px 92px', transformBox: 'view-box' }}>
             <path d="M104 94 C82 76 60 50 54 22 C74 32 94 54 112 84 Z" fill={C.aile} />
             <path d="M54 22 C58 38 64 50 72 60 C72 46 64 32 54 22 Z" fill={C.pointe} />
           </g>
@@ -116,7 +131,11 @@ export function Zola({ humeur = 'content', className = '', titre, anime = true }
         <path d="M128 96 q4 3 8 0 M131 108 q4 3 8 0 M126 118 q4 3 8 0 M134 120 q4 3 8 -1 M124 130 q4 3 8 0 M131 132 q4 3 7 -1" stroke={C.ecaille} strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.5" />
 
         {/* les pattes qui serrent la branche */}
-        <path d="M108 154 q-2 6 -8 8 M108 154 q2 7 0 10 M124 150 q-2 6 -7 8 M124 150 q2 7 1 10" stroke={C.patte} strokeWidth="4" fill="none" strokeLinecap="round" />
+        {vole ? (
+          <path d="M110 154 q4 4 10 4 M122 150 q4 4 9 3" stroke={C.patte} strokeWidth="4" fill="none" strokeLinecap="round" />
+        ) : (
+          <path d="M108 154 q-2 6 -8 8 M108 154 q2 7 0 10 M124 150 q-2 6 -7 8 M124 150 q2 7 1 10" stroke={C.patte} strokeWidth="4" fill="none" strokeLinecap="round" />
+        )}
 
         <Aile humeur={humeur} anime={anime} />
 
@@ -127,7 +146,7 @@ export function Zola({ humeur = 'content', className = '', titre, anime = true }
           {/* le masque blanc, peau nue autour de l'oeil, jusqu'au bec */}
           <path d="M124 54 C128 42 148 40 156 52 C160 62 156 74 146 78 C134 80 122 68 124 54 Z" fill={C.masque} />
           <ellipse cx="134" cy="76" rx="5" ry="3" fill="#F4A3A3" opacity="0.5" />
-          <Oeil humeur={humeur} />
+          <Oeil humeur={humeur} regard={regard} />
           {/* le bec : la mandibule du bas (qui s'ouvre pour parler), puis le grand crochet */}
           <g transform={ouvert ? 'rotate(12 148 79)' : undefined}>
             <path className={ouvert && anime ? 'zola-parle' : ''} d="M149 76 C158 75 165 80 163 87 C159 92 151 90 147 82 Z" fill={C.becBas} />
