@@ -56,17 +56,24 @@ function jouerTampon(ctx, instrument, note, t, vel, duree, desaccord = 0) {
   src.start(t);
   compter(2);
   sonJoue();
+  // arreter(quand) : fin prevue de la note. arreter() sans heure : on coupe
+  // maintenant (bouton Arreter). Une note programmee qui n'a pas encore
+  // commence est debranchee : sinon elle partirait quand meme et sonnerait
+  // le temps de sa relache, et la chanson continuerait note apres note.
   const arreter = (quand) => {
-    const q = Math.max(quand ?? ctx.currentTime, t + 0.02);
     const r = RELACHE[instrument];
+    if (quand == null && ctx.currentTime < t) {
+      try { g.disconnect(); } catch { /* deja debranche */ }
+      try { src.stop(); } catch { /* deja arrete */ }
+      return;
+    }
+    const q = Math.max(quand ?? ctx.currentTime, t + 0.02);
     try {
       g.gain.cancelScheduledValues(q);
       g.gain.setValueAtTime(g.gain.value || v, q);
       g.gain.setTargetAtTime(0, q, r / 3);
-      src.stop(q + r * 3);
-    } catch {
-      /* deja arrete */
-    }
+    } catch { /* deja arrete */ }
+    try { src.stop(q + r * 3); } catch { /* arret deja programme : le fondu suffit */ }
   };
   if (duree) arreter(t + duree);
   return { arreter };
@@ -113,19 +120,26 @@ function jouerFlute(ctx, note, t, vel, duree) {
   souffle.start(t, Math.random());
   compter(9);
   sonJoue();
-  let fini = false;
+  // Comme pour les tampons : arreter() sans heure coupe maintenant, meme si
+  // la fin de la note etait deja programmee (avant, elle etait ignoree et le
+  // bouton Arreter ne faisait rien a la flute).
+  let fin = Infinity;
   const arreter = (quand) => {
-    if (fini) return;
-    fini = true;
+    if (quand == null && ctx.currentTime < t) {
+      try { g.disconnect(); } catch { /* deja debranche */ }
+      [osc, vib, souffle].forEach((n) => { try { n.stop(); } catch { /* deja arrete */ } });
+      fin = 0;
+      return;
+    }
     const q = Math.max(quand ?? ctx.currentTime, t + 0.07);
+    if (q >= fin) return;
+    fin = q;
     try {
       g.gain.cancelScheduledValues(q);
-      g.gain.setValueAtTime(v, q);
+      g.gain.setValueAtTime(quand == null ? g.gain.value : v, q);
       g.gain.linearRampToValueAtTime(0, q + 0.08);
-      [osc, vib, souffle].forEach((n) => n.stop(q + 0.1));
-    } catch {
-      /* deja arrete */
-    }
+    } catch { /* deja arrete */ }
+    [osc, vib, souffle].forEach((n) => { try { n.stop(q + 0.1); } catch { /* deja arrete */ } });
   };
   if (duree) arreter(t + duree);
   else [osc, vib, souffle].forEach((n) => n.stop(t + 12)); // securite : aucune note ne reste coincee

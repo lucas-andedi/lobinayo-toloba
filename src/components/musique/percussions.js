@@ -102,5 +102,6 @@ export function frapper(ctx, nom, t, vel = 0.8) {
   brancher(somme, 0.12);
   compter(1);
   sonJoue();
-  return silencieux;
+  // Une frappe programmee pas encore jouee se debranche a l'arret.
+  return { arreter: (quand) => { if (quand == null && ctx.currentTime < t) { try { somme.disconnect(); } catch { /* deja fait */ } } } };
 }
