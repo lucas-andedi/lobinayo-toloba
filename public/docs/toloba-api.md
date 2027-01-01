@@ -51,7 +51,7 @@ Tout se décompte en caractères sur le même solde. Un caractère est une lettr
 | `POST /traduire` | les caractères du texte **à traduire** |
 | `POST /repondre` (chatbot) | le message du client traduit, la réponse écrite, la réponse traduite, plus un dixième des consignes et de l'historique (détail en 7.6) |
 | `POST /transcriptions` | 15 caractères par seconde d'audio, 75 au minimum ; ce qui n'a pas servi est rendu |
-| `POST /rediger` | gratuit, mais le compte doit avoir au moins 100 caractères de solde |
+| `POST /rediger` | gratuit avec une formule payée ; sur l'essai, le texte proposé est décompté de l'essai. Le compte doit avoir au moins 100 caractères de solde |
 | `POST /corriger`, `POST /tons` | gratuit |
 | `POST /document/lire`, `POST /document/docx`, `/documents` | gratuit (la traduction des paragraphes passe par `/traduire`) |
 | `GET` de toute sorte | gratuit |
@@ -74,12 +74,12 @@ Règles communes :
 | Message client (chatbot) | 1 000 caractères ; consignes 4 000 ; historique 10 échanges de 800 caractères |
 | Rédaction | 20 par heure, 60 par jour |
 | Corrections, analyses de tons | 240 par heure chacune |
-| Documents | 60 par heure ; 6 Mo et 30 000 caractères par document |
+| Documents | 60 par heure ; 6 Mo et 30 000 caractères par document à lire ; 100 000 caractères (texte et traduction) et 2 Mo par document gardé dans l'historique |
 | Transcriptions | 60 par heure ; 10 minutes et 30 Mo par enregistrement |
 | Conservation des MP3 | 30 jours, puis le fichier est effacé |
 | Webhook | une adresse par compte ; réponse attendue en 10 secondes ; 7 tentatives sur environ 35 heures |
 
-Les limites horaires sont comptées par compte. Chaque réponse porte les en-têtes `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la remise à zéro) : lisez-les pour ralentir avant d'être refusé.
+Les limites horaires sont comptées par compte. S'y ajoute une protection par adresse IP : plus de 300 demandes **refusées** (400, 401, 403, 413) en 15 minutes bloquent l'adresse pendant un quart d'heure, ce qui arrête les essais de clés en série sans gêner une intégration normale. Chaque réponse porte les en-têtes `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la remise à zéro) : lisez-les pour ralentir avant d'être refusé.
 
 ## 6. Les erreurs
 
@@ -340,7 +340,7 @@ Réponse :
 
 Comment ça marche : le message est traduit en français, l'assistant répond en français avec vos consignes, puis la réponse est traduite dans la langue du client. **Gardez `messageFr` et `reponseFr`** et renvoyez-les dans `historique` au tour suivant : c'est ainsi que l'assistant suit la conversation. Toloba ne garde aucune conversation.
 
-Si vous avez demandé une voix, `generation` contient la demande de voix (même forme que `POST /generations`) : suivez-la par son `id`.
+Si vous avez demandé une voix, `generation` contient la demande de voix (même forme que `POST /generations`) : suivez-la par son `id`. Si la voix n'a pas pu être demandée (solde insuffisant, 20 voix déjà en attente), la réponse écrite est quand même livrée et facturée, `generation` vaut `null` et `erreurVoix` donne la raison : `{ "statut": 429, "message": "..." }`.
 
 Ce qui est décompté pour un client qui écrit en lingala : le message (traduit), la réponse en français (800 caractères retenus au plus, le surplus est rendu aussitôt), la traduction de la réponse, plus un dixième des caractères des consignes et de l'historique. Pour un client qui écrit en français, le message est compté en entier et il n'y a pas de traduction. La voix, si vous la demandez, se paie comme une voix.
 
@@ -442,7 +442,7 @@ Tous les événements du compte sont envoyés, que la demande vienne de l'API ou
 
 Réponse : `{ "data": { "url": "...", "secret": "whsec_..." } }`. Le **secret de signature** n'est rendu qu'à la première déclaration : gardez-le avec votre clé d'API. Changer l'adresse plus tard garde le même secret.
 
-L'adresse doit être en `https://` et publique. Les adresses internes (`localhost`, réseaux privés, adresses de service des hébergeurs) sont refusées, y compris quand un nom de domaine y mène.
+L'adresse doit être en `https://`, publique, sur le port 443 (ou 8443). Les adresses internes (`localhost`, réseaux privés, adresses de service des hébergeurs, quelle que soit leur écriture) sont refusées, y compris quand un nom de domaine y mène. En cas d'échec, le journal des envois donne une raison générale (« connexion impossible », « nom de domaine introuvable », « certificat ou connexion TLS refusé »).
 
 #### Les autres routes
 
