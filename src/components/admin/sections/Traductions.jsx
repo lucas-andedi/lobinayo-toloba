@@ -53,6 +53,8 @@ function Proposition({ p, decider }) {
     <article className="rounded-3xl bg-paper p-5 shadow-soft ring-1 ring-nuit-900/5">
       <div className="flex flex-wrap items-center gap-2">
         <Badge ton="nuit">{sens(p)}</Badge>
+        {p.origine === 'studio-traduction' && <Badge ton="or">Studio : traduction corrigée</Badge>}
+        {p.origine === 'studio-redaction' && <Badge ton="or">Studio : texte rédigé corrigé</Badge>}
         <span className="text-xs text-ardoise">{date(p.createdAt, true)}{p.userId ? ' · compte Lobinayo' : ' · visiteur'}</span>
         {p.statut === 'acceptee' && <Badge ton="vert">Acceptée</Badge>}
         {p.statut === 'refusee' && <Badge ton="rouge">Refusée</Badge>}

@@ -122,7 +122,7 @@ export function StudioTts() {
         <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
         <TraduireDocument jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />
         <Transcrire jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />
-        <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} />
+        <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} apres={charger} />
         <MaVoix clones={etat.voixClonees || []} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />
         <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />
         {etat.compte.api && <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />}
@@ -158,6 +158,17 @@ function Solde({ compte }) {
 
 // La personne decrit sa situation, on lui propose un texte a dire dans la langue
 // choisie. Elle le relit et le corrige dans le champ Texte, puis lance la voix.
+/**
+ * Lucas, 01/01/2027 : « quand la personne corrige le texte, on doit récupérer ces corrections
+ * afin de nous améliorer ». Au moment de faire dire un texte que Toloba avait propose (traduction
+ * ou redaction) puis que l'utilisateur a corrige, on envoie le francais de depart, la proposition
+ * et le texte final. Rien ne bloque si l'envoi echoue.
+ */
+function envoyerAmelioration(jetonFrais, corps) {
+  if (!corps?.machine || !corps.corrige || corps.machine.trim() === corps.corrige.trim() || !corps.texte?.trim()) return;
+  jetonFrais().then((token) => api('/tts/ameliorations', { method: 'POST', token, body: corps })).catch(() => {});
+}
+
 function Rediger({ jetonFrais, langue, auTexte }) {
   const [demande, setDemande] = useState('');
   const [longueur, setLongueur] = useState('moyen');
@@ -171,7 +182,7 @@ function Rediger({ jetonFrais, langue, auTexte }) {
     try {
       const r = await api('/tts/rediger', { method: 'POST', token: await jetonFrais(), body: { langue, demande, longueur } });
       setReponse(r);
-      auTexte(r.texte);
+      auTexte(r.texte, r);
     } catch (err) {
       setErreur(err.message);
     } finally {
@@ -592,6 +603,7 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
   const [message, setMessage] = useState(null);
   const [correction, setCorrection] = useState(null);
   const verifie = useRef(''); // le dernier texte relu : on ne redemande pas pour le meme
+  const propose = useRef(null); // le texte redige par Toloba, pour garder la correction de l'utilisateur
   const n = [...texte.trim()].length;
   const limite = Math.min(5000, compte.disponible);
 
@@ -627,6 +639,9 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
       const t = await assurerTons(jetonFrais, langue, texte, '', tons);
       if (t.analyse !== tons) setTons(t.analyse);
       await api('/tts/generations', { method: 'POST', token: await jetonFrais(), body: corpsGeneration({ langue, voix, emotion, texte, texteVoix: t.texteVoix }) });
+      const p = propose.current;
+      if (p && p.langue === langue) envoyerAmelioration(jetonFrais, { origine: 'studio-redaction', de: 'francais', vers: langue, texte: p.texteFr, machine: p.machine, corrige: texte.trim() });
+      propose.current = null;
       setTexte('');
       setMessage({ ok: true, texte: 'Demande envoyée : la voix apparaît ci-dessous dès qu’elle est prête.', suivre: true });
       await apres();
@@ -654,7 +669,7 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
         </label>
       </div>
       <ChoixVoix langue={langue} valeur={voix} onChange={setVoix} clones={clones} titre="Personnage : écoutez, puis choisissez" />
-      <Rediger jetonFrais={jetonFrais} langue={langue} auTexte={setTexte} />
+      <Rediger jetonFrais={jetonFrais} langue={langue} auTexte={(t, r) => { setTexte(t); propose.current = r?.texteFr && langue !== 'francais' ? { langue, machine: t, texteFr: r.texteFr } : null; }} />
       <label className="block text-sm font-bold text-nuit-900">Texte, écrit dans la langue choisie
         <textarea value={texte} onChange={(e) => { setTexte(e.target.value); setCorrection(null); }} rows={6} maxLength={5000} lang={CODES_LANGUE[langue]} className={`${champ} mt-1 font-normal`} placeholder="Mbote na bino. Bozala na moto ya malamu." />
       </label>
@@ -716,7 +731,7 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
     try {
       const r = await api('/tts/traduire', { method: 'POST', token: jeton, body: { de: 'francais', vers: l, texte } });
       const d = r?.data || {};
-      maj(l, { statut: 'ok', texte: d.traduction || '', confiance: d.confiance, verifiee: !!d.verifiee, note: d.note || '', variantes: d.variantes || [], erreur: null, modifie: false });
+      maj(l, { statut: 'ok', texte: d.traduction || '', machine: d.traduction || '', confiance: d.confiance, verifiee: !!d.verifiee, note: d.note || '', variantes: d.variantes || [], erreur: null, modifie: false });
     } catch (e) {
       maj(l, { statut: 'erreur', erreur: erreurTraduction(e, l, [...texte].length) });
     }
@@ -799,6 +814,7 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
           if (t.analyse !== c.tons) maj(l, { tons: t.analyse });
           await api('/tts/generations', { method: 'POST', token: jeton, body: corpsGeneration({ langue: l, voix: voixDe(l), emotion: c.emotion, texte: c.texte, texteVoix: t.texteVoix }) });
           maj(l, { envoi: 'ok', erreurEnvoi: null });
+          if (l !== 'francais') envoyerAmelioration(jetonFrais, { origine: 'studio-traduction', de: 'francais', vers: l, texte: source, machine: c.machine, corrige: c.texte.trim() });
           envoyees += 1;
         } catch (e) {
           maj(l, { envoi: 'erreur', erreurEnvoi: e.message });
@@ -1004,26 +1020,124 @@ function allerAuxVoix() {
   requestAnimationFrame(() => document.getElementById('titre-historique')?.scrollIntoView({ behavior: reduitMouvement() ? 'auto' : 'smooth', block: 'start' }));
 }
 
-function Historique({ generations, clones, jetonFrais, machine, demarrage = false }) {
+// Lucas, 01/01/2027 : « les voix qui sont rendues, c'est en désordre, une personne peut se
+// perdre ». D'abord ce qui se prepare ; puis les voix finies, par jour, une carte par demande
+// (les langues d'un meme texte ensemble), avec des filtres par langue et par etat.
+const UNE_DEMANDE_MS = 3 * 60 * 1000;
+const ORDRE_LANGUES = LANGUES.map(([v]) => v);
+
+function jourDe(iso) {
+  const d = new Date(iso);
+  const auj = new Date();
+  const hier = new Date(auj.getTime() - 24 * 3600 * 1000);
+  if (d.toDateString() === auj.toDateString()) return 'Aujourd’hui';
+  if (d.toDateString() === hier.toDateString()) return 'Hier';
+  return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+const heureDe = (iso) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ');
+
+/** Les voix demandees ensemble (a quelques minutes, chacune dans sa langue) forment une demande. */
+function regrouper(generations) {
+  const demandes = [];
+  const triees = [...generations].sort((a, b) => String(b.creeLe).localeCompare(String(a.creeLe)));
+  for (const g of triees) {
+    const t = Date.parse(g.creeLe) || 0;
+    const d = demandes[demandes.length - 1];
+    if (d && Math.abs(d.t - t) < UNE_DEMANDE_MS && !d.items.some((x) => x.langue === g.langue)) d.items.push(g);
+    else demandes.push({ id: g.id, t, creeLe: g.creeLe, items: [g] });
+  }
+  for (const d of demandes) d.items.sort((a, b) => ORDRE_LANGUES.indexOf(a.langue) - ORDRE_LANGUES.indexOf(b.langue));
+  return demandes;
+}
+
+const PAR_PAGE = 8;
+
+function Historique({ generations, clones, jetonFrais, machine, demarrage = false, apres }) {
+  const [filtreLangue, setFiltreLangue] = useState('toutes');
+  const [filtreEtat, setFiltreEtat] = useState('toutes');
+  const [combien, setCombien] = useState(PAR_PAGE);
   if (!generations.length) return null;
   const ouvertes = generations.filter(enPrepa);
+  const finies = generations.filter((g) => !enPrepa(g));
   const fabrication = ouvertes.filter((g) => g.statut === 'EN_COURS').length;
   const file = ouvertes.length - fabrication;
+  const languesPresentes = ORDRE_LANGUES.filter((l) => finies.some((g) => g.langue === l));
+  const echecs = finies.filter((g) => g.statut === 'ECHOUEE').length;
+  const gardees = finies.filter((g) => (filtreLangue === 'toutes' || g.langue === filtreLangue)
+    && (filtreEtat === 'toutes' || (filtreEtat === 'pretes' ? g.statut === 'PRETE' : g.statut === 'ECHOUEE')));
+  const demandes = regrouper(gardees);
+  const visibles = demandes.slice(0, combien);
+  const parJour = [];
+  for (const d of visibles) {
+    const j = jourDe(d.creeLe);
+    if (!parJour.length || parJour[parJour.length - 1].jour !== j) parJour.push({ jour: j, demandes: [] });
+    parJour[parJour.length - 1].demandes.push(d);
+  }
+  const puce = (actif) => `inline-flex min-h-[40px] items-center gap-1 rounded-full px-3 text-sm font-bold transition motion-reduce:transition-none ${actif ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-800 ring-1 ring-nuit-900/10 hover:bg-white'}`;
   return (
     <section aria-labelledby="titre-historique" className="scroll-mt-24">
       <h2 id="titre-historique" className="scroll-mt-24 font-display text-2xl font-bold text-nuit-900">Vos voix</h2>
       <p className="mt-1 text-sm text-nuit-700">Les fichiers sont gardés 30 jours : téléchargez ceux que vous voulez conserver.</p>
-      {ouvertes.length > 1 && (
-        <p className="mt-3 rounded-2xl bg-nuit-50 p-3 text-sm font-bold text-nuit-900">
-          {ouvertes.length} voix en préparation
-          {machine
-            ? ` : ${[fabrication ? `${fabrication} en fabrication` : '', file ? `${file} dans la file` : ''].filter(Boolean).join(', ')}`
-            : ' : elles partiront dès le retour de la machine des voix'}
-        </p>
+
+      {ouvertes.length > 0 && (
+        <div className="mt-4 rounded-3xl bg-nuit-50 p-4">
+          <h3 className="font-display text-lg font-bold text-nuit-900">
+            En préparation <span className="text-base font-semibold text-nuit-700">({ouvertes.length})</span>
+          </h3>
+          {ouvertes.length > 1 && (
+            <p className="mt-1 text-sm text-nuit-800">
+              {machine
+                ? [fabrication ? `${fabrication} en fabrication` : '', file ? `${file} dans la file` : ''].filter(Boolean).join(', ')
+                : 'Elles partiront dès le retour de la machine des voix.'}
+            </p>
+          )}
+          <ul className="mt-3 space-y-3">
+            {ouvertes.map((g) => <Ligne key={g.id} g={g} clones={clones} jetonFrais={jetonFrais} machine={machine} demarrage={demarrage} apres={apres} />)}
+          </ul>
+        </div>
       )}
-      <ul className="mt-4 space-y-3">
-        {generations.map((g) => <Ligne key={g.id} g={g} clones={clones} jetonFrais={jetonFrais} machine={machine} demarrage={demarrage} />)}
-      </ul>
+
+      {finies.length > 0 && (
+        <>
+          <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer les voix">
+            <button type="button" className={puce(filtreLangue === 'toutes')} aria-pressed={filtreLangue === 'toutes'} onClick={() => { setFiltreLangue('toutes'); setCombien(PAR_PAGE); }}>Toutes les langues</button>
+            {languesPresentes.map((l) => (
+              <button key={l} type="button" className={puce(filtreLangue === l)} aria-pressed={filtreLangue === l} onClick={() => { setFiltreLangue(l); setCombien(PAR_PAGE); }}>
+                {LANGUES.find(([v]) => v === l)?.[1] ?? l} <span className="font-normal opacity-70">{finies.filter((g) => g.langue === l).length}</span>
+              </button>
+            ))}
+            <span className="mx-1 hidden h-6 w-px bg-nuit-900/15 sm:inline-block" aria-hidden />
+            <button type="button" className={puce(filtreEtat === 'toutes')} aria-pressed={filtreEtat === 'toutes'} onClick={() => setFiltreEtat('toutes')}>Toutes</button>
+            <button type="button" className={puce(filtreEtat === 'pretes')} aria-pressed={filtreEtat === 'pretes'} onClick={() => setFiltreEtat('pretes')}>Prêtes</button>
+            {echecs > 0 && <button type="button" className={puce(filtreEtat === 'echecs')} aria-pressed={filtreEtat === 'echecs'} onClick={() => setFiltreEtat('echecs')}>Échecs <span className="font-normal opacity-70">{echecs}</span></button>}
+          </div>
+
+          {!demandes.length && <p className="mt-4 text-sm text-nuit-700">Aucune voix ne correspond à ce filtre.</p>}
+          {parJour.map(({ jour, demandes: ds }) => (
+            <div key={jour} className="mt-6">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-ardoise">{jour}</h3>
+              <ul className="mt-2 space-y-3">
+                {ds.map((d) => (
+                  <li key={d.id} className="rounded-3xl bg-paper p-4 shadow-soft ring-1 ring-nuit-900/5">
+                    <p className="text-sm font-bold text-nuit-900">
+                      {heureDe(d.creeLe)}
+                      <span className="font-normal text-nuit-700"> · {d.items.length > 1 ? `${d.items.length} langues` : (LANGUES.find(([v]) => v === d.items[0].langue)?.[1] ?? d.items[0].langue)}</span>
+                    </p>
+                    <ul className="mt-2 divide-y divide-nuit-900/5">
+                      {d.items.map((g) => <Ligne key={g.id} g={g} clones={clones} jetonFrais={jetonFrais} machine={machine} demarrage={demarrage} apres={apres} compact />)}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {demandes.length > combien && (
+            <button type="button" onClick={() => setCombien((n) => n + PAR_PAGE)} className={`${bouton} mt-4 w-full bg-paper text-nuit-900 ring-1 ring-nuit-900/10 hover:bg-white`}>
+              Voir les demandes plus anciennes ({demandes.length - combien})
+            </button>
+          )}
+        </>
+      )}
     </section>
   );
 }
@@ -1098,9 +1212,10 @@ function Suivi({ g, machine, demarrage = false }) {
   );
 }
 
-function Ligne({ g, clones, jetonFrais, machine, demarrage = false }) {
+function Ligne({ g, clones, jetonFrais, machine, demarrage = false, apres, compact = false }) {
   const [url, setUrl] = useState(null);
   const [charge, setCharge] = useState(false);
+  const [refaire, setRefaire] = useState(null); // null | 'envoi' | message d'erreur
   const [annonce, setAnnonce] = useState('');
   const statutAvant = useRef(g.statut);
   useEffect(() => () => url && URL.revokeObjectURL(url), [url]);
@@ -1139,18 +1254,38 @@ function Ligne({ g, clones, jetonFrais, machine, demarrage = false }) {
     a.click();
   }
 
+  // Une voix echouee se redemande d'un geste (les caracteres ont ete rendus).
+  async function redemander() {
+    setRefaire('envoi');
+    try {
+      await api('/tts/generations', { method: 'POST', token: await jetonFrais(), body: corpsGeneration({ langue: g.langue, voix: g.voix === 'clone' ? `clone:${g.voixCloneeId}` : g.voix, emotion: g.emotion || 'neutre', texte: g.texte }) });
+      setRefaire(null);
+      await apres?.();
+    } catch (e) {
+      setRefaire(e.message || 'La demande n’est pas partie.');
+    }
+  }
+
   const voix = g.voix === 'clone'
     ? (clones.find((c) => c.id === g.voixCloneeId)?.nom ?? 'Voix clonée supprimée')
     : (VOIX.find(([v]) => v === g.voix)?.[1] ?? g.voix);
   const emotion = g.emotion && g.emotion !== 'neutre' ? ` · ${(EMOTIONS.find(([v]) => v === g.emotion)?.[1] ?? g.emotion).toLowerCase()}` : '';
   const pret = annonce && g.statut === 'PRETE';
   return (
-    <li className={`rounded-3xl p-4 shadow-soft ring-1 ring-nuit-900/5 transition-colors duration-500 motion-reduce:transition-none ${pret ? 'bg-teal-50' : 'bg-paper'}`}>
+    <li className={compact
+      ? `py-3 transition-colors duration-500 first:pt-1 last:pb-0 motion-reduce:transition-none ${pret ? 'rounded-2xl bg-teal-50 px-2' : ''}`
+      : `rounded-3xl p-4 shadow-soft ring-1 ring-nuit-900/5 transition-colors duration-500 motion-reduce:transition-none ${pret ? 'bg-teal-50' : 'bg-paper'}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-nuit-900">{langue} · {voix}{emotion} · {nombre(g.caracteres)} car.{g.duree ? ` · ${g.duree.toFixed(1)} s` : ''}</p>
-          <p className="mt-1 line-clamp-2 text-nuit-700">{g.texte}</p>
-          {g.erreur && <p className="mt-1 text-sm text-brique-600">{g.erreur}</p>}
+          <p className="text-sm text-nuit-900">
+            <span className="mr-1 inline-block rounded-full bg-nuit-900 px-2.5 py-0.5 text-xs font-bold text-creme">{langue}</span>
+            <span className="font-bold">{voix}</span>{emotion}
+            <span className="text-nuit-700"> · {g.duree ? `${g.duree.toFixed(1)} s` : `${nombre(g.caracteres)} car.`}</span>
+            {!compact && g.creeLe && <span className="text-nuit-700"> · {jourDe(g.creeLe).toLowerCase()} à {heureDe(g.creeLe)}</span>}
+          </p>
+          <p className={`mt-1 text-nuit-700 ${compact ? 'line-clamp-1' : 'line-clamp-2'}`}>{g.texte}</p>
+          {g.erreur && <p className="mt-1 text-sm text-brique-600">{g.statut === 'ECHOUEE' ? 'La fabrication a été interrompue. Vos caractères vous ont été rendus : vous pouvez la refaire.' : g.erreur}</p>}
+          {typeof refaire === 'string' && refaire !== 'envoi' && <p className="mt-1 text-sm text-brique-600">{refaire}</p>}
         </div>
         {g.statut === 'PRETE' ? (
           <div className="flex gap-2">
@@ -1159,6 +1294,10 @@ function Ligne({ g, clones, jetonFrais, machine, demarrage = false }) {
             </button>
             <button type="button" onClick={telecharger} className={`${bouton} bg-or-50 text-nuit-900 hover:bg-or-100`} aria-label={`Télécharger la voix ${enLangue(g.langue)}`}><Download className="h-5 w-5" aria-hidden /></button>
           </div>
+        ) : g.statut === 'ECHOUEE' && apres ? (
+          <button type="button" onClick={redemander} disabled={refaire === 'envoi'} className={`${bouton} bg-brique-50 text-brique-600 hover:bg-brique-100`}>
+            {refaire === 'envoi' ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <RotateCcw className="h-5 w-5" aria-hidden />} Refaire
+          </button>
         ) : (
           <span className={`rounded-full px-3 py-1 text-sm font-bold ${g.statut === 'ECHOUEE' ? 'bg-brique-50 text-brique-600' : 'bg-nuit-50 text-nuit-700'}`}>
             {!machine && enPrepa(g) ? (demarrage ? 'Démarrage' : 'Gardée') : STATUTS[g.statut]}
