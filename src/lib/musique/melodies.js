@@ -130,7 +130,7 @@ export const MELODIES = [
       4,
       4
     ],
-    "musique": "C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:1 R:1 | C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 D4:0.5 E4 | F4:0.5 F4 E4 D4 C4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 D4:0.5 E4 | F4:0.5 F4 E4 D4 C4:1 R:1 | C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:1 R:1 | C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:1 R:1 ",
+    "musique": "C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:1 R:1 | C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 D4:0.5 E4 | F4:0.5 F4 E4 D4 C4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 R:1 | G4:0.5 G4:1 F4:0.5 E4:1 D4:0.5 E4 | F4:0.5 E4 D4 D4 C4:1 R:1 | C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:1 R:1 | C4:1.5 D4:0.5 E4:1 R:1 | C4:1.5 D4:0.5 E4:1 D4:0.5 E4 | D4:1 C4:0.5 D4 C4:2",
     "phrases": [
       3,
       3,
@@ -140,7 +140,7 @@ export const MELODIES = [
       3
     ],
     "origine": "RD Congo, chant de pêcheurs (lingala)",
-    "droits": "Chant populaire congolais anonyme : domaine public.",
+    "droits": "Chant populaire congolais anonyme : domaine public. Mélodie d’après la transcription de 8notes.com.",
     "syllabes": [
       12,
       12,

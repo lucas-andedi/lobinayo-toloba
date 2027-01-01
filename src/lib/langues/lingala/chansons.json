@@ -106,7 +106,6 @@
       "genre": "traditionnelle",
       "melodie": "olele-moliba-makasi",
       "unite": null,
-      "aVerifier": true,
       "vers": [
         { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" },
         { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" },
@@ -115,7 +114,7 @@
         { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" },
         { "paroles": "O·lé·lé, o·lé·lé, mo·li·ba ma·ka·si", "fr": "Olélé, olélé, le courant est fort" }
       ],
-      "note": "Un chant de pagayeurs : on le chante en ramant contre le courant, et le chœur répond « luka, luka » (rame, rame) après chaque « moliba makasi ». Les versions écrites ne sont pas toutes pareilles (Olélé ou Uélé) ; on en chante aussi une strophe qui appelle Béngúélà, l'esprit de l'eau, à venir aider les pêcheurs."
+      "note": "Un chant de pagayeurs du Kasaï : on le chante en ramant contre le courant, et le chœur répond « luka, luka » (rame, rame) après chaque « moliba makasi ». Les versions écrites ne sont pas toutes pareilles (Olélé ou Uélé)."
     },
     {
       "cle": "bebe-moke",
