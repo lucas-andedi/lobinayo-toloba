@@ -1,6 +1,175 @@
 {
-  "chapeau": "Une langue de commerce du fleuve, devenue en un siècle la langue de Kinshasa, de l’armée et de la rumba.",
+  "chapeau": "Les peuples du fleuve, leurs pirogues et leurs marchés ; puis une langue de commerce devenue en un siècle celle de Kinshasa, de l’armée et de la rumba.",
+  "parties": [
+    {
+      "cle": "peuple",
+      "titre": "Les gens du fleuve",
+      "sections": [
+        {
+          "titre": "Les peuples du fleuve",
+          "paragraphes": [
+            "Le lingala n’est pas né dans un seul peuple. Il vient du moyen fleuve Congo, la longue portion qui va de l’actuelle Kisangani au Pool Malebo, et de ses affluents : l’Ubangi, la Mongala, la Ngiri. Sur les rives et dans les îles vivaient, et vivent encore, des peuples de pêcheurs, de potiers et de marchands, comme les Bobangi, les Libinza, les Boloki ou les Lusengo. Plus loin dans les terres, d’autres peuples, comme les Ngombe, les Budja ou les Ngbandi, vivaient de la forêt et de la savane.",
+            "Pour les gens du fleuve, l’eau était tout à la fois la nourriture, la route et la frontière. On y posait des nasses et des barrages de pêche, on y taillait dans un seul tronc des pirogues assez longues pour porter des dizaines de pagayeurs. À la saison sèche, quand les eaux baissent et découvrent les bancs de sable, des campements de pêche s’installaient sur les îles, puis se défaisaient à la crue."
+          ]
+        },
+        {
+          "titre": "Les Bobangi, marchands du fleuve",
+          "paragraphes": [
+            "Aux XVIIIe et XIXe siècles, les Bobangi tiennent le grand commerce du fleuve, entre le confluent de l’Ubangi et le Pool. Ils produisent peu eux-mêmes : ils achètent, transportent et revendent. Vers l’aval, leurs pirogues descendent l’ivoire, le poisson fumé, le manioc, la poterie et le bois rouge, le tukula, dont on tire une poudre pour teindre et soigner la peau. Vers l’amont, elles remontent le sel, les tissus, les perles, le cuivre et, plus tard, les fusils venus de la côte.",
+            "Ce commerce avait sa monnaie, des tiges de cuivre ou de laiton qu’on appelait mitako. Il avait surtout sa langue. D’une escale à l’autre, marchands, pagayeurs et clients se parlaient dans une langue de commerce fondée sur le bobangi, simplifiée et mêlée de mots des autres peuples du fleuve. C’est elle qui donnera le lingala.",
+            "L’historien américain Robert Harms, qui a recueilli la mémoire de ce commerce auprès des anciens, l’a décrit comme un fleuve de richesse et de douleur : il enrichissait les grandes maisons de marchands, mais une partie de ce qu’il transportait, c’étaient des êtres humains, conduits jusqu’au Pool puis vers les ports de l’Atlantique."
+          ]
+        },
+        {
+          "titre": "Le Pool, carrefour des marchés",
+          "paragraphes": [
+            "Au Pool Malebo, le fleuve s’élargit en un grand lac avant de plonger dans les rapides qui le séparent de l’océan. Aucune pirogue ne peut descendre plus bas : tout ce qui vient de l’intérieur doit y changer de mains. Les rives étaient habitées par les Teke et les Humbu, dans des villages comme Nshasa ou Ntamo. Les marchands du fleuve y retrouvaient les caravanes kongo venues de la côte à pied.",
+            "Le nom de Kinshasa vient de l’un de ces villages. On l’oublie souvent : le lingala n’est pas la langue d’origine de Kinshasa. Il y est arrivé par le fleuve, puis avec l’armée et les travailleurs venus de l’amont."
+          ]
+        },
+        {
+          "titre": "L’État indépendant du Congo",
+          "paragraphes": [
+            "En 1877, l’explorateur Henry Morton Stanley descend le fleuve jusqu’à l’océan. Il revient quelques années plus tard pour le compte du roi des Belges, Léopold II, et fonde en 1881 un poste près de Ntamo, qu’il appelle Léopoldville. En 1885, à la fin de la conférence de Berlin, les puissances européennes reconnaissent l’État indépendant du Congo, propriété personnelle du roi.",
+            "Le long du moyen fleuve, l’État installe des postes. L’un d’eux, chez les riverains d’Iboko, devient Nouvelle-Anvers, l’actuelle Mankanza. Les agents de l’État appellent « Bangala » les gens de la région, un nom qui n’a jamais désigné un seul peuple, et « bangala » la langue de commerce qu’on y parle.",
+            "Les années qui suivent sont parmi les plus sombres de l’histoire du pays. Pour récolter le caoutchouc sauvage, l’État et les compagnies imposent aux villages des quantités à livrer, prennent des otages, punissent et tuent. La région de l’Équateur, au cœur du pays du lingala, est l’une des plus touchées. Les témoignages, dont le rapport du consul britannique Roger Casement publié en 1904, provoquent un scandale dans le monde entier. En 1908, la Belgique reprend le territoire : c’est la naissance du Congo belge."
+          ]
+        },
+        {
+          "titre": "Les soldats de la Force publique",
+          "paragraphes": [
+            "L’armée de l’État, la Force publique, recrute beaucoup sur le moyen fleuve. Ses soldats viennent de peuples différents et il leur faut une langue de commandement commune : ce sera le bangala. De garnison en garnison, les soldats et leurs familles emportent la langue dans tout le pays, jusque dans des régions où personne ne la parlait.",
+            "Pendant les deux guerres mondiales, la Force publique combat loin du Congo : en Afrique de l’Est contre les troupes allemandes, avec la prise de Tabora en 1916, puis en Éthiopie contre l’armée italienne, avec la victoire de Saïo en 1941. L’armée congolaise d’aujourd’hui a gardé cette habitude : le lingala reste sa langue de tous les jours."
+          ]
+        },
+        {
+          "titre": "Léopoldville devient une ville lingala",
+          "paragraphes": [
+            "En 1929, Léopoldville remplace Boma comme capitale de la colonie. La ville attire des gens de tout le pays : ouvriers du port et du chemin de fer, employés, commerçants, soldats. Dans la cité africaine se croisent des Bakongo, des gens du fleuve, des Kasaïens, et chacun doit trouver une langue commune. Pendant longtemps, le kikongo et le lingala se partagent la ville. Le lingala finit par l’emporter, porté par l’armée, par les nouveaux venus de l’amont et bientôt par la musique.",
+            "En janvier et février 1960, pendant la Table ronde de Bruxelles où se négocie l’indépendance, Joseph Kabasele, dit le Grand Kallé, et son orchestre African Jazz enregistrent « Indépendance cha-cha ». La chanson, en lingala, cite les partis et leurs chefs. Elle devient l’air de fête de l’indépendance du 30 juin 1960, et on la chante dans toute l’Afrique qui se libère."
+          ]
+        },
+        {
+          "titre": "Le temps de Mobutu",
+          "paragraphes": [
+            "Joseph-Désiré Mobutu, né en 1930 à Lisala, sur le fleuve, prend le pouvoir en 1965. Pendant plus de trente ans, il gouverne beaucoup en lingala : les discours, les chants de l’animation politique, l’armée. En 1971, le pays devient le Zaïre, et le lingala, langue du pouvoir et de la capitale, gagne encore du terrain.",
+            "Le monde entier l’entend en 1974. Le 30 octobre, à Kinshasa, Mohamed Ali affronte George Foreman pour le titre mondial des poids lourds. Pendant des jours, la foule scande « Ali, boma ye ! », c’est-à-dire « Ali, tue-le ! ». Ali gagne au huitième round, et la phrase fait le tour de la planète."
+          ]
+        }
+      ]
+    },
+    {
+      "cle": "langue",
+      "titre": "La langue",
+      "sections": [
+        {
+          "titre": "Né sur le fleuve",
+          "paragraphes": [
+            "Bien avant la colonisation, le fleuve Congo était une route. Les commerçants riverains y descendaient et y remontaient en pirogue, et pour s’entendre d’un peuple à l’autre, ils se servaient d’une langue de commerce, largement fondée sur le bobangi, la langue d’un grand peuple de marchands du fleuve.",
+            "À la fin du XIXe siècle, les agents de l’État indépendant du Congo s’installent à Nouvelle-Anvers, l’actuelle Mankanza. Ils appellent « Bangala » les gens de la région, et « bangala » la langue qu’on y parle pour commercer. C’est l’ancêtre direct du lingala."
+          ]
+        },
+        {
+          "titre": "Du bangala au lingala",
+          "paragraphes": [
+            "L’armée coloniale, la Force publique, recrute dans toute la colonie des soldats qui ne parlent pas la même langue. Le bangala devient sa langue principale (dans l’Est et au Katanga, on y parle aussi le kiswahili). Les soldats le ramènent chez eux et le portent dans chaque garnison.",
+            "Au tout début du XXe siècle, le missionnaire Egide De Boeck, de la congrégation de Scheut, étudie cette langue et la met par écrit. En 1904, il publie une Grammaire et vocabulaire du lingala ou langue du Haut-Congo. Le nom « lingala » remplace peu à peu « bangala »."
+          ]
+        },
+        {
+          "titre": "Kinshasa et la rumba",
+          "paragraphes": [
+            "Léopoldville, l’actuelle Kinshasa, grandit vite et attire des gens de tout le pays. Le lingala devient la langue de la rue, du marché et du travail, celle que les nouveaux venus apprennent en arrivant.",
+            "La musique fait le reste. En 1948, Wendo Kolosoy enregistre « Marie-Louise », l’un des premiers grands succès de la rumba congolaise. Puis viennent Franco, Tabu Ley et tant d’autres, et le lingala voyage avec leurs disques dans toute l’Afrique. Le 14 décembre 2021, l’UNESCO a inscrit la rumba congolaise au patrimoine culturel immatériel de l’humanité, sur un dossier commun de la RD Congo et du Congo-Brazzaville."
+          ]
+        },
+        {
+          "titre": "Deux façons de parler",
+          "paragraphes": [
+            "Il y a aujourd’hui deux grands registres. Le lingala parlé de Kinshasa change sans cesse : il emprunte au français, invente des mots, et simplifie une partie de la grammaire. Le lingala soigné, celui des livres scolaires et de certaines émissions, garde une grammaire plus complète et s’écrit avec deux lettres de plus, ɛ et ɔ.",
+            "Toloba enseigne le lingala qu’on entend à Kinshasa, et l’écrit avec e et o, comme le font la plupart des Kinois dans leurs messages."
+          ]
+        }
+      ]
+    },
+    {
+      "cle": "aujourdhui",
+      "titre": "Aujourd’hui",
+      "sections": [
+        {
+          "titre": "Une langue des deux Congo",
+          "paragraphes": [
+            "Le lingala se parle à Kinshasa, l’une des plus grandes villes d’Afrique, et dans les provinces de l’ancien Équateur : l’Équateur, la Mongala, le Nord-Ubangi, le Sud-Ubangi et la Tshuapa. Grâce à l’armée, à la radio et à la musique, il est compris dans presque tout le pays.",
+            "C’est l’une des quatre langues nationales de la RD Congo, avec le kikongo, le kiswahili et le tshiluba (Constitution de 2006, article 1). De l’autre côté du fleuve, la République du Congo en fait aussi l’une de ses deux langues nationales, avec le kituba. On l’entend enfin partout où vit la diaspora congolaise, de Bruxelles à Paris et à Johannesburg."
+          ]
+        },
+        {
+          "titre": "La langue de la musique",
+          "paragraphes": [
+            "De Wendo Kolosoy à Franco, de Tabu Ley à Papa Wemba, de Koffi Olomide à Fally Ipupa, le lingala est la langue de la musique congolaise. On la danse de Dakar à Nairobi, et beaucoup d’Africains qui n’ont jamais mis les pieds à Kinshasa connaissent par cœur des refrains en lingala."
+          ]
+        },
+        {
+          "titre": "À l’école et sur les écrans",
+          "paragraphes": [
+            "Dans les provinces où il domine, le lingala est langue d’enseignement dans les premières années du primaire, avec des manuels officiels de lecture et d’écriture. La radio et la télévision lui font une large place. En 2022, Google l’a ajouté à son traducteur. Mais les outils restent rares : peu de claviers adaptés, peu de voix de synthèse, peu de dictionnaires en ligne. C’est pour combler ce manque que Toloba existe."
+          ]
+        }
+      ]
+    }
+  ],
   "sections": [
+    {
+      "titre": "Les peuples du fleuve",
+      "paragraphes": [
+        "Le lingala n’est pas né dans un seul peuple. Il vient du moyen fleuve Congo, la longue portion qui va de l’actuelle Kisangani au Pool Malebo, et de ses affluents : l’Ubangi, la Mongala, la Ngiri. Sur les rives et dans les îles vivaient, et vivent encore, des peuples de pêcheurs, de potiers et de marchands, comme les Bobangi, les Libinza, les Boloki ou les Lusengo. Plus loin dans les terres, d’autres peuples, comme les Ngombe, les Budja ou les Ngbandi, vivaient de la forêt et de la savane.",
+        "Pour les gens du fleuve, l’eau était tout à la fois la nourriture, la route et la frontière. On y posait des nasses et des barrages de pêche, on y taillait dans un seul tronc des pirogues assez longues pour porter des dizaines de pagayeurs. À la saison sèche, quand les eaux baissent et découvrent les bancs de sable, des campements de pêche s’installaient sur les îles, puis se défaisaient à la crue."
+      ]
+    },
+    {
+      "titre": "Les Bobangi, marchands du fleuve",
+      "paragraphes": [
+        "Aux XVIIIe et XIXe siècles, les Bobangi tiennent le grand commerce du fleuve, entre le confluent de l’Ubangi et le Pool. Ils produisent peu eux-mêmes : ils achètent, transportent et revendent. Vers l’aval, leurs pirogues descendent l’ivoire, le poisson fumé, le manioc, la poterie et le bois rouge, le tukula, dont on tire une poudre pour teindre et soigner la peau. Vers l’amont, elles remontent le sel, les tissus, les perles, le cuivre et, plus tard, les fusils venus de la côte.",
+        "Ce commerce avait sa monnaie, des tiges de cuivre ou de laiton qu’on appelait mitako. Il avait surtout sa langue. D’une escale à l’autre, marchands, pagayeurs et clients se parlaient dans une langue de commerce fondée sur le bobangi, simplifiée et mêlée de mots des autres peuples du fleuve. C’est elle qui donnera le lingala.",
+        "L’historien américain Robert Harms, qui a recueilli la mémoire de ce commerce auprès des anciens, l’a décrit comme un fleuve de richesse et de douleur : il enrichissait les grandes maisons de marchands, mais une partie de ce qu’il transportait, c’étaient des êtres humains, conduits jusqu’au Pool puis vers les ports de l’Atlantique."
+      ]
+    },
+    {
+      "titre": "Le Pool, carrefour des marchés",
+      "paragraphes": [
+        "Au Pool Malebo, le fleuve s’élargit en un grand lac avant de plonger dans les rapides qui le séparent de l’océan. Aucune pirogue ne peut descendre plus bas : tout ce qui vient de l’intérieur doit y changer de mains. Les rives étaient habitées par les Teke et les Humbu, dans des villages comme Nshasa ou Ntamo. Les marchands du fleuve y retrouvaient les caravanes kongo venues de la côte à pied.",
+        "Le nom de Kinshasa vient de l’un de ces villages. On l’oublie souvent : le lingala n’est pas la langue d’origine de Kinshasa. Il y est arrivé par le fleuve, puis avec l’armée et les travailleurs venus de l’amont."
+      ]
+    },
+    {
+      "titre": "L’État indépendant du Congo",
+      "paragraphes": [
+        "En 1877, l’explorateur Henry Morton Stanley descend le fleuve jusqu’à l’océan. Il revient quelques années plus tard pour le compte du roi des Belges, Léopold II, et fonde en 1881 un poste près de Ntamo, qu’il appelle Léopoldville. En 1885, à la fin de la conférence de Berlin, les puissances européennes reconnaissent l’État indépendant du Congo, propriété personnelle du roi.",
+        "Le long du moyen fleuve, l’État installe des postes. L’un d’eux, chez les riverains d’Iboko, devient Nouvelle-Anvers, l’actuelle Mankanza. Les agents de l’État appellent « Bangala » les gens de la région, un nom qui n’a jamais désigné un seul peuple, et « bangala » la langue de commerce qu’on y parle.",
+        "Les années qui suivent sont parmi les plus sombres de l’histoire du pays. Pour récolter le caoutchouc sauvage, l’État et les compagnies imposent aux villages des quantités à livrer, prennent des otages, punissent et tuent. La région de l’Équateur, au cœur du pays du lingala, est l’une des plus touchées. Les témoignages, dont le rapport du consul britannique Roger Casement publié en 1904, provoquent un scandale dans le monde entier. En 1908, la Belgique reprend le territoire : c’est la naissance du Congo belge."
+      ]
+    },
+    {
+      "titre": "Les soldats de la Force publique",
+      "paragraphes": [
+        "L’armée de l’État, la Force publique, recrute beaucoup sur le moyen fleuve. Ses soldats viennent de peuples différents et il leur faut une langue de commandement commune : ce sera le bangala. De garnison en garnison, les soldats et leurs familles emportent la langue dans tout le pays, jusque dans des régions où personne ne la parlait.",
+        "Pendant les deux guerres mondiales, la Force publique combat loin du Congo : en Afrique de l’Est contre les troupes allemandes, avec la prise de Tabora en 1916, puis en Éthiopie contre l’armée italienne, avec la victoire de Saïo en 1941. L’armée congolaise d’aujourd’hui a gardé cette habitude : le lingala reste sa langue de tous les jours."
+      ]
+    },
+    {
+      "titre": "Léopoldville devient une ville lingala",
+      "paragraphes": [
+        "En 1929, Léopoldville remplace Boma comme capitale de la colonie. La ville attire des gens de tout le pays : ouvriers du port et du chemin de fer, employés, commerçants, soldats. Dans la cité africaine se croisent des Bakongo, des gens du fleuve, des Kasaïens, et chacun doit trouver une langue commune. Pendant longtemps, le kikongo et le lingala se partagent la ville. Le lingala finit par l’emporter, porté par l’armée, par les nouveaux venus de l’amont et bientôt par la musique.",
+        "En janvier et février 1960, pendant la Table ronde de Bruxelles où se négocie l’indépendance, Joseph Kabasele, dit le Grand Kallé, et son orchestre African Jazz enregistrent « Indépendance cha-cha ». La chanson, en lingala, cite les partis et leurs chefs. Elle devient l’air de fête de l’indépendance du 30 juin 1960, et on la chante dans toute l’Afrique qui se libère."
+      ]
+    },
+    {
+      "titre": "Le temps de Mobutu",
+      "paragraphes": [
+        "Joseph-Désiré Mobutu, né en 1930 à Lisala, sur le fleuve, prend le pouvoir en 1965. Pendant plus de trente ans, il gouverne beaucoup en lingala : les discours, les chants de l’animation politique, l’armée. En 1971, le pays devient le Zaïre, et le lingala, langue du pouvoir et de la capitale, gagne encore du terrain.",
+        "Le monde entier l’entend en 1974. Le 30 octobre, à Kinshasa, Mohamed Ali affronte George Foreman pour le titre mondial des poids lourds. Pendant des jours, la foule scande « Ali, boma ye ! », c’est-à-dire « Ali, tue-le ! ». Ali gagne au huitième round, et la phrase fait le tour de la planète."
+      ]
+    },
     {
       "titre": "Né sur le fleuve",
       "paragraphes": [
@@ -30,38 +199,83 @@
       ]
     },
     {
-      "titre": "Aujourd’hui",
+      "titre": "Une langue des deux Congo",
       "paragraphes": [
-        "Le lingala est l’une des quatre langues nationales de la RD Congo, avec le kikongo, le kiswahili et le tshiluba (Constitution de 2006, article 1). De l’autre côté du fleuve, la République du Congo en fait aussi l’une de ses deux langues nationales, avec le kituba. On l’entend enfin partout où vit la diaspora congolaise, de Bruxelles à Paris et à Johannesburg."
+        "Le lingala se parle à Kinshasa, l’une des plus grandes villes d’Afrique, et dans les provinces de l’ancien Équateur : l’Équateur, la Mongala, le Nord-Ubangi, le Sud-Ubangi et la Tshuapa. Grâce à l’armée, à la radio et à la musique, il est compris dans presque tout le pays.",
+        "C’est l’une des quatre langues nationales de la RD Congo, avec le kikongo, le kiswahili et le tshiluba (Constitution de 2006, article 1). De l’autre côté du fleuve, la République du Congo en fait aussi l’une de ses deux langues nationales, avec le kituba. On l’entend enfin partout où vit la diaspora congolaise, de Bruxelles à Paris et à Johannesburg."
+      ]
+    },
+    {
+      "titre": "La langue de la musique",
+      "paragraphes": [
+        "De Wendo Kolosoy à Franco, de Tabu Ley à Papa Wemba, de Koffi Olomide à Fally Ipupa, le lingala est la langue de la musique congolaise. On la danse de Dakar à Nairobi, et beaucoup d’Africains qui n’ont jamais mis les pieds à Kinshasa connaissent par cœur des refrains en lingala."
+      ]
+    },
+    {
+      "titre": "À l’école et sur les écrans",
+      "paragraphes": [
+        "Dans les provinces où il domine, le lingala est langue d’enseignement dans les premières années du primaire, avec des manuels officiels de lecture et d’écriture. La radio et la télévision lui font une large place. En 2022, Google l’a ajouté à son traducteur. Mais les outils restent rares : peu de claviers adaptés, peu de voix de synthèse, peu de dictionnaires en ligne. C’est pour combler ce manque que Toloba existe."
       ]
     }
   ],
   "reperes": [
     {
-      "date": "Fin du XIXe siècle",
-      "texte": "Autour de Nouvelle-Anvers (Mankanza), la langue de commerce du fleuve devient le « bangala »."
+      "date": "XVIIIe et XIXe siècles",
+      "texte": "Les Bobangi tiennent le commerce du moyen fleuve ; leur langue de commerce est l’ancêtre du lingala."
+    },
+    {
+      "date": "1877",
+      "texte": "Henry Morton Stanley descend le fleuve Congo jusqu’à l’océan."
+    },
+    {
+      "date": "1881",
+      "texte": "Fondation de Léopoldville, près du village de Ntamo."
+    },
+    {
+      "date": "1885",
+      "texte": "Naissance de l’État indépendant du Congo, propriété de Léopold II."
     },
     {
       "date": "1904",
-      "texte": "Egide De Boeck publie une grammaire et un vocabulaire du lingala."
+      "texte": "Egide De Boeck publie une grammaire du « lingala » ; le rapport Casement dénonce le régime du caoutchouc."
+    },
+    {
+      "date": "1908",
+      "texte": "La Belgique reprend le territoire : c’est le Congo belge."
+    },
+    {
+      "date": "1929",
+      "texte": "Léopoldville devient la capitale de la colonie."
     },
     {
       "date": "1948",
       "texte": "Wendo Kolosoy enregistre « Marie-Louise »."
     },
     {
+      "date": "1960",
+      "texte": "« Indépendance cha-cha » ; indépendance le 30 juin."
+    },
+    {
+      "date": "1974",
+      "texte": "« Ali, boma ye ! » : le combat Ali-Foreman à Kinshasa."
+    },
+    {
       "date": "2006",
-      "texte": "La Constitution de la RD Congo cite le lingala parmi les quatre langues nationales."
+      "texte": "La Constitution cite le lingala parmi les quatre langues nationales."
     },
     {
       "date": "2021",
-      "texte": "La rumba congolaise entre au patrimoine immatériel de l’UNESCO."
+      "texte": "L’UNESCO inscrit la rumba congolaise au patrimoine culturel immatériel de l’humanité."
     }
   ],
   "sources": [
     "Michael Meeuwis, A Grammatical Overview of Lingála, Lincom, édition revue 2010.",
     "William J. Samarin, « The origins of Kituba and Lingala », Journal of African Languages and Linguistics 12, 1990.",
     "Egide De Boeck, Grammaire et vocabulaire du lingala ou langue du Haut-Congo, 1904.",
-    "Constitution de la République démocratique du Congo, 2006, article 1."
+    "Constitution de la République démocratique du Congo, 2006, article 1.",
+    "Robert Harms, River of Wealth, River of Sorrow: The Central Zaire Basin in the Era of the Slave and Ivory Trade, 1500-1891, Yale University Press, 1981.",
+    "Isidore Ndaywel è Nziem, Histoire générale du Congo. De l’héritage ancien à la République démocratique, De Boeck et Larcier, 1998.",
+    "Gary Stewart, Rumba on the River: A History of the Popular Music of the Two Congos, Verso, 2000.",
+    "Adam Hochschild, Les Fantômes du roi Léopold, Belfond, 1998 (édition originale : King Leopold’s Ghost)."
   ]
 }

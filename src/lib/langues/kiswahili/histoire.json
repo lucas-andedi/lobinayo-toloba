@@ -1,6 +1,188 @@
 {
-  "chapeau": "Une langue bantoue née sur la côte de l’océan Indien, arrivée au Congo avec les caravanes, et parlée aujourd’hui dans tout l’Est du pays.",
+  "chapeau": "Des cités marchandes de l’océan Indien aux caravanes du Maniema et aux mines du Katanga : l’histoire d’une langue venue de la côte, adoptée par tout l’Est du Congo.",
+  "parties": [
+    {
+      "cle": "peuple",
+      "titre": "De la côte au Congo",
+      "sections": [
+        {
+          "titre": "Les gens de la côte",
+          "paragraphes": [
+            "Le mot swahili vient de l’arabe sawāḥil, « les côtes ». Les Waswahili, ce sont d’abord les gens de la côte de l’Afrique de l’Est, de la Somalie au Mozambique, et de ses îles : Lamu, Pemba, Zanzibar, Mafia, les Comores. Ce sont des Africains, de langue bantoue, qui ont bâti pendant un millénaire une civilisation tournée vers la mer.",
+            "À partir du IXe siècle environ, des villes de pierre et de corail s’élèvent le long de cette côte : Shanga, Manda, Lamu, Malindi, Mombasa, Kilwa. On y construit des maisons à étages, des palais, des mosquées. Les marchands y vendent l’or, l’ivoire, l’écaille de tortue et les bois précieux venus de l’intérieur, et achètent les tissus de l’Inde, les perles et la porcelaine de Chine."
+          ]
+        },
+        {
+          "titre": "Kilwa et l’océan Indien",
+          "paragraphes": [
+            "Au XIVe siècle, Kilwa, sur une île au large de l’actuelle Tanzanie, contrôle le commerce de l’or qui arrive du Zimbabwe par le port de Sofala. En 1331, le grand voyageur marocain Ibn Battuta y fait escale et la décrit comme l’une des plus belles villes qu’il ait vues. Au début du XVe siècle, les navires chinois de l’amiral Zheng He viennent jusqu’à Malindi.",
+            "Les moussons règlent la vie de cette côte : pendant une moitié de l’année, le vent pousse les boutres vers l’Arabie et l’Inde, pendant l’autre il les ramène. Marchands arabes, persans et indiens s’installent, se marient, et la langue de la côte accueille beaucoup de leurs mots. Mais sa grammaire reste bantoue, proche de celle du lingala, du kikongo et du tshiluba."
+          ]
+        },
+        {
+          "titre": "Les Portugais, puis Oman",
+          "paragraphes": [
+            "En 1498, Vasco da Gama passe par Malindi en route vers l’Inde. Les Portugais veulent contrôler le commerce de l’océan Indien : ils pillent Kilwa et Mombasa et bâtissent à Mombasa, en 1593, le fort Jésus. Un siècle plus tard, les Omanais, venus d’Arabie à l’appel des cités de la côte, les chassent : le fort Jésus tombe en 1698.",
+            "En 1840, le sultan d’Oman, Seyyid Saïd, installe sa capitale à Zanzibar. L’île se couvre de plantations de girofliers, où travaillent des esclaves amenés du continent, et devient le plus grand marché de l’Afrique de l’Est."
+          ]
+        },
+        {
+          "titre": "Les caravanes vers l’intérieur",
+          "paragraphes": [
+            "Au XIXe siècle, des caravanes de centaines, parfois de milliers de porteurs partent de Bagamoyo, face à Zanzibar, vers l’intérieur du continent. Elles cherchent l’ivoire, et de plus en plus des esclaves. La grande route passe par Tabora, puis atteint Ujiji, au bord du lac Tanganyika. Les porteurs, beaucoup venus du peuple nyamwezi, et les marchands se parlent en kiswahili, qui devient la langue des caravanes.",
+            "Les marchands traversent ensuite le lac et entrent dans l’actuel Congo. Au Maniema, Nyangwe, sur le fleuve Lualaba, devient un énorme marché. Le 15 juillet 1871, l’explorateur David Livingstone y voit des hommes armés ouvrir le feu sur la foule du marché et tuer des centaines de personnes ; son récit bouleverse l’Europe."
+          ]
+        },
+        {
+          "titre": "Tippu Tip et le Maniema",
+          "paragraphes": [
+            "Le plus célèbre de ces marchands est Hamed bin Mohammed, surnommé Tippu Tip. Né à Zanzibar vers 1837, il se taille dans les années 1870 un véritable domaine au Maniema, avec Kasongo pour capitale. Il accompagne Stanley en 1876 sur une partie de son voyage. En 1887, le roi Léopold II le nomme même gouverneur du district des Stanley Falls, l’actuelle Kisangani, pour s’appuyer sur son pouvoir.",
+            "Autour de ces marchands se forme au Congo une population nouvelle, venue de tous les peuples de l’Est, qui adopte leur langue, leurs vêtements et leurs façons de vivre. On les appelle les Wangwana, « les hommes libres », et leur kiswahili, le kingwana. C’est ainsi que la langue s’enracine dans l’Est du Congo."
+          ]
+        },
+        {
+          "titre": "Msiri et le Katanga",
+          "paragraphes": [
+            "Plus au sud, un marchand nyamwezi venu de l’actuelle Tanzanie, Msiri, fonde vers 1856 un royaume à Bunkeya, au Katanga. Il commerce à la fois avec la côte de l’océan Indien et avec celle de l’Atlantique, et contrôle le cuivre de la région. Le 20 décembre 1891, il est tué par un officier d’une expédition envoyée par l’État de Léopold II, qui prend le Katanga."
+          ]
+        },
+        {
+          "titre": "La guerre de 1892-1894",
+          "paragraphes": [
+            "De 1892 à 1894, l’État indépendant du Congo fait la guerre aux marchands arabo-swahilis de l’Est. En Europe, on la présente comme une croisade contre l’esclavage ; sur place, c’est aussi une guerre pour l’ivoire et le contrôle du pays, menée avec une grande violence des deux côtés. Nyangwe et Kasongo tombent en 1893. Le pouvoir des marchands est brisé, mais leur langue reste."
+          ]
+        },
+        {
+          "titre": "Le cuivre et la ville",
+          "paragraphes": [
+            "En 1906 est fondée l’Union minière du Haut-Katanga, qui exploite le cuivre. En 1910, le chemin de fer venu de Rhodésie atteint Élisabethville, l’actuelle Lubumbashi. Les mines recrutent des travailleurs de toute la région : Rhodésies, Kasaï, Maniema, Ruanda-Urundi. Dans les cités ouvrières, ils se parlent en kiswahili, et la ville façonne le sien, plein de mots français.",
+            "Dans les années 1970, à Lubumbashi, le peintre Tshibumba Kanda Matulu raconte en une centaine de tableaux toute l’histoire du pays, de l’ancien temps à Mobutu. Beaucoup portent une légende en kiswahili de Lubumbashi. L’anthropologue Johannes Fabian les a recueillis et publiés avec le récit du peintre : c’est l’une des plus belles histoires du Congo racontées par un Congolais, dans sa langue."
+          ]
+        },
+        {
+          "titre": "Les peuples de l’Est",
+          "paragraphes": [
+            "Au Congo, le kiswahili n’est la langue d’origine d’aucun grand peuple. Il est la langue commune de peuples très nombreux, qui gardent aussi chacun la leur : les Bashi autour de Bukavu, les Banande du Nord-Kivu, les Bahunde, les Bafuliiru et les Bavira, les Balega, les Babembe, les Bakusu du Maniema, les Baluba du Katanga et bien d’autres. De Kisangani à Lubumbashi, de Bunia à Kalemie, c’est par le kiswahili qu’on se comprend.",
+            "Depuis les années 1990, l’Est du pays a traversé des guerres longues et terribles. Dans les camps de déplacés, sur les marchés et sur les ondes des radios, le kiswahili est resté la langue dans laquelle on s’informe, on s’entraide et on continue à vivre ensemble."
+          ]
+        }
+      ]
+    },
+    {
+      "cle": "langue",
+      "titre": "La langue",
+      "sections": [
+        {
+          "titre": "Une langue de la côte",
+          "paragraphes": [
+            "Le kiswahili est né sur la côte de l’Afrique de l’Est et dans ses îles, dans des villes de marchands tournées vers l’océan Indien. Sa grammaire est bantoue, de la même famille que le lingala, le tshiluba et le kikongo.",
+            "Des siècles de commerce avec l’Arabie, la Perse et l’Inde lui ont laissé beaucoup de mots venus de l’arabe : kitabu (livre), saa (heure), habari (nouvelle). Son nom lui-même vient de l’arabe sawāḥil, « les côtes ». Le portugais lui a donné meza (table), et plus tard l’anglais et, au Congo, le français ont ajouté les leurs."
+          ]
+        },
+        {
+          "titre": "Une langue écrite depuis trois siècles",
+          "paragraphes": [
+            "Le kiswahili s’est d’abord écrit en caractères arabes. Les plus anciens écrits datés qu’on connaisse sont des lettres envoyées de Kilwa entre 1711 et 1728, conservées dans les archives de Goa. Le plus ancien poème daté, l’Utendi wa Tambuka, porte la date de 1728, même si elle est discutée.",
+            "L’alphabet latin s’impose ensuite avec la colonisation, et c’est lui qu’on emploie aujourd’hui partout."
+          ]
+        },
+        {
+          "titre": "Le kiswahili du Congo",
+          "paragraphes": [
+            "Pendant la colonisation, les mines du Katanga attirent des travailleurs de toute la région. Ils se parlent en kiswahili, et la ville de Lubumbashi façonne le sien, plein de mots français. Au Kivu et en Ituri, on parle un kiswahili plus proche de celui de Tanzanie. On appelle parfois « kingwana » le kiswahili parlé au Congo.",
+            "À l’école, en RD Congo, on écrit c là où la Tanzanie écrit ch : cakula plutôt que chakula (la nourriture). Toloba suit cette orthographe scolaire congolaise."
+          ]
+        },
+        {
+          "titre": "Une langue de toute l’Afrique de l’Est",
+          "paragraphes": [
+            "En 1928, une conférence réunie à Mombasa choisit le parler de Zanzibar, le kiunguja, comme base d’un kiswahili commun. Un comité interterritorial en fixe ensuite l’orthographe et publie des dictionnaires."
+          ]
+        }
+      ]
+    },
+    {
+      "cle": "aujourdhui",
+      "titre": "Aujourd’hui",
+      "sections": [
+        {
+          "titre": "La langue africaine la plus parlée",
+          "paragraphes": [
+            "Avec plus de cent millions de locuteurs, le kiswahili est la langue africaine la plus parlée au sud du Sahara. Il est langue officielle en Tanzanie, au Kenya, en Ouganda et au Rwanda, et l’Union africaine l’emploie comme langue de travail. En RD Congo, c’est l’une des quatre langues nationales, la langue commune d’une dizaine de provinces de l’Est et du Sud-Est. Depuis 2022, la RD Congo fait partie de la Communauté d’Afrique de l’Est, où le kiswahili est partout.",
+            "Chaque 7 juillet, depuis 2022, le monde fête la Journée mondiale de la langue kiswahili, proclamée par l’UNESCO."
+          ]
+        },
+        {
+          "titre": "À l’école et en ligne",
+          "paragraphes": [
+            "À l’école congolaise, on apprend à lire en kiswahili dans les premières années du primaire, avec des manuels officiels qui écrivent c là où la Tanzanie écrit ch. La radio, en particulier Radio Okapi, diffuse beaucoup en kiswahili. C’est la langue nationale la mieux servie par les outils numériques, grâce à l’Afrique de l’Est ; mais le kiswahili du Congo, avec ses mots et ses tournures propres, y est encore très peu représenté."
+          ]
+        }
+      ]
+    }
+  ],
   "sections": [
+    {
+      "titre": "Les gens de la côte",
+      "paragraphes": [
+        "Le mot swahili vient de l’arabe sawāḥil, « les côtes ». Les Waswahili, ce sont d’abord les gens de la côte de l’Afrique de l’Est, de la Somalie au Mozambique, et de ses îles : Lamu, Pemba, Zanzibar, Mafia, les Comores. Ce sont des Africains, de langue bantoue, qui ont bâti pendant un millénaire une civilisation tournée vers la mer.",
+        "À partir du IXe siècle environ, des villes de pierre et de corail s’élèvent le long de cette côte : Shanga, Manda, Lamu, Malindi, Mombasa, Kilwa. On y construit des maisons à étages, des palais, des mosquées. Les marchands y vendent l’or, l’ivoire, l’écaille de tortue et les bois précieux venus de l’intérieur, et achètent les tissus de l’Inde, les perles et la porcelaine de Chine."
+      ]
+    },
+    {
+      "titre": "Kilwa et l’océan Indien",
+      "paragraphes": [
+        "Au XIVe siècle, Kilwa, sur une île au large de l’actuelle Tanzanie, contrôle le commerce de l’or qui arrive du Zimbabwe par le port de Sofala. En 1331, le grand voyageur marocain Ibn Battuta y fait escale et la décrit comme l’une des plus belles villes qu’il ait vues. Au début du XVe siècle, les navires chinois de l’amiral Zheng He viennent jusqu’à Malindi.",
+        "Les moussons règlent la vie de cette côte : pendant une moitié de l’année, le vent pousse les boutres vers l’Arabie et l’Inde, pendant l’autre il les ramène. Marchands arabes, persans et indiens s’installent, se marient, et la langue de la côte accueille beaucoup de leurs mots. Mais sa grammaire reste bantoue, proche de celle du lingala, du kikongo et du tshiluba."
+      ]
+    },
+    {
+      "titre": "Les Portugais, puis Oman",
+      "paragraphes": [
+        "En 1498, Vasco da Gama passe par Malindi en route vers l’Inde. Les Portugais veulent contrôler le commerce de l’océan Indien : ils pillent Kilwa et Mombasa et bâtissent à Mombasa, en 1593, le fort Jésus. Un siècle plus tard, les Omanais, venus d’Arabie à l’appel des cités de la côte, les chassent : le fort Jésus tombe en 1698.",
+        "En 1840, le sultan d’Oman, Seyyid Saïd, installe sa capitale à Zanzibar. L’île se couvre de plantations de girofliers, où travaillent des esclaves amenés du continent, et devient le plus grand marché de l’Afrique de l’Est."
+      ]
+    },
+    {
+      "titre": "Les caravanes vers l’intérieur",
+      "paragraphes": [
+        "Au XIXe siècle, des caravanes de centaines, parfois de milliers de porteurs partent de Bagamoyo, face à Zanzibar, vers l’intérieur du continent. Elles cherchent l’ivoire, et de plus en plus des esclaves. La grande route passe par Tabora, puis atteint Ujiji, au bord du lac Tanganyika. Les porteurs, beaucoup venus du peuple nyamwezi, et les marchands se parlent en kiswahili, qui devient la langue des caravanes.",
+        "Les marchands traversent ensuite le lac et entrent dans l’actuel Congo. Au Maniema, Nyangwe, sur le fleuve Lualaba, devient un énorme marché. Le 15 juillet 1871, l’explorateur David Livingstone y voit des hommes armés ouvrir le feu sur la foule du marché et tuer des centaines de personnes ; son récit bouleverse l’Europe."
+      ]
+    },
+    {
+      "titre": "Tippu Tip et le Maniema",
+      "paragraphes": [
+        "Le plus célèbre de ces marchands est Hamed bin Mohammed, surnommé Tippu Tip. Né à Zanzibar vers 1837, il se taille dans les années 1870 un véritable domaine au Maniema, avec Kasongo pour capitale. Il accompagne Stanley en 1876 sur une partie de son voyage. En 1887, le roi Léopold II le nomme même gouverneur du district des Stanley Falls, l’actuelle Kisangani, pour s’appuyer sur son pouvoir.",
+        "Autour de ces marchands se forme au Congo une population nouvelle, venue de tous les peuples de l’Est, qui adopte leur langue, leurs vêtements et leurs façons de vivre. On les appelle les Wangwana, « les hommes libres », et leur kiswahili, le kingwana. C’est ainsi que la langue s’enracine dans l’Est du Congo."
+      ]
+    },
+    {
+      "titre": "Msiri et le Katanga",
+      "paragraphes": [
+        "Plus au sud, un marchand nyamwezi venu de l’actuelle Tanzanie, Msiri, fonde vers 1856 un royaume à Bunkeya, au Katanga. Il commerce à la fois avec la côte de l’océan Indien et avec celle de l’Atlantique, et contrôle le cuivre de la région. Le 20 décembre 1891, il est tué par un officier d’une expédition envoyée par l’État de Léopold II, qui prend le Katanga."
+      ]
+    },
+    {
+      "titre": "La guerre de 1892-1894",
+      "paragraphes": [
+        "De 1892 à 1894, l’État indépendant du Congo fait la guerre aux marchands arabo-swahilis de l’Est. En Europe, on la présente comme une croisade contre l’esclavage ; sur place, c’est aussi une guerre pour l’ivoire et le contrôle du pays, menée avec une grande violence des deux côtés. Nyangwe et Kasongo tombent en 1893. Le pouvoir des marchands est brisé, mais leur langue reste."
+      ]
+    },
+    {
+      "titre": "Le cuivre et la ville",
+      "paragraphes": [
+        "En 1906 est fondée l’Union minière du Haut-Katanga, qui exploite le cuivre. En 1910, le chemin de fer venu de Rhodésie atteint Élisabethville, l’actuelle Lubumbashi. Les mines recrutent des travailleurs de toute la région : Rhodésies, Kasaï, Maniema, Ruanda-Urundi. Dans les cités ouvrières, ils se parlent en kiswahili, et la ville façonne le sien, plein de mots français.",
+        "Dans les années 1970, à Lubumbashi, le peintre Tshibumba Kanda Matulu raconte en une centaine de tableaux toute l’histoire du pays, de l’ancien temps à Mobutu. Beaucoup portent une légende en kiswahili de Lubumbashi. L’anthropologue Johannes Fabian les a recueillis et publiés avec le récit du peintre : c’est l’une des plus belles histoires du Congo racontées par un Congolais, dans sa langue."
+      ]
+    },
+    {
+      "titre": "Les peuples de l’Est",
+      "paragraphes": [
+        "Au Congo, le kiswahili n’est la langue d’origine d’aucun grand peuple. Il est la langue commune de peuples très nombreux, qui gardent aussi chacun la leur : les Bashi autour de Bukavu, les Banande du Nord-Kivu, les Bahunde, les Bafuliiru et les Bavira, les Balega, les Babembe, les Bakusu du Maniema, les Baluba du Katanga et bien d’autres. De Kisangani à Lubumbashi, de Bunia à Kalemie, c’est par le kiswahili qu’on se comprend.",
+        "Depuis les années 1990, l’Est du pays a traversé des guerres longues et terribles. Dans les camps de déplacés, sur les marchés et sur les ondes des radios, le kiswahili est resté la langue dans laquelle on s’informe, on s’entraide et on continue à vivre ensemble."
+      ]
+    },
     {
       "titre": "Une langue de la côte",
       "paragraphes": [
@@ -16,12 +198,6 @@
       ]
     },
     {
-      "titre": "Arrivé au Congo avec les caravanes",
-      "paragraphes": [
-        "Au XIXe siècle, de grandes caravanes partent de la côte vers l’intérieur du continent, à la recherche d’ivoire et d’esclaves. Elles atteignent Ujiji, au bord du lac Tanganyika, puis traversent le lac et s’installent au Maniema, à Nyangwe et à Kasongo. Le kiswahili s’enracine avec elles dans l’Est du Congo, et ne le quittera plus."
-      ]
-    },
-    {
       "titre": "Le kiswahili du Congo",
       "paragraphes": [
         "Pendant la colonisation, les mines du Katanga attirent des travailleurs de toute la région. Ils se parlent en kiswahili, et la ville de Lubumbashi façonne le sien, plein de mots français. Au Kivu et en Ituri, on parle un kiswahili plus proche de celui de Tanzanie. On appelle parfois « kingwana » le kiswahili parlé au Congo.",
@@ -31,36 +207,88 @@
     {
       "titre": "Une langue de toute l’Afrique de l’Est",
       "paragraphes": [
-        "En 1928, une conférence réunie à Mombasa choisit le parler de Zanzibar, le kiunguja, comme base d’un kiswahili commun. Un comité interterritorial en fixe ensuite l’orthographe et publie des dictionnaires.",
-        "Aujourd’hui, le kiswahili est langue officielle en Tanzanie, au Kenya, en Ouganda et au Rwanda, et l’Union africaine l’emploie comme langue de travail depuis 2022. En RD Congo, c’est l’une des quatre langues nationales (Constitution de 2006). Depuis 2022, le monde fête chaque 7 juillet la Journée mondiale de la langue kiswahili, proclamée par l’UNESCO."
+        "En 1928, une conférence réunie à Mombasa choisit le parler de Zanzibar, le kiunguja, comme base d’un kiswahili commun. Un comité interterritorial en fixe ensuite l’orthographe et publie des dictionnaires."
+      ]
+    },
+    {
+      "titre": "La langue africaine la plus parlée",
+      "paragraphes": [
+        "Avec plus de cent millions de locuteurs, le kiswahili est la langue africaine la plus parlée au sud du Sahara. Il est langue officielle en Tanzanie, au Kenya, en Ouganda et au Rwanda, et l’Union africaine l’emploie comme langue de travail. En RD Congo, c’est l’une des quatre langues nationales, la langue commune d’une dizaine de provinces de l’Est et du Sud-Est. Depuis 2022, la RD Congo fait partie de la Communauté d’Afrique de l’Est, où le kiswahili est partout.",
+        "Chaque 7 juillet, depuis 2022, le monde fête la Journée mondiale de la langue kiswahili, proclamée par l’UNESCO."
+      ]
+    },
+    {
+      "titre": "À l’école et en ligne",
+      "paragraphes": [
+        "À l’école congolaise, on apprend à lire en kiswahili dans les premières années du primaire, avec des manuels officiels qui écrivent c là où la Tanzanie écrit ch. La radio, en particulier Radio Okapi, diffuse beaucoup en kiswahili. C’est la langue nationale la mieux servie par les outils numériques, grâce à l’Afrique de l’Est ; mais le kiswahili du Congo, avec ses mots et ses tournures propres, y est encore très peu représenté."
       ]
     }
   ],
   "reperes": [
     {
-      "date": "1711-1728",
-      "texte": "Lettres envoyées de Kilwa : les plus anciens écrits datés en kiswahili."
+      "date": "IXe siècle",
+      "texte": "Premières cités de la côte swahilie."
     },
     {
-      "date": "XIXe siècle",
-      "texte": "Les caravanes portent le kiswahili jusqu’au Maniema."
+      "date": "1331",
+      "texte": "Ibn Battuta visite Kilwa."
+    },
+    {
+      "date": "1498",
+      "texte": "Vasco da Gama passe par Malindi."
+    },
+    {
+      "date": "1698",
+      "texte": "Les Omanais prennent le fort Jésus de Mombasa."
+    },
+    {
+      "date": "1711-1728",
+      "texte": "Plus anciens écrits datés en kiswahili, en caractères arabes."
+    },
+    {
+      "date": "1840",
+      "texte": "Le sultan Seyyid Saïd installe sa capitale à Zanzibar."
+    },
+    {
+      "date": "1871",
+      "texte": "Livingstone témoin du massacre du marché de Nyangwe."
+    },
+    {
+      "date": "1887",
+      "texte": "Tippu Tip nommé gouverneur des Stanley Falls."
+    },
+    {
+      "date": "1891",
+      "texte": "Mort de Msiri à Bunkeya."
+    },
+    {
+      "date": "1892-1894",
+      "texte": "Guerre de l’État indépendant contre les marchands arabo-swahilis."
+    },
+    {
+      "date": "1906",
+      "texte": "Fondation de l’Union minière du Haut-Katanga."
     },
     {
       "date": "1928",
-      "texte": "À Mombasa, le parler de Zanzibar est choisi comme base du kiswahili standard."
+      "texte": "La conférence de Mombasa choisit le kiunguja comme base du kiswahili commun."
     },
     {
       "date": "2006",
-      "texte": "La Constitution de la RD Congo cite le kiswahili parmi les quatre langues nationales."
+      "texte": "La Constitution cite le kiswahili parmi les quatre langues nationales."
     },
     {
       "date": "2022",
-      "texte": "Première Journée mondiale du kiswahili, le 7 juillet ; l’Union africaine en fait une langue de travail."
+      "texte": "La RD Congo rejoint la Communauté d’Afrique de l’Est ; première Journée mondiale du kiswahili."
     }
   ],
   "sources": [
     "Wilfred Whiteley, Swahili: The Rise of a National Language, Methuen, 1969.",
     "Ann Biersteker et Clarissa Vierke, sur les manuscrits swahilis, Manuscript Cultures 17, université de Hambourg.",
-    "Constitution de la République démocratique du Congo, 2006, article 1."
+    "Constitution de la République démocratique du Congo, 2006, article 1.",
+    "Johannes Fabian, Language and Colonial Power: The Appropriation of Swahili in the Former Belgian Congo, 1880-1938, Cambridge University Press, 1986.",
+    "Johannes Fabian, Remembering the Present: Painting and Popular History in Zaire, University of California Press, 1996.",
+    "Derek Nurse et Thomas Spear, The Swahili: Reconstructing the History and Language of an African Society, 800-1500, University of Pennsylvania Press, 1985.",
+    "Hamed bin Mohammed (Tippu Tip), Maisha ya Hamed bin Muhammed el Murjebi yaani Tippu Tip, autobiographie, rééditée avec traduction anglaise par W. H. Whiteley, 1958-1959."
   ]
 }

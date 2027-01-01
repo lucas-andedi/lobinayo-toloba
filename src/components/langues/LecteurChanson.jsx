@@ -86,7 +86,7 @@ export function LecteurChanson({ chanson, melodie, couleur, langue, cle }) {
       sons.current.push(jouer(instrument, n.n, { quand: t0 + n.t * temps, duree: n.d * temps * 0.95, vel: 0.8 }));
     }
     setLecture(true);
-    const suivre = () => {
+    const avancer = () => {
       const t = maintenant();
       const k = chantees.findIndex((c) => t >= c.debut && t < c.fin);
       setActif(k >= 0 ? places[k] ?? null : null);
@@ -95,9 +95,9 @@ export function LecteurChanson({ chanson, melodie, couleur, langue, cle }) {
         setActif(null);
         return;
       }
-      minuteur.current = requestAnimationFrame(suivre);
+      minuteur.current = requestAnimationFrame(avancer);
     };
-    minuteur.current = requestAnimationFrame(suivre);
+    minuteur.current = requestAnimationFrame(avancer);
   };
 
   return (

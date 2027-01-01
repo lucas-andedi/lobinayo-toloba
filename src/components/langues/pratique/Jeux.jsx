@@ -321,6 +321,8 @@ export function MotsMeles({ mots, finir }) {
   const choisis = useMemo(() => mots.filter((m) => jouable(m)).slice(0, 7), [mots]);
   const { grille, places } = useMemo(() => grilleMotsMeles(choisis, 9), [choisis]);
   const [debut, setDebut] = useState(null);
+  const [fin, setFin] = useState(null); // la case sous le doigt pendant qu'on glisse
+  const glisse = useRef(false);
   const [trouves, setTrouves] = useState({});
   const [montrer, setMontrer] = useState(false);
   const [carteMot, setCarteMot] = useState(null);
@@ -332,17 +334,19 @@ export function MotsMeles({ mots, finir }) {
     return r;
   }, [trouves, placesUtiles]);
 
-  const toucher = (r, c) => {
-    if (!debut) { setDebut([r, c]); return; }
-    const [r0, c0] = debut;
-    setDebut(null);
+  // Le chemin en ligne droite (ligne, colonne ou diagonale) d'une case a l'autre, ou null.
+  const cheminEntre = ([r0, c0], [r, c]) => {
+    if (!(r === r0 || c === c0 || Math.abs(r - r0) === Math.abs(c - c0))) return null;
     const dr = Math.sign(r - r0);
     const dc = Math.sign(c - c0);
     const long = Math.max(Math.abs(r - r0), Math.abs(c - c0)) + 1;
-    if (!(r === r0 || c === c0 || Math.abs(r - r0) === Math.abs(c - c0))) return;
-    const chemin = Array.from({ length: long }, (_, k) => `${r0 + dr * k}-${c0 + dc * k}`);
+    return Array.from({ length: long }, (_, k) => `${r0 + dr * k}-${c0 + dc * k}`);
+  };
+  const valider = (a, b) => {
+    const chemin = cheminEntre(a, b);
+    if (!chemin) return;
     const cle = [...chemin].sort().join('|');
-    const p = placesUtiles.find((x) => !trouves[x.id] && x.cases.map(([a, b]) => `${a}-${b}`).sort().join('|') === cle);
+    const p = placesUtiles.find((x) => !trouves[x.id] && x.cases.map(([u, v]) => `${u}-${v}`).sort().join('|') === cle);
     if (p) {
       const m = choisis.find((x) => x.id === p.id);
       setTrouves((t) => ({ ...t, [p.id]: true }));
@@ -351,6 +355,45 @@ export function MotsMeles({ mots, finir }) {
       jouer(m.mot);
     }
   };
+  // Deux facons de jouer : glisser de la premiere lettre a la derniere (souris ou doigt),
+  // ou toucher la premiere puis la derniere. Le clavier garde la seconde.
+  const toucher = (r, c) => {
+    if (!debut) { setDebut([r, c]); return; }
+    const a = debut;
+    setDebut(null);
+    valider(a, [r, c]);
+  };
+  const caseSous = (e) => {
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-case]');
+    return el ? el.dataset.case.split('-').map(Number) : null;
+  };
+  const appui = (e) => {
+    const k = caseSous(e);
+    if (!k) return;
+    e.preventDefault();
+    if (debut) { toucher(k[0], k[1]); return; } // second toucher
+    glisse.current = true;
+    setDebut(k);
+    setFin(k);
+  };
+  const deplacement = (e) => {
+    if (!glisse.current) return;
+    const k = caseSous(e);
+    if (k && (!fin || k[0] !== fin[0] || k[1] !== fin[1])) setFin(k);
+  };
+  const relache = (e) => {
+    if (!glisse.current) return;
+    glisse.current = false;
+    const k = caseSous(e) || fin;
+    setFin(null);
+    if (k && debut && (k[0] !== debut[0] || k[1] !== debut[1])) {
+      const a = debut;
+      setDebut(null);
+      valider(a, k);
+    } // sinon : un simple toucher, la premiere lettre reste choisie
+  };
+  const apercu = useMemo(() => new Set(debut && fin ? cheminEntre(debut, fin) || [] : []), [debut, fin]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const tousTrouves = placesUtiles.length > 0 && placesUtiles.every((p) => trouves[p.id]);
   const terminer = () => finir(Object.fromEntries(placesUtiles.map((p) => [p.id, Boolean(trouves[p.id])])));
 
@@ -373,13 +416,14 @@ export function MotsMeles({ mots, finir }) {
         </ul>
         <button type="button" onClick={() => setMontrer((x) => !x)} className="mt-2 text-sm font-semibold text-teal-700 underline">{montrer ? 'Cacher les mots' : 'Montrer les mots à trouver'}</button>
       </div>
-      <p className="mt-4 text-center text-sm text-ardoise">Touche la première lettre, puis la dernière.</p>
-      <div className="mx-auto mt-2 grid max-w-[420px] grid-cols-9 gap-1 rounded-3xl bg-paper p-2 shadow-card ring-1 ring-nuit-900/5" role="grid" aria-label="Grille de mots mêlés">
+      <p className="mt-4 text-center text-sm text-ardoise">Glisse de la première lettre à la dernière, ou touche l’une puis l’autre.</p>
+      <div className="mx-auto mt-2 grid max-w-[420px] touch-none select-none grid-cols-9 gap-1 rounded-3xl bg-paper p-2 shadow-card ring-1 ring-nuit-900/5" role="grid" aria-label="Grille de mots mêlés"
+        onPointerDown={appui} onPointerMove={deplacement} onPointerUp={relache} onPointerCancel={() => { glisse.current = false; setFin(null); }}>
         {grille.map((ligne, r) => ligne.map((x, c) => {
           const k = `${r}-${c}`;
-          const sel = debut && debut[0] === r && debut[1] === c;
+          const sel = (debut && debut[0] === r && debut[1] === c) || apercu.has(k);
           return (
-            <button key={k} type="button" onClick={() => toucher(r, c)}
+            <button key={k} type="button" data-case={k} onClick={(e) => { if (e.detail === 0) toucher(r, c); }}
               className={`aspect-square rounded-lg font-display text-lg font-bold uppercase transition sm:text-xl ${parCase[k] ? 'bg-teal-500 text-white' : sel ? 'bg-or-400 text-nuit-900' : 'text-nuit-800 hover:bg-sable/60'}`}>
               {x}
             </button>

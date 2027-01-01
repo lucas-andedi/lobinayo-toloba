@@ -1,6 +1,162 @@
 {
-  "chapeau": "Une langue née au bord de la route des caravanes et du chemin de fer, fille du kikongo des anciens royaumes, devenue la langue commune de l’Ouest.",
+  "chapeau": "Le peuple d’un des grands royaumes d’Afrique centrale, puis une langue née sur la route des porteurs et du chemin de fer, devenue celle de tout l’Ouest du pays.",
+  "parties": [
+    {
+      "cle": "peuple",
+      "titre": "Le peuple kongo",
+      "sections": [
+        {
+          "titre": "Les Bakongo",
+          "paragraphes": [
+            "Les Bakongo vivent de part et d’autre de l’embouchure du fleuve Congo, sur trois pays : la RD Congo, où ils peuplent le Kongo-Central, l’Angola et la République du Congo. Ils se répartissent en nombreux groupes, qui ont chacun leur parler : en RD Congo, les Bayombe du Mayombe, les Bamanianga autour de Luozi, les Bantandu, les Bandibu, les Bazombo et d’autres encore.",
+            "La société kongo est organisée en clans, les makanda, qui se transmettent par les femmes : on appartient au clan de sa mère. Le clan possède la terre, garde la mémoire des ancêtres et règle les mariages. Cette organisation a traversé les siècles et compte encore beaucoup aujourd’hui."
+          ]
+        },
+        {
+          "titre": "Le royaume du Kongo",
+          "paragraphes": [
+            "Selon la tradition, vers la fin du XIVe siècle, un chef venu du nord du fleuve, Lukeni lua Nimi, s’installe sur un plateau au sud et y fonde Mbanza Kongo, la capitale d’un royaume qui deviendra l’un des plus puissants d’Afrique centrale. Le roi, le mani Kongo, gouverne des provinces confiées à des gouverneurs qu’il nomme : Mpemba, Nsundi, Mbamba, Soyo, Mpangu, Mbata. Les provinces de Nsundi et de Mbata s’étendaient sur l’actuel Kongo-Central.",
+            "Le royaume avait sa monnaie, les nzimbu, de petits coquillages pêchés près de l’île de Luanda, dont le roi contrôlait la récolte. On payait aussi en étoffes de raphia. Les tisserands kongo faisaient des tissus si fins, aux motifs si réguliers, que les Européens les comparaient au velours et à la soie ; certains sont encore conservés dans les musées d’Europe."
+          ]
+        },
+        {
+          "titre": "La rencontre avec le Portugal",
+          "paragraphes": [
+            "En 1482 ou 1483, le navigateur portugais Diogo Cão atteint l’embouchure du fleuve, que les habitants appellent nzadi, « le fleuve », d’où vient le nom de Zaïre. Des ambassades s’échangent entre Mbanza Kongo et Lisbonne. Le roi Nzinga a Nkuwu s’allie au Portugal, et son fils Mvemba a Nzinga, qui règne sous le nom d’Afonso Ier de 1509 à 1542, envoie de jeunes nobles étudier au Portugal et entretient une longue correspondance avec le roi portugais.",
+            "Cette alliance a un prix terrible. Les marchands portugais achètent des captifs, et la traite s’étend. En 1526, Afonso Ier écrit au roi du Portugal pour se plaindre que des marchands enlèvent ses sujets, jusque parmi les nobles et les parents du roi, et lui demande d’y mettre fin. Ses lettres font partie des plus anciens écrits d’un souverain africain sur la traite atlantique."
+          ]
+        },
+        {
+          "titre": "La traite et la dispersion",
+          "paragraphes": [
+            "Pendant près de quatre siècles, la région du Kongo et de l’Angola est l’une de celles d’où partent le plus de captifs vers les Amériques, surtout vers le Brésil et les Caraïbes. Des millions de personnes sont arrachées à leur terre. Elles emportent avec elles leur langue, leurs rythmes et leurs croyances. Des mots, des chants et des danses d’origine kongo se retrouvent encore à Cuba, en Haïti, au Brésil et aux États-Unis. En 1739, en Caroline du Sud, la révolte de Stono, l’un des plus grands soulèvements d’esclaves de l’Amérique coloniale, est menée par des hommes venus du Kongo.",
+            "Au royaume même, la traite nourrit les guerres. En 1665, à la bataille de Mbwila, les troupes portugaises de l’Angola battent l’armée kongo et tuent le roi António Ier. Suivent des décennies de guerres entre prétendants ; Mbanza Kongo est abandonnée, puis relevée au début du XVIIIe siècle. Le royaume survit, mais affaibli, jusqu’à la conquête coloniale."
+          ]
+        },
+        {
+          "titre": "Le partage et la route des porteurs",
+          "paragraphes": [
+            "À la conférence de Berlin, en 1884 et 1885, les puissances européennes partagent les terres kongo entre trois colonies : l’Angola portugais, le Congo français et l’État indépendant du Congo de Léopold II. Un même peuple, parfois une même famille, se retrouve séparé par des frontières tracées en Europe.",
+            "La capitale du nouvel État est Boma, sur le fleuve, au pays kongo. Tout ce qui entre au Congo ou en sort passe par le bas fleuve, mais entre Matadi et le Pool, les rapides interdisent la navigation. Pendant des années, tout se porte à dos d’homme, sur près de quatre cents kilomètres de pistes. Les villages kongo doivent fournir des porteurs, souvent de force, et la route est dure et meurtrière. Le nom même de Matadi veut dire « les pierres » en kikongo."
+          ]
+        },
+        {
+          "titre": "Le chemin de fer",
+          "paragraphes": [
+            "De 1890 à 1898, la compagnie du chemin de fer du Congo construit la ligne de Matadi à Léopoldville. On fait venir des ouvriers de tout le pays, mais aussi d’Afrique de l’Ouest, des Antilles et même de Chine. Les premières années sont effroyables : la chaleur, les accidents et les maladies tuent des milliers d’hommes. C’est sur ces chantiers, et le long de la route des porteurs, que naît le kikongo ya leta, dont la partie « La langue » raconte l’histoire."
+          ]
+        },
+        {
+          "titre": "L’ABAKO et l’indépendance",
+          "paragraphes": [
+            "En 1950 naît à Léopoldville l’ABAKO, l’Association des Bakongo pour l’unification, la conservation et l’expansion de la langue kikongo. C’est d’abord une association culturelle, qui veut défendre la langue et l’unité du peuple kongo. Elle devient vite un mouvement politique. En 1956, sous la présidence de Joseph Kasa-Vubu, elle publie un manifeste qui réclame l’indépendance immédiate, l’un des premiers textes congolais à le faire.",
+            "Le 4 janvier 1959, l’administration interdit une réunion de l’ABAKO à Léopoldville. La foule se soulève, et la répression fait de nombreux morts. Ces journées, dont le pays se souvient chaque 4 janvier comme celles des martyrs de l’indépendance, précipitent la fin de la colonie. Le 30 juin 1960, le Congo est indépendant, et Joseph Kasa-Vubu devient son premier président."
+          ]
+        }
+      ]
+    },
+    {
+      "cle": "langue",
+      "titre": "La langue",
+      "sections": [
+        {
+          "titre": "L’ancêtre : le kikongo du royaume",
+          "paragraphes": [
+            "Le kikongo est la langue de l’ancien royaume du Kongo, dont la capitale, Mbanza Kongo, se trouve aujourd’hui en Angola. En 1482 (certaines sources disent 1483), le navigateur portugais Diogo Cão atteint l’embouchure du fleuve Congo, et le royaume entre en relation avec l’Europe.",
+            "Le kikongo est l’une des premières langues bantoues mises par écrit. En 1659, Giacinto Brusciotto publie à Rome une grammaire du kikongo, souvent présentée comme la première grammaire d’une langue bantoue. Aujourd’hui encore, les Bakongo du Kongo-Central parlent plusieurs variétés de kikongo, comme le kintandu, le kimanianga ou le kiyombe."
+          ]
+        },
+        {
+          "titre": "Une langue née sur la route",
+          "paragraphes": [
+            "À la fin du XIXe siècle, tout ce qui entre au Congo ou en sort passe entre la côte et le Pool, où se trouve Léopoldville. Il faut d’abord des milliers de porteurs, puis des ouvriers pour construire le chemin de fer Matadi-Léopoldville, de 1890 à 1898. Ces hommes viennent de régions et de peuples différents, et pour se comprendre, ils parlent un kikongo simplifié.",
+            "Ce kikongo devient celui de l’administration coloniale dans l’Ouest, d’où son nom : kikongo ya leta, « le kikongo de l’État », leta venant du français « l’État ». Les linguistes l’appellent kituba."
+          ]
+        },
+        {
+          "titre": "Plus simple, mais une vraie langue",
+          "paragraphes": [
+            "Le kikongo ya leta a gardé les mots du kikongo, mais il a beaucoup allégé sa grammaire. Le verbe ne change plus selon la personne : de petits mots placés devant lui disent le temps. Ke marque ce qui se fait (mono ke tanga, je lis), me ce qui est fait (nge me zimbisa, tu as perdu), ta ce qui se fera (nge ta zimbala, tu te perdras).",
+            "Ce n’est pas pour autant une langue « cassée » : des milliers d’enfants l’apprennent aujourd’hui à la maison comme première langue, et il a ses règles, ses proverbes et sa musique."
+          ]
+        },
+        {
+          "titre": "Kikongo ou kikongo ya leta ?",
+          "paragraphes": [
+            "La Constitution de 2006 cite « le kikongo » parmi les quatre langues nationales de la RD Congo. Dans la pratique, c’est surtout le kikongo ya leta qu’on entend à la radio et à l’école dans l’Ouest du pays, tandis que les Bakongo du Kongo-Central gardent aussi leurs propres parlers. C’est le kikongo ya leta que Toloba enseigne."
+          ]
+        }
+      ]
+    },
+    {
+      "cle": "aujourdhui",
+      "titre": "Aujourd’hui",
+      "sections": [
+        {
+          "titre": "Une langue de tout l’Ouest",
+          "paragraphes": [
+            "Le kikongo ya leta se parle au Kongo-Central, à côté des parlers kongo, et surtout dans le Kwilu, le Kwango et une partie du Mai-Ndombe, où des peuples très différents, comme les Bayaka, les Bapende, les Bambala ou les Basuku, s’en servent pour se comprendre. À Kikwit et à Bandundu, on l’appelle simplement « kikongo ». On l’entend aussi beaucoup à Kinshasa.",
+            "De l’autre côté du fleuve, la République du Congo le reconnaît comme langue nationale sous le nom de kituba ou munukutuba, qu’on peut traduire par « moi, je dis ». En Angola, dans les provinces du nord, on parle le kikongo des anciens Bakongo."
+          ]
+        },
+        {
+          "titre": "À l’école, à la radio, en ligne",
+          "paragraphes": [
+            "La Constitution de 2006 cite « le kikongo » parmi les quatre langues nationales. Les radios de Matadi, de Kikwit et de Bandundu font une large place au kikongo ya leta, et les premières années de l’école primaire peuvent s’y faire. Mais c’est, des quatre langues nationales, celle qui a le moins d’outils : pas de manuel officiel en ligne, très peu de dictionnaires numériques, presque aucun logiciel. Chaque leçon, chaque voix et chaque mot que Toloba ajoute comble un vrai manque."
+          ]
+        }
+      ]
+    }
+  ],
   "sections": [
+    {
+      "titre": "Les Bakongo",
+      "paragraphes": [
+        "Les Bakongo vivent de part et d’autre de l’embouchure du fleuve Congo, sur trois pays : la RD Congo, où ils peuplent le Kongo-Central, l’Angola et la République du Congo. Ils se répartissent en nombreux groupes, qui ont chacun leur parler : en RD Congo, les Bayombe du Mayombe, les Bamanianga autour de Luozi, les Bantandu, les Bandibu, les Bazombo et d’autres encore.",
+        "La société kongo est organisée en clans, les makanda, qui se transmettent par les femmes : on appartient au clan de sa mère. Le clan possède la terre, garde la mémoire des ancêtres et règle les mariages. Cette organisation a traversé les siècles et compte encore beaucoup aujourd’hui."
+      ]
+    },
+    {
+      "titre": "Le royaume du Kongo",
+      "paragraphes": [
+        "Selon la tradition, vers la fin du XIVe siècle, un chef venu du nord du fleuve, Lukeni lua Nimi, s’installe sur un plateau au sud et y fonde Mbanza Kongo, la capitale d’un royaume qui deviendra l’un des plus puissants d’Afrique centrale. Le roi, le mani Kongo, gouverne des provinces confiées à des gouverneurs qu’il nomme : Mpemba, Nsundi, Mbamba, Soyo, Mpangu, Mbata. Les provinces de Nsundi et de Mbata s’étendaient sur l’actuel Kongo-Central.",
+        "Le royaume avait sa monnaie, les nzimbu, de petits coquillages pêchés près de l’île de Luanda, dont le roi contrôlait la récolte. On payait aussi en étoffes de raphia. Les tisserands kongo faisaient des tissus si fins, aux motifs si réguliers, que les Européens les comparaient au velours et à la soie ; certains sont encore conservés dans les musées d’Europe."
+      ]
+    },
+    {
+      "titre": "La rencontre avec le Portugal",
+      "paragraphes": [
+        "En 1482 ou 1483, le navigateur portugais Diogo Cão atteint l’embouchure du fleuve, que les habitants appellent nzadi, « le fleuve », d’où vient le nom de Zaïre. Des ambassades s’échangent entre Mbanza Kongo et Lisbonne. Le roi Nzinga a Nkuwu s’allie au Portugal, et son fils Mvemba a Nzinga, qui règne sous le nom d’Afonso Ier de 1509 à 1542, envoie de jeunes nobles étudier au Portugal et entretient une longue correspondance avec le roi portugais.",
+        "Cette alliance a un prix terrible. Les marchands portugais achètent des captifs, et la traite s’étend. En 1526, Afonso Ier écrit au roi du Portugal pour se plaindre que des marchands enlèvent ses sujets, jusque parmi les nobles et les parents du roi, et lui demande d’y mettre fin. Ses lettres font partie des plus anciens écrits d’un souverain africain sur la traite atlantique."
+      ]
+    },
+    {
+      "titre": "La traite et la dispersion",
+      "paragraphes": [
+        "Pendant près de quatre siècles, la région du Kongo et de l’Angola est l’une de celles d’où partent le plus de captifs vers les Amériques, surtout vers le Brésil et les Caraïbes. Des millions de personnes sont arrachées à leur terre. Elles emportent avec elles leur langue, leurs rythmes et leurs croyances. Des mots, des chants et des danses d’origine kongo se retrouvent encore à Cuba, en Haïti, au Brésil et aux États-Unis. En 1739, en Caroline du Sud, la révolte de Stono, l’un des plus grands soulèvements d’esclaves de l’Amérique coloniale, est menée par des hommes venus du Kongo.",
+        "Au royaume même, la traite nourrit les guerres. En 1665, à la bataille de Mbwila, les troupes portugaises de l’Angola battent l’armée kongo et tuent le roi António Ier. Suivent des décennies de guerres entre prétendants ; Mbanza Kongo est abandonnée, puis relevée au début du XVIIIe siècle. Le royaume survit, mais affaibli, jusqu’à la conquête coloniale."
+      ]
+    },
+    {
+      "titre": "Le partage et la route des porteurs",
+      "paragraphes": [
+        "À la conférence de Berlin, en 1884 et 1885, les puissances européennes partagent les terres kongo entre trois colonies : l’Angola portugais, le Congo français et l’État indépendant du Congo de Léopold II. Un même peuple, parfois une même famille, se retrouve séparé par des frontières tracées en Europe.",
+        "La capitale du nouvel État est Boma, sur le fleuve, au pays kongo. Tout ce qui entre au Congo ou en sort passe par le bas fleuve, mais entre Matadi et le Pool, les rapides interdisent la navigation. Pendant des années, tout se porte à dos d’homme, sur près de quatre cents kilomètres de pistes. Les villages kongo doivent fournir des porteurs, souvent de force, et la route est dure et meurtrière. Le nom même de Matadi veut dire « les pierres » en kikongo."
+      ]
+    },
+    {
+      "titre": "Le chemin de fer",
+      "paragraphes": [
+        "De 1890 à 1898, la compagnie du chemin de fer du Congo construit la ligne de Matadi à Léopoldville. On fait venir des ouvriers de tout le pays, mais aussi d’Afrique de l’Ouest, des Antilles et même de Chine. Les premières années sont effroyables : la chaleur, les accidents et les maladies tuent des milliers d’hommes. C’est sur ces chantiers, et le long de la route des porteurs, que naît le kikongo ya leta, dont la partie « La langue » raconte l’histoire."
+      ]
+    },
+    {
+      "titre": "L’ABAKO et l’indépendance",
+      "paragraphes": [
+        "En 1950 naît à Léopoldville l’ABAKO, l’Association des Bakongo pour l’unification, la conservation et l’expansion de la langue kikongo. C’est d’abord une association culturelle, qui veut défendre la langue et l’unité du peuple kongo. Elle devient vite un mouvement politique. En 1956, sous la présidence de Joseph Kasa-Vubu, elle publie un manifeste qui réclame l’indépendance immédiate, l’un des premiers textes congolais à le faire.",
+        "Le 4 janvier 1959, l’administration interdit une réunion de l’ABAKO à Léopoldville. La foule se soulève, et la répression fait de nombreux morts. Ces journées, dont le pays se souvient chaque 4 janvier comme celles des martyrs de l’indépendance, précipitent la fin de la colonie. Le 30 juin 1960, le Congo est indépendant, et Joseph Kasa-Vubu devient son premier président."
+      ]
+    },
     {
       "titre": "L’ancêtre : le kikongo du royaume",
       "paragraphes": [
@@ -23,44 +179,91 @@
       ]
     },
     {
-      "titre": "Vers l’est, et de l’autre côté du fleuve",
-      "paragraphes": [
-        "L’administration, le commerce et les écoles ont porté le kikongo ya leta vers l’est, jusqu’au Kwango et au Kwilu. À Kikwit et à Bandundu, on l’appelle simplement « kikongo ». De l’autre côté du fleuve, la République du Congo le reconnaît comme langue nationale sous le nom de kituba (on dit aussi munukutuba), à côté du lingala."
-      ]
-    },
-    {
       "titre": "Kikongo ou kikongo ya leta ?",
       "paragraphes": [
         "La Constitution de 2006 cite « le kikongo » parmi les quatre langues nationales de la RD Congo. Dans la pratique, c’est surtout le kikongo ya leta qu’on entend à la radio et à l’école dans l’Ouest du pays, tandis que les Bakongo du Kongo-Central gardent aussi leurs propres parlers. C’est le kikongo ya leta que Toloba enseigne."
+      ]
+    },
+    {
+      "titre": "Une langue de tout l’Ouest",
+      "paragraphes": [
+        "Le kikongo ya leta se parle au Kongo-Central, à côté des parlers kongo, et surtout dans le Kwilu, le Kwango et une partie du Mai-Ndombe, où des peuples très différents, comme les Bayaka, les Bapende, les Bambala ou les Basuku, s’en servent pour se comprendre. À Kikwit et à Bandundu, on l’appelle simplement « kikongo ». On l’entend aussi beaucoup à Kinshasa.",
+        "De l’autre côté du fleuve, la République du Congo le reconnaît comme langue nationale sous le nom de kituba ou munukutuba, qu’on peut traduire par « moi, je dis ». En Angola, dans les provinces du nord, on parle le kikongo des anciens Bakongo."
+      ]
+    },
+    {
+      "titre": "À l’école, à la radio, en ligne",
+      "paragraphes": [
+        "La Constitution de 2006 cite « le kikongo » parmi les quatre langues nationales. Les radios de Matadi, de Kikwit et de Bandundu font une large place au kikongo ya leta, et les premières années de l’école primaire peuvent s’y faire. Mais c’est, des quatre langues nationales, celle qui a le moins d’outils : pas de manuel officiel en ligne, très peu de dictionnaires numériques, presque aucun logiciel. Chaque leçon, chaque voix et chaque mot que Toloba ajoute comble un vrai manque."
       ]
     }
   ],
   "reperes": [
     {
-      "date": "1482",
-      "texte": "Diogo Cão atteint l’embouchure du fleuve Congo (parfois daté de 1483)."
+      "date": "Fin du XIVe siècle",
+      "texte": "Selon la tradition, Lukeni lua Nimi fonde Mbanza Kongo et le royaume du Kongo."
+    },
+    {
+      "date": "1482-1483",
+      "texte": "Diogo Cão atteint l’embouchure du fleuve Congo."
+    },
+    {
+      "date": "1509-1542",
+      "texte": "Règne d’Afonso Ier (Mvemba a Nzinga)."
+    },
+    {
+      "date": "1526",
+      "texte": "Afonso Ier écrit au roi du Portugal contre la traite de ses sujets."
     },
     {
       "date": "1659",
       "texte": "Giacinto Brusciotto publie à Rome une grammaire du kikongo."
     },
     {
-      "date": "1890-1898",
-      "texte": "Construction du chemin de fer Matadi-Léopoldville."
+      "date": "1665",
+      "texte": "Bataille de Mbwila : le roi António Ier est tué."
     },
     {
-      "date": "Fin du XIXe siècle",
-      "texte": "Le kikongo simplifié de la route devient le kikongo ya leta."
+      "date": "1739",
+      "texte": "Révolte de Stono, en Caroline du Sud, menée par des Kongo."
+    },
+    {
+      "date": "1884-1885",
+      "texte": "Conférence de Berlin : les terres kongo sont partagées entre trois colonies."
+    },
+    {
+      "date": "1890-1898",
+      "texte": "Construction du chemin de fer Matadi-Léopoldville ; naissance du kikongo ya leta."
+    },
+    {
+      "date": "1950",
+      "texte": "Fondation de l’ABAKO, pour défendre la langue kikongo."
+    },
+    {
+      "date": "4 janvier 1959",
+      "texte": "Émeutes de Léopoldville : les martyrs de l’indépendance."
+    },
+    {
+      "date": "1960",
+      "texte": "Joseph Kasa-Vubu, président de l’ABAKO, devient le premier président du Congo."
     },
     {
       "date": "2006",
-      "texte": "La Constitution de la RD Congo cite le kikongo parmi les quatre langues nationales."
+      "texte": "La Constitution cite le kikongo parmi les quatre langues nationales."
+    },
+    {
+      "date": "2017",
+      "texte": "Le centre historique de Mbanza Kongo est inscrit au patrimoine mondial de l’UNESCO."
     }
   ],
   "sources": [
     "Harold W. Fehderau, The Origin and Development of Kituba (Lingua Franca Kikongo), thèse, université Cornell, 1966.",
     "William J. Samarin, « The origins of Kituba and Lingala », Journal of African Languages and Linguistics 12, 1990.",
     "Giacinto Brusciotto, Regulae quaedam pro difficillimi Congensium idiomatis, Rome, 1659.",
-    "Constitution de la République démocratique du Congo, 2006, article 1."
+    "Constitution de la République démocratique du Congo, 2006, article 1.",
+    "John K. Thornton, A History of West Central Africa to 1850, Cambridge University Press, 2020.",
+    "Georges Balandier, La Vie quotidienne au royaume de Kongo du XVIe au XVIIIe siècle, Hachette, 1965.",
+    "Isidore Ndaywel è Nziem, Histoire générale du Congo. De l’héritage ancien à la République démocratique, De Boeck et Larcier, 1998.",
+    "UNESCO, Mbanza Kongo, vestiges de la capitale de l’ancien royaume du Kongo, inscription au patrimoine mondial, 2017."
   ]
 }

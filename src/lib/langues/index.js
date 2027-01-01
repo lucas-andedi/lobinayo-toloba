@@ -260,7 +260,7 @@ export function lireLecture(cle) {
 }
 
 /**
- * L'HISTOIRE d'une langue (histoire.json) : { chapeau, sections: [{ titre,
+ * L’HISTOIRE d’une langue et de son peuple (histoire.json) : { chapeau, parties: [{ cle, titre, sections }], sections (toutes, a plat) : [{ titre,
  * paragraphes }], reperes: [{ date, texte }], sources: [texte] }, ou null.
  * N'y entre que ce que les sources etablissent (verifie le 28 decembre 2026).
  */
