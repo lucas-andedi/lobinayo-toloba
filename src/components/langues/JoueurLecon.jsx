@@ -17,6 +17,7 @@ import { useProgression } from './useProgression';
 import { suivre } from '@/lib/suivi';
 import { Zola, ZolaBulle } from '@/components/mascotte/Zola';
 import { bonneReponse, erreur as zolaErreur, finDeLecon } from '@/lib/zola';
+import { InviteCompte } from './InviteCompte';
 
 
 /**
@@ -35,6 +36,7 @@ import { bonneReponse, erreur as zolaErreur, finDeLecon } from '@/lib/zola';
 export function JoueurLecon(d) {
   return (
     <FournisseurVoix audios={d.audios}>
+      {!d.revision && !d.seance && <InviteCompte langue={d.langue} lecon={d.lecon} />}
       <Joueur {...d} />
     </FournisseurVoix>
   );
