@@ -15,9 +15,11 @@ import { suivre } from '@/lib/suivi';
  * LE LECTEUR D'UNE CHANSON. La melodie est jouee par le navigateur (likembe,
  * flute ou piano, sans fichier audio) et chaque syllabe s'allume au moment ou
  * on doit la chanter, comme au karaoke. Quand la chanson a sa voix chantee
- * (public/audio/chansons, faite par corpus/tts/chansons/chanter.py), elle est
- * posee sur le meme horloge que l'instrument : le fichier commence AVANCE
- * secondes avant la premiere note, et il existe en version lente (tempo x 0,7). Puis un petit exercice : retrouver le
+ * (public/audio/chansons/<langue>/<cle>.mp3 et <cle>-lent.mp3, listee dans
+ * chansons-voix.json), elle est posee sur le meme horloge que l'instrument : le
+ * fichier commence AVANCE secondes avant la premiere note, et la version lente
+ * suit le tempo x 0,7. Lucas, 02/01/2027 : les voix de synthese sont retirees,
+ * les chansons seront enregistrees par de vrais chanteurs (liste vide d'ici la). Puis un petit exercice : retrouver le
  * mot qui manque dans chaque vers.
  *
  * chanson : { titre, vers: [{ paroles, fr }], note } ; melodie : { musique, tempo }.
