@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { Copy, Download, FileText, Loader2, Square, Upload } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronDown, Copy, Download, FileText, Loader2, Square, Trash2, Upload } from 'lucide-react';
 
 import { api, ApiError } from '@/lib/api';
 
@@ -45,6 +45,12 @@ export function TraduireDocument({ jetonFrais, compte, apres }) {
   const [erreur, setErreur] = useState(null);
   const arret = useRef(false);
   const champ = useRef(null);
+  const [historique, setHistorique] = useState(null);
+
+  const chargerHistorique = useCallback(async () => {
+    try { setHistorique((await api('/tts/documents', { token: await jetonFrais(), cache: 'no-store' })).data); } catch { /* la liste attendra */ }
+  }, [jetonFrais]);
+  useEffect(() => { chargerHistorique(); }, [chargerHistorique]);
 
   const solde = compte.formule ? compte.disponible : (compte.essaiRestant ?? 0);
   const nomVers = LANGUES.find(([v]) => v === vers)?.[1];
@@ -96,23 +102,20 @@ export function TraduireDocument({ jetonFrais, compte, apres }) {
       if (e instanceof ApiError && (e.status === 402 || e.code === 'SOLDE_INSUFFISANT')) setErreur('Solde insuffisant pour continuer. Ce qui est déjà traduit reste ci-dessous et se télécharge.');
       else setErreur(`${e.message || 'La traduction s’est arrêtée.'} Ce qui est déjà traduit reste ci-dessous.`);
     } finally {
+      // L'historique garde tout ce qui a ete traduit, meme une traduction arretee en route.
+      if (sortie.length) {
+        try {
+          await api('/tts/documents', { method: 'POST', token: await jetonFrais(), body: { nom: fichier?.name || 'Document', de, vers, source: doc.paragraphes.slice(0, sortie.length), traduction: sortie, complet: sortie.length === doc.paragraphes.length } });
+          chargerHistorique();
+        } catch { /* la traduction reste a l'ecran et se telecharge */ }
+      }
       apres?.();
     }
   }
 
   async function telecharger() {
     const titre = fichier ? `${fichier.name.replace(/\.[^.]+$/, '')} (${nomVers})` : '';
-    const r = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ''}/api/tts/document/docx`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await jetonFrais()}` },
-      body: JSON.stringify({ titre, paragraphes: traduits }),
-      credentials: 'include',
-    });
-    if (!r.ok) { setErreur('Le fichier Word n’a pas pu être préparé. Copiez le texte à la place.'); return; }
-    const url = URL.createObjectURL(await r.blob());
-    const a = document.createElement('a');
-    a.href = url; a.download = `${titre || 'traduction'}.docx`; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    if (!(await enWord(jetonFrais, titre, traduits))) setErreur('Le fichier Word n’a pas pu être préparé. Copiez le texte à la place.');
   }
 
   const occupe = etat === 'lecture' || etat === 'traduction';
@@ -179,6 +182,103 @@ export function TraduireDocument({ jetonFrais, compte, apres }) {
           )}
         </div>
       )}
+
+      {historique?.length > 0 && <Historique documents={historique} jetonFrais={jetonFrais} apres={chargerHistorique} />}
     </section>
+  );
+}
+
+const nomLangue = (l) => LANGUES.find(([v]) => v === l)?.[1] || l;
+
+/** Le document traduit, en Word (le serveur le fabrique). */
+async function enWord(jetonFrais, titre, paragraphes) {
+  const r = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ''}/api/tts/document/docx`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await jetonFrais()}` },
+    body: JSON.stringify({ titre, paragraphes }),
+    credentials: 'include',
+  });
+  if (!r.ok) return false;
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a');
+  a.href = url; a.download = `${titre || 'traduction'}.docx`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return true;
+}
+
+// Lucas, 01/01/2027 : « garder un historique des documents traduits ».
+function Historique({ documents, jetonFrais, apres }) {
+  return (
+    <div className="mt-8 border-t border-nuit-900/10 pt-6">
+      <h3 className="font-display text-xl font-bold text-nuit-900">Vos documents traduits</h3>
+      <p className="mt-1 text-sm text-ardoise">Vos 50 derniers documents, avec le texte d’origine en face de la traduction. Relisez-les, copiez-les ou retéléchargez-les sans payer une seconde fois.</p>
+      <ul className="mt-4 space-y-3">
+        {documents.map((d) => <Document key={d.id} d={d} jetonFrais={jetonFrais} apres={apres} />)}
+      </ul>
+    </div>
+  );
+}
+
+function Document({ d, jetonFrais, apres }) {
+  const [plein, setPlein] = useState(null);
+  const [ouvert, setOuvert] = useState(false);
+  const [occupe, setOccupe] = useState(null);
+  const [message, setMessage] = useState(null);
+  const titre = `${d.nom.replace(/\.[^.]+$/, '')} (${nomLangue(d.vers)})`;
+  const date = new Date(d.creeLe).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  async function lire() {
+    if (plein) return plein;
+    const r = (await api(`/tts/documents/${d.id}`, { token: await jetonFrais() })).data;
+    setPlein(r);
+    return r;
+  }
+  async function agir(quoi) {
+    setOccupe(quoi); setMessage(null);
+    try {
+      if (quoi === 'voir') { await lire(); setOuvert((v) => !v); }
+      if (quoi === 'word') { const r = await lire(); if (!(await enWord(jetonFrais, titre, r.traduction))) setMessage('Le fichier Word n’a pas pu être préparé.'); }
+      if (quoi === 'copier') { const r = await lire(); await navigator.clipboard?.writeText(r.traduction.join('\n\n')); setMessage('Traduction copiée.'); }
+      if (quoi === 'supprimer') {
+        if (!window.confirm(`Supprimer « ${d.nom} » de l’historique ?`)) return;
+        await api(`/tts/documents/${d.id}`, { method: 'DELETE', token: await jetonFrais() });
+        apres?.();
+      }
+    } catch (e) {
+      setMessage(e.message || 'Cela n’a pas marché. Réessayez.');
+    } finally {
+      setOccupe(null);
+    }
+  }
+  const petit = 'inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-sm font-bold transition disabled:opacity-50';
+  return (
+    <li className="rounded-2xl bg-creme p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="break-words font-bold text-nuit-900">{d.nom}</p>
+          <p className="text-sm text-ardoise">{nomLangue(d.de)} → {nomLangue(d.vers)} · {nombre(d.paragraphes)} paragraphe{d.paragraphes > 1 ? 's' : ''} · {nombre(d.caracteres)} caractères · {date}</p>
+          {!d.complet && <p className="mt-1 text-sm text-brique-600">Traduction arrêtée avant la fin : seuls les paragraphes traduits sont gardés.</p>}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => agir('voir')} disabled={!!occupe} aria-expanded={ouvert} className={`${petit} bg-paper text-nuit-900 ring-1 ring-nuit-900/10 hover:bg-or-50`}>
+            {occupe === 'voir' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <ChevronDown className={`h-4 w-4 transition ${ouvert ? 'rotate-180' : ''}`} aria-hidden />}{ouvert ? 'Fermer' : 'Lire'}
+          </button>
+          <button type="button" onClick={() => agir('word')} disabled={!!occupe} className={`${petit} bg-brique-600 text-creme hover:bg-brique-500`}>{occupe === 'word' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />} Word</button>
+          <button type="button" onClick={() => agir('copier')} disabled={!!occupe} className={`${petit} bg-or-50 text-nuit-900 hover:bg-or-100`}><Copy className="h-4 w-4" aria-hidden /> Copier</button>
+          <button type="button" onClick={() => agir('supprimer')} disabled={!!occupe} aria-label={`Supprimer ${d.nom}`} className={`${petit} text-brique-600 hover:bg-brique-600/10`}><Trash2 className="h-4 w-4" aria-hidden /></button>
+        </div>
+      </div>
+      {message && <p role="status" className="mt-2 text-sm text-nuit-800">{message}</p>}
+      {ouvert && plein && (
+        <ol className="mt-4 grid max-h-[32rem] gap-3 overflow-y-auto pr-1">
+          {plein.traduction.map((t, i) => (
+            <li key={i} className="grid gap-2 rounded-2xl bg-paper p-3 text-sm sm:grid-cols-2">
+              <p className="whitespace-pre-wrap text-ardoise">{plein.source[i]}</p>
+              <p className="whitespace-pre-wrap font-semibold text-nuit-900">{t}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </li>
   );
 }
