@@ -9,8 +9,16 @@
       "vers": [
         { "paroles": "Mo·yo, ta·tu!", "fr": "Bonjour, papa !" },
         { "paroles": "Mo·yo, ma·mu!", "fr": "Bonjour, maman !" },
-        { "paroles": "Ee, mo·yo!", "fr": "Oui, bonjour !", "aVerifier": true },
-        { "paroles": "Ee, mo·yo!", "fr": "Oui, bonjour !", "aVerifier": true },
+        {
+          "paroles": "Ee, mo·yo!",
+          "fr": "Oui, bonjour !",
+          "aVerifier": true
+        },
+        {
+          "paroles": "Ee, mo·yo!",
+          "fr": "Oui, bonjour !",
+          "aVerifier": true
+        },
         { "paroles": "Ma·lu ka·yi, ta·tu?", "fr": "Quelles nouvelles, papa ?" },
         { "paroles": "Ma·lu ka·yi, ma·mu?", "fr": "Quelles nouvelles, maman ?" },
         { "paroles": "Ndi bi·mpe!", "fr": "Je vais bien !" },
@@ -26,8 +34,16 @@
       "unite": "u04",
       "aVerifier": true,
       "vers": [
-        { "paroles": "Ba·la: u·mue, i·bi·di", "fr": "Compte : un, deux,", "aVerifier": true },
-        { "paroles": "I·sa·tu ne i·na·yi", "fr": "trois et quatre,", "aVerifier": true },
+        {
+          "paroles": "Ba·la: u·mue, i·bi·di",
+          "fr": "Compte : un, deux,",
+          "aVerifier": true
+        },
+        {
+          "paroles": "I·sa·tu ne i·na·yi",
+          "fr": "trois et quatre,",
+          "aVerifier": true
+        },
         { "paroles": "I·ta·nu, i·sa·mbo·mbo", "fr": "cinq, six," },
         { "paroles": "Ne mua·nda mu·te·ke·te", "fr": "et sept," },
         { "paroles": "Ne mua·nda mu·ku·lu _", "fr": "et huit," },
@@ -48,8 +64,16 @@
         { "paroles": "Ya·ya ne mua·ku·nyi", "fr": "La grande sœur et le cadet," },
         { "paroles": "Ba·na ba ma·mu", "fr": "les enfants de maman." },
         { "paroles": "Ka·ku ne ma·nse·ba", "fr": "Grand-mère et l'oncle," },
-        { "paroles": "Ba·di ku·le be", "fr": "ils sont bien loin.", "aVerifier": true },
-        { "paroles": "Tu·di di·ku di·mue", "fr": "Nous sommes une seule famille,", "aVerifier": true },
+        {
+          "paroles": "Ba·di ku·le be",
+          "fr": "ils sont bien loin.",
+          "aVerifier": true
+        },
+        {
+          "paroles": "Tu·di di·ku di·mue",
+          "fr": "Nous sommes une seule famille,",
+          "aVerifier": true
+        },
         { "paroles": "Tu·di bi·mpe be", "fr": "et nous allons très bien." }
       ],
       "note": "Toute la famille de l'unité 3 en une chanson : les parents, la grande sœur, le cadet, la grand-mère et l'oncle maternel. On peut montrer chaque personne sur une photo de famille en chantant."
@@ -107,39 +131,39 @@
     },
     {
       "cle": "frere-jacques-tshiluba",
-      "titre": "Muanetu we (Frère Jacques)",
+      "titre": "Yaya Jaki (Frère Jacques)",
       "genre": "celebre",
       "melodie": "frere-jacques",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Mua·ne·tu we", "fr": "Toi, mon frère" },
-        { "paroles": "Mua·ne·tu we", "fr": "Toi, mon frère" },
-        { "paroles": "U·la·la?", "fr": "Tu dors ?" },
-        { "paroles": "U·la·la?", "fr": "Tu dors ?" },
-        { "paroles": "Bi·ka, bi·ka, di·nda", "fr": "Réveille-toi, c’est le matin" },
-        { "paroles": "Bi·ka, bi·ka, di·nda", "fr": "Réveille-toi, c’est le matin" },
+        { "paroles": "Ya·ya Ja·ki", "fr": "Frère Jacques" },
+        { "paroles": "Ya·ya Ja·ki", "fr": "Frère Jacques" },
+        { "paroles": "U·la·la?", "fr": "Dormez-vous ?" },
+        { "paroles": "U·la·la?", "fr": "Dormez-vous ?" },
+        { "paroles": "Ku·ma ngo·nga, di·nda", "fr": "Frappe la cloche, c’est le matin" },
+        { "paroles": "Ku·ma ngo·nga, di·nda", "fr": "Frappe la cloche, c’est le matin" },
         { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" },
         { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Frère Jacques ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Frère Jacques », vers par vers, une syllabe par note. « Sonnez les matines » devient « Frappe la cloche, c’est le matin »."
     },
     {
       "cle": "mutoto-tshiluba",
-      "titre": "Kenka, mutoto (Brille, petite étoile)",
+      "titre": "Mama, nenkuambile (Ah ! vous dirai-je, maman)",
       "genre": "celebre",
       "melodie": "ah-vous-dirai-je-maman",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Ke·nka, ke·nka, mu·to·to", "fr": "Brille, brille, étoile" },
-        { "paroles": "Ndi nko·nka: u·di nga·nyi?", "fr": "Je me demande : qui es-tu ?" },
-        { "paroles": "Pa mu·tu pa bu·lo·ba", "fr": "Au-dessus du monde" },
-        { "paroles": "Bu dia·ma mu di·u·lu", "fr": "Comme un diamant dans le ciel" },
-        { "paroles": "Ke·nka, ke·nka, mu·to·to", "fr": "Brille, brille, étoile" },
-        { "paroles": "Ndi nko·nka: u·di nga·nyi?", "fr": "Je me demande : qui es-tu ?" }
+        { "paroles": "Ma·ma, ne·nku·a·mbi·le", "fr": "Maman, je vais te dire" },
+        { "paroles": "Ci·di ci·mpe·sha nta·tu", "fr": "Ce qui me donne du tourment" },
+        { "paroles": "Ta·tu u·sua ngi·ka·le", "fr": "Papa veut que je sois" },
+        { "paroles": "Bu mu·ntu mu·ku·lu·_", "fr": "Comme une grande personne" },
+        { "paroles": "Me·me ndi nga·mba bon·bon", "fr": "Moi je dis que les bonbons" },
+        { "paroles": "Bi·di bi·pi·ta me·ji", "fr": "Valent mieux que la raison" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Ah ! vous dirai-je, maman ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Ah ! vous dirai-je, maman », vers par vers, une syllabe par note."
     },
     {
       "cle": "ngondo-tshiluba",
@@ -150,30 +174,30 @@
       "aVerifier": true,
       "vers": [
         { "paroles": "Mu mu·nya wa ngo·ndo", "fr": "Au clair de la lune" },
-        { "paroles": "Mu·lu·nda wa·nyi", "fr": "Mon ami" },
-        { "paroles": "U·mpe plu·me ye·be", "fr": "Donne-moi ta plume" },
-        { "paroles": "Bu·a ku·fu·nda", "fr": "Pour écrire" },
+        { "paroles": "Mu·lu·nda Pye·lo", "fr": "Mon ami Pierrot" },
+        { "paroles": "U·mpe plu·me ye·be", "fr": "Prête-moi ta plume" },
+        { "paroles": "Bua mfu·nde di·yi", "fr": "Pour écrire un mot" },
         { "paroles": "Mue·ndu wa·nyi mu·fu", "fr": "Ma lampe est morte" },
-        { "paroles": "Mu·di·lu mu·fu", "fr": "Le feu est mort" },
-        { "paroles": "Ka·ngu·la ci·i·bi", "fr": "Ouvre la porte" },
+        { "paroles": "Mu·di·lu mu·fu", "fr": "Je n’ai plus de feu" },
+        { "paroles": "Ka·ngu·la ci·i·bi", "fr": "Ouvre-moi la porte" },
         { "paroles": "Ndi nku·lo·mba, we", "fr": "Je t’en prie" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Au clair de la lune ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Au clair de la lune », vers par vers, une syllabe par note. Le dernier vers, « Pour l’amour de Dieu », devient « Je t’en prie »."
     },
     {
       "cle": "pont-matadi-tshiluba",
-      "titre": "Pa pont wa Matadi (Sur le pont d’Avignon)",
+      "titre": "Pa pont wa Avignon (Sur le pont d’Avignon)",
       "genre": "celebre",
       "melodie": "sur-le-pont-d-avignon",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Pa pont wa Ma·ta·di", "fr": "Sur le pont de Matadi" },
-        { "paroles": "Tu·di tu·ja, tu·di tu·ja", "fr": "Nous dansons, nous dansons" },
-        { "paroles": "Pa pont wa Ma·ta·di", "fr": "Sur le pont de Matadi" },
-        { "paroles": "Tu·o·nso tu·di tu·ja", "fr": "Nous dansons tous" }
+        { "paroles": "Pa pont wa A·vi·gnon", "fr": "Sur le pont d’Avignon" },
+        { "paroles": "Tu·di tu·ja, tu·di tu·ja", "fr": "L’on y danse, l’on y danse" },
+        { "paroles": "Pa pont wa A·vi·gnon", "fr": "Sur le pont d’Avignon" },
+        { "paroles": "Tu·o·nso tu·di tu·ja", "fr": "Nous y dansons tous en rond" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Sur le pont d'Avignon ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Sur le pont d’Avignon », vers par vers, une syllabe par note."
     }
   ]
 }

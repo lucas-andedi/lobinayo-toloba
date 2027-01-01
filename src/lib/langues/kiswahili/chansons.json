@@ -7,38 +7,14 @@
       "melodie": "frere-jacques",
       "unite": "u01",
       "vers": [
-        {
-          "paroles": "Ja·mbo, ja·mbo",
-          "fr": "Bonjour, bonjour"
-        },
-        {
-          "paroles": "Ja·mbo, ba·ba",
-          "fr": "Bonjour, papa"
-        },
-        {
-          "paroles": "Hu·ja·mbo?",
-          "fr": "Tu vas bien ?"
-        },
-        {
-          "paroles": "Si·ja·mbo!",
-          "fr": "Je vais bien !"
-        },
-        {
-          "paroles": "Ha·ba·ri za shu·le?",
-          "fr": "Comment va l'école ?"
-        },
-        {
-          "paroles": "Nzu·ri sa·na, ba·ba!",
-          "fr": "Très bien, papa !"
-        },
-        {
-          "paroles": "A·sa·nte!",
-          "fr": "Merci !"
-        },
-        {
-          "paroles": "Kwa·he·ri!",
-          "fr": "Au revoir !"
-        }
+        { "paroles": "Ja·mbo, ja·mbo", "fr": "Bonjour, bonjour" },
+        { "paroles": "Ja·mbo, ba·ba", "fr": "Bonjour, papa" },
+        { "paroles": "Hu·ja·mbo?", "fr": "Tu vas bien ?" },
+        { "paroles": "Si·ja·mbo!", "fr": "Je vais bien !" },
+        { "paroles": "Ha·ba·ri za shu·le?", "fr": "Comment va l'école ?" },
+        { "paroles": "Nzu·ri sa·na, ba·ba!", "fr": "Très bien, papa !" },
+        { "paroles": "A·sa·nte!", "fr": "Merci !" },
+        { "paroles": "Kwa·he·ri!", "fr": "Au revoir !" }
       ],
       "note": "Toute la salutation du matin, de « jambo » à « kwaheri », comme Neema avec son papa à Bukavu. Chante-la à deux : l'un pose les questions, l'autre répond."
     },
@@ -49,30 +25,12 @@
       "melodie": "ah-vous-dirai-je-maman",
       "unite": "u04",
       "vers": [
-        {
-          "paroles": "Tu·he·sa·bu pa·mo·ja",
-          "fr": "Comptons ensemble"
-        },
-        {
-          "paroles": "Mo·ja, mbi·li na ta·tu",
-          "fr": "Un, deux et trois"
-        },
-        {
-          "paroles": "I·ne, ta·no na si·ta",
-          "fr": "Quatre, cinq et six"
-        },
-        {
-          "paroles": "Sa·ba, mu·na·ne, ti·sa",
-          "fr": "Sept, huit, neuf"
-        },
-        {
-          "paroles": "Ku·mi! Vi·do·le ku·mi",
-          "fr": "Dix ! Dix doigts"
-        },
-        {
-          "paroles": "Ta·no na ta·no, ku·mi",
-          "fr": "Cinq et cinq, ça fait dix"
-        }
+        { "paroles": "Tu·he·sa·bu pa·mo·ja", "fr": "Comptons ensemble" },
+        { "paroles": "Mo·ja, mbi·li na ta·tu", "fr": "Un, deux et trois" },
+        { "paroles": "I·ne, ta·no na si·ta", "fr": "Quatre, cinq et six" },
+        { "paroles": "Sa·ba, mu·na·ne, ti·sa", "fr": "Sept, huit, neuf" },
+        { "paroles": "Ku·mi! Vi·do·le ku·mi", "fr": "Dix ! Dix doigts" },
+        { "paroles": "Ta·no na ta·no, ku·mi", "fr": "Cinq et cinq, ça fait dix" }
       ],
       "note": "Les nombres de un à dix, comme on les dit à l'école au Congo : « ine » pour quatre, « munane » pour huit. Lève un doigt à chaque nombre."
     },
@@ -83,38 +41,14 @@
       "melodie": "au-clair-de-la-lune",
       "unite": "u03",
       "vers": [
-        {
-          "paroles": "Fa·mi·li·a ya·ngu",
-          "fr": "Ma famille"
-        },
-        {
-          "paroles": "Ni ku·bwa sa·na",
-          "fr": "Elle est très grande"
-        },
-        {
-          "paroles": "Ni ba·ba na ma·ma",
-          "fr": "Il y a papa et maman"
-        },
-        {
-          "paroles": "Ka·ka na da·da",
-          "fr": "Grand frère et grande sœur"
-        },
-        {
-          "paroles": "Na ba·bu na bi·bi",
-          "fr": "Et grand-père et grand-mère"
-        },
-        {
-          "paroles": "Sha·nga·zi pi·a",
-          "fr": "Et la tante aussi"
-        },
-        {
-          "paroles": "Fa·mi·li·a ye·tu",
-          "fr": "Dans notre famille"
-        },
-        {
-          "paroles": "Tu·na·pe·nda·na",
-          "fr": "On s'aime tous"
-        }
+        { "paroles": "Fa·mi·li·a ya·ngu", "fr": "Ma famille" },
+        { "paroles": "Ni ku·bwa sa·na", "fr": "Elle est très grande" },
+        { "paroles": "Ni ba·ba na ma·ma", "fr": "Il y a papa et maman" },
+        { "paroles": "Ka·ka na da·da", "fr": "Grand frère et grande sœur" },
+        { "paroles": "Na ba·bu na bi·bi", "fr": "Et grand-père et grand-mère" },
+        { "paroles": "Sha·nga·zi pi·a", "fr": "Et la tante aussi" },
+        { "paroles": "Fa·mi·li·a ye·tu", "fr": "Dans notre famille" },
+        { "paroles": "Tu·na·pe·nda·na", "fr": "On s'aime tous" }
       ],
       "note": "Les mots de la famille, et le passage de « yangu » (ma) à « yetu » (notre). « Tunapendana », c'est « nous nous aimons les uns les autres »."
     },
@@ -125,22 +59,10 @@
       "melodie": "sur-le-pont-d-avignon",
       "unite": "u07",
       "vers": [
-        {
-          "paroles": "Gu·sa ki·cwa ca·ko",
-          "fr": "Touche ta tête"
-        },
-        {
-          "paroles": "Ma·co, ma·si·ki·o, pu·a",
-          "fr": "Les yeux, les oreilles, le nez"
-        },
-        {
-          "paroles": "Gu·sa tu·mbo la·ko",
-          "fr": "Touche ton ventre"
-        },
-        {
-          "paroles": "Mi·ko·no na mi·gu·u",
-          "fr": "Les mains et les pieds"
-        }
+        { "paroles": "Gu·sa ki·cwa ca·ko", "fr": "Touche ta tête" },
+        { "paroles": "Ma·co, ma·si·ki·o, pu·a", "fr": "Les yeux, les oreilles, le nez" },
+        { "paroles": "Gu·sa tu·mbo la·ko", "fr": "Touche ton ventre" },
+        { "paroles": "Mi·ko·no na mi·gu·u", "fr": "Les mains et les pieds" }
       ],
       "note": "Les parties du corps, à chanter en touchant chacune. Écoute les possessifs : kicwa cako, mais tumbo lako, parce que chaque famille de noms a son accord."
     },
@@ -151,39 +73,18 @@
       "melodie": "au-clair-de-la-lune",
       "unite": "u09",
       "vers": [
-        {
-          "paroles": "Ju·ma·ta·tu shu·le",
-          "fr": "Lundi, l'école"
-        },
+        { "paroles": "Ju·ma·ta·tu shu·le", "fr": "Lundi, l'école" },
         {
           "paroles": "Ju·man·ne shu·le",
           "fr": "Mardi, l'école",
           "aVerifier": true
         },
-        {
-          "paroles": "Ju·ma·ta·no shu·le",
-          "fr": "Mercredi, l'école"
-        },
-        {
-          "paroles": "Na Al·ha·mi·si",
-          "fr": "Et jeudi aussi"
-        },
-        {
-          "paroles": "I·ju·ma·a shu·le",
-          "fr": "Vendredi, l'école"
-        },
-        {
-          "paroles": "Na Ju·ma·mo·si",
-          "fr": "Et puis samedi"
-        },
-        {
-          "paroles": "Ju·ma·pi·li, sa·la",
-          "fr": "Dimanche, la prière"
-        },
-        {
-          "paroles": "Si·ku ni sa·ba",
-          "fr": "Ça fait sept jours"
-        }
+        { "paroles": "Ju·ma·ta·no shu·le", "fr": "Mercredi, l'école" },
+        { "paroles": "Na Al·ha·mi·si", "fr": "Et jeudi aussi" },
+        { "paroles": "I·ju·ma·a shu·le", "fr": "Vendredi, l'école" },
+        { "paroles": "Na Ju·ma·mo·si", "fr": "Et puis samedi" },
+        { "paroles": "Ju·ma·pi·li, sa·la", "fr": "Dimanche, la prière" },
+        { "paroles": "Si·ku ni sa·ba", "fr": "Ça fait sept jours" }
       ],
       "note": "Les sept jours, de Jumatatu à Jumapili, comme Grâce et Ilunga à Lubumbashi : cinq jours d'école, puis samedi, puis la prière du dimanche. Jumanne se chante ici sur trois notes : ju-man-ne."
     },
@@ -194,76 +95,52 @@
       "melodie": "frere-jacques",
       "unite": "u04",
       "vers": [
-        {
-          "paroles": "Nya·nya, nya·nya",
-          "fr": "Des tomates, des tomates"
-        },
-        {
-          "paroles": "Ni bei ga·ni?",
-          "fr": "C'est combien ?"
-        },
-        {
-          "paroles": "Ni ga·li!",
-          "fr": "C'est cher !"
-        },
-        {
-          "paroles": "Pu·ngu·za!",
-          "fr": "Baisse un peu !"
-        },
-        {
-          "paroles": "Mi·a sa·ba, ma·ma",
-          "fr": "Sept cents, maman"
-        },
-        {
-          "paroles": "Ha·ya, mi·a sa·ba",
-          "fr": "D'accord, sept cents"
-        },
-        {
-          "paroles": "A·sa·nte!",
-          "fr": "Merci !"
-        },
-        {
-          "paroles": "Ka·ri·bu!",
-          "fr": "Je t'en prie !"
-        }
+        { "paroles": "Nya·nya, nya·nya", "fr": "Des tomates, des tomates" },
+        { "paroles": "Ni bei ga·ni?", "fr": "C'est combien ?" },
+        { "paroles": "Ni ga·li!", "fr": "C'est cher !" },
+        { "paroles": "Pu·ngu·za!", "fr": "Baisse un peu !" },
+        { "paroles": "Mi·a sa·ba, ma·ma", "fr": "Sept cents, maman" },
+        { "paroles": "Ha·ya, mi·a sa·ba", "fr": "D'accord, sept cents" },
+        { "paroles": "A·sa·nte!", "fr": "Merci !" },
+        { "paroles": "Ka·ri·bu!", "fr": "Je t'en prie !" }
       ],
       "note": "Tout le marchandage du marché Virunga en une comptine : demander le prix, dire que c'est cher, faire baisser, conclure. Chante-la à deux, l'acheteuse et la vendeuse."
     },
     {
       "cle": "frere-jacques-kiswahili",
-      "titre": "Kaka Juma (Frère Jacques)",
+      "titre": "Kaka Jaki (Frère Jacques)",
       "genre": "celebre",
       "melodie": "frere-jacques",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Ka·ka Ju·ma", "fr": "Frère Juma" },
-        { "paroles": "Ka·ka Ju·ma", "fr": "Frère Juma" },
-        { "paroles": "Wa·la·la?", "fr": "Tu dors ?" },
-        { "paroles": "Wa·la·la?", "fr": "Tu dors ?" },
-        { "paroles": "Ke·nge·le ya·li·a", "fr": "La cloche sonne" },
-        { "paroles": "Ke·nge·le ya·li·a", "fr": "La cloche sonne" },
+        { "paroles": "Ka·ka Ja·ki", "fr": "Frère Jacques" },
+        { "paroles": "Ka·ka Ja·ki", "fr": "Frère Jacques" },
+        { "paroles": "Wa·la·la?", "fr": "Dormez-vous ?" },
+        { "paroles": "Wa·la·la?", "fr": "Dormez-vous ?" },
+        { "paroles": "Ke·nge·le za·li·a", "fr": "Les cloches sonnent" },
+        { "paroles": "Ke·nge·le za·li·a", "fr": "Les cloches sonnent" },
         { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" },
         { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Frère Jacques ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Frère Jacques », vers par vers, une syllabe par note. « Sonnez les matines » devient « Les cloches sonnent »."
     },
     {
       "cle": "nyota-kiswahili",
-      "titre": "Mulika, nyota ndogo (Brille, petite étoile)",
+      "titre": "Mama, nikuambie (Ah ! vous dirai-je, maman)",
       "genre": "celebre",
       "melodie": "ah-vous-dirai-je-maman",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Mu·li·ka, nyo·ta ndo·go", "fr": "Brille, petite étoile" },
-        { "paroles": "Je, we ni na·ni kwe·li?", "fr": "Qui es-tu vraiment ?" },
-        { "paroles": "A·nga·ni ju·u sa·na", "fr": "Tout là-haut dans le ciel" },
-        { "paroles": "Ka·ma al·ma·si nzu·ri", "fr": "Comme un beau diamant" },
-        { "paroles": "Mu·li·ka, nyo·ta ndo·go", "fr": "Brille, petite étoile" },
-        { "paroles": "Je, we ni na·ni kwe·li?", "fr": "Qui es-tu vraiment ?" }
+        { "paroles": "Ma·ma, ni·ku·a·mbi·e", "fr": "Maman, que je te dise" },
+        { "paroles": "Ki·na·cho·ni·su·mbu·a", "fr": "Ce qui me tourmente" },
+        { "paroles": "Ba·ba a·ta·ka ni·we", "fr": "Papa veut que je sois" },
+        { "paroles": "Ka·ma mtu mku·bwa, ma·ma", "fr": "Comme une grande personne, maman" },
+        { "paroles": "Mi·mi na·se·ma pi·pi", "fr": "Moi je dis que les bonbons" },
+        { "paroles": "Zi·na·shi·nda a·ki·li", "fr": "Valent mieux que la raison" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Ah ! vous dirai-je, maman ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Ah ! vous dirai-je, maman », vers par vers, une syllabe par note."
     },
     {
       "cle": "mwezi-kiswahili",
@@ -274,30 +151,30 @@
       "aVerifier": true,
       "vers": [
         { "paroles": "Kwa mwa·nga wa mwe·zi", "fr": "Au clair de la lune" },
-        { "paroles": "Ra·fi·ki ya·ngu", "fr": "Mon ami" },
-        { "paroles": "U·ni·pe ka·la·mu", "fr": "Donne-moi une plume" },
-        { "paroles": "Kwa·ndi·ka ne·no", "fr": "Pour écrire un mot" },
-        { "paroles": "Ta·a i·me·zi·ma", "fr": "La lampe s’est éteinte" },
-        { "paroles": "Mo·to ha·ku·na", "fr": "Il n’y a plus de feu" },
+        { "paroles": "Ra·fi·ki Pye·ro", "fr": "Mon ami Pierrot" },
+        { "paroles": "U·ni·pe ka·la·mu", "fr": "Donne-moi ta plume" },
+        { "paroles": "Nia·ndi·ke ne·no", "fr": "Pour écrire un mot" },
+        { "paroles": "Ta·a i·me·zi·ma", "fr": "Ma lampe s’est éteinte" },
+        { "paroles": "Mo·to ha·ku·na", "fr": "Je n’ai plus de feu" },
         { "paroles": "U·fu·ngu·e mla·ngo", "fr": "Ouvre-moi la porte" },
-        { "paroles": "Ta·fa·za·li·_", "fr": "S’il te plaît" }
+        { "paroles": "Ta·fa·za·li·_", "fr": "Je t’en prie" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Au clair de la lune ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Au clair de la lune », vers par vers, une syllabe par note. Le dernier vers, « Pour l’amour de Dieu », devient « Je t’en prie »."
     },
     {
       "cle": "daraja-kiswahili",
-      "titre": "Juu ya daraja (Sur le pont d’Avignon)",
+      "titre": "Daraja la Avignon (Sur le pont d’Avignon)",
       "genre": "celebre",
       "melodie": "sur-le-pont-d-avignon",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Ju·u ya da·ra·ja", "fr": "Sur le pont" },
-        { "paroles": "Tu·na·ce·za, tu·na·ce·za", "fr": "Nous dansons, nous dansons" },
-        { "paroles": "Ju·u ya da·ra·ja", "fr": "Sur le pont" },
-        { "paroles": "Tu·na·zu·ngu·ka wo·te", "fr": "Nous tournons tous en rond" }
+        { "paroles": "Da·ra·ja l’A·vi·gnon", "fr": "Sur le pont d’Avignon" },
+        { "paroles": "Tu·na·ce·za, tu·na·ce·za", "fr": "L’on y danse, l’on y danse" },
+        { "paroles": "Da·ra·ja l’A·vi·gnon", "fr": "Sur le pont d’Avignon" },
+        { "paroles": "So·te tu·na·zu·ngu·ka", "fr": "Tous, nous tournons en rond" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Sur le pont d'Avignon ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Sur le pont d’Avignon », vers par vers, une syllabe par note."
     }
   ]
 }

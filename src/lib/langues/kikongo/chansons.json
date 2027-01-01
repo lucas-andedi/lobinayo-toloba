@@ -111,33 +111,33 @@
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Mpa·ngi Ja·ki", "fr": "Frère Jacky" },
-        { "paroles": "Mpa·ngi Ja·ki", "fr": "Frère Jacky" },
-        { "paroles": "Ke la·la?", "fr": "Tu dors ?" },
-        { "paroles": "Ke la·la?", "fr": "Tu dors ?" },
-        { "paroles": "Te·la·ma, te·la·ma", "fr": "Lève-toi, lève-toi" },
-        { "paroles": "Te·la·ma, te·la·ma", "fr": "Lève-toi, lève-toi" },
+        { "paroles": "Mpa·ngi Ja·ki", "fr": "Frère Jacques" },
+        { "paroles": "Mpa·ngi Ja·ki", "fr": "Frère Jacques" },
+        { "paroles": "Ke la·la?", "fr": "Dormez-vous ?" },
+        { "paroles": "Ke la·la?", "fr": "Dormez-vous ?" },
+        { "paroles": "Bu·la ngu·nga, su·ka", "fr": "Frappe la cloche, c’est le matin" },
+        { "paroles": "Bu·la ngu·nga, su·ka", "fr": "Frappe la cloche, c’est le matin" },
         { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" },
         { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Frère Jacques ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Frère Jacques », vers par vers, une syllabe par note. « Sonnez les matines » devient « Frappe la cloche, c’est le matin »."
     },
     {
       "cle": "mbwetete-kikongo",
-      "titre": "Mwinda, mbwetete (Brille, petite étoile)",
+      "titre": "Mama, ta zabisa nge (Ah ! vous dirai-je, maman)",
       "genre": "celebre",
       "melodie": "ah-vous-dirai-je-maman",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Mwi·nda, mwi·nda, mbwe·te·te", "fr": "Lumière, lumière, étoile" },
-        { "paroles": "Nge ke·le na·ni, mpa·ngi?", "fr": "Qui es-tu donc, ma sœur ?" },
-        { "paroles": "Zu·lu mpe·nza ya nto·to", "fr": "Tout en haut, au-dessus de la terre" },
-        { "paroles": "Bo·nso dia·ma na zu·lu", "fr": "Comme un diamant dans le ciel" },
-        { "paroles": "Mwi·nda, mwi·nda, mbwe·te·te", "fr": "Lumière, lumière, étoile" },
-        { "paroles": "Nge ke·le na·ni, mpa·ngi?", "fr": "Qui es-tu donc, ma sœur ?" }
+        { "paroles": "Ma·ma, ta za·bi·sa nge", "fr": "Maman, je vais te dire" },
+        { "paroles": "Ki·ma ke pe·sa mpa·si", "fr": "Ce qui me fait de la peine" },
+        { "paroles": "Ta·ta ke zo·la mo·no", "fr": "Papa veut que je sois" },
+        { "paroles": "Bo·nso mu·ntu ya ne·ne", "fr": "Comme une grande personne" },
+        { "paroles": "Mo·no ke tu·ba: bon·bon", "fr": "Moi je dis que les bonbons" },
+        { "paroles": "Yo ke lu·ta ma·ye·le", "fr": "Valent mieux que la sagesse" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Ah ! vous dirai-je, maman ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Ah ! vous dirai-je, maman », vers par vers, une syllabe par note."
     },
     {
       "cle": "ngonda-kikongo",
@@ -148,30 +148,30 @@
       "aVerifier": true,
       "vers": [
         { "paroles": "Na mwi·nda ya ngo·nda", "fr": "Au clair de la lune" },
-        { "paroles": "Ndu·ku na mo·no", "fr": "Mon ami" },
-        { "paroles": "Pe·sa mo·no plu·me", "fr": "Donne-moi une plume" },
-        { "paroles": "Mo·no so·ni·ka", "fr": "Que j’écrive" },
-        { "paroles": "Mwi·nda me fwa, mpa·ngi", "fr": "La lampe est morte, mon ami" },
-        { "paroles": "Ti·ya me ma·na", "fr": "Le feu est fini" },
-        { "paroles": "Zi·bu·la, zi·bu·la", "fr": "Ouvre, ouvre" },
+        { "paroles": "Ndu·ku, a Pye·lo", "fr": "Mon ami Pierrot" },
+        { "paroles": "Pe·sa mo·no plu·me", "fr": "Prête-moi ta plume" },
+        { "paroles": "Mo·no so·ni·ka", "fr": "Pour que j’écrive" },
+        { "paroles": "Mwi·nda me fwa, mpa·ngi", "fr": "Ma lampe est morte, ami" },
+        { "paroles": "Ti·ya me ma·na", "fr": "Je n’ai plus de feu" },
+        { "paroles": "Zi·bu·la, zi·bu·la", "fr": "Ouvre-moi, ouvre-moi" },
         { "paroles": "Mo·no ke lo·mba", "fr": "Je t’en prie" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Au clair de la lune ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Au clair de la lune », vers par vers, une syllabe par note. Le dernier vers, « Pour l’amour de Dieu », devient « Je t’en prie »."
     },
     {
       "cle": "kiamvu-kikongo",
-      "titre": "Na zulu ya kiamvu (Sur le pont d’Avignon)",
+      "titre": "Na pont ya Avignon (Sur le pont d’Avignon)",
       "genre": "celebre",
       "melodie": "sur-le-pont-d-avignon",
       "unite": null,
       "aVerifier": true,
       "vers": [
-        { "paroles": "Na zu·lu ya kia·mvu", "fr": "Sur le pont" },
-        { "paroles": "Be·to ke ki·na, ke ki·na", "fr": "Nous dansons, nous dansons" },
-        { "paroles": "Na zu·lu ya kia·mvu", "fr": "Sur le pont" },
-        { "paroles": "Be·to yo·nso ke ki·na", "fr": "Nous dansons tous" }
+        { "paroles": "Na pont ya A·vi·gnon", "fr": "Sur le pont d’Avignon" },
+        { "paroles": "Be·to ke ki·na, ke ki·na", "fr": "L’on y danse, l’on y danse" },
+        { "paroles": "Na pont ya A·vi·gnon", "fr": "Sur le pont d’Avignon" },
+        { "paroles": "Be·to yo·nso ke ki·na", "fr": "Nous y dansons tous en rond" }
       ],
-      "note": "Traduction de Toloba, sur l’air de « Sur le pont d'Avignon ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+      "note": "Traduction de Toloba des vraies paroles de « Sur le pont d’Avignon », vers par vers, une syllabe par note."
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "lingala": [
+    "frere-jacques-lingala",
+    "monzoto-lingala",
+    "pont-matadi-lingala",
+    "sanza-lingala"
+  ],
+  "kiswahili": [
+    "daraja-kiswahili",
+    "frere-jacques-kiswahili",
+    "mwezi-kiswahili",
+    "nyota-kiswahili"
+  ],
+  "kikongo": [
+    "frere-jacques-kikongo",
+    "kiamvu-kikongo",
+    "mbwetete-kikongo",
+    "ngonda-kikongo"
+  ],
+  "tshiluba": [
+    "frere-jacques-tshiluba",
+    "mutoto-tshiluba",
+    "ngondo-tshiluba",
+    "pont-matadi-tshiluba"
+  ]
+}

@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Eye, EyeOff, Music, Pause, Play, RotateCcw, Snail, X } from 'lucide-react';
+import { Check, Eye, EyeOff, Mic, MicOff, Music, Pause, Play, RotateCcw, Snail, X } from 'lucide-react';
 
 import { lireMelodie } from '@/lib/musique/notation';
 import { jouer } from '@/components/musique/voix';
-import { demarrer, maintenant } from '@/components/musique/moteur';
+import { brancher, demarrer, maintenant } from '@/components/musique/moteur';
+import VOIX from '@/lib/langues/chansons-voix.json';
 import { melanger, normaliser } from '@/lib/langues/exercices';
 import { jouerSon } from '@/lib/langues/sons';
 import { suivre } from '@/lib/suivi';
@@ -13,7 +14,10 @@ import { suivre } from '@/lib/suivi';
 /**
  * LE LECTEUR D'UNE CHANSON. La melodie est jouee par le navigateur (likembe,
  * flute ou piano, sans fichier audio) et chaque syllabe s'allume au moment ou
- * on doit la chanter, comme au karaoke. Puis un petit exercice : retrouver le
+ * on doit la chanter, comme au karaoke. Quand la chanson a sa voix chantee
+ * (public/audio/chansons, faite par corpus/tts/chansons/chanter.py), elle est
+ * posee sur le meme horloge que l'instrument : le fichier commence AVANCE
+ * secondes avant la premiere note, et il existe en version lente (tempo x 0,7). Puis un petit exercice : retrouver le
  * mot qui manque dans chaque vers.
  *
  * chanson : { titre, vers: [{ paroles, fr }], note } ; melodie : { musique, tempo }.
@@ -28,6 +32,9 @@ function decouper(vers) {
       .map((mot) => mot.split('·')),
   );
 }
+
+// Le silence que chanter.py laisse avant la premiere note.
+const AVANCE = 0.3;
 
 const INSTRUMENTS = [
   ['likembe', 'Likembé'],
@@ -57,10 +64,34 @@ export function LecteurChanson({ chanson, melodie, couleur, langue, cle }) {
   const [lent, setLent] = useState(false);
   const [instrument, setInstrument] = useState('likembe');
   const [traduction, setTraduction] = useState(true);
+  const aVoix = (VOIX[langue] ?? []).includes(cle);
+  const [chant, setChant] = useState(true);
+  const [chargement, setChargement] = useState(false);
   const minuteur = useRef(null);
   const sons = useRef([]);
+  const tampons = useRef({});
+  const essai = useRef(0);
+
+  // Le fichier n'est telecharge qu'au premier clic (aucun son precharge sans geste).
+  const tampon = (ctx, lentement) => {
+    const k = lentement ? 'lent' : 'normal';
+    if (!tampons.current[k]) {
+      tampons.current[k] = fetch(`/audio/chansons/${langue}/${cle}${lentement ? '-lent' : ''}.mp3`)
+        .then((r) => {
+          if (!r.ok) throw new Error(`voix ${r.status}`);
+          return r.arrayBuffer();
+        })
+        .then((b) => ctx.decodeAudioData(b));
+      tampons.current[k].catch(() => {
+        tampons.current[k] = null;
+      });
+    }
+    return tampons.current[k];
+  };
 
   const arreter = () => {
+    essai.current += 1;
+    setChargement(false);
     cancelAnimationFrame(minuteur.current);
     sons.current.forEach((s) => s.arreter?.());
     sons.current = [];
@@ -69,21 +100,45 @@ export function LecteurChanson({ chanson, melodie, couleur, langue, cle }) {
   };
   useEffect(() => () => arreter(), []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const lancer = () => {
-    if (lecture) {
+  const lancer = async () => {
+    if (lecture || chargement) {
       arreter();
       return;
     }
     const ctx = demarrer();
     if (!ctx) return;
     suivre('chanson', { l: langue, k: cle });
+    const jeton = ++essai.current;
+    let buf = null;
+    if (aVoix && chant) {
+      setChargement(true);
+      buf = await tampon(ctx, lent).catch(() => null); // sans la voix, l'instrument joue seul
+      if (jeton !== essai.current) return; // arrete pendant le chargement
+      setChargement(false);
+    }
     const temps = 60 / (melodie.tempo * (lent ? 0.7 : 1));
-    const t0 = maintenant() + 0.25;
+    const t0 = maintenant() + Math.max(0.25, AVANCE + 0.05);
+    if (buf) {
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      brancher(src, 0.12);
+      src.start(t0 - AVANCE);
+      sons.current.push({
+        arreter: () => {
+          try {
+            src.stop();
+          } catch {
+            /* deja fini */
+          }
+          src.disconnect();
+        },
+      });
+    }
     const chantees = [];
     for (const n of notes) {
       if (n.n === 'R') continue;
       chantees.push({ debut: t0 + n.t * temps, fin: t0 + (n.t + n.d) * temps });
-      sons.current.push(jouer(instrument, n.n, { quand: t0 + n.t * temps, duree: n.d * temps * 0.95, vel: 0.8 }));
+      sons.current.push(jouer(instrument, n.n, { quand: t0 + n.t * temps, duree: n.d * temps * 0.95, vel: buf ? 0.5 : 0.8 }));
     }
     setLecture(true);
     const avancer = () => {
@@ -110,12 +165,17 @@ export function LecteurChanson({ chanson, melodie, couleur, langue, cle }) {
             className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl px-6 font-display text-lg font-bold text-white shadow-[0_4px_0_rgba(0,0,0,0.25)]"
             style={{ background: couleur }}
           >
-            {lecture ? <Pause className="h-5 w-5" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />}
-            {lecture ? 'Arrêter' : 'Écouter et chanter'}
+            {lecture || chargement ? <Pause className="h-5 w-5" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />}
+            {chargement ? 'Chargement…' : lecture ? 'Arrêter' : 'Écouter et chanter'}
           </button>
-          <button type="button" onClick={() => setLent(!lent)} aria-pressed={lent} disabled={lecture} className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold ring-1 ${lent ? 'bg-nuit-900 text-creme ring-nuit-900' : 'bg-paper text-nuit-800 ring-nuit-900/15'}`}>
+          <button type="button" onClick={() => setLent(!lent)} aria-pressed={lent} disabled={lecture || chargement} className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold ring-1 ${lent ? 'bg-nuit-900 text-creme ring-nuit-900' : 'bg-paper text-nuit-800 ring-nuit-900/15'}`}>
             <Snail className="h-4 w-4" aria-hidden /> Lentement
           </button>
+          {aVoix && (
+            <button type="button" onClick={() => setChant(!chant)} aria-pressed={chant} disabled={lecture || chargement} className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold ring-1 ${chant ? 'bg-nuit-900 text-creme ring-nuit-900' : 'bg-paper text-nuit-800 ring-nuit-900/15'}`}>
+              {chant ? <Mic className="h-4 w-4" aria-hidden /> : <MicOff className="h-4 w-4" aria-hidden />} Voix qui chante
+            </button>
+          )}
           <button type="button" onClick={() => setTraduction(!traduction)} aria-pressed={traduction} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-paper px-4 text-sm font-semibold text-nuit-800 ring-1 ring-nuit-900/15">
             {traduction ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />} Traduction
           </button>
