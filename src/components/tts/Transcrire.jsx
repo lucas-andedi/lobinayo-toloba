@@ -34,7 +34,7 @@ export function Transcrire({ jetonFrais, compte, apres }) {
     try { setListe((await api('/tts/transcriptions', { token: await jetonFrais(), cache: 'no-store' })).data); } catch { /* la liste attendra */ }
   }, [jetonFrais]);
   useEffect(() => { charger(); }, [charger]);
-  const enCours = (liste || []).some((t) => t.statut === 'EN_ATTENTE' || t.statut === 'EN_COURS');
+  const enCours = (liste || []).some((t) => t.statut === 'EN_ATTENTE' || t.statut === 'EN_COURS' || enRelecture(t));
   useEffect(() => {
     if (!enCours) return undefined;
     const t = setInterval(() => { if (!document.hidden) { charger(); apres?.(); } }, 4000);
@@ -131,11 +131,7 @@ export function Transcrire({ jetonFrais, compte, apres }) {
                 )}
               </div>
               {t.statut === 'PRETE' ? (
-                <>
-                  <p className="mt-2 whitespace-pre-wrap text-nuit-900">{t.texte || '(aucune parole reconnue)'}</p>
-                  <button type="button" onClick={() => { navigator.clipboard?.writeText(t.texte || ''); setCopie(t.id); setTimeout(() => setCopie(null), 1500); }}
-                    className="mt-2 inline-flex min-h-[36px] items-center gap-1 text-sm font-bold text-brique-600"><Copy className="h-4 w-4" aria-hidden /> {copie === t.id ? 'Copié' : 'Copier'}</button>
-                </>
+                <TexteTranscrit t={t} copie={copie === t.id} onCopie={(x) => { navigator.clipboard?.writeText(x); setCopie(t.id); setTimeout(() => setCopie(null), 1500); }} />
               ) : t.statut === 'ECHOUEE' ? (
                 <p className="mt-2 text-sm text-brique-600">{t.erreur}</p>
               ) : (
@@ -146,5 +142,26 @@ export function Transcrire({ jetonFrais, compte, apres }) {
         </ul>
       )}
     </section>
+  );
+}
+
+// La relecture (mots mal prononces, orthographe, ponctuation) arrive quelques secondes apres le
+// texte. Les transcriptions d'avant la relecture n'en ont pas : on montre alors le mot a mot.
+const enRelecture = (t) => t.statut === 'PRETE' && t.texte && !t.corrigeeLe && t.termineLe && Date.now() - Date.parse(t.termineLe) < 5 * 60 * 1000;
+
+function TexteTranscrit({ t, copie, onCopie }) {
+  const [motAMot, setMotAMot] = useState(false);
+  const relu = t.texteCorrige && t.texteCorrige !== t.texte;
+  const affiche = motAMot || !t.texteCorrige ? t.texte : t.texteCorrige;
+  return (
+    <>
+      {enRelecture(t) && <p className="mt-2 flex items-center gap-2 text-xs text-ardoise"><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> Relecture en cours : les mots mal prononcés et la ponctuation vont être corrigés.</p>}
+      {relu && <p className="mt-2 text-xs font-bold uppercase tracking-wider text-teal-700">{motAMot ? 'Mot à mot, tel qu’entendu' : 'Version relue et corrigée'}</p>}
+      <p className="mt-1 whitespace-pre-wrap text-nuit-900">{affiche || '(aucune parole reconnue)'}</p>
+      <div className="mt-2 flex flex-wrap gap-x-5">
+        <button type="button" onClick={() => onCopie(affiche || '')} className="inline-flex min-h-[36px] items-center gap-1 text-sm font-bold text-brique-600"><Copy className="h-4 w-4" aria-hidden /> {copie ? 'Copié' : 'Copier'}</button>
+        {relu && <button type="button" onClick={() => setMotAMot((v) => !v)} aria-pressed={motAMot} className="min-h-[36px] text-sm font-bold text-teal-700 hover:underline">{motAMot ? 'Voir la version corrigée' : 'Voir le mot à mot'}</button>}
+      </div>
+    </>
   );
 }
