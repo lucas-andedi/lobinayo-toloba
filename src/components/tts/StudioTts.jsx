@@ -1679,7 +1679,7 @@ function Formules({ offres, compte, jetonFrais, apres }) {
       {sm && (
         <div className={`mt-3 rounded-2xl p-4 ${formule === 'sur-mesure' ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-900 shadow-soft ring-1 ring-nuit-900/5'}`}>
           <p className="font-bold">{sm.libelle}, à partir de {sm.min} $</p>
-          <p className="mt-1 text-sm opacity-80">Le montant de votre choix, en dollars ronds, valable 30 jours.{seuilApi ? ` L’API est comprise ; à partir de ${seuilApi} $, le tarif et les droits du Pro, chatbot compris.` : ''}</p>
+          <p className="mt-1 text-sm opacity-80">Le montant de votre choix, en dollars ronds, valable 30 jours.{seuilApi ? ` L’API est comprise ; à partir de ${seuilApi} $, le tarif et les droits du Pro.` : ''}</p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Montant">
             {exemplesSm.map((m) => {
               const actif = formule === 'sur-mesure' && montantSm === m && !autreMontant;

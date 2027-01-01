@@ -167,12 +167,12 @@ export const FORMULES_VITRINE = [
   {
     nom: 'Créateur', prix: '10 $', periode: '30 jours', detail: '30 000 caractères, environ 30 minutes', accroche: 'Pour les créateurs et les petites structures',
     plus: 'Tout l’essai, et :',
-    points: ['Usage commercial', 'Accès par API, clé personnelle et webhooks', 'Jusqu’à 3 voix clonées', 'Téléchargement MP3, historique'],
+    points: ['Usage commercial', 'Accès par API, clé personnelle et webhooks', 'API chatbot : traduction et réponses dans les 4 langues', 'Jusqu’à 3 voix clonées', 'Téléchargement MP3, historique'],
   },
   {
     nom: 'Pro', prix: '50 $', periode: '30 jours', detail: '180 000 caractères, environ 3 heures', phare: true, accroche: 'Pour intégrer Toloba à vos services',
     plus: 'Tout Créateur, et :',
-    points: ['API chatbot : traduction et réponses dans les 4 langues', 'Jusqu’à 10 voix clonées', 'Les achats se cumulent'],
+    points: ['Six fois plus de caractères, à un meilleur tarif', 'Jusqu’à 10 voix clonées', 'Les achats se cumulent'],
   },
   {
     nom: 'Entreprise', prix: 'Sur devis', detail: 'Pour les opérateurs, banques, ministères et grandes ONG', entreprise: true,

@@ -11,7 +11,7 @@ Version du 2 janvier 2027. La version en ligne fait foi : <https://toloba.lobina
 | Adresse de base | `https://api.lobinayo.com/api/tts` |
 | Format | JSON en UTF-8, sauf l'envoi de fichiers (audio, documents) et le téléchargement des MP3 |
 | Authentification | `Authorization: Bearer tlb_...` (ou l'en-tête `X-API-Key: tlb_...`) |
-| Accès | toute formule payée en cours : **Créateur**, **Pro** ou crédits sur mesure. La traduction et le chatbot (`/traduire`, `/repondre`) demandent le **Pro** ou des crédits sur mesure d'au moins 50 $ |
+| Accès | toute formule payée en cours : **Créateur**, **Pro** ou crédits sur mesure, toutes les routes comprises (voix, transcription, traduction, chatbot, webhooks) |
 | Unité de facturation | le **caractère**, sur un seul solde pour la voix, la traduction, le chatbot et la transcription |
 | Fonctionnement des voix | asynchrone : vous demandez, puis un webhook vous prévient (ou vous suivez la demande), et vous téléchargez |
 
@@ -27,7 +27,7 @@ curl -X POST https://api.lobinayo.com/api/tts/generations \
 ## 2. Obtenir l'accès
 
 1. Créez un compte sur <https://toloba.lobinayo.com> et ouvrez le studio : <https://toloba.lobinayo.com/voix-de-synthese/studio>. L'essai offre 2 000 caractères, pour juger la qualité dans le studio.
-2. Prenez une formule payée : **Créateur** (10 $ pour 30 jours, 30 000 caractères) suffit pour les voix, la transcription et les webhooks. Pour la traduction et le chatbot, prenez le **Pro** (50 $ pour 30 jours, 180 000 caractères) ou des **crédits sur mesure** d'au moins 50 $ (3 600 caractères par dollar, avec les droits du Pro pendant 30 jours). Des frais de transaction de 10 % s'ajoutent au paiement, par mobile money (M-Pesa, Orange Money, Airtel Money) ou par carte.
+2. Prenez une formule payée : **Créateur** (10 $ pour 30 jours, 30 000 caractères) ouvre toute l'API, traduction et chatbot compris. Le **Pro** (50 $ pour 30 jours, 180 000 caractères) ou des **crédits sur mesure** d'au moins 50 $ (3 600 caractères par dollar) donnent un meilleur tarif au caractère et jusqu'à 10 voix clonées. Des frais de transaction de 10 % s'ajoutent au paiement, par mobile money (M-Pesa, Orange Money, Airtel Money) ou par carte.
 3. Dans le studio, section **Accès API**, cliquez sur **Créer une clé**. La clé commence par `tlb_`. Elle n'est affichée **qu'une seule fois** : copiez-la aussitôt dans votre gestionnaire de secrets.
 
 Un compte a une seule clé. **Remplacer la clé** invalide l'ancienne immédiatement. **Supprimer la clé** coupe tout accès par API. À la fin de la période payée, la clé est suspendue (réponse 403) ; elle revient d'elle-même au renouvellement, sans rien changer dans votre code.
@@ -96,7 +96,7 @@ Le message `error` est en français, rédigé pour être montré tel quel à un 
 | 400 | Données invalides. `details` liste les champs fautifs : `[{ "champ": "langue", "message": "..." }]` | corriger la demande, ne pas réessayer telle quelle |
 | 401 | Clé absente ou inconnue | vérifier l'en-tête et la clé |
 | 402 | `SOLDE_INSUFFISANT` | recharger dans le studio, puis réessayer |
-| 403 | Formule échue, ou fonction réservée au Pro (traduction, chatbot) | renouveler la formule, ou passer au Pro |
+| 403 | Pas de formule payée en cours (essai seul, ou formule échue) | prendre ou renouveler une formule |
 | 404 | Ressource introuvable, fichier pas encore prêt, ou MP3 expiré (plus de 30 jours) | voir le message |
 | 413 | Fichier trop lourd | découper |
 | 422 | `REFUS` : la rédaction refuse la demande (usurpation, haine, fausse information) | reformuler |
