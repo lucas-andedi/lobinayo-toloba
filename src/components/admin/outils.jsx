@@ -176,11 +176,11 @@ export function Vide({ titre, children }) {
 }
 
 /** Un tableau qui defile horizontalement sur telephone. */
-export function Tableau({ colonnes, lignes, cle = (l, i) => l.id ?? i, vide = 'Rien à afficher.', onLigne }) {
+export function Tableau({ colonnes, lignes, cle = (l, i) => l.id ?? i, vide = 'Rien à afficher.', onLigne, etroit = false }) {
   if (!lignes?.length) return <Vide titre={vide} />;
   return (
     <div className="-mx-5 overflow-x-auto sm:mx-0">
-      <table className="w-full min-w-[640px] text-left text-sm">
+      <table className={`w-full ${etroit ? '' : 'min-w-[640px]'} text-left text-sm`}>
         <thead>
           <tr className="border-b border-nuit-900/10 text-xs uppercase tracking-wider text-ardoise">
             {colonnes.map((c) => <th key={c.titre} className={`px-3 py-2 font-bold ${c.droite ? 'text-right' : ''}`}>{c.titre}</th>)}
