@@ -195,6 +195,7 @@ function Tableau({ etat, offres, jetonFrais, charger, enPreparation }) {
         </div>
       </aside>
       <div className="min-w-0">
+        {etat.compte.verificationRequise && !etat.compte.emailVerifie && !etat.compte.formule && etat.compte.essaiRestant > 0 && <ConfirmerAdresse jetonFrais={jetonFrais} />}
         {etat.machine === false && !etat.veilleur && (
           <p role="status" className="mb-6 rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800">
             La machine qui fabrique les voix est à l’arrêt pour le moment. Vos demandes attendent dans la file et partiront dès son retour ; les achats sont suspendus d’ici là.
@@ -1924,6 +1925,30 @@ function Webhook({ jetonFrais }) {
         </div>
       )}
       <p className="mt-4 text-sm"><Link href="/voix-de-synthese/api#7-9-webhooks" className="font-semibold text-brique-600 underline underline-offset-2">Format des messages et vérification de la signature</Link></p>
+    </section>
+  );
+}
+
+// L'essai ne s'ouvre qu'a une adresse confirmee (02/01/2027).
+function ConfirmerAdresse({ jetonFrais }) {
+  const [etat, setEtat] = useState(null);
+  const [envoi, setEnvoi] = useState(false);
+  async function envoyer() {
+    setEnvoi(true);
+    try {
+      const r = await api('/auth/verifier-email/envoyer', { method: 'POST', token: await jetonFrais() });
+      setEtat(r.data.dejaVerifie ? { ok: true, texte: 'Votre adresse est déjà confirmée : rechargez la page.' } : { ok: true, texte: `Lien envoyé à ${r.data.adresse}. Ouvrez-le pour ouvrir votre essai (pensez aux courriers indésirables).` });
+    } catch (e) { setEtat({ ok: false, texte: e.message }); }
+    setEnvoi(false);
+  }
+  return (
+    <section aria-labelledby="titre-confirmer" className="mb-6 rounded-[1.75rem] bg-or-50 p-5 sm:p-6">
+      <h2 id="titre-confirmer" className="font-display text-xl font-bold text-nuit-900">Confirmez votre adresse e-mail</h2>
+      <p className="mt-1 text-nuit-800">Vos 2 000 caractères d’essai s’ouvrent dès que votre adresse est confirmée. Un clic sur le lien reçu suffit.</p>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={envoyer} disabled={envoi} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-800`}>{envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}M’envoyer le lien</button>
+        {etat && <p role={etat.ok ? 'status' : 'alert'} className={`text-sm ${etat.ok ? 'text-nuit-800' : 'text-brique-600'}`}>{etat.texte}</p>}
+      </div>
     </section>
   );
 }
