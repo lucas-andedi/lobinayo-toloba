@@ -7,6 +7,7 @@ import {
 import { LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
 import { jeuDevineMot } from '@/components/accueil/questionsJeu';
 import { EcoleToloba } from '@/components/tts/vitrine/EcoleToloba';
+import { ID_IDOLO, ID_TOLOBA, JsonLd } from '@/components/seo/DonneesStructurees';
 import { FORMULES_VITRINE, RECHARGE, NOM_LANGUE_TTS, NOM_VOIX_TTS, USAGES, CONTACT_COMMERCIAL } from '@/lib/tts/vitrine';
 import { LecteurProvider, BoutonLecture } from '@/components/tts/vitrine/Lecteur';
 import { Demonstration } from '@/components/tts/vitrine/Demonstration';
@@ -77,6 +78,15 @@ export default function AccueilTts() {
 
   return (
     <LecteurProvider>
+      <JsonLd donnees={[
+        {
+          '@type': 'SoftwareApplication', name: 'Toloba TTS', url: SITE_URL, applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+          description: 'Voix de synthèse en lingala, kiswahili, kikongo ya leta, tshiluba et français : 18 voix, 8 émotions, clonage de voix et API.',
+          inLanguage: ['ln', 'sw', 'kg', 'lua', 'fr'], isPartOf: { '@id': ID_TOLOBA }, publisher: { '@id': ID_IDOLO },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Essai gratuit de 2 000 caractères' },
+        },
+        { '@type': 'FAQPage', mainEntity: QUESTIONS.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
+      ]} />
       <main id="contenu">
         {/* ------------------------------------------------ Heros : la carte qui parle */}
         <HeroCarte studio={STUDIO} />

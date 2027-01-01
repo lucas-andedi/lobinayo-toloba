@@ -4,6 +4,7 @@ import { fontDisplay, fontSans } from '@/lib/fonts';
 import { AuthProvider } from '@/lib/auth-context';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { GRAPHE_ORGANISATIONS, ID_IDOLO, ID_TOLOBA, JsonLd } from '@/components/seo/DonneesStructurees';
 import { BienvenuePro } from '@/components/pro/MarquePro';
 import { Suivi } from '@/components/suivi/Suivi';
 import { SynchroProgression } from '@/components/langues/SynchroProgression';
@@ -22,8 +23,7 @@ export const metadata = {
   description: DESCRIPTION,
   applicationName: SITE_SIGNATURE,
   appleWebApp: { capable: true, title: 'Toloba', statusBarStyle: 'default' },
-  icons: { apple: '/icones/icone-192.png' },
-  keywords: ['apprendre le lingala', 'apprendre le swahili', 'kikongo ya leta', 'apprendre le tshiluba', 'langues nationales RDC', 'cours de lingala', 'dictionnaire lingala français'],
+  keywords: ['apprendre le lingala', 'apprendre le swahili', 'kikongo ya leta', 'apprendre le tshiluba', 'langues nationales RDC', 'cours de lingala', 'dictionnaire lingala français', 'synthèse vocale lingala', 'text to speech lingala', 'voix de synthèse swahili', 'TTS tshiluba', 'synthèse vocale langues africaines', 'API voix de synthèse RDC'],
   category: 'education',
   formatDetection: { telephone: false },
   openGraph: { title: `${SITE_NOM} · Apprendre les langues du Congo`, description: DESCRIPTION, url: SITE_URL, siteName: SITE_SIGNATURE, type: 'website', locale: 'fr', images: [OG_IMAGE] },
@@ -42,6 +42,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${fontDisplay.variable} ${fontSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-creme font-sans text-nuit-900 antialiased">
+        <JsonLd donnees={[...GRAPHE_ORGANISATIONS, { '@type': 'WebSite', '@id': ID_TOLOBA, name: SITE_NOM, alternateName: 'Toloba TTS', url: SITE_URL, inLanguage: 'fr', publisher: { '@id': ID_IDOLO } }]} />
         <AuthProvider>
           <Suivi />
           <SynchroProgression />
