@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { LANGUES } from '@/lib/langues/langues';
 import { LEARNING_URL, LOBINAYO_URL } from '@/lib/seo';
 import { Logo } from './Navbar';
+import { BadgesApplis } from './BadgesApplis';
 
 export function Footer({ ouvertes = [] }) {
   return (
@@ -13,6 +14,7 @@ export function Footer({ ouvertes = [] }) {
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-creme/75">
             La voix de synthèse et l’école des quatre langues nationales de la RD Congo.
           </p>
+          <BadgesApplis clair className="mt-5" />
         </div>
         <nav aria-label="Toloba TTS">
           <h2 className="text-xs font-bold uppercase tracking-wider text-or-300">Toloba TTS</h2>

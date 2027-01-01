@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BadgesApplis } from '@/components/layout/BadgesApplis';
 import { ArrowRight, Baby, BookOpen, Briefcase, Heart, HeartPulse, Languages, Mic, Music, RotateCcw, ShoppingBasket, Timer, Users, WifiOff } from 'lucide-react';
 
 import { audiosPour, LANGUES, leconsAPlat, lireChansons, lireConversations, lireCours, lireDictionnaire } from '@/lib/langues';
@@ -178,6 +179,7 @@ export default function Accueil() {
           <h2 id="titre-video" className="mt-2 text-3xl sm:text-4xl">Toloba, en vidéo</h2>
           <p className="mt-3 text-lg leading-relaxed text-nuit-700">Ton grand-père te parle en tshiluba, ton cousin en lingala. Et toi, tu réponds en français ? Voici comment Toloba t’apprend nos quatre langues.</p>
           <p className="mt-3 text-sm text-ardoise">La vidéo ne se télécharge que si tu appuies sur lecture.</p>
+          <BadgesApplis className="mt-6" />
         </Revele>
         <Revele delai={120}><VideoSpot large={SPOT.large} haut={SPOT.haut} titre="Apprendre avec Toloba" duree="1 min" poids="6 Mo" /></Revele>
       </section>
@@ -475,6 +477,7 @@ export default function Accueil() {
           <div>
             <h2 className="text-3xl text-creme sm:text-4xl">Ta première leçon prend cinq minutes.</h2>
             <p className="mt-2 text-lg text-creme/80">Choisis ta langue, et commence par dire bonjour.</p>
+            <BadgesApplis clair titre="Sur ton téléphone, l’application Toloba" className="mt-5" />
           </div>
           <div className="flex flex-wrap gap-2">
             {langues.map((l) => (
