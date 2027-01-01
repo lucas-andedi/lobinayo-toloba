@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "versions": [
   {
    "nom": "Version 1",
@@ -52,51 +52,51 @@
   {
    "nom": "Version 2",
    "detail": "Plus de 55 000 paires de phrases de la vie courante ajoutées",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "scores": {
     "lingala": {
      "cours": [
-      72.7,
-      69.8
+      77.3,
+      77.3
      ],
      "moderne": [
-      75.8,
-      81.1
+      76.0,
+      85.2
      ]
     },
     "kiswahili": {
      "cours": [
-      73.3,
-      72.0
+      75.8,
+      73.4
      ],
      "moderne": [
-      68.4,
-      80.4
+      70.1,
+      85.6
      ]
     },
     "kikongo": {
      "cours": [
-      82.0,
-      74.6
+      83.8,
+      78.5
      ],
      "moderne": [
-      73.8,
-      77.9
+      74.4,
+      81.5
      ]
     },
     "tshiluba": {
      "cours": [
-      75.8,
-      77.0
+      82.0,
+      78.6
      ],
      "moderne": [
-      61.2,
-      70.8
+      66.3,
+      76.1
      ]
     }
    },
-   "score": 74.2,
-   "enCours": true
+   "score": 77.6,
+   "enCours": false
   }
  ],
  "courbe": [
@@ -123,6 +123,42 @@
   {
    "pas": 5000,
    "score": 74.2
+  },
+  {
+   "pas": 6000,
+   "score": 74.9
+  },
+  {
+   "pas": 7000,
+   "score": 75.1
+  },
+  {
+   "pas": 8000,
+   "score": 76.0
+  },
+  {
+   "pas": 9000,
+   "score": 76.3
+  },
+  {
+   "pas": 10000,
+   "score": 76.8
+  },
+  {
+   "pas": 11000,
+   "score": 76.8
+  },
+  {
+   "pas": 12000,
+   "score": 77.3
+  },
+  {
+   "pas": 13000,
+   "score": 77.6
+  },
+  {
+   "pas": 14000,
+   "score": 77.4
   }
  ],
  "testModerne": 60,

@@ -10,8 +10,7 @@ import { dureeFichier, minSec, useEnregistreur } from '@/lib/enregistreur';
 // Transcription : de la parole au texte. Le son part a la machine de calcul, le texte revient
 // quelques instants plus tard. 15 caracteres du solde par seconde ; l'audio est efface apres.
 
-const LANGUES = [['lingala', 'Lingala'], ['kiswahili', 'Kiswahili'], ['francais', 'Français']];
-const BIENTOT = ['Kikongo ya leta', 'Tshiluba'];
+const LANGUES = [['lingala', 'Lingala'], ['kiswahili', 'Kiswahili'], ['kikongo', 'Kikongo ya leta'], ['tshiluba', 'Tshiluba'], ['francais', 'Français']];
 const PAR_SECONDE = 15;
 const DUREE_MAX = 600;
 const nombre = (n) => Number(n || 0).toLocaleString('fr-FR');
@@ -92,11 +91,8 @@ export function Transcrire({ jetonFrais, compte, apres }) {
           <button key={v} type="button" role="radio" aria-checked={langue === v} onClick={() => setLangue(v)}
             className={`min-h-[44px] rounded-full px-4 text-sm font-bold ${langue === v ? 'bg-nuit-900 text-creme' : 'bg-creme text-nuit-800 ring-1 ring-nuit-900/10'}`}>{l}</button>
         ))}
-        {BIENTOT.map((l) => (
-          <span key={l} className="inline-flex min-h-[44px] items-center rounded-full bg-sable/50 px-4 text-sm text-ardoise">{l} : bientôt</span>
-        ))}
       </div>
-      <p className="mt-2 text-xs text-ardoise">Le kikongo ya leta et le tshiluba arrivent avec notre propre modèle. <Link prefetch={false} href="/voix/donner" className="font-bold underline">Donnez votre voix</Link> pour l’accélérer.</p>
+      <p className="mt-2 text-xs text-ardoise">Le kikongo ya leta et le tshiluba passent par notre propre modèle, encore jeune : relisez le texte, surtout en tshiluba. <Link prefetch={false} href="/voix/donner" className="font-bold underline">Donnez votre voix</Link> pour l’améliorer.</p>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         {micro.etat === 'micro' ? (
