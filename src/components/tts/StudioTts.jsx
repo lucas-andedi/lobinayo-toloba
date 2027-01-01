@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, AudioLines, Check, CreditCard, Download, FileText, KeyRound, Languages, LayoutDashboard, ListMusic, Loader2, Mic, Pause, PenLine, Play, RotateCcw, Sparkles, Square, Trash2, UserRound } from 'lucide-react';
 
 import { LecteurProvider, Onde, useLecteur } from '@/components/tts/vitrine/Lecteur';
@@ -1808,7 +1809,8 @@ curl -o voix.mp3 ${API_PUBLIQUE}/api/tts/generations/IDENTIFIANT/audio -H "Autho
   return (
     <section aria-labelledby="titre-api" className="rounded-[1.75rem] bg-nuit-50 p-6 sm:p-8">
       <h2 id="titre-api" className="flex items-center gap-2 font-display text-2xl font-bold text-nuit-900"><KeyRound className="h-6 w-6 text-brique-600" aria-hidden /> Accès par API</h2>
-      <p className="mt-2 text-nuit-700">Langues : lingala, kiswahili, kikongo, tshiluba, francais. Voix : jeune-femme, jeune-homme, vieille-femme, vieil-homme. Les caractères sont débités sur le même solde que le studio.</p>
+      <p className="mt-2 text-nuit-700">Voix, traduction, chatbots, transcription et documents, dans les 5 langues, sur le même solde que le studio. Appelez l’API depuis votre serveur, jamais depuis un navigateur ou une application mobile.</p>
+      <p className="mt-3"><Link href="/voix-de-synthese/api" className="font-semibold text-brique-600 underline underline-offset-2">Lire la documentation complète : routes, tarifs, limites, erreurs et scénarios</Link></p>
       {cle ? (
         <p className="mt-4 break-all rounded-2xl bg-paper p-4 font-mono text-sm text-nuit-900">{cle}<span className="mt-2 block font-sans text-nuit-700">Copiez-la maintenant : elle ne sera plus affichée.</span></p>
       ) : compte.cleApi ? (
