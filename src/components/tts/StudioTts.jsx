@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Download, KeyRound, Languages, Loader2, Mic, Pause, PenLine, Play, RotateCcw, Sparkles, Square, Trash2 } from 'lucide-react';
+import { ArrowRight, AudioLines, Check, CreditCard, Download, FileText, KeyRound, Languages, LayoutDashboard, ListMusic, Loader2, Mic, Pause, PenLine, Play, RotateCcw, Sparkles, Square, Trash2, UserRound } from 'lucide-react';
 
 import { LecteurProvider, Onde, useLecteur } from '@/components/tts/vitrine/Lecteur';
 import { api, ApiError } from '@/lib/api';
@@ -112,22 +112,275 @@ export function StudioTts() {
 
   return (
     <LecteurProvider>
-      <div className="space-y-8">
+      <Tableau etat={etat} offres={offres} jetonFrais={jetonFrais} charger={charger} enPreparation={enPreparation} />
+    </LecteurProvider>
+  );
+}
+
+/**
+ * Lucas, 01/01/2027 : « que ça soit vraiment comme un dashboard, avec la sidebar, les
+ * statistiques ». Une barre laterale (en haut, defilante, sur telephone), une vue d'ensemble
+ * chiffree, et une section a la fois. Toutes les sections restent montees (cachees) : passer de
+ * l'une a l'autre ne perd ni le texte en cours ni un enregistrement. L'adresse garde la section
+ * (#voix, #formules…) : un lien ou le bouton Retour y ramenent.
+ */
+const SECTIONS = [
+  ['apercu', 'Vue d’ensemble', LayoutDashboard],
+  ['creer', 'Créer une voix', Mic],
+  ['voix', 'Mes voix', ListMusic],
+  ['document', 'Traduire un document', FileText],
+  ['transcrire', 'Transcrire', AudioLines],
+  ['ma-voix', 'Ma voix clonée', UserRound],
+  ['formules', 'Formules et paiement', CreditCard],
+  ['api', 'Accès API', KeyRound],
+];
+const ALIAS_SECTIONS = { 'formules-tts': 'formules', 'titre-historique': 'voix' };
+const sectionDe = (hash) => {
+  const h = String(hash || '').replace(/^#/, '');
+  const v = ALIAS_SECTIONS[h] || h;
+  return SECTIONS.some(([k]) => k === v) ? v : null;
+};
+
+function Tableau({ etat, offres, jetonFrais, charger, enPreparation }) {
+  const [vue, setVue] = useState('apercu');
+  const haut = useRef(null);
+  const sections = SECTIONS.filter(([k]) => k !== 'api' || etat.compte.api);
+  const clones = etat.voixClonees || [];
+  const clonesEnCours = clones.filter((v) => v.statut === 'A_VERIFIER' || v.statut === 'EN_COURS').length;
+  const badges = { voix: enPreparation, 'ma-voix': clonesEnCours };
+
+  useEffect(() => {
+    const lire = () => {
+      const v = sectionDe(window.location.hash);
+      if (!v) return;
+      setVue(v);
+      const h = haut.current;
+      if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({ behavior: reduitMouvement() ? 'auto' : 'smooth', block: 'start' });
+    };
+    lire();
+    window.addEventListener('hashchange', lire);
+    return () => window.removeEventListener('hashchange', lire);
+  }, []);
+  const aller = (v) => {
+    if (window.location.hash === `#${v}`) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    else window.location.hash = v;
+  };
+
+  const lien = (k, nom, Icone, mobile) => {
+    const actif = vue === k;
+    const n = badges[k] || 0;
+    return (
+      <a key={k} href={`#${k}`} aria-current={actif ? 'page' : undefined}
+        className={`${mobile ? 'shrink-0 rounded-full px-4 py-2 text-sm' : 'w-full rounded-2xl px-3 py-2.5'} flex items-center gap-3 font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 motion-reduce:transition-none ${actif ? 'bg-nuit-900 text-creme' : 'text-nuit-800 hover:bg-nuit-50'}`}>
+        <Icone className={`h-5 w-5 shrink-0 ${actif ? 'text-or-300' : 'text-nuit-500'}`} aria-hidden />
+        <span className={mobile ? '' : 'flex-1'}>{nom}</span>
+        {n > 0 && <span className={`rounded-full px-2 py-0.5 text-xs ${actif ? 'bg-or-300 text-nuit-900' : 'bg-brique-50 text-brique-600'}`} aria-label={`${n} en cours`}>{n}</span>}
+      </a>
+    );
+  };
+  const panneau = (k, contenu) => <div key={k} id={`panneau-studio-${k}`} hidden={vue !== k} className="space-y-8">{contenu}</div>;
+
+  return (
+    <div ref={haut} className="scroll-mt-24 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
+      <nav aria-label="Sections du studio" className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 lg:hidden">
+        {sections.map(([k, nom, I]) => lien(k, nom, I, true))}
+      </nav>
+      <aside className="hidden lg:block">
+        <div className="sticky top-24 space-y-4">
+          <nav aria-label="Sections du studio" className="space-y-1 rounded-[1.75rem] bg-paper p-3 shadow-soft ring-1 ring-nuit-900/5">
+            {sections.map(([k, nom, I]) => lien(k, nom, I, false))}
+          </nav>
+          {vue !== 'apercu' && <SoldeMini compte={etat.compte} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} />}
+        </div>
+      </aside>
+      <div className="min-w-0">
         {etat.machine === false && !etat.veilleur && (
-          <p role="status" className="rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800">
+          <p role="status" className="mb-6 rounded-2xl bg-or-50 p-4 text-sm leading-relaxed text-nuit-800">
             La machine qui fabrique les voix est à l’arrêt pour le moment. Vos demandes attendent dans la file et partiront dès son retour ; les achats sont suspendus d’ici là.
           </p>
         )}
-        <Solde compte={etat.compte} />
-        <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={etat.voixClonees || []} apres={charger} />
-        <TraduireDocument jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />
-        <Transcrire jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />
-        <Historique generations={etat.generations} clones={etat.voixClonees || []} jetonFrais={jetonFrais} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} apres={charger} />
-        <MaVoix clones={etat.voixClonees || []} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />
-        <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />
-        {etat.compte.api && <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />}
+        {panneau('apercu', <Apercu etat={etat} aller={aller} clones={clones} jetonFrais={jetonFrais} charger={charger} />)}
+        {panneau('creer', <Generer jetonFrais={jetonFrais} compte={etat.compte} clones={clones} apres={charger} />)}
+        {panneau('voix', etat.generations.length
+          ? <Historique generations={etat.generations} clones={clones} jetonFrais={jetonFrais} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} apres={charger} />
+          : <Vide titre="Vos voix" texte="Vous n’avez encore rien fait dire. Écrivez un message, choisissez une voix : elle apparaîtra ici, prête à écouter et à télécharger." action="Créer ma première voix" onAction={() => aller('creer')} />)}
+        {panneau('document', <TraduireDocument jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />)}
+        {panneau('transcrire', <Transcrire jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />)}
+        {panneau('ma-voix', <MaVoix clones={clones} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />)}
+        {panneau('formules', <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />)}
+        {etat.compte.api && panneau('api', <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />)}
       </div>
-    </LecteurProvider>
+    </div>
+  );
+}
+
+function SoldeMini({ compte, machine, demarrage }) {
+  const paye = !!compte.formule;
+  const n = paye ? compte.disponible : compte.essaiRestant ?? 0;
+  return (
+    <div className="rounded-[1.75rem] bg-nuit-900 p-5 text-creme">
+      <p className="text-xs font-bold uppercase tracking-wider text-or-300">{paye ? `Formule ${compte.formule === 'pro' ? 'Pro' : 'Créateur'}` : 'Essai gratuit'}</p>
+      <p className="mt-1 font-display text-2xl font-bold">{nombre(n)}</p>
+      <p className="text-sm text-creme/80">caractères, environ {nombre(Math.max(0, Math.round(n / 1000)))} min</p>
+      {paye && compte.periodeFin && <p className="mt-1 text-xs text-creme/70">Jusqu’au {new Date(compte.periodeFin).toLocaleDateString('fr-FR')}</p>}
+      <a href="#formules" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-or-200 hover:underline">Recharger <ArrowRight className="h-4 w-4" aria-hidden /></a>
+      <p className="mt-4 flex items-center gap-2 border-t border-creme/15 pt-3 text-xs text-creme/80">
+        <span className={`h-2 w-2 rounded-full ${machine ? 'bg-teal-300' : demarrage ? 'bg-or-300' : 'bg-brique-300'}`} aria-hidden />
+        {machine ? 'Machine des voix en marche' : demarrage ? 'La machine démarre' : 'Machine des voix à l’arrêt'}
+      </p>
+    </div>
+  );
+}
+
+function Vide({ titre, texte, action, onAction }) {
+  return (
+    <section className="rounded-[1.75rem] bg-paper p-6 shadow-soft ring-1 ring-nuit-900/5 sm:p-8">
+      <h2 className="font-display text-2xl font-bold text-nuit-900">{titre}</h2>
+      <p className="mt-2 max-w-prose text-nuit-700">{texte}</p>
+      <button type="button" onClick={onAction} className={`${bouton} mt-5 bg-nuit-900 text-creme hover:bg-nuit-800`}>{action}</button>
+    </section>
+  );
+}
+
+const nomLangueCourt = (l) => LANGUES.find(([v]) => v === l)?.[1] || l;
+function minutes(s) {
+  const n = Math.round(Number(s) || 0);
+  if (n < 60) return `${n} s`;
+  const m = Math.floor(n / 60);
+  const r = n % 60;
+  return r && m < 10 ? `${m} min ${r} s` : `${m} min`;
+}
+const jourCourt = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
+function Tuile({ titre, valeur, detail, Icone }) {
+  return (
+    <div className="rounded-3xl bg-paper p-4 shadow-soft ring-1 ring-nuit-900/5 sm:p-5">
+      <p className="flex items-center gap-2 text-sm font-bold text-ardoise"><Icone className="h-4 w-4 text-teal-600" aria-hidden /> {titre}</p>
+      <p className="mt-2 font-display text-2xl font-bold text-nuit-900 sm:text-3xl">{valeur}</p>
+      {detail && <p className="mt-1 text-sm text-ardoise">{detail}</p>}
+    </div>
+  );
+}
+
+function Apercu({ etat, aller, clones, jetonFrais, charger }) {
+  const st = etat.stats;
+  const recentes = etat.generations.slice(0, 4);
+  const sur30 = st ? st.jours.reduce((n, j) => n + j.voix, 0) : 0;
+  return (
+    <>
+      <div>
+        <h2 className="font-display text-2xl font-bold text-nuit-900">Vue d’ensemble</h2>
+        <p className="mt-1 text-nuit-700">Votre solde, ce que vous avez produit, et vos dernières voix.</p>
+      </div>
+      <Solde compte={etat.compte} />
+      {st && (
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+          <Tuile titre="Voix fabriquées" valeur={nombre(st.voix)} detail={st.enPreparation ? `${st.enPreparation} en préparation` : st.echecs ? `${st.echecs} échec${st.echecs > 1 ? 's' : ''}, caractères rendus` : 'depuis le début'} Icone={ListMusic} />
+          <Tuile titre="Durée de voix" valeur={minutes(st.secondes)} detail="écoutable et téléchargeable" Icone={Play} />
+          <Tuile titre="Caractères dits" valeur={nombre(st.caracteres)} detail={`dans ${st.parLangue.length} langue${st.parLangue.length > 1 ? 's' : ''}`} Icone={PenLine} />
+          <Tuile titre="Transcriptions" valeur={nombre(st.transcriptions)} detail={st.secondesTranscrites ? `${minutes(st.secondesTranscrites)} d’audio` : 'de la voix au texte'} Icone={AudioLines} />
+        </div>
+      )}
+      {st && (
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <section className="rounded-[1.75rem] bg-paper p-6 shadow-soft ring-1 ring-nuit-900/5" aria-labelledby="titre-30-jours">
+            <h3 id="titre-30-jours" className="font-display text-lg font-bold text-nuit-900">Vos voix sur 30 jours</h3>
+            <p className="text-sm text-ardoise">{sur30 ? `${nombre(sur30)} voix ce mois-ci` : 'Aucune voix ces 30 derniers jours'}</p>
+            <BarresJours jours={st.jours} />
+          </section>
+          <section className="rounded-[1.75rem] bg-paper p-6 shadow-soft ring-1 ring-nuit-900/5" aria-labelledby="titre-par-langue">
+            <h3 id="titre-par-langue" className="font-display text-lg font-bold text-nuit-900">Par langue</h3>
+            <p className="text-sm text-ardoise">Voix prêtes, depuis le début</p>
+            <ParLangue langues={st.parLangue} />
+          </section>
+        </div>
+      )}
+      <section className="rounded-[1.75rem] bg-paper p-6 shadow-soft ring-1 ring-nuit-900/5" aria-labelledby="titre-recentes">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 id="titre-recentes" className="font-display text-lg font-bold text-nuit-900">Dernières voix</h3>
+          {recentes.length > 0 && <a href="#voix" className="inline-flex items-center gap-1 text-sm font-bold text-teal-700 hover:underline">Toutes vos voix <ArrowRight className="h-4 w-4" aria-hidden /></a>}
+        </div>
+        {recentes.length ? (
+          <ul className="mt-4 space-y-3">
+            {recentes.map((g) => <li key={g.id}><Ligne g={g} clones={clones} jetonFrais={jetonFrais} machine={etat.machine !== false} demarrage={etat.machine === false && !!etat.veilleur} apres={charger} compact /></li>)}
+          </ul>
+        ) : <p className="mt-2 text-nuit-700">Vos voix apparaîtront ici.</p>}
+      </section>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {[['creer', 'Créer une voix', 'Écrire ou traduire, puis faire dire', Mic], ['document', 'Traduire un document', 'Un fichier entier, dans une langue', FileText], ['transcrire', 'Transcrire', 'Un enregistrement devient du texte', AudioLines]].map(([k, t, d, I]) => (
+          <button key={k} type="button" onClick={() => aller(k)} className="flex items-start gap-3 rounded-3xl bg-teal-50 p-5 text-left transition hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200 motion-reduce:transition-none">
+            <I className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden />
+            <span><span className="block font-bold text-nuit-900">{t}</span><span className="block text-sm text-nuit-700">{d}</span></span>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Une serie, une teinte : des barres fines, un survol qui dit le jour, et les chiffres en tableau. */
+function BarresJours({ jours }) {
+  const [vise, setVise] = useState(null);
+  const max = Math.max(...jours.map((j) => j.voix), 0);
+  const pas = max <= 4 ? 1 : max <= 10 ? 2 : max <= 25 ? 5 : Math.ceil(max / 40) * 10;
+  const haut = Math.max(pas * Math.ceil(max / pas), pas * 2);
+  const graduations = [0, haut / 2, haut];
+  const j = vise === null ? null : jours[vise];
+  return (
+    <figure className="mt-4">
+      <div className="flex gap-2">
+        <div className="relative h-44 w-6 shrink-0 text-right text-xs text-ardoise" aria-hidden>
+          {graduations.map((g) => <span key={g} className="absolute right-0 -translate-y-1/2" style={{ top: `${100 - (g / haut) * 100}%` }}>{Number.isInteger(g) ? g : ''}</span>)}
+        </div>
+        <div className="relative h-44 flex-1" onMouseLeave={() => setVise(null)}>
+          {graduations.map((g) => <div key={g} className="absolute inset-x-0 border-t border-nuit-900/10" style={{ top: `${100 - (g / haut) * 100}%` }} aria-hidden />)}
+          <div className="absolute inset-0 flex items-end gap-[2px]">
+            {jours.map((d, k) => (
+              <div key={d.jour} tabIndex={0} role="img" aria-label={`${jourCourt(d.jour)} : ${d.voix} voix${d.secondes ? `, ${minutes(d.secondes)}` : ''}`}
+                onMouseEnter={() => setVise(k)} onFocus={() => setVise(k)} onBlur={() => setVise(null)}
+                className="group flex h-full flex-1 items-end focus-visible:outline-none">
+                <div className={`w-full rounded-t-[4px] ${vise === k ? 'bg-teal-800' : 'bg-teal-600'} group-focus-visible:ring-2 group-focus-visible:ring-or-300`} style={{ height: d.voix ? `${(d.voix / haut) * 100}%` : 0 }} />
+              </div>
+            ))}
+          </div>
+          {j && (
+            <div className="pointer-events-none absolute -top-2 z-10 -translate-y-full whitespace-nowrap rounded-xl bg-nuit-900 px-3 py-2 text-xs text-creme shadow-card" style={{ left: `${((vise + 0.5) / jours.length) * 100}%`, transform: `translate(${vise > jours.length * 0.7 ? '-100%' : vise < jours.length * 0.3 ? '0' : '-50%'}, -100%)` }}>
+              <span className="font-bold">{jourCourt(j.jour)}</span> · {j.voix} voix{j.secondes ? ` · ${minutes(j.secondes)}` : ''}
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="ml-8 mt-2 flex justify-between text-xs text-ardoise" aria-hidden>
+        <span>{jourCourt(jours[0].jour)}</span><span>{jourCourt(jours[Math.floor(jours.length / 2)].jour)}</span><span>Aujourd’hui</span>
+      </div>
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer font-bold text-teal-700">Voir les chiffres</summary>
+        <table className="mt-2 w-full text-left">
+          <thead><tr className="text-ardoise"><th className="py-1 font-bold">Jour</th><th className="py-1 text-right font-bold">Voix</th><th className="py-1 text-right font-bold">Durée</th></tr></thead>
+          <tbody>{jours.filter((d) => d.voix).reverse().map((d) => <tr key={d.jour} className="border-t border-nuit-900/10"><td className="py-1">{jourCourt(d.jour)}</td><td className="py-1 text-right">{d.voix}</td><td className="py-1 text-right">{minutes(d.secondes)}</td></tr>)}</tbody>
+        </table>
+      </details>
+    </figure>
+  );
+}
+
+function ParLangue({ langues }) {
+  if (!langues.length) return <p className="mt-4 text-nuit-700">Rien encore.</p>;
+  const max = Math.max(...langues.map((l) => l.voix));
+  return (
+    <ul className="mt-4 space-y-4">
+      {langues.map((l) => (
+        <li key={l.langue}>
+          <div className="flex items-baseline justify-between gap-2 text-sm">
+            <span className="font-bold text-nuit-900">{nomLangueCourt(l.langue)}</span>
+            <span className="text-ardoise">{nombre(l.voix)} voix · {minutes(l.secondes)}</span>
+          </div>
+          <div className="mt-1 h-2.5 rounded-full bg-nuit-50" aria-hidden>
+            <div className="h-full rounded-full bg-teal-600" style={{ width: `${Math.max(3, (l.voix / max) * 100)}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -147,8 +400,8 @@ function Solde({ compte }) {
           <p className="mt-2 font-display text-4xl font-bold">{nombre(compte.essaiRestant ?? 0)} <span className="text-lg font-normal opacity-80">caractères d’essai</span></p>
           <p className="mt-2 text-creme/80">
             {(compte.essaiRestant ?? 0) > 0
-              ? <>Environ {nombre(Math.max(1, Math.round((compte.essaiRestant ?? 0) / 1000)))} min de voix, à utiliser comme vous voulez. Pour l’usage commercial, le clonage et plus de minutes, <a href="#formules-tts" className="font-bold text-or-200 underline">choisissez une formule</a>.</>
-              : <>Votre essai est terminé. Pour continuer, <a href="#formules-tts" className="font-bold text-or-200 underline">choisissez une formule</a> : à partir de 10 $ pour 30 jours.</>}
+              ? <>Environ {nombre(Math.max(1, Math.round((compte.essaiRestant ?? 0) / 1000)))} min de voix, à utiliser comme vous voulez. Pour l’usage commercial, le clonage et plus de minutes, <a href="#formules" className="font-bold text-or-200 underline">choisissez une formule</a>.</>
+              : <>Votre essai est terminé. Pour continuer, <a href="#formules" className="font-bold text-or-200 underline">choisissez une formule</a> : à partir de 10 $ pour 30 jours.</>}
           </p>
         </>
       )}
@@ -648,7 +901,7 @@ function EcrireDirect({ jetonFrais, compte, clones, apres }) {
       allerAuxVoix();
     } catch (err) {
       setMessage({ ok: false, texte: err.message });
-      if (err instanceof ApiError && err.code === 'SOLDE_INSUFFISANT') document.getElementById('formules-tts')?.scrollIntoView({ behavior: 'smooth' });
+      if (err instanceof ApiError && err.code === 'SOLDE_INSUFFISANT') window.location.hash = 'formules';
     } finally {
       setEnvoi(false);
     }
@@ -819,7 +1072,7 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
         } catch (e) {
           maj(l, { envoi: 'erreur', erreurEnvoi: e.message });
           if (e instanceof ApiError && e.code === 'SOLDE_INSUFFISANT') {
-            document.getElementById('formules-tts')?.scrollIntoView({ behavior: 'smooth' });
+            window.location.hash = 'formules';
             break;
           }
         }
@@ -863,7 +1116,7 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
           {cibles.length > 1 ? `, soit ${nombre(coutTraduction)} pour ${cibles.length} langues` : ''}, pris sur votre solde ({nombre(compte.disponible)}).
           {' '}Faire dire chaque version se compte ensuite à part, sur sa longueur. Le français gardé tel quel ne coûte rien à traduire.
         </p>
-        {coutTraduction > compte.disponible && <p className="mt-2 font-bold text-brique-600">Votre solde ne suffit pas pour toutes ces traductions. <a href="#formules-tts" className="underline">Ajouter des caractères</a></p>}
+        {coutTraduction > compte.disponible && <p className="mt-2 font-bold text-brique-600">Votre solde ne suffit pas pour toutes ces traductions. <a href="#formules" className="underline">Ajouter des caractères</a></p>}
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -923,7 +1176,7 @@ function EcrireTraduire({ jetonFrais, compte, clones, apres }) {
 
                 {c.statut === 'erreur' && (
                   <div role="alert" className="rounded-2xl bg-brique-50 p-3 text-sm text-brique-600">
-                    <p>{c.erreur?.texte}{c.erreur?.solde && <> <a href="#formules-tts" className="font-bold underline">Voir les formules</a></>}</p>
+                    <p>{c.erreur?.texte}{c.erreur?.solde && <> <a href="#formules" className="font-bold underline">Voir les formules</a></>}</p>
                     <button type="button" onClick={() => reessayer(l)} className="mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-paper px-3 font-bold text-nuit-900 hover:bg-or-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-or-200">
                       <RotateCcw className="h-4 w-4" aria-hidden /> Réessayer
                     </button>
@@ -1017,7 +1270,7 @@ const rang = (p) => (p === 1 ? '1re' : `${p}e`);
 
 /** Apres « Générer » : on descend doucement jusqu'aux voix, une fois la liste a jour. */
 function allerAuxVoix() {
-  requestAnimationFrame(() => document.getElementById('titre-historique')?.scrollIntoView({ behavior: reduitMouvement() ? 'auto' : 'smooth', block: 'start' }));
+  requestAnimationFrame(() => { window.location.hash = 'voix'; });
 }
 
 // Lucas, 01/01/2027 : « les voix qui sont rendues, c'est en désordre, une personne peut se
@@ -1684,7 +1937,7 @@ function MaVoix({ clones, max, jetonFrais, apres }) {
         )}
 
         {max === 0 ? (
-          <p className="rounded-2xl bg-or-50 p-4 text-sm text-nuit-800">Le clonage de voix est réservé aux formules Créateur (3 voix) et Pro (10 voix). <a href="#formules-tts" className="font-bold underline">Voir les formules</a></p>
+          <p className="rounded-2xl bg-or-50 p-4 text-sm text-nuit-800">Le clonage de voix est réservé aux formules Créateur (3 voix) et Pro (10 voix). <a href="#formules" className="font-bold underline">Voir les formules</a></p>
         ) : actives >= max ? (
           <p className="text-sm text-nuit-700">Votre formule permet {max} voix clonée{max > 1 ? 's' : ''}. Supprimez-en une, ou passez à une formule supérieure pour en ajouter.</p>
         ) : !phrase ? (
