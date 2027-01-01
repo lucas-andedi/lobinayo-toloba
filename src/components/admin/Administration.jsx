@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  AudioLines, BarChart3, BookOpenText, ClipboardList, Flag, Gauge, Headphones, KeyRound, Languages, LogIn, Menu, Mic, Settings, Telescope, UserCog, Users, X,
+  AudioLines, BarChart3, BookOpenText, ClipboardList, Flag, Gauge, Headphones, KeyRound, Languages, LogIn, Mail, Menu, Mic, Settings, Telescope, UserCog, Users, X,
 } from 'lucide-react';
 
 import { useAuth } from '@/lib/auth-context';
@@ -22,6 +22,7 @@ import Voix from './sections/Voix';
 import Enregistrements from './sections/Enregistrements';
 import Participants from './sections/Participants';
 import Candidatures from './sections/Candidatures';
+import Messages from './sections/Messages';
 import Invitations from './sections/Invitations';
 import Utilisateurs from './sections/Utilisateurs';
 import Contenus from './sections/Contenus';
@@ -34,6 +35,7 @@ import Observatoire from './sections/Observatoire';
 export const ONGLETS = [
   { cle: 'tableau', nom: 'Tableau de bord', icone: Gauge, Composant: TableauDeBord, groupe: 'Pilotage' },
   { cle: 'observatoire', nom: 'Observatoire', icone: Telescope, Composant: Observatoire, groupe: 'Pilotage', sousTitre: 'Toute l’utilisation de Toloba, pour décider, améliorer, rendre compte aux partenaires et nourrir la recherche.' },
+  { cle: 'messages', nom: 'Messages', icone: Mail, Composant: Messages, compteur: 'messagesNouveaux', groupe: 'Pilotage', sousTitre: 'Les messages du formulaire « Nous écrire ». Chacun arrive aussi par e-mail.' },
   { cle: 'stats', nom: 'Audience', icone: BarChart3, Composant: Statistiques, groupe: 'Pilotage' },
   { cle: 'tts', nom: 'Toloba TTS', icone: Mic, Composant: VoixSynthese, groupe: 'Produits' },
   { cle: 'traductions', nom: 'Traductions', icone: Languages, Composant: Traductions, groupe: 'Produits' },

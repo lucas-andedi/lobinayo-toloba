@@ -297,7 +297,7 @@ export default function PageAPropos() {
                 <h3 className="text-2xl">Fondations, bailleurs, institutions, entreprises</h3>
                 <p className="mt-3 leading-relaxed">Subvention, temps de calcul, partenariat de terrain ou intégration dans vos services : écrivez-nous, nous répondons à chaque demande.</p>
                 <a href={CONTACT_SOUTIEN} className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-nuit-900 px-6 font-bold text-creme hover:bg-nuit-800">
-                  <Mail className="h-4 w-4" aria-hidden /> contact@idolo.com
+                  <Mail className="h-4 w-4" aria-hidden /> Nous écrire
                 </a>
               </div>
               <div className="rounded-[1.5rem] bg-creme/5 p-6 ring-1 ring-creme/10 sm:p-8">

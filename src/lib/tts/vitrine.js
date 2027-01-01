@@ -191,5 +191,4 @@ export const FORMULES_VITRINE = [
 ];
 
 /** Le service commercial : un simple courriel. */
-export const CONTACT_COMMERCIAL = 'mailto:contact@idolo.com?subject=' + encodeURIComponent('Toloba TTS : offre Entreprise')
-  + '&body=' + encodeURIComponent('Bonjour,\n\nNous souhaitons en savoir plus sur l’offre Entreprise de Toloba TTS.\n\nOrganisation :\nUsage prévu (serveur vocal, chatbot, campagne...) :\nLangues :\nVolume estimé par mois :\nTéléphone :\n\nMerci.');
+export const CONTACT_COMMERCIAL = '/contact?sujet=entreprise';

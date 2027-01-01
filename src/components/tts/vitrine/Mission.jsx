@@ -51,8 +51,7 @@ const ACQUIS = [
   'Une équipe à Kinshasa, Idolo Technologies, qui vit dans ces langues tous les jours.',
 ];
 
-export const CONTACT_SOUTIEN = 'mailto:contact@idolo.com?subject=' + encodeURIComponent('Subvention ou partenariat pour Toloba')
-  + '&body=' + encodeURIComponent('Bonjour,\n\nNous aimerions soutenir Toloba.\n\nOrganisation :\nType de soutien (subvention, calcul, partenariat) :\nLangues concernées :\nTéléphone :\n\nMerci.');
+export const CONTACT_SOUTIEN = '/contact?sujet=partenariat';
 
 export function Mission() {
   return (
@@ -112,7 +111,7 @@ export function Mission() {
                 Chaque soutien est suivi : nous rendons compte des heures enregistrées, des locuteurs recrutés, et des scores de chaque nouvelle version.
               </p>
               <a href={CONTACT_SOUTIEN} className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-or-400 px-6 font-bold text-nuit-900 hover:bg-or-300">
-                <Mail className="h-4 w-4" aria-hidden /> Proposer une subvention : contact@idolo.com
+                <Mail className="h-4 w-4" aria-hidden /> Proposer une subvention
               </a>
               <a href="/a-propos" className="mt-4 block text-sm font-semibold text-or-300 underline-offset-4 hover:underline">Toloba en détail : notre histoire, nos chiffres, la suite</a>
             </div>

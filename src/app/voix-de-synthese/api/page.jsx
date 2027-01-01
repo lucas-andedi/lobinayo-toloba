@@ -142,7 +142,7 @@ export default function PageApiToloba() {
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/voix-de-synthese/studio#api" className="inline-flex min-h-[44px] items-center rounded-full bg-nuit-900 px-5 font-semibold text-creme hover:bg-nuit-800">Obtenir une clé</Link>
           <a href="/docs/toloba-api.md" download className="inline-flex min-h-[44px] items-center rounded-full bg-nuit-50 px-5 font-semibold text-nuit-900 hover:bg-nuit-100">Télécharger en Markdown</a>
-          <a href="mailto:contact@idolo.com" className="inline-flex min-h-[44px] items-center rounded-full bg-nuit-50 px-5 font-semibold text-nuit-900 hover:bg-nuit-100">Nous écrire</a>
+          <a href="/contact?sujet=entreprise" className="inline-flex min-h-[44px] items-center rounded-full bg-nuit-50 px-5 font-semibold text-nuit-900 hover:bg-nuit-100">Nous écrire</a>
         </div>
       </div>
 
