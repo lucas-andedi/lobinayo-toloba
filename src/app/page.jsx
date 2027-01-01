@@ -44,7 +44,7 @@ const QUESTIONS = [
   ['Les voix sont-elles de vraies voix ?', 'Ce sont des voix de synthèse, créées par notre modèle, entraîné sur des heures de parole dans chacune des quatre langues nationales ; elles parlent aussi français. Aucune n’imite une personne réelle, sauf la vôtre si vous la clonez.'],
   ['Combien de temps d’audio représente un abonnement ?', 'Comptez environ 1 000 caractères pour une minute de parole. Créateur donne donc une trentaine de minutes par mois, Pro environ trois heures. Une recharge de 10 $ ajoute 20 000 caractères, une vingtaine de minutes, quand le mois est chargé.'],
   ['Que contient l’essai gratuit ?', '2 000 caractères, environ deux minutes de voix, à répartir comme vous voulez, dans les langues, les voix et les émotions de votre choix. Ensuite, il faut passer à une formule payante.'],
-  ['Comment se passe le paiement ?', 'En dollars, par mobile money (M-Pesa, Orange Money, Airtel Money) ou par carte, sans engagement : chaque achat vaut 30 jours, et rien n’est prélevé ensuite.'],
+  ['Comment se passe le paiement ?', 'En dollars, par mobile money (M-Pesa, Orange Money, Airtel Money) ou par carte, sans engagement : chaque achat vaut 30 jours, et rien n’est prélevé ensuite. Des frais de transaction de 10 % s’ajoutent au prix affiché.'],
   ['Qui peut utiliser ma voix clonée ?', 'Vous seul. Elle est rattachée à votre compte, n’apparaît nulle part ailleurs, et vous pouvez la supprimer d’un clic : l’enregistrement d’origine est effacé avec elle.'],
   ['Puis-je utiliser les audios dans une publicité ou un serveur vocal ?', 'Oui, avec une formule payante : l’usage commercial est compris. L’essai sert à juger la qualité.'],
   ['Mon chatbot peut-il répondre en lingala ou en tshiluba ?', 'Oui, avec la formule Pro. L’API traduit le message de votre client, votre assistant répond, et la réponse repart dans sa langue, en texte et, si vous le voulez, en voix. Chaque caractère traduit ou écrit compte comme un caractère dit ; vos consignes et l’historique comptent pour un dixième.'],
@@ -233,7 +233,7 @@ export default function AccueilTts() {
         <section id="tarifs" className="scroll-mt-20 bg-paper py-16" aria-labelledby="titre-tarifs">
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
             <Titre sur="Tarifs" id="titre-tarifs" centre>Payez ce que vous faites parler</Titre>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-nuit-700">Sans engagement : chaque formule vaut 30 jours. Mobile money ou carte.</p>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-nuit-700">Sans engagement : chaque formule vaut 30 jours. Mobile money ou carte, 10 % de frais de transaction en plus.</p>
 
             <ul className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3 md:items-stretch">
               {FORMULES_VITRINE.filter((f) => !f.entreprise).map((f) => (

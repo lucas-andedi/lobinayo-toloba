@@ -1628,7 +1628,7 @@ function Formules({ offres, compte, jetonFrais, apres }) {
         body: {
           formuleId: formule, methode,
           ...(formule === 'sur-mesure' ? { montant: Number(montantLibre) } : {}),
-          ...(methode === 'MOBILE_MONEY' ? { telephone } : {}),
+          ...(telephone.trim() ? { telephone } : {}),
           demandeId: demandeId.current,
         },
       });
@@ -1732,11 +1732,35 @@ function Formules({ offres, compte, jetonFrais, apres }) {
               <span className="mt-1 block font-normal text-nuit-700">Vous recevrez une demande de confirmation sur ce téléphone.</span>
             </label>
           ) : (
-            <p className="text-sm text-nuit-700">La page de paiement s’ouvre dans un nouvel onglet. Après le paiement, revenez ici : le prestataire ne vous y renvoie pas automatiquement.</p>
+            <>
+              <label className="block text-sm font-bold text-nuit-900">Votre numéro de téléphone
+                <input type="tel" inputMode="tel" value={telephone} onChange={(e) => setTelephone(e.target.value)} placeholder="+243 81 234 5678" className={`${champ} mt-1`} required />
+                <span className="mt-1 block font-normal text-nuit-700">La banque le demande pour la facturation. Aucun message ne vous sera envoyé.</span>
+              </label>
+              <p className="text-sm text-nuit-700">La page de paiement s’ouvre dans un nouvel onglet. Après le paiement, revenez ici : le prestataire ne vous y renvoie pas automatiquement.</p>
+            </>
           )}
-          <button type="submit" disabled={envoi} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
-            {envoi && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />} Payer {choisie.prix} $
-          </button>
+          {(() => {
+            // Lucas, 01/01/2027 : 10 % de frais de transaction, ajoutés au prix (le serveur refait le calcul).
+            const taux = offres.fraisTransaction ?? 0;
+            const frais = Math.round(choisie.prix * taux * 100) / 100;
+            const total = Math.round((choisie.prix + frais) * 100) / 100;
+            const f2 = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ','));
+            return (
+              <>
+                {taux > 0 && (
+                  <dl className="grid max-w-sm grid-cols-[1fr_auto] gap-x-6 gap-y-1 text-sm text-nuit-800">
+                    <dt>{choisie.libelle || 'Crédits sur mesure'}</dt><dd className="text-right tabular-nums">{f2(choisie.prix)} $</dd>
+                    <dt>Frais de transaction ({Math.round(taux * 100)} %)</dt><dd className="text-right tabular-nums">{f2(frais)} $</dd>
+                    <dt className="border-t border-nuit-900/10 pt-1 font-bold text-nuit-900">Total à payer</dt><dd className="border-t border-nuit-900/10 pt-1 text-right font-bold tabular-nums text-nuit-900">{f2(total)} $</dd>
+                  </dl>
+                )}
+                <button type="submit" disabled={envoi} className={`${bouton} bg-brique-600 text-creme hover:bg-brique-500`}>
+                  {envoi && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />} Payer {f2(total)} $
+                </button>
+              </>
+            );
+          })()}
         </form>
       )}
 
