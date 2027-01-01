@@ -1470,6 +1470,8 @@ function Ligne({ g, clones, jetonFrais, machine, demarrage = false, apres, compa
   const [charge, setCharge] = useState(false);
   const [refaire, setRefaire] = useState(null); // null | 'envoi' | message d'erreur
   const [annonce, setAnnonce] = useState('');
+  const [toutLire, setToutLire] = useState(false);
+  const [copie, setCopie] = useState(false);
   const statutAvant = useRef(g.statut);
   useEffect(() => () => url && URL.revokeObjectURL(url), [url]);
 
@@ -1536,7 +1538,14 @@ function Ligne({ g, clones, jetonFrais, machine, demarrage = false, apres, compa
             <span className="text-nuit-700"> · {g.duree ? `${g.duree.toFixed(1)} s` : `${nombre(g.caracteres)} car.`}</span>
             {!compact && g.creeLe && <span className="text-nuit-700"> · {jourDe(g.creeLe).toLowerCase()} à {heureDe(g.creeLe)}</span>}
           </p>
-          <p className={`mt-1 text-nuit-700 ${compact ? 'line-clamp-1' : 'line-clamp-2'}`}>{g.texte}</p>
+          {/* Lucas, 01/01/2027 : pouvoir lire le texte en entier a cote de la voix. */}
+          <p className={`mt-1 whitespace-pre-wrap text-nuit-700 ${toutLire ? '' : compact ? 'line-clamp-1' : 'line-clamp-2'}`}>{g.texte}</p>
+          <div className="mt-1 flex flex-wrap gap-x-4 text-sm font-bold">
+            {(g.texte?.length || 0) > (compact ? 70 : 140) && (
+              <button type="button" onClick={() => setToutLire((v) => !v)} aria-expanded={toutLire} className="text-teal-700 hover:underline">{toutLire ? 'Réduire' : 'Lire le texte en entier'}</button>
+            )}
+            <button type="button" onClick={() => { navigator.clipboard?.writeText(g.texte || ''); setCopie(true); setTimeout(() => setCopie(false), 1500); }} className="text-teal-700 hover:underline">{copie ? 'Copié' : 'Copier le texte'}</button>
+          </div>
           {g.erreur && <p className="mt-1 text-sm text-brique-600">{g.statut === 'ECHOUEE' ? 'La fabrication a été interrompue. Vos caractères vous ont été rendus : vous pouvez la refaire.' : g.erreur}</p>}
           {typeof refaire === 'string' && refaire !== 'envoi' && <p className="mt-1 text-sm text-brique-600">{refaire}</p>}
         </div>
