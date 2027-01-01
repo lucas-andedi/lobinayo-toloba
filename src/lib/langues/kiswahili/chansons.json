@@ -228,6 +228,76 @@
         }
       ],
       "note": "Tout le marchandage du marché Virunga en une comptine : demander le prix, dire que c'est cher, faire baisser, conclure. Chante-la à deux, l'acheteuse et la vendeuse."
+    },
+    {
+      "cle": "frere-jacques-kiswahili",
+      "titre": "Kaka Juma (Frère Jacques)",
+      "genre": "celebre",
+      "melodie": "frere-jacques",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Ka·ka Ju·ma", "fr": "Frère Juma" },
+        { "paroles": "Ka·ka Ju·ma", "fr": "Frère Juma" },
+        { "paroles": "Wa·la·la?", "fr": "Tu dors ?" },
+        { "paroles": "Wa·la·la?", "fr": "Tu dors ?" },
+        { "paroles": "Ke·nge·le ya·li·a", "fr": "La cloche sonne" },
+        { "paroles": "Ke·nge·le ya·li·a", "fr": "La cloche sonne" },
+        { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" },
+        { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Frère Jacques ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "nyota-kiswahili",
+      "titre": "Mulika, nyota ndogo (Brille, petite étoile)",
+      "genre": "celebre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Mu·li·ka, nyo·ta ndo·go", "fr": "Brille, petite étoile" },
+        { "paroles": "Je, we ni na·ni kwe·li?", "fr": "Qui es-tu vraiment ?" },
+        { "paroles": "A·nga·ni ju·u sa·na", "fr": "Tout là-haut dans le ciel" },
+        { "paroles": "Ka·ma al·ma·si nzu·ri", "fr": "Comme un beau diamant" },
+        { "paroles": "Mu·li·ka, nyo·ta ndo·go", "fr": "Brille, petite étoile" },
+        { "paroles": "Je, we ni na·ni kwe·li?", "fr": "Qui es-tu vraiment ?" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Ah ! vous dirai-je, maman ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "mwezi-kiswahili",
+      "titre": "Kwa mwanga wa mwezi (Au clair de la lune)",
+      "genre": "celebre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Kwa mwa·nga wa mwe·zi", "fr": "Au clair de la lune" },
+        { "paroles": "Ra·fi·ki ya·ngu", "fr": "Mon ami" },
+        { "paroles": "U·ni·pe ka·la·mu", "fr": "Donne-moi une plume" },
+        { "paroles": "Kwa·ndi·ka ne·no", "fr": "Pour écrire un mot" },
+        { "paroles": "Ta·a i·me·zi·ma", "fr": "La lampe s’est éteinte" },
+        { "paroles": "Mo·to ha·ku·na", "fr": "Il n’y a plus de feu" },
+        { "paroles": "U·fu·ngu·e mla·ngo", "fr": "Ouvre-moi la porte" },
+        { "paroles": "Ta·fa·za·li·_", "fr": "S’il te plaît" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Au clair de la lune ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "daraja-kiswahili",
+      "titre": "Juu ya daraja (Sur le pont d’Avignon)",
+      "genre": "celebre",
+      "melodie": "sur-le-pont-d-avignon",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Ju·u ya da·ra·ja", "fr": "Sur le pont" },
+        { "paroles": "Tu·na·ce·za, tu·na·ce·za", "fr": "Nous dansons, nous dansons" },
+        { "paroles": "Ju·u ya da·ra·ja", "fr": "Sur le pont" },
+        { "paroles": "Tu·na·zu·ngu·ka wo·te", "fr": "Nous tournons tous en rond" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Sur le pont d'Avignon ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
     }
   ]
 }

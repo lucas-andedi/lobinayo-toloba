@@ -248,7 +248,7 @@ export function verifierAnnexes(conv, chants, melodies) {
   if (chants) {
     for (const [i, ch] of (chants.chansons ?? []).entries()) {
       const ou = `chanson ${ch.cle ?? i}`;
-      if (!texte(ch.titre) || !['apprendre', 'traditionnelle'].includes(ch.genre)) e(`${ou} : titre et genre (apprendre | traditionnelle) attendus`);
+      if (!texte(ch.titre) || !['apprendre', 'traditionnelle', 'celebre'].includes(ch.genre)) e(`${ou} : titre et genre (apprendre | traditionnelle | celebre) attendus`);
       const m = melodies.find((x) => x.cle === ch.melodie);
       if (!m) { e(`${ou} : air « ${ch.melodie} » inconnu`); continue; }
       const vers = ch.vers ?? [];

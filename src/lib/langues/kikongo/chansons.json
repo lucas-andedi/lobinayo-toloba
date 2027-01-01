@@ -102,6 +102,76 @@
         { "paroles": "Ma·to·ndo, ma·ma!", "fr": "Merci, maman !" }
       ],
       "note": "La conversation de Nzuzi et de sa maman, en chanson : avoir faim (ke wa nzala), demander ce qui cuit, dire ce qu'on veut boire. Un enfant chante les vers 1, 2, 3, 6 et 8 ; un autre fait la maman."
+    },
+    {
+      "cle": "frere-jacques-kikongo",
+      "titre": "Mpangi Jaki (Frère Jacques)",
+      "genre": "celebre",
+      "melodie": "frere-jacques",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Mpa·ngi Ja·ki", "fr": "Frère Jacky" },
+        { "paroles": "Mpa·ngi Ja·ki", "fr": "Frère Jacky" },
+        { "paroles": "Ke la·la?", "fr": "Tu dors ?" },
+        { "paroles": "Ke la·la?", "fr": "Tu dors ?" },
+        { "paroles": "Te·la·ma, te·la·ma", "fr": "Lève-toi, lève-toi" },
+        { "paroles": "Te·la·ma, te·la·ma", "fr": "Lève-toi, lève-toi" },
+        { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" },
+        { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Frère Jacques ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "mbwetete-kikongo",
+      "titre": "Mwinda, mbwetete (Brille, petite étoile)",
+      "genre": "celebre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Mwi·nda, mwi·nda, mbwe·te·te", "fr": "Lumière, lumière, étoile" },
+        { "paroles": "Nge ke·le na·ni, mpa·ngi?", "fr": "Qui es-tu donc, ma sœur ?" },
+        { "paroles": "Zu·lu mpe·nza ya nto·to", "fr": "Tout en haut, au-dessus de la terre" },
+        { "paroles": "Bo·nso dia·ma na zu·lu", "fr": "Comme un diamant dans le ciel" },
+        { "paroles": "Mwi·nda, mwi·nda, mbwe·te·te", "fr": "Lumière, lumière, étoile" },
+        { "paroles": "Nge ke·le na·ni, mpa·ngi?", "fr": "Qui es-tu donc, ma sœur ?" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Ah ! vous dirai-je, maman ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "ngonda-kikongo",
+      "titre": "Na mwinda ya ngonda (Au clair de la lune)",
+      "genre": "celebre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Na mwi·nda ya ngo·nda", "fr": "Au clair de la lune" },
+        { "paroles": "Ndu·ku na mo·no", "fr": "Mon ami" },
+        { "paroles": "Pe·sa mo·no plu·me", "fr": "Donne-moi une plume" },
+        { "paroles": "Mo·no so·ni·ka", "fr": "Que j’écrive" },
+        { "paroles": "Mwi·nda me fwa, mpa·ngi", "fr": "La lampe est morte, mon ami" },
+        { "paroles": "Ti·ya me ma·na", "fr": "Le feu est fini" },
+        { "paroles": "Zi·bu·la, zi·bu·la", "fr": "Ouvre, ouvre" },
+        { "paroles": "Mo·no ke lo·mba", "fr": "Je t’en prie" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Au clair de la lune ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "kiamvu-kikongo",
+      "titre": "Na zulu ya kiamvu (Sur le pont d’Avignon)",
+      "genre": "celebre",
+      "melodie": "sur-le-pont-d-avignon",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Na zu·lu ya kia·mvu", "fr": "Sur le pont" },
+        { "paroles": "Be·to ke ki·na, ke ki·na", "fr": "Nous dansons, nous dansons" },
+        { "paroles": "Na zu·lu ya kia·mvu", "fr": "Sur le pont" },
+        { "paroles": "Be·to yo·nso ke ki·na", "fr": "Nous dansons tous" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Sur le pont d'Avignon ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
     }
   ]
 }

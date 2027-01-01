@@ -132,6 +132,76 @@
         { "paroles": "mur _ ya nda·ko", "fr": "contre le mur de la maison" }
       ],
       "note": "Une berceuse : le bébé pleure, on le console en faisant mine de chercher le coupable… et c'était peut-être juste le mur. « Nga » et « pe » sont les formes de Kinshasa pour « ngai » et « mpe »."
+    },
+    {
+      "cle": "frere-jacques-lingala",
+      "titre": "Ndeko Jaki (Frère Jacques)",
+      "genre": "celebre",
+      "melodie": "frere-jacques",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Nde·ko Ja·ki", "fr": "Frère Jacky" },
+        { "paroles": "Nde·ko Ja·ki", "fr": "Frère Jacky" },
+        { "paroles": "O·la·li?", "fr": "Tu dors ?" },
+        { "paroles": "O·la·li?", "fr": "Tu dors ?" },
+        { "paroles": "Ngo·nga e·ko·be·ta", "fr": "La cloche va sonner" },
+        { "paroles": "Ngo·nga e·ko·be·ta", "fr": "La cloche va sonner" },
+        { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" },
+        { "paroles": "Ding, dang, dong", "fr": "Ding, dang, dong" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Frère Jacques ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "monzoto-lingala",
+      "titre": "Ngenga, monzoto (Brille, petite étoile)",
+      "genre": "celebre",
+      "melodie": "ah-vous-dirai-je-maman",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Nge·nga, nge·nga, mo·nzo·to", "fr": "Brille, brille, étoile" },
+        { "paroles": "Na·mi·tu·na: yo na·ni?", "fr": "Je me demande : qui es-tu ?" },
+        { "paroles": "Li·ko·lo ya mo·ki·li", "fr": "Tout là-haut, au-dessus de la terre" },
+        { "paroles": "O·nge·ngi na li·ko·lo", "fr": "Tu brilles dans le ciel" },
+        { "paroles": "Nge·nga, nge·nga, mo·nzo·to", "fr": "Brille, brille, étoile" },
+        { "paroles": "Na·mi·tu·na: yo na·ni?", "fr": "Je me demande : qui es-tu ?" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Ah ! vous dirai-je, maman ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "sanza-lingala",
+      "titre": "Na mwinda ya sanza (Au clair de la lune)",
+      "genre": "celebre",
+      "melodie": "au-clair-de-la-lune",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Na mwi·nda ya sa·nza", "fr": "Au clair de la lune" },
+        { "paroles": "Mo·ni·nga na ngai", "fr": "Mon ami" },
+        { "paroles": "De·fa ngai lo·sa·la", "fr": "Prête-moi une plume" },
+        { "paroles": "Po na·ko·ma yo", "fr": "Pour t’écrire" },
+        { "paroles": "Mwi·nda e·zi·mi·_", "fr": "Ma lampe s’est éteinte" },
+        { "paroles": "Mo·to e·si·li", "fr": "Il n’y a plus de feu" },
+        { "paroles": "Fu·ngo·la e·ku·ke", "fr": "Ouvre la porte" },
+        { "paroles": "Na·bo·nde·li yo", "fr": "Je t’en prie" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Au clair de la lune ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
+    },
+    {
+      "cle": "pont-matadi-lingala",
+      "titre": "Na pont ya Matadi (Sur le pont d’Avignon)",
+      "genre": "celebre",
+      "melodie": "sur-le-pont-d-avignon",
+      "unite": null,
+      "aVerifier": true,
+      "vers": [
+        { "paroles": "Na pont ya Ma·ta·di", "fr": "Sur le pont de Matadi" },
+        { "paroles": "To·bi·na·ka, to·bi·na·ka", "fr": "On danse, on danse" },
+        { "paroles": "Na pont ya Ma·ta·di", "fr": "Sur le pont de Matadi" },
+        { "paroles": "Bi·so nyo·nso to·bi·na", "fr": "Nous dansons tous" }
+      ],
+      "note": "Traduction de Toloba, sur l’air de « Sur le pont d'Avignon ». Pour que chaque syllabe tombe sur une note, elle prend quelques libertés avec le texte français."
     }
   ]
 }

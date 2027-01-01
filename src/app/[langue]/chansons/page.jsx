@@ -21,7 +21,7 @@ export default function PageChansons({ params }) {
   const c = lireCours(params.langue);
   const ch = lireChansons(params.langue);
   if (!c || !ch.length) notFound();
-  const groupes = [['traditionnelle', 'Chants traditionnels'], ['apprendre', 'Chansons pour apprendre']];
+  const groupes = [['traditionnelle', 'Chants traditionnels'], ['apprendre', 'Chansons pour apprendre'], ['celebre', 'Chansons célèbres, traduites']];
   return (
     <main className="pb-10">
       <EnteteLangue cours={c} actif="chansons" titre="Apprendre en chantant" intro="Écoute l’air, suis les syllabes qui s’allument et chante avec. Une chanson se retient bien mieux qu’une liste de mots." />
