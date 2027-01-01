@@ -2,7 +2,7 @@
 
 Toloba fait parler, traduit, écrit et transcrit en **lingala, kiswahili, kikongo ya leta, tshiluba** et en **français**. Ce document décrit tout ce qu'il faut pour brancher Toloba sur votre application, votre serveur vocal, votre chatbot ou votre chaîne de production.
 
-Version du 1er janvier 2027. La version en ligne fait foi : <https://toloba.lobinayo.com/voix-de-synthese/api>.
+Version du 2 janvier 2027. La version en ligne fait foi : <https://toloba.lobinayo.com/voix-de-synthese/api>.
 
 ## 1. L'essentiel en une minute
 
@@ -13,7 +13,7 @@ Version du 1er janvier 2027. La version en ligne fait foi : <https://toloba.lobi
 | Authentification | `Authorization: Bearer tlb_...` (ou l'en-tête `X-API-Key: tlb_...`) |
 | Accès | formule **Pro** en cours, ou des crédits sur mesure d'au moins 50 $ |
 | Unité de facturation | le **caractère**, sur un seul solde pour la voix, la traduction, le chatbot et la transcription |
-| Fonctionnement des voix | asynchrone : vous demandez, vous suivez, vous téléchargez |
+| Fonctionnement des voix | asynchrone : vous demandez, puis un webhook vous prévient (ou vous suivez la demande), et vous téléchargez |
 
 Le plus petit appel utile :
 
@@ -77,6 +77,7 @@ Règles communes :
 | Documents | 60 par heure ; 6 Mo et 30 000 caractères par document |
 | Transcriptions | 60 par heure ; 10 minutes et 30 Mo par enregistrement |
 | Conservation des MP3 | 30 jours, puis le fichier est effacé |
+| Webhook | une adresse par compte ; réponse attendue en 10 secondes ; 7 tentatives sur environ 35 heures |
 
 Les limites horaires sont comptées par compte. Chaque réponse porte les en-têtes `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la remise à zéro) : lisez-les pour ralentir avant d'être refusé.
 
@@ -232,6 +233,8 @@ Le fichier MP3 (`audio/mpeg`). Ajoutez `?telecharger=1` pour recevoir un nom de 
 #### `GET /generations?limite=30`
 
 Vos dernières voix (30 par défaut, 100 au plus), les plus récentes d'abord, avec `machine` et `veilleur`.
+
+Plutôt que d'interroger ces routes en boucle, déclarez un webhook (7.9) : Toloba vous prévient dès que la voix est prête.
 
 ### 7.4 Préparer un texte (gratuit)
 
@@ -415,6 +418,150 @@ Utilisez `texteCorrige` quand il est présent, `texte` sinon. L'audio est effac�
 
 Efface une transcription terminée.
 
+### 7.9 Webhooks
+
+Donnez l'adresse de votre serveur : dès qu'une voix ou une transcription se termine, Toloba lui envoie un `POST` en JSON, signé. Vous n'avez plus à interroger l'API en boucle. Réservé à la formule Pro.
+
+#### Les événements
+
+| Événement | Quand | `data` contient |
+|---|---|---|
+| `generation.prete` | le MP3 est disponible | `generation`, avec le lien `audio` |
+| `generation.echouee` | la voix n'a pas pu être faite ; le solde a été rendu | `generation`, avec `erreur` |
+| `transcription.prete` | le texte est prêt, relecture comprise | `transcription`, avec `texte` et `texteCorrige` |
+| `transcription.echouee` | la transcription a échoué ; le solde a été rendu | `transcription`, avec `erreur` |
+| `test` | vous avez demandé un test | `message` |
+
+Tous les événements du compte sont envoyés, que la demande vienne de l'API ou du studio : le champ `generation.source` (`API` ou `STUDIO`) permet de trier.
+
+#### `PUT /webhook`
+
+```json
+{ "url": "https://votre-serveur.com/toloba/webhook" }
+```
+
+Réponse : `{ "data": { "url": "...", "secret": "whsec_..." } }`. Le **secret de signature** n'est rendu qu'à la première déclaration : gardez-le avec votre clé d'API. Changer l'adresse plus tard garde le même secret.
+
+L'adresse doit être en `https://` et publique. Les adresses internes (`localhost`, réseaux privés, adresses de service des hébergeurs) sont refusées, y compris quand un nom de domaine y mène.
+
+#### Les autres routes
+
+| Route | Rôle |
+|---|---|
+| `GET /webhook` | l'adresse, le début du secret, et les 20 derniers envois avec leur état |
+| `POST /webhook/secret` | un nouveau secret (rendu une fois) ; l'ancien cesse aussitôt de signer |
+| `POST /webhook/test` | envoie un événement `test` et rend le résultat de la tentative |
+| `POST /webhook/envois/{id}/rejouer` | renvoie un envoi abandonné |
+| `DELETE /webhook` | supprime le webhook ; les envois en attente sont annulés |
+
+Tout cela se règle aussi dans le studio, section **Accès API**.
+
+#### Ce que reçoit votre serveur
+
+En-têtes :
+
+| En-tête | Valeur |
+|---|---|
+| `Content-Type` | `application/json; charset=utf-8` |
+| `Toloba-Evenement` | l'événement, par exemple `generation.prete` |
+| `Toloba-Livraison` | l'identifiant de l'envoi, le même à chaque nouvelle tentative |
+| `Toloba-Tentative` | le numéro de la tentative, à partir de 1 |
+| `Toloba-Signature` | `t=<secondes unix>,v1=<signature hexadécimale>` |
+
+Corps :
+
+```json
+{
+  "id": "4f7c2a9e1b3d4c5e6f7a8b9c0",
+  "evenement": "generation.prete",
+  "creeLe": "2027-01-02T10:21:04.512Z",
+  "data": {
+    "generation": {
+      "id": "cmjx1q2w30001ab12cd34ef56",
+      "langue": "lingala",
+      "voix": "conteuse",
+      "emotion": "neutre",
+      "texte": "Mbote na bino. Boyei malamu.",
+      "caracteres": 28,
+      "statut": "PRETE",
+      "source": "API",
+      "duree": 2.4,
+      "erreur": null,
+      "creeLe": "2027-01-02T10:20:51.000Z",
+      "termineLe": "2027-01-02T10:21:04.000Z",
+      "audio": "https://api.lobinayo.com/api/tts/generations/cmjx1q2w30001ab12cd34ef56/audio"
+    }
+  }
+}
+```
+
+Le lien `audio` se télécharge **avec votre clé**, comme `GET /generations/{id}/audio`. Le webhook ne contient jamais le son lui-même.
+
+#### Répondre, et les nouvelles tentatives
+
+Répondez par un code **2xx en moins de 10 secondes**, puis faites le travail (télécharger le MP3, prévenir votre client) après avoir répondu. Toute autre réponse, une redirection ou un silence compte comme un échec. Toloba réessaie alors 1 minute, 5 minutes, 30 minutes, 2 heures, 8 heures et 24 heures plus tard. Après 7 tentatives, l'envoi est abandonné : vous pouvez le rejouer depuis le studio ou par l'API.
+
+Un même événement peut arriver deux fois, par exemple si votre réponse s'est perdue. Gardez les `Toloba-Livraison` déjà traités et ignorez les doublons. L'ordre d'arrivée n'est pas garanti.
+
+#### Vérifier la signature
+
+Calculez le HMAC-SHA256 de la chaîne `<t>.<corps brut>` avec votre secret, et comparez-le à `v1`. Utilisez le **corps brut**, tel que reçu, avant tout décodage JSON. Refusez un `t` vieux de plus de 5 minutes : un message intercepté ne pourra pas être rejoué plus tard.
+
+```js
+import crypto from 'node:crypto';
+import express from 'express';
+
+const SECRET = process.env.TOLOBA_WEBHOOK_SECRET;
+const deja = new Set(); // à remplacer par votre base de données
+
+function signatureValable(entete, corpsBrut) {
+  const m = /^t=(\d+),v1=([0-9a-f]{64})$/.exec(entete || '');
+  if (!m || Math.abs(Date.now() / 1000 - Number(m[1])) > 300) return false;
+  const attendu = crypto.createHmac('sha256', SECRET).update(`${m[1]}.${corpsBrut}`).digest('hex');
+  return crypto.timingSafeEqual(Buffer.from(m[2]), Buffer.from(attendu));
+}
+
+const app = express();
+app.post('/toloba/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+  const brut = req.body.toString('utf8');
+  if (!signatureValable(req.get('Toloba-Signature'), brut)) return res.sendStatus(401);
+  res.sendStatus(204); // répondre d'abord
+  const livraison = req.get('Toloba-Livraison');
+  if (deja.has(livraison)) return;
+  deja.add(livraison);
+  const e = JSON.parse(brut);
+  if (e.evenement === 'generation.prete') telechargerEtEnvoyer(e.data.generation); // votre code
+});
+```
+
+```python
+import hashlib, hmac, json, os, time
+from flask import Flask, request
+
+SECRET = os.environ["TOLOBA_WEBHOOK_SECRET"].encode()
+app = Flask(__name__)
+
+def signature_valable(entete, brut):
+    try:
+        parties = dict(p.split("=", 1) for p in (entete or "").split(","))
+        t, v1 = parties["t"], parties["v1"]
+    except (ValueError, KeyError):
+        return False
+    if abs(time.time() - int(t)) > 300:
+        return False
+    attendu = hmac.new(SECRET, f"{t}.".encode() + brut, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(v1, attendu)
+
+@app.post("/toloba/webhook")
+def webhook():
+    brut = request.get_data()  # le corps brut, avant tout décodage
+    if not signature_valable(request.headers.get("Toloba-Signature"), brut):
+        return "", 401
+    e = json.loads(brut)
+    # Mettez le travail en file (Celery, RQ...) et répondez tout de suite.
+    return "", 204
+```
+
 ## 8. Scénarios d'intégration
 
 Les exemples utilisent ces deux petites aides, à recopier une fois.
@@ -505,6 +652,8 @@ def faire_dire(texte, langue="lingala", voix="animatrice", emotion="enthousiasme
         raise RuntimeError(g["erreur"])
     return toloba(f"/generations/{g['id']}/audio", brut=True).content
 ```
+
+Avec un webhook (7.9), la boucle d'attente disparaît : envoyez la demande, gardez l'`id`, et téléchargez le MP3 quand l'événement `generation.prete` arrive avec cet `id`.
 
 Une voix de quelques phrases est prête en quelques secondes à une minute quand la machine est allumée. Si `machine` vaut `false` dans `GET /moi`, la machine démarre à la demande et la première voix peut prendre quelques minutes de plus : prévoyez un délai d'attente large (10 minutes) plutôt qu'un échec rapide.
 
@@ -726,7 +875,7 @@ claude mcp add toloba -e TOLOBA_API_KEY=tlb_VOTRE_CLE -- node /chemin/vers/tolob
 - **Écrivez pour l'oreille.** Nombres en lettres, sigles épelés comme on les dit, phrases courtes. Passez par `POST /corriger` pour les textes saisis à la main.
 - **Choisissez la voix selon l'usage** : `conseillere` pour un service client, `presentateur` pour l'information, `animatrice` pour la publicité, `conteuse` pour un récit.
 - **Gardez vos fichiers.** Les MP3 disparaissent après 30 jours ; un message fabriqué une fois n'a pas à être refait.
-- **Suivez sans marteler.** Interrogez une voix toutes les 3 à 30 secondes selon `attenteSecondes`, pas en boucle serrée.
+- **Préférez le webhook au suivi en boucle.** Sans webhook, interrogez une voix toutes les 3 à 30 secondes selon `attenteSecondes`, pas en boucle serrée.
 - **Faites relire ce qui sera diffusé.** La traduction automatique des langues nationales progresse, mais une affiche ou une campagne radio mérite un locuteur. La `confiance` vous dit où regarder.
 - **Respectez les personnes.** N'utilisez pas Toloba pour vous faire passer pour une banque, un opérateur, l'État ou une personne réelle, ni pour demander un code ou de l'argent. Les voix clonées ne servent qu'à la personne qui a prêté sa voix.
 
@@ -736,7 +885,7 @@ claude mcp add toloba -e TOLOBA_API_KEY=tlb_VOTRE_CLE -- node /chemin/vers/tolob
 
 **Y a-t-il un environnement de test ?** Non : utilisez l'essai dans le studio pour juger la qualité, puis de petits textes avec votre clé. Une demande refusée ou échouée ne coûte rien.
 
-**Toloba prévient-il quand une voix est prête (webhook) ?** Pas encore : suivez la demande par `GET /generations/{id}`. Écrivez-nous si un webhook vous est nécessaire.
+**Toloba prévient-il quand une voix est prête ?** Oui, par webhook (7.9) : un message signé arrive sur votre serveur dès qu'une voix ou une transcription est prête, ou a échoué.
 
 **Quelle langue pour le kikongo ?** Le kikongo ya leta (kituba), la langue nationale parlée au Kongo-Central, au Kwilu et au Kwango. L'identifiant est `kikongo`.
 

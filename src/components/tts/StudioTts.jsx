@@ -209,7 +209,7 @@ function Tableau({ etat, offres, jetonFrais, charger, enPreparation }) {
         {panneau('transcrire', <Transcrire jetonFrais={jetonFrais} compte={etat.compte} apres={charger} />)}
         {panneau('ma-voix', <MaVoix clones={clones} max={etat.compte.clonesMax ?? 0} jetonFrais={jetonFrais} apres={charger} />)}
         {panneau('formules', <Formules offres={offres} compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />)}
-        {etat.compte.api && panneau('api', <CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} />)}
+        {etat.compte.api && panneau('api', <div className="space-y-6"><CleApi compte={etat.compte} jetonFrais={jetonFrais} apres={charger} /><Webhook jetonFrais={jetonFrais} /></div>)}
       </div>
     </div>
   );
@@ -1822,6 +1822,108 @@ curl -o voix.mp3 ${API_PUBLIQUE}/api/tts/generations/IDENTIFIANT/audio -H "Autho
       </div>
       <pre className="mt-4 overflow-x-auto rounded-2xl bg-nuit-900 p-4 text-sm text-creme"><code>{exemple}</code></pre>
       {message && <p role="alert" className="mt-3 text-sm text-brique-600">{message}</p>}
+    </section>
+  );
+}
+
+// =====================================================================
+//  Webhook : être prévenu quand une voix ou une transcription se termine
+// =====================================================================
+
+const STATUTS_ENVOI = { LIVRE: 'Livré', EN_ATTENTE: 'Nouvel essai prévu', EN_COURS: 'Envoi…', ECHOUE: 'Abandonné' };
+const NOMS_EVENEMENTS = { 'generation.prete': 'Voix prête', 'generation.echouee': 'Voix échouée', 'transcription.prete': 'Transcription prête', 'transcription.echouee': 'Transcription échouée', test: 'Test' };
+
+function Webhook({ jetonFrais }) {
+  const [etat, setEtat] = useState(null);
+  const [url, setUrl] = useState('');
+  const [secret, setSecret] = useState(null);
+  const [message, setMessage] = useState(null);
+  const [envoi, setEnvoi] = useState(false);
+
+  const charger = useCallback(async () => {
+    try {
+      const r = await api('/tts/webhook', { token: await jetonFrais(), cache: 'no-store' });
+      setEtat(r.data);
+      setUrl((u) => u || r.data.url || '');
+    } catch (e) { setMessage({ ok: false, texte: e.message }); }
+  }, [jetonFrais]);
+  useEffect(() => { charger(); }, [charger]);
+
+  async function agir(fn) {
+    setEnvoi(true);
+    setMessage(null);
+    try { await fn(await jetonFrais()); } catch (e) { setMessage({ ok: false, texte: e.message }); }
+    setEnvoi(false);
+    charger();
+  }
+  const enregistrer = () => agir(async (token) => {
+    const r = await api('/tts/webhook', { method: 'PUT', token, body: { url: url.trim() } });
+    if (r.data.secret) setSecret(r.data.secret);
+    setMessage({ ok: true, texte: 'Adresse enregistrée.' });
+  });
+  const tester = () => agir(async (token) => {
+    const r = await api('/tts/webhook/test', { method: 'POST', token });
+    setMessage(r.data.statut === 'LIVRE'
+      ? { ok: true, texte: `Test livré (réponse ${r.data.dernierCode}).` }
+      : { ok: false, texte: `Test non livré : ${r.data.derniereErreur || 'pas de réponse 2xx'}. Un nouvel essai est prévu.` });
+  });
+  const renouveler = () => agir(async (token) => {
+    const r = await api('/tts/webhook/secret', { method: 'POST', token });
+    setSecret(r.data.secret);
+  });
+  const supprimer = () => agir(async (token) => {
+    await api('/tts/webhook', { method: 'DELETE', token });
+    setUrl('');
+    setSecret(null);
+  });
+  const rejouer = (id) => agir(async (token) => { await api(`/tts/webhook/envois/${encodeURIComponent(id)}/rejouer`, { method: 'POST', token }); });
+
+  return (
+    <section aria-labelledby="titre-webhook" className="rounded-[1.75rem] bg-paper p-6 shadow-soft ring-1 ring-nuit-900/5 sm:p-8">
+      <h2 id="titre-webhook" className="font-display text-2xl font-bold text-nuit-900">Webhook</h2>
+      <p className="mt-2 text-nuit-700">Donnez l’adresse de votre serveur : Toloba lui envoie un message signé dès qu’une voix ou une transcription est prête, ou a échoué. Plus besoin d’interroger l’API en boucle.</p>
+      <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); enregistrer(); }}>
+        <label htmlFor="url-webhook" className="sr-only">Adresse du webhook</label>
+        <input id="url-webhook" type="url" inputMode="url" required placeholder="https://votre-serveur.com/toloba/webhook" value={url} onChange={(e) => setUrl(e.target.value)}
+          className="min-h-[48px] flex-1 rounded-2xl bg-creme px-4 font-mono text-sm text-nuit-900 ring-1 ring-nuit-900/10 focus:outline-none focus:ring-4 focus:ring-or-200" />
+        <button type="submit" disabled={envoi || !url.trim()} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-800`}>{envoi ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}Enregistrer</button>
+      </form>
+      {secret && (
+        <p className="mt-4 break-all rounded-2xl bg-or-50 p-4 font-mono text-sm text-nuit-900">{secret}
+          <span className="mt-2 block font-sans text-nuit-700">Votre secret de signature. Copiez-le maintenant : il ne sera plus affiché. Il sert à vérifier l’en-tête <code>Toloba-Signature</code>.</span>
+        </p>
+      )}
+      {etat?.url && (
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button type="button" onClick={tester} disabled={envoi} className={`${bouton} bg-nuit-50 text-nuit-900 hover:bg-nuit-100`}>Envoyer un test</button>
+          <button type="button" onClick={renouveler} disabled={envoi} className={`${bouton} bg-nuit-50 text-nuit-900 hover:bg-nuit-100`}>Nouveau secret</button>
+          <button type="button" onClick={supprimer} disabled={envoi} className={`${bouton} bg-nuit-50 text-brique-600 hover:bg-nuit-100`}><Trash2 className="h-4 w-4" aria-hidden /> Supprimer</button>
+          {etat.secretDebut && !secret && <p className="self-center text-sm text-nuit-700">Secret : <span className="font-mono">{etat.secretDebut}…</span></p>}
+        </div>
+      )}
+      {message && <p role={message.ok ? 'status' : 'alert'} className={`mt-3 text-sm ${message.ok ? 'text-nuit-800' : 'text-brique-600'}`}>{message.texte}</p>}
+      {etat?.envois?.length > 0 && (
+        <div className="mt-6">
+          <h3 className="font-display text-lg font-bold text-nuit-900">Derniers envois</h3>
+          <ul className="mt-2 divide-y divide-nuit-900/5">
+            {etat.envois.map((e) => (
+              <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                <span className="text-nuit-900">{NOMS_EVENEMENTS[e.evenement] || e.evenement}<span className="ml-2 text-nuit-700">{new Date(e.creeLe).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</span></span>
+                <span className="flex items-center gap-3">
+                  <span className={e.statut === 'ECHOUE' ? 'text-brique-600' : 'text-nuit-700'}>
+                    {STATUTS_ENVOI[e.statut] || e.statut}
+                    {e.dernierCode ? ` (${e.dernierCode})` : ''}
+                    {e.statut !== 'LIVRE' && e.derniereErreur ? ` : ${e.derniereErreur}` : ''}
+                    {e.tentatives > 1 ? `, ${e.tentatives} essais` : ''}
+                  </span>
+                  {e.statut === 'ECHOUE' && etat.url && <button type="button" onClick={() => rejouer(e.id)} disabled={envoi} className="font-semibold text-nuit-900 underline underline-offset-2">Rejouer</button>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="mt-4 text-sm"><Link href="/voix-de-synthese/api#7-9-webhooks" className="font-semibold text-brique-600 underline underline-offset-2">Format des messages et vérification de la signature</Link></p>
     </section>
   );
 }
