@@ -75,7 +75,7 @@ export function HeroCarte({ studio }) {
             <Link prefetch={false} href={studio} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-7 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300 motion-reduce:transition-none">
               Essayer gratuitement <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-            <span className="text-sm text-creme/60">Deux minutes offertes, sans carte.</span>
+            <span className="text-sm text-creme/60">Deux minutes offertes.</span>
           </div>
         </div>
 

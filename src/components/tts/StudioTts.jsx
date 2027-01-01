@@ -100,7 +100,7 @@ export function StudioTts() {
   if (!user) {
     return (
       <Carte titre="Commencez gratuitement">
-        <p>Créez votre compte Lobinayo : 2 000 caractères vous sont offerts, environ deux minutes de voix, sans carte ni engagement. Le même compte sert à Toloba, à Learning et à Lobinayo.</p>
+        <p>Créez votre compte Lobinayo : 2 000 caractères vous sont offerts, environ deux minutes de voix, sans engagement. Le même compte sert à Toloba, à Learning et à Lobinayo.</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a href={lienInscription('/voix-de-synthese/studio')} className={`${bouton} bg-nuit-900 text-creme hover:bg-nuit-800`}>Créer un compte gratuit</a>
           <a href={lienConnexion('/voix-de-synthese/studio')} className={`${bouton} bg-or-50 text-nuit-900 hover:bg-or-100`}>J’ai déjà un compte</a>
@@ -1656,7 +1656,7 @@ function Formules({ offres, compte, jetonFrais, apres }) {
   const dureeSm = (m) => { const min = Math.round(caracteresSm(m) / 1000); return min < 120 ? `${nombre(min)} minutes` : `${nombre(Math.round(min / 60))} heures`; };
   const exemplesSm = sm?.exemples || [];
   const autreMontant = montantLibre !== '' && !exemplesSm.includes(montantSm);
-  const seuilApi = sm?.paliers?.find((p) => p.api)?.aPartirDe;
+  const seuilApi = sm?.paliers?.find((p) => p.formule === 'pro')?.aPartirDe;
   const choisie = formule === 'sur-mesure'
     ? (montantSmValide ? { id: 'sur-mesure', prix: montantSm, caracteres: caracteresSm(montantSm) } : null)
     : offres.formules.find((f) => f.id === formule);
@@ -1679,7 +1679,7 @@ function Formules({ offres, compte, jetonFrais, apres }) {
       {sm && (
         <div className={`mt-3 rounded-2xl p-4 ${formule === 'sur-mesure' ? 'bg-nuit-900 text-creme' : 'bg-paper text-nuit-900 shadow-soft ring-1 ring-nuit-900/5'}`}>
           <p className="font-bold">{sm.libelle}, à partir de {sm.min} $</p>
-          <p className="mt-1 text-sm opacity-80">Le montant de votre choix, en dollars ronds, valable 30 jours.{seuilApi ? ` À partir de ${seuilApi} $, le tarif et les droits du Pro, l’API comprise.` : ''}</p>
+          <p className="mt-1 text-sm opacity-80">Le montant de votre choix, en dollars ronds, valable 30 jours.{seuilApi ? ` L’API est comprise ; à partir de ${seuilApi} $, le tarif et les droits du Pro, chatbot compris.` : ''}</p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Montant">
             {exemplesSm.map((m) => {
               const actif = formule === 'sur-mesure' && montantSm === m && !autreMontant;

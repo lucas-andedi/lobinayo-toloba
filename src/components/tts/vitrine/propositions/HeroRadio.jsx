@@ -117,7 +117,7 @@ export function HeroRadio({ studio, balise: Balise = 'h2' }) {
           <Link prefetch={false} href={studio} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-or-400 px-7 font-bold text-nuit-900 transition hover:-translate-y-0.5 hover:bg-or-300 motion-reduce:transition-none">
             Écrire mon texte <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <p className="text-sm text-creme/65">Deux minutes de voix offertes, sans carte.</p>
+          <p className="text-sm text-creme/65">Deux minutes de voix offertes.</p>
         </div>
       </div>
     </section>
